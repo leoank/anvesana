@@ -17,3 +17,6 @@ nix/local/
 
 # ACPI tables copied by run scripts (vendor tables, like nix/local/)
 notes/runs/*/tables/
+
+# Cargo build output
+/target

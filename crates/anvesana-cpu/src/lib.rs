@@ -1,0 +1,42 @@
+//! CPU microarchitecture characterisation in the manner of Chips and Cheese
+//! (chipsandcheese.com; their tools: github.com/clamchowder/Microbenchmarks, Apache-2.0) and
+//! Henry Wong (blog.stuffedcow.net), reimplemented per ADR-0021.
+//!
+//! - [`clock`]: core clock from a chain of dependent adds, whole or in time slices.
+//! - [`latency`]: memory latency by pointer chasing through a random cyclic permutation.
+//! - [`rob`]: the reorder-window test, with code generated at build time or at run time.
+//!
+//! Every function measures on the calling thread; place it first with
+//! [`anvesana_sys::placement`].
+
+pub mod clock;
+pub mod latency;
+pub mod rob;
+
+/// A small, fast, seedable generator (xorshift64*), so permutations are reproducible.
+#[derive(Clone)]
+pub struct Rng(u64);
+
+impl Rng {
+    pub fn new(seed: u64) -> Rng {
+        Rng(seed.max(1))
+    }
+    pub fn next_u64(&mut self) -> u64 {
+        self.0 ^= self.0 >> 12;
+        self.0 ^= self.0 << 25;
+        self.0 ^= self.0 >> 27;
+        self.0.wrapping_mul(0x2545_f491_4f6c_dd1d)
+    }
+    /// Uniform in `0..n` (n > 0), by multiply-shift.
+    pub fn below(&mut self, n: usize) -> usize {
+        ((self.next_u64() as u128 * n as u128) >> 64) as usize
+    }
+}
+
+/// Median of a non-empty slice.
+pub fn median(v: &[f64]) -> f64 {
+    let mut s = v.to_vec();
+    s.sort_by(|a, b| a.total_cmp(b));
+    let n = s.len();
+    if n % 2 == 1 { s[n / 2] } else { (s[n / 2 - 1] + s[n / 2]) / 2.0 }
+}

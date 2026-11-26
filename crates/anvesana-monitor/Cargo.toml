@@ -1,0 +1,8 @@
+[package]
+name = "anvesana-monitor"
+description = "Telemetry sampling and the anvesana monitoring daemon (phase 9)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
