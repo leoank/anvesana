@@ -1,6 +1,6 @@
 //! Machine access for anvesana's measurements: what the CPU is made of ([`topology`]), where a
 //! thread runs ([`placement`]), how time is read ([`timer`]), memory with a chosen page size
-//! ([`mem`]) and memory that holds generated code ([`exec`]).
+//! ([`mem`]), memory that holds generated code ([`exec`]) and the cycle counter ([`pmu`]).
 //!
 //! Linux and macOS on aarch64 and x86_64. Anything an OS cannot do returns
 //! [`Unsupported`] rather than silently doing something else.
@@ -8,6 +8,7 @@
 pub mod exec;
 pub mod mem;
 pub mod placement;
+pub mod pmu;
 pub mod timer;
 pub mod topology;
 

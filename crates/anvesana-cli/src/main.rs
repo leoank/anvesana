@@ -69,6 +69,15 @@ enum Probe {
         #[arg(long, default_value_t = 200)]
         warmup_ms: u64,
     },
+    /// Adds per counted cycle and the clock from the PMU (Linux; root or perf_event_paranoid <= 2).
+    PmuClock {
+        #[arg(long)]
+        cpu: usize,
+        #[arg(long, default_value_t = 20)]
+        repeats: usize,
+        #[arg(long, default_value_t = 100_000_000)]
+        adds: u64,
+    },
     /// The clock in short slices, starting from idle: how fast it ramps.
     Ramp {
         #[command(flatten)]
@@ -173,6 +182,22 @@ fn probe(p: Probe) {
                             "on_cpu": placement::current_cpu()}));
             }
         }
+        Probe::PmuClock { cpu, repeats, adds } => {
+            placement::pin_to_cpu(cpu).unwrap_or_else(|e| die(&e.to_string()));
+            clock::warm_up(Duration::from_millis(200));
+            let mut rows = Vec::new();
+            for _ in 0..repeats {
+                let blocks = adds / clock::BLOCK;
+                let c = anvesana_sys::pmu::Cycles::start(cpu).unwrap_or_else(|e| die(&e.to_string()));
+                let t0 = std::time::Instant::now();
+                std::hint::black_box(clock::add_blocks(blocks));
+                let ns = t0.elapsed().as_nanos() as f64;
+                let cycles = c.stop() as f64;
+                let n = (blocks * clock::BLOCK) as f64;
+                rows.push(json!({"adds_per_cycle": n / cycles, "pmu_ghz": cycles / ns, "chain_ghz": n / ns}));
+            }
+            emit(json!({"probe": "pmu-clock", "cpu": cpu, "adds": adds, "repeats": rows}));
+        }
         Probe::Ramp { place, idle_ms, slice_us, total_ms } => {
             let where_ = place.apply();
             std::thread::sleep(Duration::from_millis(idle_ms));
@@ -237,10 +262,13 @@ fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize) {
     let mut points = Vec::new();
     let mut keep = Vec::new();
     for n in ns {
+        let mut emit_us = 0.0;
         let f: rob::RobFn = match mode {
             "static" => rob::statik::get(n).unwrap_or_else(|| die("static has only 32, 256, 512")),
             "jit" => {
+                let t0 = std::time::Instant::now();
                 let buf = anvesana_sys::exec::ExecBuffer::new(&rob::generate(n)).unwrap_or_else(|e| die(&e.to_string()));
+                emit_us = t0.elapsed().as_nanos() as f64 / 1e3;
                 let f = unsafe { std::mem::transmute::<*const u8, rob::RobFn>(buf.entry()) };
                 keep.push(buf);
                 f
@@ -248,7 +276,7 @@ fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize) {
             _ => die("--mode is static or jit"),
         };
         let t = rob::ns_per_iteration(f, a, b, Duration::from_millis(50), repeats);
-        points.push(json!([n, t]));
+        points.push(json!([n, t, emit_us]));
     }
     emit(json!({"probe": "rob", "placement": where_, "mode": mode, "region": region, "points": points}));
 }

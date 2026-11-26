@@ -111,7 +111,7 @@ fn parse_size(s: &str) -> Option<u64> {
 
 /// "0-4,10" -> [0, 1, 2, 3, 4, 10].
 #[cfg_attr(not(any(target_os = "linux", test)), allow(dead_code))]
-fn parse_list(s: &str) -> Vec<usize> {
+pub(crate) fn parse_list(s: &str) -> Vec<usize> {
     let mut out = Vec::new();
     for part in s.trim().split(',').filter(|p| !p.is_empty()) {
         match part.split_once('-') {
