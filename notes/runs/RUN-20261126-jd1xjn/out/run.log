@@ -1,0 +1,25 @@
+             where                        group     GHz  spread%  sysfs   err%
+              cpu0        Cortex-A725-cluster56   2.789     1.32  2.808  -0.67
+              cpu1        Cortex-A725-cluster56   2.799     0.35  2.808  -0.32
+              cpu2        Cortex-A725-cluster56   2.800     0.58  2.808  -0.30
+              cpu3        Cortex-A725-cluster56   2.798     0.96  2.808  -0.34
+              cpu4        Cortex-A725-cluster56   2.799     0.20  2.808  -0.32
+              cpu5        Cortex-X925-cluster56   3.994     0.19  4.004  -0.26
+              cpu6        Cortex-X925-cluster56   3.996     0.14  4.004  -0.21
+              cpu7        Cortex-X925-cluster56   3.989     0.54  4.004  -0.37
+              cpu8        Cortex-X925-cluster56   3.994     0.82  4.004  -0.26
+              cpu9        Cortex-X925-cluster56   3.995     0.17  4.004  -0.24
+             cpu10      Cortex-A725-cluster1144   2.801     0.23  2.808  -0.25
+             cpu11      Cortex-A725-cluster1144   2.799     0.66  2.808  -0.30
+             cpu12      Cortex-A725-cluster1144   2.799     0.48  2.808  -0.32
+             cpu13      Cortex-A725-cluster1144   2.752     0.93  2.808  -2.00
+             cpu14      Cortex-A725-cluster1144   2.800     0.62  2.808  -0.28
+             cpu15      Cortex-X925-cluster1144   3.998     0.16  4.004  -0.16
+             cpu16      Cortex-X925-cluster1144   3.968     0.67  4.004  -0.90
+             cpu17      Cortex-X925-cluster1144   3.991     0.75  4.004  -0.33
+             cpu18      Cortex-X925-cluster1144   3.995     0.16  4.004  -0.23
+             cpu19      Cortex-X925-cluster1144   3.994     0.11  4.004  -0.25
+ramp cpu0: first slice 0.332 GHz, final 2.800 GHz, 98 % after 12.7 ms
+ramp cpu15: first slice 1.345 GHz, final 3.996 GHz, 98 % after 7.2 ms
+ramp cpu5: first slice 1.347 GHz, final 3.995 GHz, 98 % after 9.2 ms
+===RESULT=== {"counter_mhz": 1000.0, "instant_read_ns": 45.31, "instant_granularity_ns": 16.0, "counter_read_ns": 23.58, "counter_granularity_ns": 16.0, "ghz_Cortex-A725-cluster56": 2.799, "ghz_Cortex-X925-cluster56": 3.994, "ghz_Cortex-A725-cluster1144": 2.799, "ghz_Cortex-X925-cluster1144": 3.994, "max_spread_pct": 1.32, "max_abs_err_vs_sysfs_pct": 2.0, "ramp_ms_cpu0": 12.7, "ramp_first_ghz_cpu0": 0.332, "ramp_final_ghz_cpu0": 2.8, "ramp_ms_cpu15": 7.2, "ramp_first_ghz_cpu15": 1.345, "ramp_final_ghz_cpu15": 3.996, "ramp_ms_cpu5": 9.2, "ramp_first_ghz_cpu5": 1.347, "ramp_final_ghz_cpu5": 3.995}

@@ -1,0 +1,10 @@
+background N=32: static 360.69 ns, jit 364.25 ns (+0.99 %), emitted in 89.6 us
+background N=256: static 169.57 ns, jit 224.19 ns (+32.21 %), emitted in 89.6 us
+background N=512: static 379.19 ns, jit 209.62 ns (-44.72 %), emitted in 63.5 us
+user-interactive N=32: static 118.57 ns, jit 113.48 ns (-4.29 %), emitted in 16.6 us
+user-interactive N=256: static 115.20 ns, jit 113.33 ns (-1.62 %), emitted in 21.1 us
+user-interactive N=512: static 112.95 ns, jit 119.60 ns (+5.88 %), emitted in 25.7 us
+background: low 381.8 ns, high 367.9 ns, edge at N = 0
+user-interactive: low 113.3 ns, high 173.4 ns, edge at N = 1392
+1024 built-in functions: 1.4 s to build, rlib 4.4 MiB
+===RESULT=== {"background.n32.static_ns": 360.69, "background.n32.jit_vs_static_pct": 0.99, "background.n32.emit_us": 89.6, "background.n256.static_ns": 169.57, "background.n256.jit_vs_static_pct": 32.21, "background.n256.emit_us": 89.6, "background.n512.static_ns": 379.19, "background.n512.jit_vs_static_pct": -44.72, "background.n512.emit_us": 63.5, "user-interactive.n32.static_ns": 118.57, "user-interactive.n32.jit_vs_static_pct": -4.29, "user-interactive.n32.emit_us": 16.6, "user-interactive.n256.static_ns": 115.2, "user-interactive.n256.jit_vs_static_pct": -1.62, "user-interactive.n256.emit_us": 21.1, "user-interactive.n512.static_ns": 112.95, "user-interactive.n512.jit_vs_static_pct": 5.88, "user-interactive.n512.emit_us": 25.7, "background.low_ns": 381.8, "background.high_ns": 367.9, "background.edge_n": 0, "user-interactive.low_ns": 113.3, "user-interactive.high_ns": 173.4, "user-interactive.edge_n": 1392, "build_1024_s": 1.39, "build_1024_rlib_mib": 4.4}

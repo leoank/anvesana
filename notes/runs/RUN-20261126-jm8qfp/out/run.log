@@ -1,0 +1,21 @@
+background-long (Efficiency): 4K:2.9 5K:2.9 8K:2.7 11K:2.2 16K:3.5 22K:3.2 32K:3.8 45K:2.9 64K:3.5 90K:9.9 128K:9.8 181K:11.6 256K:10.1 362K:10.8 512K:13.1 724K:13.5 1024K:16.1 1448K:16.0 2048K:18.5 2896K:62.2 4096K:100.8 5792K:75.3 8192K:85.1 11585K:207.5 16384K:169.6 23170K:185.5 32768K:239.7 46340K:147.7 65536K:227.1 92681K:247.7 131072K:160.9 185363K:172.5 262144K:165.5 370727K:168.4 524288K:161.1 741455K:156.2 1048576K:165.9
+      L1 at        32 KiB:    3.83 ns
+      L2 at      3072 KiB:   54.74 ns
+     SLC at     12288 KiB:  147.55 ns
+    DRAM at   1048576 KiB:  165.86 ns
+background-simple (Efficiency): 4K:3.4 5K:2.5 8K:3.1 11K:1.8 16K:3.1 22K:2.2 32K:2.1 45K:3.4 64K:3.3 90K:9.8 128K:13.0 181K:12.5 256K:12.9 362K:10.6 512K:11.1 724K:14.9 1024K:14.6 1448K:24.1 2048K:16.5 2896K:44.6 4096K:79.8 5792K:79.5 8192K:80.5 11585K:74.0 16384K:70.0 23170K:128.0 32768K:142.6 46340K:140.7 65536K:159.6 92681K:158.4 131072K:158.9 185363K:159.5 262144K:144.8 370727K:166.8 524288K:167.7 741455K:169.8 1048576K:185.5
+      L1 at        32 KiB:    2.06 ns
+      L2 at      3072 KiB:   49.97 ns
+     SLC at     12288 KiB:   78.28 ns
+    DRAM at   1048576 KiB:  185.53 ns
+user-interactive-long (Performance): 4K:1.1 5K:1.1 8K:1.1 11K:1.1 16K:1.1 22K:1.1 32K:1.1 45K:1.1 64K:1.1 90K:1.1 128K:1.1 181K:3.9 256K:5.1 362K:5.7 512K:6.2 724K:6.5 1024K:6.7 1448K:6.8 2048K:6.9 2896K:7.1 4096K:8.5 5792K:9.0 8192K:9.7 11585K:12.5 16384K:17.8 23170K:24.4 32768K:45.2 46340K:80.9 65536K:82.8 92681K:111.6 131072K:116.8 185363K:116.2 262144K:114.3 370727K:115.5 524288K:118.2 741455K:118.5 1048576K:117.7
+      L1 at        64 KiB:    1.12 ns =    4.1 cycles
+      L2 at     12288 KiB:   13.37 ns =   48.3 cycles
+     SLC at     24576 KiB:   28.43 ns =  102.6 cycles
+    DRAM at   1048576 KiB:  117.66 ns =  424.8 cycles
+user-interactive-simple (Performance): 4K:1.1 5K:1.1 8K:1.1 11K:1.1 16K:1.1 22K:1.1 32K:1.1 45K:1.1 64K:1.1 90K:1.1 128K:1.1 181K:4.0 256K:5.1 362K:5.6 512K:6.0 724K:6.4 1024K:6.6 1448K:6.7 2048K:6.8 2896K:7.2 4096K:8.4 5792K:9.3 8192K:9.6 11585K:11.5 16384K:23.8 23170K:25.7 32768K:42.3 46340K:71.9 65536K:103.4 92681K:109.9 131072K:110.4 185363K:113.0 262144K:114.5 370727K:115.2 524288K:116.9 741455K:117.1 1048576K:116.7
+      L1 at        64 KiB:    1.13 ns =    4.1 cycles
+      L2 at     12288 KiB:   14.09 ns =   50.9 cycles
+     SLC at     24576 KiB:   26.85 ns =   96.9 cycles
+    DRAM at   1048576 KiB:  116.67 ns =  421.2 cycles
+===RESULT=== {"background-long.L1_ns": 3.83, "background-long.L2_ns": 54.74, "background-long.SLC_ns": 147.55, "background-long.DRAM_ns": 165.86, "background-simple.L1_ns": 2.06, "background-simple.L2_ns": 49.97, "background-simple.SLC_ns": 78.28, "background-simple.DRAM_ns": 185.53, "user-interactive-long.L1_ns": 1.12, "user-interactive-long.L1_cycles": 4.1, "user-interactive-long.L2_ns": 13.37, "user-interactive-long.L2_cycles": 48.3, "user-interactive-long.SLC_ns": 28.43, "user-interactive-long.SLC_cycles": 102.6, "user-interactive-long.DRAM_ns": 117.66, "user-interactive-long.DRAM_cycles": 424.8, "user-interactive-simple.L1_ns": 1.13, "user-interactive-simple.L1_cycles": 4.1, "user-interactive-simple.L2_ns": 14.09, "user-interactive-simple.L2_cycles": 50.9, "user-interactive-simple.SLC_ns": 26.85, "user-interactive-simple.SLC_cycles": 96.9, "user-interactive-simple.DRAM_ns": 116.67, "user-interactive-simple.DRAM_cycles": 421.2}

@@ -4,8 +4,8 @@ type: experiment
 schema_version: 1
 title: Does a Rust pointer-chase reproduce the cache plateaus sysfs reports on curiosity and on M3 Max, and do huge pages separate TLB cost from cache latency?
 project: PRJ-0001
-status: planned           # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded
+outcome: positive
 influenced_by: [EXP-20261126-j579d9]
 created: 2026-11-26
 author: agent:claude-anvesana-cpu-microarchitecture
@@ -51,6 +51,31 @@ as an ADR.
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
+- [[RUN-20261126-jd1z33]] Simple chain: L1 and L2 match, but a correlation prefetcher hides L3 and SLC on X925 and A725; Rust = asm; THP removes TLB cost
+- [[RUN-20261126-jd20ad]] rogue P-core: L1 4 cycles, L2 to 16 MiB, DRAM ~116 ns; background sweeps unusable; huge pages refused
+- [[RUN-20261126-jm8p7b]] Long pattern reproduces published L1/L2/L3 within 0-11 % on both core types and clusters; simple chain 60-90 % low past L2
+- [[RUN-20261126-jm8qfp]] M3 Max P-core: long = simple, no correlation prefetcher; background placement still unusable
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+Draft by agent:claude-anvesana-cpu-microarchitecture, for the author to approve.
+
+Positive, after changing the chain:
+- **Kernel form.** The Rust and assembly kernels agree at every plateau (L1 within 0.003 ns),
+  so the kernel form does not matter; the suite keeps assembly for per-ISA control
+  ([[RUN-20261126-jd1z33]], [[RUN-20261126-jd20ad]]).
+- **Prefetcher.** The simple Sattolo chain is learnt by a correlation prefetcher on both X925
+  and A725: L2-like latency out to 8-32 MiB ([[RUN-20261126-jd1z33]]). The long pattern
+  (every 8-byte slot of every line, each in a fresh random order, joined into one cycle)
+  fixes it ([[RUN-20261126-jm8p7b]]):
+  - L1, L2 and L3 come within 0-11 % of Chips and Cheese's GB10 figures on both core types and
+    both clusters: X925 4 / 11.7 / 56 cycles; A725 4 / 9 / about 63 cycles.
+  - The plateaus end at the sysfs sizes, including the 8 vs 16 MiB L3.
+  - The SLC sample reads high because the sample point straddles SLC and DRAM.
+- **Pages.** THP gives the whole region huge pages and removes the TLB cost (0.9 ns at L2
+  sizes on X925, 17-27 ns at DRAM). macOS offers no huge pages to programs.
+- **rogue.** The M3 Max P-core shows no correlation prefetcher (long = simple,
+  [[RUN-20261126-jm8qfp]]).
+
+Decision (ADR-0023): the long pattern, asm kernels, THP by default on Linux with base pages as
+a second sweep, plateaus read inside each level (not edges). Predictions for
+[[EXP-20261126-j57awm]] stand.

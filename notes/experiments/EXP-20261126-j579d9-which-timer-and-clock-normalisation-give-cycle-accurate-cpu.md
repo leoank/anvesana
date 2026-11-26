@@ -52,6 +52,9 @@ choice recorded as an ADR.
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
+- [[RUN-20261126-jd1xjn]] Every CPU's add-chain clock within 2 % of sysfs, spread at most 1.3 %; counter 1 GHz; ramp 7-13 ms
+- [[RUN-20261126-jd1ywq]] P-core add chain 3.61 GHz sustained (spread 5 %), not 4.05; background thread unsteady at 1.1 GHz
+- [[RUN-20261126-jd1ygf]] root PMU cross-check on curiosity; waiting for the author to run it (sudo)
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

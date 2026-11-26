@@ -51,6 +51,9 @@ in `docs/n1x-bringup-log.md`.
 - BitLocker on C: is TPM+PIN with an existing recovery password (preflight 2026-11-05): a Secure Boot change would trigger recovery, so the key must be stored off the machine and BitLocker suspended first (ADR-0016). Is it already in the Microsoft account?
 - Is the GPU memory reservation (96 GB) a firmware carve-out that Linux cannot reclaim? CUDA on Windows sees 110.5 GiB; the ProArt saw 116 GiB on Linux. (2026-11-07: on this MSI, yes: Linux sees 30.4 GB at 96 GB reserved, 120 GiB at 4 GB.)
 
+- Why does rogue's M3 Max P-core sustain 3.61 GHz under a single-threaded add chain on AC in high-power mode, when 10 ms slices reach 4.04 GHz?
+- Does the X925 really keep 960 NOPs in flight (Chips and Cheese: about 525 in practice, 768 quoted)? Is NOP filler counted the same as real instructions?
+
 ## Design
 - One process per benchmark and a methodology `VERSION` per benchmark; health refuses to compare across versions.
 - Inventory snapshots are separate from runs and stored next to them (ADR-0001).
@@ -70,6 +73,8 @@ in `docs/n1x-bringup-log.md`.
 - Without SSPM (NVDA8400) the NV-Kernels USB and I2C controllers do not probe: they are powered over SCMI through `power_wrap`, and SSPM is hidden from `_OSI("Windows 2022")`. A Linux image for this machine needs `acpi_osi="!Windows 2022"` or the SSPM DSDT override.
 - Ventoy injects its own initramfs ahead of the ISO's, so an initrd ACPI override never reaches the kernel; boot override images from a stick written directly.
 - ISO copies out of WSL through `/mnt/c` came out corrupted twice (same size, a few bytes changed); copy through `\\wsl.localhost` and check sha256 after every copy.
+- A random pointer chase that repeats the same addresses every lap is learnt by the correlation prefetcher of Cortex-X925 and A725: L3 and SLC read 60-90 % low. Use a pattern that changes address and order every lap ([[EXP-20261126-j579v6]], ADR-0023).
+- macOS QoS classes do not pin: a background thread ran on P-cores. Label every macOS measurement by a clock measured in the same slice ([[EXP-20261126-j5790q]]).
 - On the live image, mount data drives with `x-systemd.automount`: N1X USB enumerates after power_wrap/SSPM, later than a 10 s device timeout.
 
 ## Experiments
@@ -87,9 +92,9 @@ rejects a bare link here. Newest last.
 - [[EXP-20261118-ejmvrd]] Does native Linux (curiosity, NixOS) match Windows on the compute suite: CPU, GPU, tensor cores, cuBLASLt and TensorRT for RTX?
 - [[EXP-20261121-h11gbm]] Can an EQ measured against Windows bring curiosity's speakers on Linux to MSI's tuning?
 - [[EXP-20261126-j579d9]] Which timer and clock-normalisation give cycle-accurate CPU microbenchmarks without perf counters on curiosity (N1X) and rogue (M3 Max)?
-- [[EXP-20261126-j5790q]] Can macOS QoS classes place a benchmark thread on M3 Max P-cores or E-cores reliably enough to characterise each core type?
-- [[EXP-20261126-j579v6]] Does a Rust pointer-chase reproduce the cache plateaus sysfs reports on curiosity and on M3 Max, and do huge pages separate TLB cost from cache latency?
-- [[EXP-20261126-j57a97]] Build-time generated assembly or runtime JIT for the out-of-order structure and branch tests: which builds and runs on Linux and macOS (W^X)?
+- [[EXP-20261126-j5790q]] Can macOS QoS classes place a benchmark thread on M3 Max P-cores or E-cores? No: a background thread ran on P-cores; results are labelled by measured clock, E-cores on macOS are degraded (draft)
+- [[EXP-20261126-j579v6]] Does a Rust pointer chase reproduce the cache plateaus, and do huge pages remove TLB cost? Yes with a long chain pattern: a correlation prefetcher learns the simple chain on X925/A725; L1-L3 within 0-11 % of Chips and Cheese (draft)
+- [[EXP-20261126-j57a97]] Build-time or run-time generated code for structure tests? Both work on Linux and macOS; run-time chosen for flexibility; A725 window edge at the published 224 (draft)
 - [[EXP-20261126-j57awm]] What are the latency and bandwidth curves of curiosity's X925 and A725 cores in each cluster, and does the 8 MB vs 16 MB L3 asymmetry show?
 - [[EXP-20261126-j57bkq]] How long does a cache line take between cores on curiosity, within a cluster and across its two clusters?
 - [[EXP-20261126-j57bhy]] Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity?

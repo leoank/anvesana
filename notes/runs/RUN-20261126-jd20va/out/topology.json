@@ -1,0 +1,1170 @@
+{
+  "os": "linux",
+  "arch": "aarch64",
+  "model": "Prestige N16 Flip AI+ C1XMT",
+  "page_bytes": 4096,
+  "line_bytes": 64,
+  "cpus": [
+    {
+      "id": 0,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            0
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            2
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            2
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            2
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            3
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            3
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            3
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            4
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            4
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            4
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            5
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            5
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            5
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            6
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            6
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            6
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            7
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            7
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            7
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            8
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            8
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            8
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 56,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            9
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            9
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            9
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 8388608,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            10
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            10
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            10
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            11
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            11
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            11
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            12
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            12
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            12
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            13
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            13
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            13
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "core_type": "Cortex-A725",
+      "midr": 1091557489,
+      "max_khz": 2808000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            14
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            14
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 524288,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            14
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            15
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            15
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            15
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            16
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            16
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            16
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            17
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            17
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            17
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            18
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            18
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            18
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "core_type": "Cortex-X925",
+      "midr": 1091557457,
+      "max_khz": 4004000,
+      "cluster": 1144,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            19
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 65536,
+          "line_bytes": 64,
+          "ways": 4,
+          "shared_with": [
+            19
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 2097152,
+          "line_bytes": 64,
+          "ways": 8,
+          "shared_with": [
+            19
+          ]
+        },
+        {
+          "level": 3,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 64,
+          "ways": 16,
+          "shared_with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    }
+  ],
+  "pinnable": true
+}
