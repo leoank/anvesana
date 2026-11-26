@@ -27,6 +27,9 @@ and never renumbered. A decision that changes an earlier one supersedes it; both
 | [0020](ADR-0020-characterisation-records-are-separate-from-runs.md) | CPU characterisation results are records of their own, separate from benchmark runs | accepted |
 | [0021](ADR-0021-reimplement-published-microbenchmark-methods.md) | Reimplement Chips and Cheese's and Henry Wong's microbenchmark methods in Rust rather than vendoring their code | accepted |
 | [0022](ADR-0022-monitoring-exposes-prometheus-metrics.md) | The monitoring daemon exposes its samples in the Prometheus exposition format | proposed |
+| [0023](ADR-0023-latency-by-long-pattern-chase-on-huge-pages.md) | Measure latency with a long-pattern pointer chase in assembly, on huge pages where allowed; read levels inside their plateaus | accepted (pending review) |
+| [0024](ADR-0024-generate-structure-tests-at-run-time.md) | Generate the code for structure-size, branch and instruction-rate tests at run time | accepted (pending review) |
+| [0025](ADR-0025-label-macos-results-by-measured-clock.md) | On macOS, run per-core-type tests under QoS classes and label every measurement by its measured clock | accepted (pending review) |
 
 Decisions that predate this notebook (one process per benchmark, per-benchmark `VERSION`,
 committed baselines, per-node extras from one `uv.lock`) are described in the top-level
