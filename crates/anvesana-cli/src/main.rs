@@ -106,6 +106,9 @@ enum Probe {
         place: Place,
         #[arg(long, default_value = "asm")]
         kernel: latency::Kernel,
+        /// simple (one cycle over lines) or long (every slot, defeats correlation prefetchers)
+        #[arg(long, default_value = "simple")]
+        pattern: latency::Pattern,
         /// base or huge
         #[arg(long, default_value = "base")]
         pages: String,
@@ -217,7 +220,7 @@ fn probe(p: Probe) {
             emit(json!({"probe": "qos", "qos": qos, "threads": threads, "slice_ms": slice_ms,
                         "slices": per_thread}));
         }
-        Probe::Latency { place, kernel, pages, stride, min, max, per_octave, repeats, min_ms } => {
+        Probe::Latency { place, kernel, pattern, pages, stride, min, max, per_octave, repeats, min_ms } => {
             let where_ = place.apply();
             let topo = Topology::detect().unwrap_or_else(|e| die(&e.to_string()));
             let stride = stride.unwrap_or(topo.line_bytes as usize);
@@ -230,11 +233,11 @@ fn probe(p: Probe) {
             let huge = chase.buffer().huge_bytes();
             let mut points = Vec::new();
             for size in latency::sizes(min, max, per_octave, stride) {
-                let start = chase.link(size, 0x5eed ^ size as u64);
+                let start = chase.link_pattern(size, 0x5eed ^ size as u64, pattern);
                 let ns = latency::ns_per_load(start, kernel, Duration::from_millis(min_ms), repeats);
                 points.push(json!([size, ns]));
             }
-            emit(json!({"probe": "latency", "placement": where_, "kernel": kernel, "pages": pages,
+            emit(json!({"probe": "latency", "placement": where_, "kernel": kernel, "pattern": pattern, "pages": pages,
                         "huge_bytes": huge, "stride": stride, "page_bytes": topo.page_bytes,
                         "on_cpu": placement::current_cpu(), "points": points}));
         }

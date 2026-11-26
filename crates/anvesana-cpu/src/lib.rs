@@ -4,11 +4,15 @@
 //!
 //! - [`clock`]: core clock from a chain of dependent adds, whole or in time slices.
 //! - [`latency`]: memory latency by pointer chasing through a random cyclic permutation.
+//! - [`bandwidth`]: read, write and copy bandwidth against size, 1 to N threads.
+//! - [`c2c`]: core-to-core latency by compare-and-swap ping-pong.
 //! - [`rob`]: the reorder-window test, with code generated at build time or at run time.
 //!
 //! Every function measures on the calling thread; place it first with
 //! [`anvesana_sys::placement`].
 
+pub mod bandwidth;
+pub mod c2c;
 pub mod clock;
 pub mod latency;
 pub mod rob;
