@@ -30,6 +30,7 @@ and never renumbered. A decision that changes an earlier one supersedes it; both
 | [0023](ADR-0023-latency-by-long-pattern-chase-on-huge-pages.md) | Measure latency with a long-pattern pointer chase in assembly, on huge pages where allowed; read levels inside their plateaus | accepted (pending review) |
 | [0024](ADR-0024-generate-structure-tests-at-run-time.md) | Generate the code for structure-size, branch and instruction-rate tests at run time | accepted (pending review) |
 | [0025](ADR-0025-label-macos-results-by-measured-clock.md) | On macOS, run per-core-type tests under QoS classes and label every measurement by its measured clock | accepted (pending review) |
+| [0026](ADR-0026-time-with-generic-counter-cycles-from-add-chain.md) | Time with the generic counter and convert to cycles with the add-chain clock measured on the same core at each repeat; the PMU is an optional cross-check | accepted (pending review) |
 
 Decisions that predate this notebook (one process per benchmark, per-benchmark `VERSION`,
 committed baselines, per-node extras from one `uv.lock`) are described in the top-level
