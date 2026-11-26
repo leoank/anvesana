@@ -1,0 +1,49 @@
+---
+id: EXP-20261126-j57bhy
+type: experiment
+schema_version: 1
+title: Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity?
+project: PRJ-0001
+status: planned           # planned | active | paused | concluded | abandoned
+outcome: null             # null | positive | negative | inconclusive | infra
+influenced_by: [EXP-20261126-j579d9, EXP-20261126-j57a97]
+created: 2026-11-26
+author: agent:claude-anvesana-cpu-microarchitecture
+protocols: []
+materials: []
+tags: [phase-8, cpu, ooo, branch, n1x, curiosity]
+review: pending
+---
+
+## Question
+Do anvesana's out-of-order, TLB, branch-predictor and store-forwarding tests reproduce the
+structure sizes Chips and Cheese published for Cortex-X925 and Cortex-A725? Agreement is the
+validation of the tests before they are used on cores nobody has published.
+
+## Hypothesis and predictions
+H1: they agree within 5 % (2 entries for structures under 40). Published:
+- X925: about 525 instructions in flight in practice (ROB quoted as 768); at most 448 renamed
+  registers across integer, FP and predicate files; four integer schedulers of 28 and three FP
+  schedulers of about 53; L1 DTLB 96 fully associative, L2 TLB 2048 8-way (+6 cycles); L1 BTB
+  up to 2048 branches, slower levels to 16384; no zero-latency store forwarding.
+- A725: ROB 224; two FP schedulers of 16 sharing a non-scheduling queue of about 23; L1 DTLB 48,
+  ITLB 32, L2 TLB 1536 6-way (+5 cycles); L1 BTB 512, L2 BTB 8192; exact-match store
+  forwarding at 5 cycles, otherwise 11.
+If false, the test or our cycle conversion is wrong until shown otherwise.
+
+## Plan
+1. ROB (nop filler), integer and FP register files, schedulers (dependent filler), load and
+   store queues, mixed fillers; pinned to cpu5 and cpu0.
+2. TLB: one access per page, rotated in-page offset, 4 KiB against THP.
+3. BTB at 4-64 B spacing, direction predictor (pattern length x branch count), return stack.
+4. Store-to-load forwarding offset matrix.
+
+## Success criteria
+Each published figure reproduced within the tolerance, or the difference explained.
+
+## Runs
+One line per run after its link, what was tried and what it showed; `yajna validate`
+rejects a bare link here. Metric runs also land in results.tsv.
+
+## Conclusion
+Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

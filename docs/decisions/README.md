@@ -23,6 +23,10 @@ and never renumbered. A decision that changes an earlier one supersedes it; both
 | [0016](ADR-0016-journaled-windows-state-changes-with-bitlocker-gate.md) | Make Windows state changes through a journaled, confirm-each script gated on BitLocker recovery and a restore point | accepted |
 | [0017](ADR-0017-nvidia-drm-display-and-a-reusable-n1x-module.md) | Drive the display with patched nvidia-drm, and keep N1X hardware support in a reusable NixOS module | accepted |
 | [0018](ADR-0018-switch-msi-modes-through-msi-centers-own-service.md) | Switch MSI power modes by writing the registry value MSI Center's UI writes, letting its service apply them | accepted |
+| [0019](ADR-0019-cargo-workspace-with-an-incremental-port-from-python.md) | Make anvesana a Cargo workspace of small crates with Python bindings; port Python modules one at a time | accepted |
+| [0020](ADR-0020-characterisation-records-are-separate-from-runs.md) | CPU characterisation results are records of their own, separate from benchmark runs | accepted |
+| [0021](ADR-0021-reimplement-published-microbenchmark-methods.md) | Reimplement Chips and Cheese's and Henry Wong's microbenchmark methods in Rust rather than vendoring their code | accepted |
+| [0022](ADR-0022-monitoring-exposes-prometheus-metrics.md) | The monitoring daemon exposes its samples in the Prometheus exposition format | proposed |
 
 Decisions that predate this notebook (one process per benchmark, per-benchmark `VERSION`,
 committed baselines, per-node extras from one `uv.lock`) are described in the top-level

@@ -34,6 +34,9 @@ in `docs/n1x-bringup-log.md`.
 - [ ] [[PHS-20261118-eazdzb]] Phase 5 Benchmarks on Linux
 - [ ] [[PHS-20261118-eazdzr]] Phase 6 Platform controls on Linux
 - [ ] [[PHS-20261118-eazdd9]] RTX Spark replication
+- [ ] [[PHS-20261126-j578z8]] Phase 7 Rust workspace and library API
+- [ ] [[PHS-20261126-j578f8]] Phase 8 CPU microarchitecture characterisation
+- [ ] [[PHS-20261126-j578qm]] Phase 9 Continuous monitoring for the Grafana stack
 
 ## Open questions
 - Does the Linux collector work on real sysfs? It has only been tested on a synthetic tree.
@@ -83,3 +86,11 @@ rejects a bare link here. Newest last.
 - [[EXP-20261117-sm6c0e]] Where can Linux get the hinge angle and tablet mode on curiosity: the sensor hub's custom sensors or its two accelerometers? Not the custom sensors; the lid and base accelerometers give the hinge angle within ~5°
 - [[EXP-20261118-ejmvrd]] Does native Linux (curiosity, NixOS) match Windows on the compute suite: CPU, GPU, tensor cores, cuBLASLt and TensorRT for RTX?
 - [[EXP-20261121-h11gbm]] Can an EQ measured against Windows bring curiosity's speakers on Linux to MSI's tuning?
+- [[EXP-20261126-j579d9]] Which timer and clock-normalisation give cycle-accurate CPU microbenchmarks without perf counters on curiosity (N1X) and rogue (M3 Max)?
+- [[EXP-20261126-j5790q]] Can macOS QoS classes place a benchmark thread on M3 Max P-cores or E-cores reliably enough to characterise each core type?
+- [[EXP-20261126-j579v6]] Does a Rust pointer-chase reproduce the cache plateaus sysfs reports on curiosity and on M3 Max, and do huge pages separate TLB cost from cache latency?
+- [[EXP-20261126-j57a97]] Build-time generated assembly or runtime JIT for the out-of-order structure and branch tests: which builds and runs on Linux and macOS (W^X)?
+- [[EXP-20261126-j57awm]] What are the latency and bandwidth curves of curiosity's X925 and A725 cores in each cluster, and does the 8 MB vs 16 MB L3 asymmetry show?
+- [[EXP-20261126-j57bkq]] How long does a cache line take between cores on curiosity, within a cluster and across its two clusters?
+- [[EXP-20261126-j57bhy]] Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity?
+- [[EXP-20261126-j57bak]] What do the M3 Max P-cores and E-cores look like on the same suite, and which tests does macOS prevent?
