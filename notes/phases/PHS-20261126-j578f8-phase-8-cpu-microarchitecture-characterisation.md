@@ -22,7 +22,7 @@ published GB10, X925 and A725 figures, and rogue characterised per core type.
 ## Progress
 One item per piece of work, ticked when it lands; add items as the plan grows and keep the
 done ones. The project page's *Progress* lists this phase on one line.
-- [ ] Timer and clock normalisation ([[EXP-20261126-j579d9]])
+- [x] Timer and clock normalisation ([[EXP-20261126-j579d9]]; ADR-0026)
 - [x] Core placement on macOS ([[EXP-20261126-j5790q]]; ADR-0025)
 - [x] Latency kernel form and page handling ([[EXP-20261126-j579v6]]; ADR-0023)
 - [x] Code generation for structure-size tests ([[EXP-20261126-j57a97]]; ADR-0024)
