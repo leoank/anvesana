@@ -1,7 +1,7 @@
 # ADR-0022: The monitoring daemon exposes its samples in the Prometheus exposition format
 
-Status: proposed
-Date: 2026-11-26
+Status: accepted (pending review in REV-20261127-jt9j87)
+Date: 2026-11-26; accepted 2026-11-27
 
 ## Context
 Phase 9 turns the per-run telemetry logger (`hw/monitor.py`) into a daemon on every node, and
@@ -15,9 +15,11 @@ Alternatives considered:
 - **Files only.** No live dashboards.
 
 ## Decision
-Proposed: `anvesana monitor` serves `/metrics` (Prometheus text format) on a configurable
-address, with labels for machine, core type and GPU. It keeps writing `telemetry.csv` during
-benchmark runs. The store and Grafana are chosen when phase 9 starts.
+`anvesana monitor` (crate `anvesana-monitor`, Rust; the author chose it over growing the
+Python `hw/monitor.py` on 2026-11-27) serves `/metrics` (Prometheus text format) on a
+configurable address, with labels for machine, core type and GPU. It also writes
+`telemetry.csv` (the columns of `hw/monitor.py`) during benchmark runs. Where the metrics go:
+ADR-0028.
 
 ## Consequences
 - Any Prometheus-compatible stack works, and a scrape failure loses samples instead of
