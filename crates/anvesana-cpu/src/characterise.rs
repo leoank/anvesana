@@ -45,8 +45,9 @@ pub struct Options {
     /// Time per timed repeat.
     pub min_time: Duration,
     /// Allowed clock deviation from the reference, a fraction (ADR-0026). 2 % on Linux, where
-    /// a pinned core's clock varies by at most 1.3 %; 10 % on macOS, where the P-core clock
-    /// wanders by 5 % and the check only has to tell core types apart (ADR-0025).
+    /// a pinned core's clock varies by at most 1.3 %. 15 % on macOS, where the check only has
+    /// to tell core types apart (ADR-0025): the P-core clock wanders by 5 %, and the E-cores
+    /// under `taskpolicy -c background` between 2.25 and 2.55 GHz (ADR-0027).
     pub clock_tolerance: f64,
     /// Round trips per core-to-core repeat.
     pub round_trips: u64,
@@ -63,7 +64,7 @@ impl Default for Options {
             per_octave: 4,
             repeats: 5,
             min_time: Duration::from_millis(20),
-            clock_tolerance: if cfg!(target_os = "linux") { 0.02 } else { 0.10 },
+            clock_tolerance: if cfg!(target_os = "linux") { 0.02 } else { 0.15 },
             round_trips: 200_000,
             c2c_warm_up: Duration::from_millis(50),
             c2c_offsets: vec![0, 64],

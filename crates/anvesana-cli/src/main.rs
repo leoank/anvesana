@@ -218,6 +218,11 @@ struct Characterise {
     max: Option<usize>,
     #[arg(long)]
     repeats: Option<usize>,
+    /// Keep only the targets whose label contains this text (`bandwidth-mt` uses its own thread
+    /// groups regardless). On macOS, the E-core pass runs as `taskpolicy -c background anvesana
+    /// characterise --target Efficiency <tests without bandwidth-mt>` (ADR-0027).
+    #[arg(long)]
+    target: Option<String>,
     /// Only render report.html again for an existing record (its directory or characterise.json).
     #[arg(long)]
     report: Option<PathBuf>,
@@ -263,7 +268,13 @@ fn characterise(c: Characterise) {
         tests: Vec::new(),
     };
     let dir = c.out.unwrap_or_else(|| rec.dir(&anvesana_core::store_root(c.store.as_deref())));
-    let targets = ch::targets(&topo);
+    let mut targets = ch::targets(&topo);
+    if let Some(want) = &c.target {
+        targets.retain(|t| t.label.contains(want.as_str()));
+        if targets.is_empty() {
+            die(&format!("no target's label contains {want:?}"));
+        }
+    }
     eprintln!("anvesana characterise -> {}", dir.display());
     eprintln!("targets: {}", targets.iter().map(|t| t.label.as_str()).collect::<Vec<_>>().join(", "));
     for name in TESTS.iter().filter(|t| tests.iter().any(|x| x == *t)) {
@@ -414,7 +425,7 @@ fn probe(p: Probe) {
                 _ => anvesana_cpu::bandwidth::Placement::Any,
             };
             let pages = if cfg!(target_os = "linux") { Pages::Huge } else { Pages::Base };
-            let tol = if cfg!(target_os = "linux") { 0.02 } else { 0.10 };
+            let tol = if cfg!(target_os = "linux") { 0.02 } else { 0.15 };
             let cfg = anvesana_cpu::bandwidth::Config { op, pages, shared: false, min_time: Duration::from_millis(min_ms), repeats, clock_tolerance: Some(tol) };
             let mut points = Vec::new();
             for s in size.split(',') {
@@ -463,7 +474,7 @@ fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize, p
     let huge = chase.buffer().huge_bytes();
     let mut points = Vec::new();
     let mut keep = Vec::new();
-    let check = how.clock_check.then(|| anvesana_cpu::clock::Check::calibrate(Duration::from_millis(200), if cfg!(target_os = "linux") { 0.02 } else { 0.10 }));
+    let check = how.clock_check.then(|| anvesana_cpu::clock::Check::calibrate(Duration::from_millis(200), if cfg!(target_os = "linux") { 0.02 } else { 0.15 }));
     let mut st = rob::State::new(a, b);
     for n in ns {
         let mut emit_us = 0.0;
