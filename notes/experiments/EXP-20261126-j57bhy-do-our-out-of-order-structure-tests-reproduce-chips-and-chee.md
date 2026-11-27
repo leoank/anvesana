@@ -55,7 +55,7 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-c3appq]] compute run, not yet described
 - [[RUN-20261127-c3appq]] Loads into xzr stop where loads into registers did (A725 168, X925 248): either xzr loads still take a rename register, or the load queue is that size; FP loads next
 - [[RUN-20261127-c8df6k]] compute run, not yet described
-- [[RUN-20261127-c8df6k]] Load queue with FP loads, both core types; planned
+- [[RUN-20261127-c8df6k]] FP loads: X925 load queue about 360-380 (edge between N = 353 and 384, above both integer registers and below FP registers); A725 stops at its FP register file (192), so its load queue is at least that
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
