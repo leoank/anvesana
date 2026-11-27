@@ -27,7 +27,9 @@ use std::time::{Duration, Instant};
 
 /// Method versions: bumped when a change moves results.
 pub const LATENCY_VERSION: u32 = 1;
-pub const BANDWIDTH_VERSION: u32 = 1;
+/// 2: reads with single 128-bit loads, which the A725 sustains at 48 B/cycle where load pairs
+/// reach 32 (RUN-20261127-210epq).
+pub const BANDWIDTH_VERSION: u32 = 2;
 /// 2: a 50 ms warm-up per pair and 200 000 round trips per repeat (1: none and 20 000, with
 /// up to 200 % spread between repeats, RUN-20261127-1ddv2v).
 pub const C2C_VERSION: u32 = 2;
@@ -263,13 +265,13 @@ pub fn bandwidth(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
     let pages = if topo.os == "linux" { Pages::Huge } else { Pages::Base };
     let per_octave = (opts.per_octave / 2).max(1);
     let params = json!({
-        "ops": ["read", "write", "copy"], "pages": pages, "min": 16384, "max": opts.max_bytes,
+        "ops": ["read-single", "write", "copy"], "pages": pages, "min": 16384, "max": opts.max_bytes,
         "per_octave": per_octave, "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64,
         "chunk": bandwidth::CHUNK, "clock_tolerance": opts.clock_tolerance,
     });
     let mut t = Test::new("bandwidth", "Memory bandwidth, one thread", BANDWIDTH_VERSION, params);
     let sizes = latency::sizes(16384, opts.max_bytes, per_octave, bandwidth::CHUNK * 2);
-    for op in [Op::Read, Op::Write, Op::Copy] {
+    for op in [Op::ReadSingle, Op::Write, Op::Copy] {
         let cfg = bandwidth::Config { op, pages, shared: false, min_time: opts.min_time, repeats: opts.repeats, clock_tolerance: Some(opts.clock_tolerance) };
         for g in targets {
             let mut pts = Vec::new();
@@ -287,7 +289,7 @@ pub fn bandwidth(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
                 t.notes.push(format!("{} {}: {e}", g.label, op_name(op)));
                 continue;
             }
-            if op == Op::Read {
+            if op == Op::ReadSingle {
                 if let Some(p) = pts.iter().max_by(|a, b| a.y.total_cmp(&b.y)) {
                     t.headline.insert(format!("{} peak read GB/s", g.label), p.y);
                 }
@@ -347,7 +349,7 @@ pub fn bandwidth_mt(topo: &Topology, opts: &Options) -> Test {
     // Private arrays are capped at 8 GiB in total.
     let max_private = |n: usize| opts.max_bytes.min((8usize << 30) / n.max(1));
     let params = json!({
-        "op": "read", "pages": pages, "min": 16384, "max_shared": opts.max_bytes, "max_private_total": 8usize << 30,
+        "op": "read-single", "pages": pages, "min": 16384, "max_shared": opts.max_bytes, "max_private_total": 8usize << 30,
         "per_octave": per_octave, "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64,
         "clock_tolerance": topo.pinnable.then_some(opts.clock_tolerance),
     });
@@ -362,7 +364,7 @@ pub fn bandwidth_mt(topo: &Topology, opts: &Options) -> Test {
         for (label, pls, info) in &groups {
             let n = pls.len();
             let max = if shared { opts.max_bytes } else { max_private(n) };
-            let cfg = bandwidth::Config { op: Op::Read, pages, shared, min_time: opts.min_time, repeats: opts.repeats, clock_tolerance: tolerance };
+            let cfg = bandwidth::Config { op: Op::ReadSingle, pages, shared, min_time: opts.min_time, repeats: opts.repeats, clock_tolerance: tolerance };
             let mut pts = Vec::new();
             let mut err = None;
             for size in latency::sizes(16384, max, per_octave, bandwidth::CHUNK * 2 * n) {
