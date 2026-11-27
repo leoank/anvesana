@@ -160,6 +160,12 @@ enum Probe {
         region: usize,
         #[arg(long, default_value_t = 5)]
         repeats: usize,
+        /// Pages of the chased region: base or huge (THP on Linux).
+        #[arg(long, default_value = "base")]
+        pages: String,
+        /// Filler kind for jit mode: nop, int-add, fp-add, int-dep, fp-dep, load, store.
+        #[arg(long, default_value = "nop")]
+        filler: rob::Filler,
     },
 }
 
@@ -378,12 +384,19 @@ fn probe(p: Probe) {
             }
             emit(json!({"probe": "bandwidth", "placement": {"cpu": place.cpu, "qos": place.qos}, "op": op, "points": points}));
         }
-        Probe::Rob { place, mode, n, region, repeats } => rob_probe(place, &mode, &n, region, repeats),
+        Probe::Rob { place, mode, n, region, repeats, pages, filler } => {
+            let pages = match pages.as_str() {
+                "base" => Pages::Base,
+                "huge" => Pages::Huge,
+                _ => die("--pages is base or huge"),
+            };
+            rob_probe(place, &mode, &n, region, repeats, pages, filler)
+        }
     }
 }
 
 #[cfg(target_arch = "aarch64")]
-fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize) {
+fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize, pages: Pages, filler: rob::Filler) {
     let where_ = place.apply();
     let ns: Vec<usize> = if let Some((a, rest)) = n.split_once(':') {
         let (b, step) = rest.split_once(':').unwrap_or((rest, "1"));
@@ -394,7 +407,8 @@ fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize) {
     };
     let topo = Topology::detect().unwrap_or_else(|e| die(&e.to_string()));
     // Long pattern: the simple chain is learnt by a prefetcher on X925 and A725 (ADR-0023).
-    let (_chase, a, b) = rob::chains(region, topo.line_bytes as usize, Pages::Base).unwrap_or_else(|e| die(&e.to_string()));
+    let (chase, a, b) = rob::chains(region, topo.line_bytes as usize, pages).unwrap_or_else(|e| die(&e.to_string()));
+    let huge = chase.buffer().huge_bytes();
     let mut points = Vec::new();
     let mut keep = Vec::new();
     for n in ns {
@@ -403,7 +417,7 @@ fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize) {
             "static" => rob::statik::get(n).unwrap_or_else(|| die("static has only 32, 256, 512")),
             "jit" => {
                 let t0 = std::time::Instant::now();
-                let buf = anvesana_sys::exec::ExecBuffer::new(&rob::generate(n)).unwrap_or_else(|e| die(&e.to_string()));
+                let buf = anvesana_sys::exec::ExecBuffer::new(&rob::generate_with(filler, n)).unwrap_or_else(|e| die(&e.to_string()));
                 emit_us = t0.elapsed().as_nanos() as f64 / 1e3;
                 let f = unsafe { std::mem::transmute::<*const u8, rob::RobFn>(buf.entry()) };
                 keep.push(buf);
@@ -414,10 +428,11 @@ fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize) {
         let t = rob::ns_per_iteration(f, a, b, Duration::from_millis(50), repeats);
         points.push(json!([n, t, emit_us]));
     }
-    emit(json!({"probe": "rob", "placement": where_, "mode": mode, "region": region, "points": points}));
+    emit(json!({"probe": "rob", "placement": where_, "mode": mode, "filler": filler, "pages": pages, "huge_bytes": huge,
+                "region": region, "points": points}));
 }
 
 #[cfg(not(target_arch = "aarch64"))]
-fn rob_probe(_: Place, _: &str, _: &str, _: usize, _: usize) {
+fn rob_probe(_: Place, _: &str, _: &str, _: usize, _: usize, _: Pages, _: rob::Filler) {
     die("the reorder-window probe is aarch64-only so far")
 }
