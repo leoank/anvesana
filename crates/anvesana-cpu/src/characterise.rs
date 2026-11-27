@@ -1006,3 +1006,54 @@ pub fn fetch(targets: &[Target], opts: &Options) -> Test {
     }
     finish(t, t0)
 }
+
+pub const INSTRUCTIONS_VERSION: u32 = 1;
+
+/// Instruction latency (cycles, one dependent chain) and throughput (per cycle, rotated over
+/// 12 integer or 22 vector registers, so at most 12 or 22 divided by the latency can show)
+/// for a few integer, FP and vector instructions.
+/// aarch64 only.
+pub fn instructions(targets: &[Target], opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let params = json!({
+        "instructions": crate::irate::Insn::ALL.map(|i| i.name()), "body": crate::irate::BODY,
+        "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64, "clock_tolerance": opts.clock_tolerance,
+    });
+    let mut t = Test::new("instructions", "Instruction latency and throughput", INSTRUCTIONS_VERSION, params);
+    if !cfg!(target_arch = "aarch64") {
+        t.unsupported = Some("the instruction-loop generator emits aarch64 only".into());
+        return finish(t, t0);
+    }
+    #[cfg(target_arch = "aarch64")]
+    for g in targets {
+        use crate::irate::{self as ir, Insn};
+        let opts = opts.clone();
+        let run = on(g.placement, move || -> Result<Vec<(Insn, f64, f64)>, String> {
+            let check = Check::calibrate(Duration::from_millis(200), opts.clock_tolerance);
+            let mut code = Vec::new();
+            let mut out = Vec::new();
+            for insn in Insn::ALL {
+                let mut cycles = [0.0; 2];
+                for (k, chains) in [1, insn.regs().len() as u32].into_iter().enumerate() {
+                    let (buf, f) = ir::emit(insn, chains).map_err(|e| e.to_string())?;
+                    code.push(buf);
+                    let trips = ir::trips_for(f, opts.min_time);
+                    let r = clock::repeat(Some(&check), opts.repeats, || ir::time_insn(f, trips));
+                    cycles[k] = r.value * r.ghz.unwrap_or(f64::NAN);
+                }
+                out.push((insn, cycles[0], 1.0 / cycles[1]));
+            }
+            Ok(out)
+        });
+        match run.and_then(|r| r) {
+            Ok(rows) => {
+                for (insn, lat, tput) in rows {
+                    t.headline.insert(format!("{} {} latency cycles", g.label, insn.name()), lat);
+                    t.headline.insert(format!("{} {} per cycle", g.label, insn.name()), tput);
+                }
+            }
+            Err(e) => t.notes.push(format!("{}: {e}", g.label)),
+        }
+    }
+    finish(t, t0)
+}
