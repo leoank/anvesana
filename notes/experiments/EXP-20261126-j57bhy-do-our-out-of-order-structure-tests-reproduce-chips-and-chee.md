@@ -64,6 +64,8 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-cnjk8w]] With random lines the baseline stays flat: X925 L2 TLB edge between 1974 and 2347 pages (published 2048); A725 climbs gradually from about 900 to 2150 pages, centred near the published 1536; L1 DTLBs as before
 - [[RUN-20261127-d5ajs6]] compute run, not yet described
 - [[RUN-20261127-d5ajs6]] Forwarding as published: A725 5.0 cycles exact, 11.0 otherwise (plus l = s + 4 at 5.0); X925 5.6-5.7 for exact and contained loads, 12.4 for other partial overlaps (l = s +/- 4 forwards), no zero-latency case
+- [[RUN-20261127-d7d3tp]] compute run, not yet described
+- [[RUN-20261127-d7d3tp]] BTB reach (plan step 3, first part); planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
