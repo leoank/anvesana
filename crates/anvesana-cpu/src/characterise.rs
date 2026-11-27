@@ -537,9 +537,11 @@ pub fn ooo(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
     finish(t, t0)
 }
 
-pub const TLB_VERSION: u32 = 1;
+/// 2: each page's line is random (1: line i mod 64, which on huge pages used only 64 cache
+/// sets, RUN-20261127-chjsk5).
+pub const TLB_VERSION: u32 = 2;
 
-/// TLB reach: a chase with one load per base page (each at a different line, so cache sets do
+/// TLB reach: a chase with one load per base page (each at a random line, so cache sets do
 /// not collide), against the number of pages. Each step up marks a TLB level filling. On Linux
 /// the same layout also runs on huge pages, where the TLBs cover everything: the data footprint
 /// is the same, so the gap between the two curves is the TLB cost alone.

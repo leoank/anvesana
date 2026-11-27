@@ -111,16 +111,18 @@ impl Chase {
     }
 
     /// The TLB pattern: one load in each of `n` pages of `page` bytes, the pages in one random
-    /// cycle. Page i is touched at line `i mod (page / stride)`, so the loads spread over the
-    /// cache sets instead of all landing in the set of offset 0. Returns the chain's start.
+    /// cycle, each page at a random line of it. Random, not `i mod lines`: on huge pages that
+    /// rule ties the set index to i mod lines, and every load falls into `lines` sets
+    /// (RUN-20261127-chjsk5). Returns the chain's start.
     pub fn link_pages(&mut self, n: usize, page: usize, seed: u64) -> *const usize {
         let n = n.max(2);
         assert!(n * page <= self.buf.len() && page % self.stride == 0);
         let lines = page / self.stride;
-        let base = self.buf.as_ptr();
-        let addr = |i: u32| unsafe { base.add(i as usize * page + (i as usize % lines) * self.stride) };
-        let mut order: Vec<u32> = (0..n as u32).collect();
         let mut rng = Rng::new(seed);
+        let offset: Vec<usize> = (0..n).map(|_| rng.below(lines) * self.stride).collect();
+        let base = self.buf.as_ptr();
+        let addr = |i: u32| unsafe { base.add(i as usize * page + offset[i as usize]) };
+        let mut order: Vec<u32> = (0..n as u32).collect();
         for i in (1..n).rev() {
             let j = rng.below(i); // Sattolo: one n-cycle
             order.swap(i, j);
@@ -290,7 +292,7 @@ mod tests {
         for _ in 0..64 {
             let off = p as usize - base;
             assert!(seen.insert(off / page), "page visited twice");
-            assert_eq!(off % page, (off / page % (page / 64)) * 64, "wrong line in page");
+            assert_eq!(off % 64, 0, "not at a line start");
             p = unsafe { *p } as *const usize;
         }
         assert_eq!(p, start);
