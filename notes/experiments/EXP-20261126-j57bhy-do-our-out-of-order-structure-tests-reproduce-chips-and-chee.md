@@ -54,6 +54,8 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-2ksgew]] compute run, not yet described
 - [[RUN-20261127-c3appq]] compute run, not yet described
 - [[RUN-20261127-c3appq]] Loads into xzr stop where loads into registers did (A725 168, X925 248): either xzr loads still take a rename register, or the load queue is that size; FP loads next
+- [[RUN-20261127-c8df6k]] compute run, not yet described
+- [[RUN-20261127-c8df6k]] Load queue with FP loads, both core types; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
