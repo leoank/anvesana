@@ -128,7 +128,9 @@ fn chart(o: &mut String, series: &[&Series], xu: &str, yu: &str) {
     if pts().next().is_none() {
         return;
     }
-    let logx = xu == "B";
+    // Sizes and page counts span decades: both go on a log2 axis.
+    let bytes = xu == "B";
+    let logx = bytes || xu == "pages";
     // Latency spans two decades (1 ns in L1 to over 100 ns in DRAM): a log y axis keeps every level readable.
     let logy = yu == "ns";
     let (mut x0, mut x1, mut y0, mut y1) = (f64::MAX, f64::MIN, f64::MAX, f64::MIN);
@@ -183,7 +185,7 @@ fn chart(o: &mut String, series: &[&Series], xu: &str, yu: &str) {
     };
     for t in xticks {
         let x = px(t);
-        let label = if logx { size(t) } else { num(t) };
+        let label = if bytes { size(t) } else { num(t) };
         let _ = write!(o, "<text class=\"tick\" x=\"{x:.1}\" y=\"{}\" text-anchor=\"middle\">{}</text>", H - MB + 16.0, esc(&label));
     }
     let _ = write!(
@@ -194,7 +196,7 @@ fn chart(o: &mut String, series: &[&Series], xu: &str, yu: &str) {
         H - MB,
         (ML + W - MR) / 2.0,
         H - 6.0,
-        esc(if logx { "test size" } else { xu }),
+        esc(if bytes { "test size" } else { xu }),
         MT - 4.0,
         esc(yu)
     );
@@ -208,7 +210,7 @@ fn chart(o: &mut String, series: &[&Series], xu: &str, yu: &str) {
         }
         let _ = write!(o, "<polyline class=\"line s{slot}\" points=\"{}\"/>", d.join(" "));
         for p in s.points.iter().filter(|p| p.y.is_finite() && p.y > 0.0) {
-            let mut tip = format!("{} · {}: {} {}", s.name, if logx { size(p.x) } else { num(p.x) }, num(p.y), yu);
+            let mut tip = format!("{} · {}: {} {}", s.name, if bytes { size(p.x) } else { num(p.x) }, num(p.y), yu);
             match (p.ghz.filter(|g| g.is_finite()), yu) {
                 (Some(g), "ns") => {
                     let _ = write!(tip, " = {} cycles at {:.2} GHz", num(p.y * g), g);

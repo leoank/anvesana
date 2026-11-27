@@ -536,3 +536,64 @@ pub fn ooo(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
     t.notes.push("An edge is the filler count where the time per trip crosses halfway from one DRAM miss to two; the structure holds about that many entries plus the load".into());
     finish(t, t0)
 }
+
+pub const TLB_VERSION: u32 = 1;
+
+/// TLB reach: a chase with one load per base page (each at a different line, so cache sets do
+/// not collide), against the number of pages. Each step up marks a TLB level filling. On Linux
+/// the same layout also runs on huge pages, where the TLBs cover everything: the data footprint
+/// is the same, so the gap between the two curves is the TLB cost alone.
+pub fn tlb(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let page = topo.page_bytes as usize;
+    let line = topo.line_bytes as usize;
+    let max_pages = 16384usize;
+    // From 20: the chase is unrolled 16 times, so a cycle of 8 or 16 pages gives each load
+    // instruction one fixed address, which the M3 predicts (0.2 ns per load on rogue).
+    let min_pages = 20usize;
+    let counts = latency::sizes(min_pages, max_pages, opts.per_octave * 2, 1);
+    let kinds: Vec<Pages> = if topo.os == "linux" { vec![Pages::Base, Pages::Huge] } else { vec![Pages::Base] };
+    let params = json!({
+        "page_bytes": page, "line_bytes": line, "min_pages": min_pages, "max_pages": max_pages,
+        "per_octave": opts.per_octave * 2, "pages": kinds, "repeats": opts.repeats,
+        "min_ms": opts.min_time.as_millis() as u64, "clock_tolerance": opts.clock_tolerance,
+    });
+    let mut t = Test::new("tlb", "TLB reach", TLB_VERSION, params);
+    for g in targets {
+        for &kind in &kinds {
+            let opts = opts.clone();
+            let counts = counts.clone();
+            let run = on(g.placement, move || -> Result<(Vec<Point>, Option<u64>), String> {
+                let check = Check::calibrate(Duration::from_millis(200), opts.clock_tolerance);
+                let mut chase = latency::Chase::new(max_pages * page, line, kind).map_err(|e| e.to_string())?;
+                let huge = chase.buffer().huge_bytes();
+                let mut pts = Vec::new();
+                for &n in &counts {
+                    let mut p = chase.link_pages(n, page, 0x71b ^ n as u64);
+                    let loads = latency::loads_for(&mut p, latency::Kernel::Asm, opts.min_time);
+                    let r = clock::repeat(Some(&check), opts.repeats, || latency::time_pass(&mut p, loads, latency::Kernel::Asm));
+                    pts.push(r.point(n as f64));
+                }
+                Ok((pts, huge))
+            });
+            match run.and_then(|r| r) {
+                Ok((pts, huge)) => {
+                    if kind == Pages::Huge && huge.unwrap_or(0) < (max_pages * page) as u64 / 2 {
+                        t.notes.push(format!("{}: only {} MiB on huge pages", g.label, huge.unwrap_or(0) >> 20));
+                    }
+                    let tag = if kind == Pages::Huge { "huge pages (data only)" } else { "base pages" };
+                    t.series.push(Series {
+                        name: format!("{} {tag}", g.label),
+                        chart: g.label.clone(),
+                        x_unit: "pages".into(),
+                        y_unit: "ns".into(),
+                        placement: g.info.clone(),
+                        points: pts,
+                    });
+                }
+                Err(e) => t.notes.push(format!("{}: {e}", g.label)),
+            }
+        }
+    }
+    finish(t, t0)
+}

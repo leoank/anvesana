@@ -110,6 +110,27 @@ impl Chase {
         addr(orders[0][0], 0) as *const usize
     }
 
+    /// The TLB pattern: one load in each of `n` pages of `page` bytes, the pages in one random
+    /// cycle. Page i is touched at line `i mod (page / stride)`, so the loads spread over the
+    /// cache sets instead of all landing in the set of offset 0. Returns the chain's start.
+    pub fn link_pages(&mut self, n: usize, page: usize, seed: u64) -> *const usize {
+        let n = n.max(2);
+        assert!(n * page <= self.buf.len() && page % self.stride == 0);
+        let lines = page / self.stride;
+        let base = self.buf.as_ptr();
+        let addr = |i: u32| unsafe { base.add(i as usize * page + (i as usize % lines) * self.stride) };
+        let mut order: Vec<u32> = (0..n as u32).collect();
+        let mut rng = Rng::new(seed);
+        for i in (1..n).rev() {
+            let j = rng.below(i); // Sattolo: one n-cycle
+            order.swap(i, j);
+        }
+        for (i, &next) in order.iter().enumerate() {
+            unsafe { (addr(i as u32) as *mut usize).write(addr(next) as usize) };
+        }
+        addr(0) as *const usize
+    }
+
     /// Links the first `bytes` of the buffer into one random cycle; returns its start.
     pub fn link(&mut self, bytes: usize, seed: u64) -> *const usize {
         let n = (bytes / self.stride).max(2);
@@ -253,6 +274,23 @@ mod tests {
         let mut p = start;
         for _ in 0..total {
             assert!(seen.insert(p as usize), "slot visited twice");
+            p = unsafe { *p } as *const usize;
+        }
+        assert_eq!(p, start);
+    }
+
+    #[test]
+    fn page_pattern_visits_every_page_once() {
+        let page = 4096;
+        let mut c = Chase::new(64 * page, 64, Pages::Base).unwrap();
+        let start = c.link_pages(64, page, 5);
+        let base = c.buffer().as_ptr() as usize;
+        let mut seen = std::collections::HashSet::new();
+        let mut p = start;
+        for _ in 0..64 {
+            let off = p as usize - base;
+            assert!(seen.insert(off / page), "page visited twice");
+            assert_eq!(off % page, (off / page % (page / 64)) * 64, "wrong line in page");
             p = unsafe { *p } as *const usize;
         }
         assert_eq!(p, start);

@@ -195,11 +195,11 @@ enum Probe {
 }
 
 /// Every test, in the order they run.
-const TESTS: [&str; 7] = ["clock", "latency", "latency-base-pages", "bandwidth", "bandwidth-mt", "c2c", "ooo"];
+const TESTS: [&str; 8] = ["clock", "latency", "latency-base-pages", "bandwidth", "bandwidth-mt", "c2c", "ooo", "tlb"];
 
 #[derive(Args)]
 struct Characterise {
-    /// Tests to run: clock, latency, latency-base-pages, bandwidth, bandwidth-mt, c2c, ooo (default: all).
+    /// Tests to run: clock, latency, latency-base-pages, bandwidth, bandwidth-mt, c2c, ooo, tlb (default: all).
     tests: Vec<String>,
     /// Machine id for the record (default: the host name).
     #[arg(long)]
@@ -276,6 +276,7 @@ fn characterise(c: Characterise) {
             "bandwidth-mt" => ch::bandwidth_mt(&topo, &opts),
             "c2c" => ch::core_to_core(&topo, &opts),
             "ooo" => ch::ooo(&topo, &targets, &opts),
+            "tlb" => ch::tlb(&topo, &targets, &opts),
             _ => unreachable!(),
         };
         eprintln!("{name}: {:.0} s{}", test.seconds, test.unsupported.as_ref().map(|u| format!(", not run: {u}")).unwrap_or_default());
