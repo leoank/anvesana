@@ -69,7 +69,7 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-d8b4n2]] compute run, not yet described
 - [[RUN-20261127-d8b4n2]] No return-stack step to depth 128 on X925 or A725 (the X925 climbs smoothly from 2 to 6.5 cycles per call, the A725 wanders between 2 and 10); RAS method version 2 sweeps to 1024
 - [[RUN-20261127-dbfpt3]] compute run, not yet described
-- [[RUN-20261127-dbfpt3]] Return stack to depth 1024 and direction prediction; planned
+- [[RUN-20261127-dbfpt3]] Direction predictors learn a fixed number of outcomes: X925 about 64K, A725 about 16-32K (branches x pattern length). Return stack: no step to depth 1024, because each return in the test has one fixed target the BTB can predict; a test with varying return targets is needed
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
