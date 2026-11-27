@@ -30,6 +30,8 @@ pub const LATENCY_VERSION: u32 = 1;
 /// 2: reads with single 128-bit loads, which the A725 sustains at 48 B/cycle where load pairs
 /// reach 32 (RUN-20261127-210epq).
 pub const BANDWIDTH_VERSION: u32 = 2;
+/// bandwidth-mt adds a copy pass (version 3 of the many-thread test only).
+pub const BANDWIDTH_MT_VERSION: u32 = 3;
 /// 2: a 50 ms warm-up per pair and 200 000 round trips per repeat (1: none and 20 000, with
 /// up to 200 % spread between repeats, RUN-20261127-1ddv2v).
 pub const C2C_VERSION: u32 = 2;
@@ -340,8 +342,9 @@ pub fn groups(topo: &Topology) -> Vec<(String, Vec<Placement>, Value)> {
     }
 }
 
-/// Multi-threaded read bandwidth per thread group, with private arrays (x: per-thread size)
-/// and one shared array (x: total size).
+/// Multi-threaded bandwidth per thread group: read with private arrays (x: per-thread size)
+/// and with one shared array (x: total size), and copy (a 1:1 read/write mix) with private
+/// arrays.
 pub fn bandwidth_mt(topo: &Topology, opts: &Options) -> Test {
     let t0 = Instant::now();
     let pages = if topo.os == "linux" { Pages::Huge } else { Pages::Base };
@@ -350,22 +353,22 @@ pub fn bandwidth_mt(topo: &Topology, opts: &Options) -> Test {
     // Private arrays are capped at 8 GiB in total.
     let max_private = |n: usize| opts.max_bytes.min((8usize << 30) / n.max(1));
     let params = json!({
-        "op": "read-single", "pages": pages, "min": 16384, "max_shared": opts.max_bytes, "max_private_total": 8usize << 30,
+        "passes": ["read-single private", "read-single shared", "copy private"], "pages": pages, "min": 16384, "max_shared": opts.max_bytes, "max_private_total": 8usize << 30,
         "per_octave": per_octave, "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64,
         "clock_tolerance": topo.pinnable.then_some(opts.clock_tolerance),
     });
-    let mut t = Test::new("bandwidth-mt", "Memory bandwidth, many threads", BANDWIDTH_VERSION, params);
+    let mut t = Test::new("bandwidth-mt", "Memory bandwidth, many threads", BANDWIDTH_MT_VERSION, params);
     // Unpinned threads move between core types, so a thread's reference clock says nothing
     // about its later repeats: the check runs only where threads are pinned.
     let tolerance = topo.pinnable.then_some(opts.clock_tolerance);
     if tolerance.is_none() {
         t.notes.push(format!("{} cannot pin threads: repeats are not clock-checked", topo.os));
     }
-    for shared in [false, true] {
+    for (op, shared) in [(Op::ReadSingle, false), (Op::ReadSingle, true), (Op::Copy, false)] {
         for (label, pls, info) in &groups {
             let n = pls.len();
             let max = if shared { opts.max_bytes } else { max_private(n) };
-            let cfg = bandwidth::Config { op: Op::ReadSingle, pages, shared, min_time: opts.min_time, repeats: opts.repeats, clock_tolerance: tolerance };
+            let cfg = bandwidth::Config { op, pages, shared, min_time: opts.min_time, repeats: opts.repeats, clock_tolerance: tolerance };
             let mut pts = Vec::new();
             let mut err = None;
             for size in latency::sizes(16384, max, per_octave, bandwidth::CHUNK * 2 * n) {
@@ -382,11 +385,15 @@ pub fn bandwidth_mt(topo: &Topology, opts: &Options) -> Test {
                 continue;
             }
             if let (false, Some(p)) = (shared, pts.last()) {
-                t.headline.insert(format!("{label} DRAM read GB/s"), p.y);
+                t.headline.insert(format!("{label} DRAM {} GB/s", op_name(op)), p.y);
             }
             t.series.push(Series {
                 name: label.clone(),
-                chart: if shared { "shared array, size in total".into() } else { "private arrays, size per thread".into() },
+                chart: match (op, shared) {
+                    (Op::Copy, _) => "copy, private arrays, size per thread".into(),
+                    (_, true) => "read, shared array, size in total".into(),
+                    _ => "read, private arrays, size per thread".into(),
+                },
                 x_unit: "B".into(),
                 y_unit: "GB/s".into(),
                 placement: info.clone(),
@@ -833,6 +840,162 @@ pub fn direction(targets: &[Target], opts: &Options) -> Test {
                         chart: g.label.clone(),
                         x_unit: "pattern length".into(),
                         y_unit: "cycles/branch".into(),
+                        placement: g.info.clone(),
+                        points: pts,
+                    });
+                }
+            }
+            Err(e) => t.notes.push(format!("{}: {e}", g.label)),
+        }
+    }
+    finish(t, t0)
+}
+
+pub const LOADED_LATENCY_VERSION: u32 = 1;
+
+/// Latency under load (Chips and Cheese's loaded-latency view): per cluster, one thread on the
+/// cluster's first X925 (else its first CPU) chases a 256 MiB long-pattern chain on huge pages
+/// while k other CPUs of the cluster stream reads from their own 256 MiB arrays, k from 0 to
+/// all of them. Records latency against k, and the loaders' bandwidth at each k. Linux only.
+pub fn loaded_latency(topo: &Topology, opts: &Options) -> Test {
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+    let t0 = Instant::now();
+    let region = 256usize << 20;
+    let params = json!({
+        "region": region, "pattern": latency::Pattern::Long, "pages": Pages::Huge, "loader_op": "read-single",
+        "loader_bytes": region, "settle_ms": 50, "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64,
+    });
+    let mut t = Test::new("loaded-latency", "Memory latency under load", LOADED_LATENCY_VERSION, params);
+    if !topo.pinnable {
+        t.unsupported = Some(format!("{} cannot pin threads: the loaders and the measuring core cannot be placed", topo.os));
+        return finish(t, t0);
+    }
+    let mut clusters: Vec<u64> = topo.cpus.iter().filter_map(|c| c.cluster).collect();
+    clusters.sort();
+    clusters.dedup();
+    if clusters.is_empty() {
+        clusters.push(u64::MAX);
+    }
+    let line = topo.line_bytes as usize;
+    for cl in clusters {
+        let members: Vec<&anvesana_sys::topology::Cpu> = topo.cpus.iter().filter(|c| cl == u64::MAX || c.cluster == Some(cl)).collect();
+        let measurer = members.iter().find(|c| c.core_type.contains("X925")).unwrap_or(&members[0]);
+        let loaders: Vec<usize> = members.iter().map(|c| c.id).filter(|&i| i != measurer.id).collect();
+        let label = format!("cpu{} {} c{}", measurer.id, short_type(&measurer.core_type), cl);
+        let opts = opts.clone();
+        let mid = measurer.id;
+        let run = on(Placement::Cpu(mid), move || -> Result<(Vec<Point>, Vec<Point>), String> {
+            let check = Check::calibrate(Duration::from_millis(200), opts.clock_tolerance);
+            let mut chase = latency::Chase::new(region, line, Pages::Huge).map_err(|e| e.to_string())?;
+            let mut p = chase.link_long(region, 0x10ad);
+            let (mut lat, mut bw) = (Vec::new(), Vec::new());
+            for k in 0..=loaders.len() {
+                let stop = Arc::new(AtomicBool::new(false));
+                let bytes = Arc::new(AtomicU64::new(0));
+                let handles: Vec<_> = loaders[..k]
+                    .iter()
+                    .map(|&cpu| {
+                        let (stop, bytes) = (stop.clone(), bytes.clone());
+                        std::thread::spawn(move || -> Result<(), String> {
+                            Placement::Cpu(cpu).apply().map_err(|e| e.to_string())?;
+                            let buf = anvesana_sys::mem::Buffer::new(region, Pages::Huge).map_err(|e| e.to_string())?;
+                            let len = region / bandwidth::CHUNK * bandwidth::CHUNK;
+                            while !stop.load(Ordering::Relaxed) {
+                                unsafe { bandwidth::pass(Op::ReadSingle, buf.as_ptr(), buf.as_ptr(), len) };
+                                bytes.fetch_add(len as u64, Ordering::Relaxed);
+                            }
+                            Ok(())
+                        })
+                    })
+                    .collect();
+                // Let the loaders fault in their arrays and reach full speed.
+                std::thread::sleep(Duration::from_millis(300));
+                let (b0, w0) = (bytes.load(Ordering::Relaxed), Instant::now());
+                let loads = latency::loads_for(&mut p, latency::Kernel::Asm, opts.min_time);
+                let r = clock::repeat(Some(&check), opts.repeats, || latency::time_pass(&mut p, loads, latency::Kernel::Asm));
+                let gbps = (bytes.load(Ordering::Relaxed) - b0) as f64 / w0.elapsed().as_secs_f64() / 1e9;
+                stop.store(true, Ordering::Relaxed);
+                for h in handles {
+                    h.join().map_err(|_| "loader panicked".to_string())??;
+                }
+                lat.push(r.point(k as f64));
+                bw.push(Point::new(k as f64, gbps));
+            }
+            Ok((lat, bw))
+        });
+        match run.and_then(|r| r) {
+            Ok((lat, bw)) => {
+                if let (Some(a), Some(b)) = (lat.first(), lat.last()) {
+                    t.headline.insert(format!("{label} idle ns"), a.y);
+                    t.headline.insert(format!("{label} all loaders ns"), b.y);
+                }
+                let info = json!({"cpu": mid, "cluster": cl});
+                t.series.push(Series { name: label.clone(), chart: "latency at 256 MiB".into(), x_unit: "loading threads".into(), y_unit: "ns".into(), placement: info.clone(), points: lat });
+                t.series.push(Series { name: label.clone(), chart: "loaders' read bandwidth".into(), x_unit: "loading threads".into(), y_unit: "GB/s".into(), placement: info, points: bw });
+            }
+            Err(e) => t.notes.push(format!("{label}: {e}")),
+        }
+    }
+    finish(t, t0)
+}
+
+pub const FETCH_VERSION: u32 = 1;
+
+/// Instruction bandwidth: bytes of instructions per cycle against the block's footprint, for
+/// NOP and independent-add blocks. aarch64 only.
+pub fn fetch(targets: &[Target], opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let sizes = latency::sizes(1024, 16 << 20, opts.per_octave, 64);
+    let params = json!({
+        "fills": ["nop", "add"], "min": 1024, "max": 16 << 20, "per_octave": opts.per_octave,
+        "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64, "clock_tolerance": opts.clock_tolerance,
+    });
+    let mut t = Test::new("fetch", "Instruction bandwidth", FETCH_VERSION, params);
+    if !cfg!(target_arch = "aarch64") {
+        t.unsupported = Some("the block generator emits aarch64 only".into());
+        return finish(t, t0);
+    }
+    #[cfg(target_arch = "aarch64")]
+    for g in targets {
+        use crate::frontend::{self as fe, Fill};
+        let opts = opts.clone();
+        let sizes = sizes.clone();
+        let run = on(g.placement, move || -> Result<Vec<(Fill, Vec<Point>)>, String> {
+            let check = Check::calibrate(Duration::from_millis(200), opts.clock_tolerance);
+            let mut code = Vec::new();
+            let mut out = Vec::new();
+            for fill in [Fill::Nop, Fill::Add] {
+                let mut pts = Vec::new();
+                for &bytes in &sizes {
+                    let (buf, f) = fe::emit(fill, bytes).map_err(|e| e.to_string())?;
+                    code.push(buf);
+                    let trips = fe::trips_for(f, opts.min_time);
+                    let r = clock::repeat(Some(&check), opts.repeats, || fe::time_byte(f, bytes, trips));
+                    let mut p = r.point(bytes as f64);
+                    // Store bytes per cycle: 1 / (ns per byte x GHz).
+                    if let Some(gz) = r.ghz {
+                        p.y = 1.0 / (r.value * gz);
+                    }
+                    pts.push(p);
+                }
+                // Every block stays mapped (about 64 MiB per fill): freed addresses would be
+                // reused by later blocks (RUN-20261127-2hsyz6).
+                out.push((fill, pts));
+            }
+            Ok(out)
+        });
+        match run.and_then(|r| r) {
+            Ok(rows) => {
+                for (fill, pts) in rows {
+                    if let Some(p) = pts.iter().max_by(|a, b| a.y.total_cmp(&b.y)) {
+                        t.headline.insert(format!("{} {} peak B/cycle", g.label, serde_json::to_value(fill).unwrap().as_str().unwrap_or("")), p.y);
+                    }
+                    t.series.push(Series {
+                        name: format!("{}", serde_json::to_value(fill).unwrap().as_str().unwrap_or("")),
+                        chart: g.label.clone(),
+                        x_unit: "B".into(),
+                        y_unit: "B/cycle".into(),
                         placement: g.info.clone(),
                         points: pts,
                     });
