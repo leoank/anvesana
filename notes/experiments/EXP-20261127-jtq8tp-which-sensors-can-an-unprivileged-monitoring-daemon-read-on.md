@@ -53,7 +53,7 @@ One line per run after its link, what was tried and what it showed; `yajna valid
 rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-jtz7v9]] curiosity: ACPI thermal zones (two bogus), hwmon (NVMe, Wi-Fi, fan, battery, USB-C), per-CPU cpufreq and power_supply all readable without root; no CPU/SoC power source; NVML fails until reboot after today's driver switch
 - [[RUN-20261127-jtz9z0]] rogue: memory, load, AC and battery readable without root; SMC and PMU temperature/power sensors present but need a code probe; powermetrics needs root
-- [[RUN-20261127-jxeh9n]] compute run, not yet described
+- [[RUN-20261127-jxeh9n]] The Rust samplers without root: curiosity 67 metrics in about 30 ms (ACPI-backed hwmon and battery reads 13-17 ms each), NVML down until reboot; rogue 22 metrics in 0.3 ms, still without temperatures and power
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
