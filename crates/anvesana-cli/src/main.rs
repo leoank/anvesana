@@ -131,6 +131,21 @@ enum Probe {
         #[arg(long, default_value_t = 20)]
         min_ms: u64,
     },
+    /// Core-to-core latency between pairs of CPUs (Linux), one-way ns per pair.
+    C2c {
+        /// Pairs as a:b, comma-separated.
+        #[arg(long)]
+        pairs: String,
+        /// Waiting threads retry at once instead of pausing (Chips and Cheese's form).
+        #[arg(long)]
+        no_pause: bool,
+        #[arg(long, default_value_t = 200_000)]
+        round_trips: u64,
+        #[arg(long, default_value_t = 5)]
+        repeats: usize,
+        #[arg(long, default_value_t = 50)]
+        warm_up_ms: u64,
+    },
     /// Bandwidth of one thread over one size, clock-checked (ADR-0026).
     Bandwidth {
         #[command(flatten)]
@@ -364,6 +379,18 @@ fn probe(p: Probe) {
             emit(json!({"probe": "latency", "placement": where_, "kernel": kernel, "pattern": pattern, "pages": pages,
                         "huge_bytes": huge, "stride": stride, "page_bytes": topo.page_bytes,
                         "on_cpu": placement::current_cpu(), "points": points}));
+        }
+        Probe::C2c { pairs, no_pause, round_trips, repeats, warm_up_ms } => {
+            use anvesana_cpu::bandwidth::Placement as P;
+            let mut out = Vec::new();
+            for pair in pairs.split(',') {
+                let (a, b) = pair.split_once(':').unwrap_or_else(|| die("--pairs is a:b,c:d"));
+                let (a, b): (usize, usize) = (a.parse().unwrap_or_else(|_| die("bad cpu")), b.parse().unwrap_or_else(|_| die("bad cpu")));
+                let (ns, spread) = anvesana_cpu::c2c::one_way_ns(P::Cpu(a), P::Cpu(b), round_trips, repeats, 0, Duration::from_millis(warm_up_ms), !no_pause)
+                    .unwrap_or_else(|e| die(&e.to_string()));
+                out.push(json!({"from": a, "to": b, "ns": ns, "spread": spread}));
+            }
+            emit(json!({"probe": "c2c", "pause": !no_pause, "round_trips": round_trips, "pairs": out}));
         }
         Probe::Bandwidth { place, op, size, repeats, min_ms } => {
             let pl = match (place.cpu, place.qos) {

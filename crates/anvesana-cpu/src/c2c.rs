@@ -16,8 +16,10 @@ struct Line([u8; 256]);
 /// One-way nanoseconds between two placements: the median of `repeats` runs of
 /// `round_trips`, and the spread across them. Both threads first run the add chain for
 /// `warm_up`, so a pair of cores that were idle has its clocks up (they take 7-13 ms to ramp
-/// on curiosity, RUN-20261126-jd1xjn) before the first timed run.
-pub fn one_way_ns(a: Placement, b: Placement, round_trips: u64, repeats: usize, offset: usize, warm_up: std::time::Duration) -> Result<(f64, f64), Unsupported> {
+/// on curiosity, RUN-20261126-jd1xjn) before the first timed run. With `pause`, a waiting
+/// thread runs `std::hint::spin_loop` between failed attempts; without, it retries at once, as
+/// Chips and Cheese's tool does, and every failed attempt also pulls the line to the waiter.
+pub fn one_way_ns(a: Placement, b: Placement, round_trips: u64, repeats: usize, offset: usize, warm_up: std::time::Duration, pause: bool) -> Result<(f64, f64), Unsupported> {
     assert!(offset % 8 == 0 && offset < 256);
     let line = Arc::new(Line([0; 256]));
     let barrier = Arc::new(Barrier::new(2));
@@ -43,7 +45,9 @@ pub fn one_way_ns(a: Placement, b: Placement, round_trips: u64, repeats: usize, 
                         .compare_exchange(want, want + 1, Ordering::AcqRel, Ordering::Relaxed)
                         .is_err()
                     {
-                        std::hint::spin_loop();
+                        if pause {
+                            std::hint::spin_loop();
+                        }
                     }
                     want += 2;
                 }

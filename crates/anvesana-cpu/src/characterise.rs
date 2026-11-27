@@ -415,7 +415,7 @@ pub fn core_to_core(topo: &Topology, opts: &Options) -> Test {
                 if i == j {
                     continue;
                 }
-                match c2c::one_way_ns(Placement::Cpu(cpus[i]), Placement::Cpu(cpus[j]), opts.round_trips, opts.repeats, off, opts.c2c_warm_up) {
+                match c2c::one_way_ns(Placement::Cpu(cpus[i]), Placement::Cpu(cpus[j]), opts.round_trips, opts.repeats, off, opts.c2c_warm_up, true) {
                     Ok((v, s)) => {
                         values[i][j] = Some(v);
                         spread[i][j] = Some(s);
