@@ -441,7 +441,7 @@ pub fn core_to_core(topo: &Topology, opts: &Options) -> Test {
                 t.notes.push(format!("offset {off}: {over} of {} cells spread over 5 % (worst {:.0} %)", all.len(), worst * 100.0));
             }
         }
-        t.matrices.push(Matrix { name: format!("one-way latency, value at byte {off}"), unit: "ns".into(), cpus: cpus.clone(), groups: groups.clone(), values, spread });
+        t.matrices.push(Matrix { name: format!("one-way latency, value at byte {off}"), unit: "ns".into(), cpus: cpus.clone(), axis: String::new(), groups: groups.clone(), values, spread });
     }
     finish(t, t0)
 }
@@ -591,6 +591,69 @@ pub fn tlb(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
                         y_unit: "ns".into(),
                         placement: g.info.clone(),
                         points: pts,
+                    });
+                }
+                Err(e) => t.notes.push(format!("{}: {e}", g.label)),
+            }
+        }
+    }
+    finish(t, t0)
+}
+
+pub const FORWARDING_VERSION: u32 = 1;
+
+/// Store-to-load forwarding: per target and width pair, a matrix of cycles per store/load pair
+/// for store offsets (rows) and load offsets (columns) 0-15 within a 64-byte line.
+pub fn forwarding(targets: &[Target], opts: &Options) -> Test {
+    use crate::forwarding::{self as fw, Widths};
+    let t0 = Instant::now();
+    let offsets: Vec<usize> = (0..16).collect();
+    let params = json!({
+        "widths": [Widths::Store8Load8, Widths::Store8Load4], "offsets": offsets, "unroll": fw::UNROLL,
+        "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64, "clock_tolerance": opts.clock_tolerance,
+    });
+    let mut t = Test::new("forwarding", "Store-to-load forwarding", FORWARDING_VERSION, params);
+    #[repr(align(64))]
+    struct Line([u8; 128]);
+    for g in targets {
+        for w in [Widths::Store8Load8, Widths::Store8Load4] {
+            let opts = opts.clone();
+            let offs = offsets.clone();
+            let run = on(g.placement, move || {
+                let check = Check::calibrate(Duration::from_millis(200), opts.clock_tolerance);
+                let mut line = Box::new(Line([0; 128]));
+                let p = line.0.as_mut_ptr();
+                let n = offs.len();
+                let (mut values, mut spread) = (vec![vec![None; n]; n], vec![vec![None; n]; n]);
+                // Short timed calls: every cell is in L1, and 256 cells must stay quick.
+                let min_time = opts.min_time / 4;
+                for (i, &s) in offs.iter().enumerate() {
+                    for (j, &l) in offs.iter().enumerate() {
+                        let trips = fw::trips_for(w, p, s, l, min_time);
+                        let r = clock::repeat(Some(&check), opts.repeats, || fw::time_pair(w, p, s, l, trips));
+                        values[i][j] = r.ghz.map(|g| r.value * g);
+                        spread[i][j] = Some(r.spread);
+                    }
+                }
+                (values, spread)
+            });
+            match run {
+                Ok((values, spread)) => {
+                    let wname = match w {
+                        Widths::Store8Load8 => "8-byte store, 8-byte load",
+                        Widths::Store8Load4 => "8-byte store, 4-byte load",
+                    };
+                    if let Some(Some(v)) = values.first().and_then(|r| r.first()) {
+                        t.headline.insert(format!("{} {wname}, exact match cycles", g.label), *v);
+                    }
+                    t.matrices.push(Matrix {
+                        name: format!("{}: {wname}", g.label),
+                        unit: "cycles".into(),
+                        cpus: offsets.clone(),
+                        axis: "store offset (rows) and load offset (columns), bytes into a 64-byte line".into(),
+                        groups: vec![String::new(); offsets.len()],
+                        values,
+                        spread,
                     });
                 }
                 Err(e) => t.notes.push(format!("{}: {e}", g.label)),

@@ -53,13 +53,18 @@ pub struct Series {
     pub points: Vec<Point>,
 }
 
-/// A square matrix over logical CPUs, such as core-to-core latency: `values[from][to]`.
+/// A square matrix, `values[row][col]`: over logical CPUs (core-to-core latency, from row to
+/// column) or over other indices that `axis` names (store and load byte offsets).
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct Matrix {
     pub name: String,
     pub unit: String,
-    /// CPU id of each row and column.
+    /// CPU id (or the index `axis` names) of each row and column.
     pub cpus: Vec<usize>,
+    /// What rows and columns are when they are not CPUs, e.g. "store offset (rows), load offset
+    /// (columns), bytes". Empty means CPUs, from row to column.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub axis: String,
     /// A group per CPU (core type and cluster), for drawing block boundaries.
     pub groups: Vec<String>,
     pub values: Vec<Vec<Option<f64>>>,

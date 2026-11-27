@@ -265,7 +265,8 @@ fn heatmap(o: &mut String, m: &Matrix) {
     let cell = (560.0 / n as f64).clamp(14.0, 40.0);
     let off = 44.0;
     let side = off + cell * n as f64;
-    let _ = write!(o, "<figure><figcaption class=\"cap\">{} ({}), from row to column</figcaption><svg viewBox=\"0 0 {:.0} {:.0}\" role=\"img\" aria-label=\"{}\" class=\"heat\">", esc(&m.name), esc(&m.unit), side + 8.0, side + 8.0, esc(&m.name));
+    let axis = if m.axis.is_empty() { "from row to column" } else { m.axis.as_str() };
+    let _ = write!(o, "<figure><figcaption class=\"cap\">{} ({}), {}</figcaption><svg viewBox=\"0 0 {:.0} {:.0}\" role=\"img\" aria-label=\"{}\" class=\"heat\">", esc(&m.name), esc(&m.unit), esc(axis), side + 8.0, side + 8.0, esc(&m.name));
     for (i, c) in m.cpus.iter().enumerate() {
         let p = off + cell * (i as f64 + 0.5);
         let _ = write!(o, "<text class=\"tick\" x=\"{p:.1}\" y=\"{:.1}\" text-anchor=\"middle\">{c}</text><text class=\"tick\" x=\"{:.1}\" y=\"{:.1}\" text-anchor=\"end\">{c}</text>", off - 8.0, off - 6.0, p + 4.0);
