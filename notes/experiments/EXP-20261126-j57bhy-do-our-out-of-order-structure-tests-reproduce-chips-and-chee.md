@@ -57,7 +57,7 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-c8df6k]] compute run, not yet described
 - [[RUN-20261127-c8df6k]] FP loads: X925 load queue about 360-380 (edge between N = 353 and 384, above both integer registers and below FP registers); A725 stops at its FP register file (192), so its load queue is at least that
 - [[RUN-20261127-cgdqvt]] compute run, not yet described
-- [[RUN-20261127-cgdqvt]] A725 load queue with mixed-destination loads; X925 load-queue edge in steps of 1; planned
+- [[RUN-20261127-cgdqvt]] Load queues: X925 edge at N = 383 (FP loads in steps of 1; mixed loads agree), A725 between 209 and 216 (mixed loads, above both register files)
 - [[RUN-20261127-chjsk5]] compute run, not yet described
 - [[RUN-20261127-chjsk5]] TLB reach (plan step 2): `characterise tlb`, base against huge pages; planned
 
