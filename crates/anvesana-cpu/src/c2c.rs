@@ -14,8 +14,10 @@ use anvesana_sys::Unsupported;
 struct Line([u8; 256]);
 
 /// One-way nanoseconds between two placements: the median of `repeats` runs of
-/// `round_trips`, and the spread across them.
-pub fn one_way_ns(a: Placement, b: Placement, round_trips: u64, repeats: usize, offset: usize) -> Result<(f64, f64), Unsupported> {
+/// `round_trips`, and the spread across them. Both threads first run the add chain for
+/// `warm_up`, so a pair of cores that were idle has its clocks up (they take 7-13 ms to ramp
+/// on curiosity, RUN-20261126-jd1xjn) before the first timed run.
+pub fn one_way_ns(a: Placement, b: Placement, round_trips: u64, repeats: usize, offset: usize, warm_up: std::time::Duration) -> Result<(f64, f64), Unsupported> {
     assert!(offset % 8 == 0 && offset < 256);
     let line = Arc::new(Line([0; 256]));
     let barrier = Arc::new(Barrier::new(2));
@@ -24,6 +26,7 @@ pub fn one_way_ns(a: Placement, b: Placement, round_trips: u64, repeats: usize, 
         let barrier = barrier.clone();
         std::thread::spawn(move || -> Result<Vec<f64>, Unsupported> {
             pl.apply()?;
+            crate::clock::warm_up(warm_up);
             let v = unsafe { &*(line.0.as_ptr().add(offset) as *const AtomicU64) };
             let mut times = Vec::new();
             for _ in 0..repeats.max(1) {

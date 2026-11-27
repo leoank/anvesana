@@ -28,7 +28,9 @@ use std::time::{Duration, Instant};
 /// Method versions: bumped when a change moves results.
 pub const LATENCY_VERSION: u32 = 1;
 pub const BANDWIDTH_VERSION: u32 = 1;
-pub const C2C_VERSION: u32 = 1;
+/// 2: a 50 ms warm-up per pair and 200 000 round trips per repeat (1: none and 20 000, with
+/// up to 200 % spread between repeats, RUN-20261127-1ddv2v).
+pub const C2C_VERSION: u32 = 2;
 pub const CLOCK_VERSION: u32 = 1;
 
 #[derive(Debug, Clone)]
@@ -46,6 +48,8 @@ pub struct Options {
     pub clock_tolerance: f64,
     /// Round trips per core-to-core repeat.
     pub round_trips: u64,
+    /// Add-chain warm-up of both threads before a pair's first repeat.
+    pub c2c_warm_up: Duration,
     /// Byte offsets of the core-to-core value inside its 256-byte block: one matrix each.
     pub c2c_offsets: Vec<usize>,
 }
@@ -58,7 +62,8 @@ impl Default for Options {
             repeats: 5,
             min_time: Duration::from_millis(20),
             clock_tolerance: if cfg!(target_os = "linux") { 0.02 } else { 0.10 },
-            round_trips: 20_000,
+            round_trips: 200_000,
+            c2c_warm_up: Duration::from_millis(50),
             c2c_offsets: vec![0, 64],
         }
     }
@@ -72,7 +77,8 @@ impl Options {
             per_octave: 1,
             repeats: 3,
             min_time: Duration::from_millis(5),
-            round_trips: 2_000,
+            round_trips: 20_000,
+            c2c_warm_up: Duration::from_millis(20),
             c2c_offsets: vec![0],
             ..Options::default()
         }
@@ -391,7 +397,7 @@ pub fn bandwidth_mt(topo: &Topology, opts: &Options) -> Test {
 /// matrix per line offset. Needs pinning (Linux).
 pub fn core_to_core(topo: &Topology, opts: &Options) -> Test {
     let t0 = Instant::now();
-    let params = json!({"round_trips": opts.round_trips, "repeats": opts.repeats, "offsets": opts.c2c_offsets});
+    let params = json!({"round_trips": opts.round_trips, "repeats": opts.repeats, "offsets": opts.c2c_offsets, "warm_up_ms": opts.c2c_warm_up.as_millis() as u64});
     let mut t = Test::new("c2c", "Core-to-core latency", C2C_VERSION, params);
     if !topo.pinnable {
         t.unsupported = Some(format!("{} cannot pin threads to cores; a pair cannot be named (ADR-0025)", topo.os));
@@ -408,7 +414,7 @@ pub fn core_to_core(topo: &Topology, opts: &Options) -> Test {
                 if i == j {
                     continue;
                 }
-                match c2c::one_way_ns(Placement::Cpu(cpus[i]), Placement::Cpu(cpus[j]), opts.round_trips, opts.repeats, off) {
+                match c2c::one_way_ns(Placement::Cpu(cpus[i]), Placement::Cpu(cpus[j]), opts.round_trips, opts.repeats, off, opts.c2c_warm_up) {
                     Ok((v, s)) => {
                         values[i][j] = Some(v);
                         spread[i][j] = Some(s);
