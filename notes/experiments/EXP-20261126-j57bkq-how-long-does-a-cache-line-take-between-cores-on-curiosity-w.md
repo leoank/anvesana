@@ -37,7 +37,9 @@ A full matrix with under 5 % repeat-to-repeat spread per cell and its block stru
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-1ddv2v]] compute run, not yet described
-- [[RUN-20261127-1ddv2v]] `anvesana characterise c2c`: 20 x 20 matrix at offsets 0 and 64 on curiosity; planned, waiting for curiosity to be reachable
+- [[RUN-20261127-1ddv2v]] Four blocks: 28-44 ns within a cluster, 82-97 across; about half GB10's figures with the same definition; repeats spread up to 200 % (2 ms repeats, no warm-up), so not usable as is
+- [[RUN-20261127-1zjsyw]] Method version 2 (50 ms warm-up, 200 000 round trips per repeat); planned after the out-of-order run
+- [[RUN-20261127-1zjsyw]] compute run, not yet described
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
