@@ -46,6 +46,8 @@ One line per run after its link, what was tried and what it showed; `yajna valid
 rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-1s17nb]] compute run, not yet described
 - [[RUN-20261127-1s17nb]] `anvesana characterise ooo` on curiosity, seven fillers, cpu0/5/10/15; planned after the memory run. Plan steps 2-4 (TLB, branch, store forwarding) come in later runs
+- [[RUN-20261127-2dbty8]] compute run, not yet described
+- [[RUN-20261127-2dbty8]] X925 window curve on 4 KiB pages against THP, A725 as control; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
