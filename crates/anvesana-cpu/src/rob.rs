@@ -10,6 +10,8 @@
 //! - [`Filler::IntDep`], [`Filler::FpDep`]: ops that depend on the pending load and so
 //!   cannot issue: the integer or FP schedulers (plus any non-scheduling queue).
 //! - [`Filler::Load`], [`Filler::Store`]: L1-hit loads or stores: the load or store queue.
+//!   The loads write `xzr`, so they take no rename register (loads into a register stopped at
+//!   the integer register file, RUN-20261127-2ksgew).
 //!
 //! Each N needs its own code: [`generate`] emits it at run time (ADR-0024); [`statik`] has
 //! three NOP variants built into the binary, kept for EXP-20261126-j57a97's comparison.
@@ -178,7 +180,7 @@ fn fillers(code: &mut Vec<u32>, filler: Filler, n: usize, l: u32) {
             // The first moves the loaded value into the FP side; the rest wait on it.
             Filler::FpDep if i == 0 => fmov_d_x(29, l),
             Filler::FpDep => fadd_d(FP_DEST[i % (FP_DEST.len() - 1)], 29, 29),
-            Filler::Load => ldr_off(d, 3, 8 * (i as u32 % 8)),
+            Filler::Load => ldr_off(31, 3, 8 * (i as u32 % 8)),
             Filler::Store => str_off(2, 3, 8 * (i as u32 % 8)),
         });
     }
@@ -319,6 +321,7 @@ mod tests {
             "ldr x0, [x0]",
             "ldr x1, [x1]",
             "ldr x7, [x3, #40]",
+            "ldr xzr, [x3, #48]",
             "str x2, [x3, #56]",
             "add x4, x3, #1",
             "add x15, x0, #1",
@@ -333,11 +336,12 @@ mod tests {
 
     #[test]
     fn encodings_match_the_assembler() {
-        let want: &[u32] = unsafe { std::slice::from_raw_parts(reference as *const u32, 12) };
+        let want: &[u32] = unsafe { std::slice::from_raw_parts(reference as *const u32, 13) };
         let got = [
             a64::ldr(0, 0),
             a64::ldr(1, 1),
             a64::ldr_off(7, 3, 40),
+            a64::ldr_off(31, 3, 48),
             a64::str_off(2, 3, 56),
             a64::add_imm(4, 3, 1),
             a64::add_imm(15, 0, 1),

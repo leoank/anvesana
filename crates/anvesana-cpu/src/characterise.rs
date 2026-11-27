@@ -450,7 +450,9 @@ pub fn core_to_core(topo: &Topology, opts: &Options) -> Test {
 /// earlier N's code used. Reused addresses bent the X925's curves for every filler (steps at
 /// N = 32 and 96, a fall back to one miss at 512) though the caches were maintained
 /// (RUN-20261127-2hsyz6); the A725 was unaffected.
-pub const OOO_VERSION: u32 = 2;
+/// 3: load fillers write `xzr`, so the load-queue test is not stopped by the integer register
+/// file (RUN-20261127-2ksgew).
+pub const OOO_VERSION: u32 = 3;
 
 /// Sweep limits per filler: NOPs go further, as the M3 P-core's NOP edge is near 1400.
 fn ooo_max(f: crate::rob::Filler) -> usize {
