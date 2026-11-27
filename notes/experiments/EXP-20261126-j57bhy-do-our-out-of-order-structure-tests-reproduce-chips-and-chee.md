@@ -47,7 +47,9 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-1s17nb]] compute run, not yet described
 - [[RUN-20261127-1s17nb]] A725 steps cleanly: ROB edge at 222 (published 224) and FP schedulers at 56 (published 55) on both clusters; the X925's curves are the same for every filler, with a drop back to one miss at N = 512, so they show no structure. Plan steps 2-4 (TLB, branch, store forwarding) come in later runs
 - [[RUN-20261127-2dbty8]] compute run, not yet described
-- [[RUN-20261127-2dbty8]] X925 window curve on 4 KiB pages against THP, A725 as control; planned
+- [[RUN-20261127-2dbty8]] Not pages: in `probe rob` the X925 steps cleanly at N = 944-960 on 4 KiB pages and on THP alike (THP only lowers every trip by 8-26 ns); A725 at 222 both ways
+- [[RUN-20261127-2hsyz6]] Which of the test's three differences from the probe bends the X925 curve; planned
+- [[RUN-20261127-2hsyz6]] compute run, not yet described
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
