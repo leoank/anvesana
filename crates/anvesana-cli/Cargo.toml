@@ -13,6 +13,7 @@ path = "src/main.rs"
 anvesana-core.workspace = true
 anvesana-sys.workspace = true
 anvesana-cpu.workspace = true
+anvesana-monitor.workspace = true
 clap.workspace = true
 serde.workspace = true
 serde_json.workspace = true

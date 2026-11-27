@@ -25,6 +25,9 @@ enum Cmd {
     Topology,
     /// Characterise the CPU: write a record and its report to the results store (ADR-0020).
     Characterise(Characterise),
+    /// Sample this node's sensors: serve them on /metrics, write telemetry.csv, or print once
+    /// (ADR-0022).
+    Monitor(MonitorArgs),
     /// Measurements behind the phase 8 design experiments.
     #[command(subcommand)]
     Probe(Probe),
@@ -194,6 +197,61 @@ enum Probe {
     },
 }
 
+#[derive(Args)]
+struct MonitorArgs {
+    /// Serve /metrics on this address (host:port).
+    #[arg(long)]
+    listen: Option<String>,
+    /// Seconds between samples.
+    #[arg(long, default_value_t = 5.0)]
+    interval: f64,
+    /// Write telemetry.csv rows (the columns of hw/monitor.py) to this file.
+    #[arg(long)]
+    csv: Option<PathBuf>,
+    /// Stop after this many seconds.
+    #[arg(long)]
+    duration: Option<f64>,
+    /// A file whose contents label each CSV row's phase.
+    #[arg(long)]
+    phase_file: Option<PathBuf>,
+    /// Stop when this file appears.
+    #[arg(long)]
+    stop_file: Option<PathBuf>,
+    /// Take two samples a second apart, print the second in the Prometheus format and exit.
+    #[arg(long)]
+    once: bool,
+}
+
+fn monitor(a: MonitorArgs) {
+    use anvesana_monitor as mon;
+    let host = anvesana_sys::host::hostname();
+    let info = vec![
+        ("machine", host.split('.').next().unwrap_or(&host).to_string()),
+        ("version", env!("CARGO_PKG_VERSION").to_string()),
+        ("kernel", anvesana_sys::host::kernel().unwrap_or_default()),
+    ];
+    if a.once {
+        let mut ss = mon::samplers();
+        mon::sample_all(&mut ss);
+        std::thread::sleep(Duration::from_secs(1));
+        print!("{}", mon::prom::render(&mon::sample_all(&mut ss)));
+        return;
+    }
+    if a.listen.is_none() && a.csv.is_none() {
+        die("give --listen, --csv or --once");
+    }
+    let cfg = mon::daemon::Config {
+        listen: a.listen,
+        interval: Duration::from_secs_f64(a.interval),
+        csv: a.csv,
+        duration: a.duration.map(Duration::from_secs_f64),
+        phase_file: a.phase_file,
+        stop_file: a.stop_file,
+        info,
+    };
+    mon::daemon::run(cfg).unwrap_or_else(|e| die(&e.to_string()));
+}
+
 /// Every test, in the order they run.
 const TESTS: [&str; 15] = ["clock", "latency", "latency-base-pages", "bandwidth", "bandwidth-mt", "c2c", "ooo", "tlb", "forwarding", "btb", "ras", "direction", "loaded-latency", "fetch", "instructions"];
 
@@ -328,6 +386,7 @@ fn main() {
         }
         Cmd::Probe(p) => probe(p),
         Cmd::Characterise(c) => characterise(c),
+        Cmd::Monitor(m) => monitor(m),
     }
 }
 

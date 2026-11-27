@@ -58,6 +58,7 @@ version = "0.5.0"
 dependencies = [
  "anvesana-core",
  "anvesana-cpu",
+ "anvesana-monitor",
  "anvesana-sys",
  "clap",
  "serde",
@@ -85,6 +86,9 @@ dependencies = [
 [[package]]
 name = "anvesana-monitor"
 version = "0.5.0"
+dependencies = [
+ "libc",
+]
 
 [[package]]
 name = "anvesana-py"
