@@ -36,11 +36,8 @@ A full matrix with under 5 % repeat-to-repeat spread per cell and its block stru
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261127-1ddv2v]] compute run, not yet described
 - [[RUN-20261127-1ddv2v]] Four blocks: 28-44 ns within a cluster, 82-97 across; about half GB10's figures with the same definition; repeats spread up to 200 % (2 ms repeats, no warm-up), so not usable as is
 - [[RUN-20261127-1zjsyw]] Method version 2: 360 of 380 cells within 5 % (worst 12 %). Within a cluster 23-41 ns (X925 pairs 23-30, A725 39-41), across 84-101; still about half GB10's 50-60 and about 200 ns, with the same one-way definition
-- [[RUN-20261127-1zjsyw]] compute run, not yet described
-- [[RUN-20261127-2f6vsn]] compute run, not yet described
 - [[RUN-20261127-2f6vsn]] The waiting loop is not the gap: an immediate retry moves pairs by -17 to +32 % with no consistent direction; both forms stay about half GB10's figures
 
 ## Conclusion
