@@ -1,0 +1,126 @@
+== id
+uid=1000(ank) gid=100(users) groups=100(users),1(wheel),57(networkmanager),174(input)
+== thermal zones
+thermal_zone0 acpitz 44800
+thermal_zone1 acpitz 2192500
+thermal_zone2 acpitz 603100
+thermal_zone3 acpitz 43200
+thermal_zone4 acpitz 43900
+thermal_zone5 acpitz 42500
+thermal_zone6 acpitz 42900
+thermal_zone7 acpitz 44900
+thermal_zone8 acpitz 44000
+thermal_zone9 acpitz 43900
+== hwmon
+-- hwmon0 name=PSR0
+-- hwmon1 name=acpi_fan
+  fan1_input label= value=2
+  power1_input label= value=5000
+-- hwmon10 name=acpitz_8
+  temp1_input label= value=44100
+-- hwmon11 name=acpitz_9
+  temp1_input label= value=44000
+-- hwmon12 name=BAT0
+  curr1_input label= value=1
+  in0_input label= value=17708
+-- hwmon13 name=nvme
+  temp1_input label=Composite value=33850
+  temp2_input label=Sensor 1 value=33850
+  temp3_input label=Sensor 2 value=39850
+-- hwmon14 name=hid_0018:04F3:4516.0002_battery
+-- hwmon15 name=ucsi_source_psy_USBC000:001
+  curr1_input label= value=5000
+  in0_input label= value=0
+-- hwmon16 name=ucsi_source_psy_USBC000:002
+  curr1_input label= value=3000
+  in0_input label= value=5000
+-- hwmon17 name=mt7925_phy0
+  temp1_input label= value=36000
+-- hwmon2 name=acpitz_0
+  temp1_input label= value=45200
+-- hwmon3 name=acpitz_1
+  temp1_input label= value=2211600
+-- hwmon4 name=acpitz_2
+  temp1_input label= value=673300
+-- hwmon5 name=acpitz_3
+  temp1_input label= value=43500
+-- hwmon6 name=acpitz_4
+  temp1_input label= value=44200
+-- hwmon7 name=acpitz_5
+  temp1_input label= value=42700
+-- hwmon8 name=acpitz_6
+  temp1_input label= value=43400
+-- hwmon9 name=acpitz_7
+  temp1_input label= value=45300
+== cpufreq (cur, max) per cpu
+cpu0 2808000 2808000
+cpu1 2808000 2808000
+cpu10 2808000 2808000
+cpu11 2808000 2808000
+cpu12 2808000 2808000
+cpu13 2808000 2808000
+cpu14 2808000 2808000
+cpu15 4004000 4004000
+cpu16 4004000 4004000
+cpu17 4004000 4004000
+cpu18 4004000 4004000
+cpu19 4004000 4004000
+cpu2 2808000 2808000
+cpu3 2808000 2808000
+cpu4 2808000 2808000
+cpu5 4004000 4004000
+cpu6 4004000 4004000
+cpu7 4004000 4004000
+cpu8 4004000 4004000
+cpu9 4004000 4004000
+== power_supply
+-- BAT0 type=Battery
+  status=Full
+  current_now=1000
+  voltage_now=17708000
+  capacity=100
+-- hid-0018:04F3:4516.0002-battery type=Battery
+  online=1
+  status=Unknown
+  capacity=0
+-- PSR0 type=Mains
+  online=1
+-- ucsi-source-psy-USBC000:001 type=USB
+  online=1
+  status=Charging
+  current_now=5000000
+  voltage_now=0
+-- ucsi-source-psy-USBC000:002 type=USB
+  online=0
+  status=Discharging
+  current_now=3000000
+  voltage_now=5000000
+== RAPL / powercap
+== NVML
+lrwxrwxrwx 1 root root 84 Jan  1  1970 /run/opengl-driver/lib/libnvidia-ml.so -> /nix/store/9162g33f03cqvqygxmbzqbjan4awlxza-nvidia-x11-615.78.08/lib/libnvidia-ml.so
+lrwxrwxrwx 1 root root 86 Jan  1  1970 /run/opengl-driver/lib/libnvidia-ml.so.1 -> /nix/store/9162g33f03cqvqygxmbzqbjan4awlxza-nvidia-x11-615.78.08/lib/libnvidia-ml.so.1
+lrwxrwxrwx 1 root root 94 Jan  1  1970 /run/opengl-driver/lib/libnvidia-ml.so.615.78.08 -> /nix/store/9162g33f03cqvqygxmbzqbjan4awlxza-nvidia-x11-615.78.08/lib/libnvidia-ml.so.615.78.08
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 615.78
+== cost per read (100 reads each, microseconds per read)
+3745 us  /sys/class/thermal/thermal_zone0/temp
+3151 us  /sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq
+3508 us  /proc/stat
+2796 us  /proc/meminfo
+2762 us  /sys/class/hwmon/hwmon1/fan1_input
+3693 us  /sys/class/hwmon/hwmon10/temp1_input
+3670 us  /sys/class/hwmon/hwmon11/temp1_input
+4036 us  /sys/class/hwmon/hwmon12/curr1_input
+5872 us  /sys/class/hwmon/hwmon13/temp1_input
+3077 us  /sys/class/hwmon/hwmon15/curr1_input
+2250 us  /sys/class/hwmon/hwmon16/curr1_input
+9862 us  /sys/class/hwmon/hwmon17/temp1_input
+3933 us  /sys/class/hwmon/hwmon2/temp1_input
+4354 us  /sys/class/hwmon/hwmon3/temp1_input
+3893 us  /sys/class/hwmon/hwmon4/temp1_input
+3855 us  /sys/class/hwmon/hwmon5/temp1_input
+3402 us  /sys/class/hwmon/hwmon6/temp1_input
+2559 us  /sys/class/hwmon/hwmon7/temp1_input
+2713 us  /sys/class/hwmon/hwmon8/temp1_input
+3029 us  /sys/class/hwmon/hwmon9/temp1_input
+14459 us  nvidia-smi (one call, process start included)

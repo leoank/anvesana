@@ -51,8 +51,8 @@ time per sample, so the samplers can be written.
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261127-jtz7v9]] Shell inventory of sysfs, /proc and NVML on curiosity; running
-- [[RUN-20261127-jtz9z0]] Shell inventory on rogue; running
+- [[RUN-20261127-jtz7v9]] curiosity: ACPI thermal zones (two bogus), hwmon (NVMe, Wi-Fi, fan, battery, USB-C), per-CPU cpufreq and power_supply all readable without root; no CPU/SoC power source; NVML fails until reboot after today's driver switch
+- [[RUN-20261127-jtz9z0]] rogue: memory, load, AC and battery readable without root; SMC and PMU temperature/power sensors present but need a code probe; powermetrics needs root
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
