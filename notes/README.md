@@ -91,11 +91,11 @@ rejects a bare link here. Newest last.
 - [[EXP-20261117-sm6c0e]] Where can Linux get the hinge angle and tablet mode on curiosity: the sensor hub's custom sensors or its two accelerometers? Not the custom sensors; the lid and base accelerometers give the hinge angle within ~5°
 - [[EXP-20261118-ejmvrd]] Does native Linux (curiosity, NixOS) match Windows on the compute suite: CPU, GPU, tensor cores, cuBLASLt and TensorRT for RTX?
 - [[EXP-20261121-h11gbm]] Can an EQ measured against Windows bring curiosity's speakers on Linux to MSI's tuning?
-- [[EXP-20261126-j579d9]] Which timer and clock-normalisation give cycle-accurate CPU microbenchmarks without perf counters on curiosity (N1X) and rogue (M3 Max)?
+- [[EXP-20261126-j579d9]] Which timer and clock-normalisation give cycle-accurate CPU microbenchmarks without perf counters on curiosity (N1X) and rogue (M3 Max)? The generic counter, and the add-chain clock (exactly one add per cycle by the root PMU count) measured around each repeat (ADR-0026) (draft)
 - [[EXP-20261126-j5790q]] Can macOS QoS classes place a benchmark thread on M3 Max P-cores or E-cores? No: a background thread ran on P-cores; results are labelled by measured clock, E-cores on macOS are degraded (draft)
 - [[EXP-20261126-j579v6]] Does a Rust pointer chase reproduce the cache plateaus, and do huge pages remove TLB cost? Yes with a long chain pattern: a correlation prefetcher learns the simple chain on X925/A725; L1-L3 within 0-11 % of Chips and Cheese (draft)
 - [[EXP-20261126-j57a97]] Build-time or run-time generated code for structure tests? Both work on Linux and macOS; run-time chosen for flexibility; A725 window edge at the published 224 (draft)
 - [[EXP-20261126-j57awm]] What are the latency and bandwidth curves of curiosity's X925 and A725 cores in each cluster, and does the 8 MB vs 16 MB L3 asymmetry show?
-- [[EXP-20261126-j57bkq]] How long does a cache line take between cores on curiosity, within a cluster and across its two clusters?
+- [[EXP-20261126-j57bkq]] How long does a cache line take between cores on curiosity, within a cluster and across its two clusters? 23-41 ns within, 84-101 ns across: GB10's block structure, at about half its published latencies; neither the definition nor the waiting loop explains the gap (draft, negative)
 - [[EXP-20261126-j57bhy]] Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity?
 - [[EXP-20261126-j57bak]] What do the M3 Max P-cores and E-cores look like on the same suite, and which tests does macOS prevent?

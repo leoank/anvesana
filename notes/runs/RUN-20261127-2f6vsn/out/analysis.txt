@@ -1,0 +1,10 @@
+cpu 5 -> cpu6   pause   21.4 ns  no pause   28.1 ns  ratio 1.32   runs [32, 21, 21] [28, 31, 22]
+cpu15 -> cpu16  pause   23.3 ns  no pause   23.2 ns  ratio 1.00   runs [23, 23, 23] [27, 23, 23]
+cpu 0 -> cpu1   pause   38.6 ns  no pause   35.5 ns  ratio 0.92   runs [32, 39, 39] [36, 32, 39]
+cpu10 -> cpu11  pause   41.7 ns  no pause   34.7 ns  ratio 0.83   runs [32, 42, 42] [35, 33, 42]
+cpu 5 -> cpu15  pause   86.6 ns  no pause   83.7 ns  ratio 0.97   runs [84, 87, 87] [82, 84, 87]
+cpu15 -> cpu5   pause   86.4 ns  no pause   83.0 ns  ratio 0.96   runs [84, 86, 86] [82, 83, 87]
+cpu 0 -> cpu10  pause   99.8 ns  no pause   93.9 ns  ratio 0.94   runs [96, 100, 100] [93, 94, 100]
+cpu10 -> cpu0   pause   99.6 ns  no pause   93.5 ns  ratio 0.94   runs [95, 100, 100] [89, 93, 100]
+cpu 5 -> cpu0   pause   30.4 ns  no pause   33.7 ns  ratio 1.11   runs [35, 30, 30] [34, 34, 32]
+===RESULT=== {"5->6.pause_ns": 21.4, "5->6.no_pause_ns": 28.1, "15->16.pause_ns": 23.3, "15->16.no_pause_ns": 23.2, "0->1.pause_ns": 38.6, "0->1.no_pause_ns": 35.5, "10->11.pause_ns": 41.7, "10->11.no_pause_ns": 34.7, "5->15.pause_ns": 86.6, "5->15.no_pause_ns": 83.7, "15->5.pause_ns": 86.4, "15->5.no_pause_ns": 83.0, "0->10.pause_ns": 99.8, "0->10.no_pause_ns": 93.9, "10->0.pause_ns": 99.6, "10->0.no_pause_ns": 93.5, "5->0.pause_ns": 30.4, "5->0.no_pause_ns": 33.7}
