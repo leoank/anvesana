@@ -662,3 +662,67 @@ pub fn forwarding(targets: &[Target], opts: &Options) -> Test {
     }
     finish(t, t0)
 }
+
+pub const BTB_VERSION: u32 = 1;
+
+/// Branch target buffer reach: cycles per taken branch against the number of branches in a
+/// chain, one series per spacing between branches. aarch64 only.
+pub fn btb(targets: &[Target], opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let spacings = [4usize, 8, 16, 32, 64];
+    let max_n = 32768usize;
+    let counts = latency::sizes(2, max_n, opts.per_octave, 1);
+    let params = json!({
+        "spacings": spacings, "min_branches": 2, "max_branches": max_n, "per_octave": opts.per_octave,
+        "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64, "clock_tolerance": opts.clock_tolerance,
+    });
+    let mut t = Test::new("btb", "Branch target buffer", BTB_VERSION, params);
+    if !cfg!(target_arch = "aarch64") {
+        t.unsupported = Some("the branch-chain generator emits aarch64 only".into());
+        return finish(t, t0);
+    }
+    #[cfg(target_arch = "aarch64")]
+    for g in targets {
+        let opts = opts.clone();
+        let counts = counts.clone();
+        let run = on(g.placement, move || -> Result<Vec<(usize, Vec<Point>)>, String> {
+            let check = Check::calibrate(Duration::from_millis(200), opts.clock_tolerance);
+            // Every chain stays mapped until the target is done (RUN-20261127-2hsyz6).
+            let mut code = Vec::new();
+            let mut out = Vec::new();
+            for &sp in &spacings {
+                let mut pts = Vec::new();
+                for &n in &counts {
+                    let (buf, f) = crate::branch::emit_btb(n, sp).map_err(|e| e.to_string())?;
+                    code.push(buf);
+                    let trips = crate::branch::trips_for(f, opts.min_time);
+                    let r = clock::repeat(Some(&check), opts.repeats, || crate::branch::time_branch(f, n, trips));
+                    let mut p = r.point(n as f64);
+                    // Store cycles per branch: the clock is measured around each point.
+                    if let Some(gz) = r.ghz {
+                        p.y = r.value * gz;
+                    }
+                    pts.push(p);
+                }
+                out.push((sp, pts));
+            }
+            Ok(out)
+        });
+        match run.and_then(|r| r) {
+            Ok(rows) => {
+                for (sp, pts) in rows {
+                    t.series.push(Series {
+                        name: format!("{} B apart", sp),
+                        chart: g.label.clone(),
+                        x_unit: "branches".into(),
+                        y_unit: "cycles/branch".into(),
+                        placement: g.info.clone(),
+                        points: pts,
+                    });
+                }
+            }
+            Err(e) => t.notes.push(format!("{}: {e}", g.label)),
+        }
+    }
+    finish(t, t0)
+}

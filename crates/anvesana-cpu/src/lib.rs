@@ -6,6 +6,7 @@
 //!   clock check every characterisation repeat runs under (ADR-0026).
 //! - [`latency`]: memory latency by pointer chasing through a random cyclic permutation.
 //! - [`bandwidth`]: read, write and copy bandwidth against size, 1 to N threads.
+//! - [`branch`]: branch target buffer reach, with generated chains of taken branches.
 //! - [`c2c`]: core-to-core latency by compare-and-swap ping-pong.
 //! - [`forwarding`]: store-to-load forwarding latency against store and load offsets.
 //! - [`rob`]: the reorder-window test, with code generated at build time or at run time.
@@ -16,6 +17,7 @@
 //! [`anvesana_sys::placement`].
 
 pub mod bandwidth;
+pub mod branch;
 pub mod c2c;
 pub mod characterise;
 pub mod clock;
