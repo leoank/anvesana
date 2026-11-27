@@ -66,6 +66,8 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-d5ajs6]] Forwarding as published: A725 5.0 cycles exact, 11.0 otherwise (plus l = s + 4 at 5.0); X925 5.6-5.7 for exact and contained loads, 12.4 for other partial overlaps (l = s +/- 4 forwards), no zero-latency case
 - [[RUN-20261127-d7d3tp]] compute run, not yet described
 - [[RUN-20261127-d7d3tp]] BTB reach (plan step 3, first part); planned
+- [[RUN-20261127-d8b4n2]] compute run, not yet described
+- [[RUN-20261127-d8b4n2]] Return-stack depth (plan step 3, second part); planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
