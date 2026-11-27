@@ -97,5 +97,5 @@ rejects a bare link here. Newest last.
 - [[EXP-20261126-j57a97]] Build-time or run-time generated code for structure tests? Both work on Linux and macOS; run-time chosen for flexibility; A725 window edge at the published 224 (draft)
 - [[EXP-20261126-j57awm]] What are the latency and bandwidth curves of curiosity's X925 and A725 cores in each cluster, and does the 8 MB vs 16 MB L3 asymmetry show?
 - [[EXP-20261126-j57bkq]] How long does a cache line take between cores on curiosity, within a cluster and across its two clusters? 23-41 ns within, 84-101 ns across: GB10's block structure, at about half its published latencies; neither the definition nor the waiting loop explains the gap (draft, negative)
-- [[EXP-20261126-j57bhy]] Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity?
+- [[EXP-20261126-j57bhy]] Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity? Yes for the A725's ROB, both cores' FP schedulers, L1 and L2 TLBs, store forwarding and BTB levels; open: the X925's NOP count (954) and integer schedulers (+14 %), and the return stack, which the test cannot see on these cores (draft)
 - [[EXP-20261126-j57bak]] What do the M3 Max P-cores and E-cores look like on the same suite, and which tests does macOS prevent?
