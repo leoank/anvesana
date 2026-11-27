@@ -36,7 +36,7 @@ done ones. The project page's *Progress* lists this phase on one line.
 - [x] TLB and store-to-load forwarding (`characterise tlb` v2, `characterise forwarding`)
 - [x] Characterisation records, `anvesana characterise`, HTML report (docs/library.md)
 - [ ] curiosity characterised ([[EXP-20261126-j57awm]], [[EXP-20261126-j57bkq]], [[EXP-20261126-j57bhy]])
-- [ ] rogue characterised ([[EXP-20261126-j57bak]])
+- [x] rogue characterised ([[EXP-20261126-j57bak]]; E-cores partial, ADR-0027)
 
 ## Notes
 Methods follow Chips and Cheese (github.com/clamchowder/Microbenchmarks, Apache-2.0) and
