@@ -56,6 +56,7 @@ pub fn samplers() -> Vec<Box<dyn Sampler>> {
         v.push(Box::new(macos::Cpu::default()));
         v.push(Box::new(macos::Memory));
         v.push(Box::new(macos::Power));
+        v.push(Box::new(macos::Temps::new()));
     }
     v.push(Box::new(nvml::Nvml::default()));
     v

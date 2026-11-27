@@ -128,3 +128,131 @@ impl Sampler for Power {
         }
     }
 }
+
+// ---------------------------------------------------------------------------------------------
+// Temperatures from the HID event system: the PMU's temperature sensors
+// (AppleARMPMUTempSensor, RUN-20261127-jtz9z0) matched by usage page 0xff00, usage 5, each read
+// as a temperature event. No root needed.
+
+#[link(name = "IOKit", kind = "framework")]
+unsafe extern "C" {
+    fn IOHIDEventSystemClientCreate(alloc: *const c_void) -> *const c_void;
+    fn IOHIDEventSystemClientSetMatching(client: *const c_void, matching: *const c_void) -> c_int;
+    fn IOHIDEventSystemClientCopyServices(client: *const c_void) -> *const c_void;
+    fn IOHIDServiceClientCopyProperty(service: *const c_void, key: *const c_void) -> *const c_void;
+    fn IOHIDServiceClientCopyEvent(service: *const c_void, ty: i64, a: i32, b: i64) -> *const c_void;
+    fn IOHIDEventGetFloatValue(event: *const c_void, field: i32) -> f64;
+}
+
+#[link(name = "CoreFoundation", kind = "framework")]
+unsafe extern "C" {
+    static kCFTypeDictionaryKeyCallBacks: c_void;
+    static kCFTypeDictionaryValueCallBacks: c_void;
+    fn CFDictionaryCreate(alloc: *const c_void, keys: *const *const c_void, values: *const *const c_void, n: isize, kcb: *const c_void, vcb: *const c_void) -> *const c_void;
+    fn CFNumberCreate(alloc: *const c_void, ty: isize, value: *const c_void) -> *const c_void;
+    fn CFStringCreateWithCString(alloc: *const c_void, s: *const c_char, encoding: u32) -> *const c_void;
+    fn CFArrayGetCount(a: *const c_void) -> isize;
+    fn CFArrayGetValueAtIndex(a: *const c_void, i: isize) -> *const c_void;
+}
+
+const K_CF_NUMBER_SINT32: isize = 3;
+const HID_EVENT_TYPE_TEMPERATURE: i64 = 15;
+
+fn cfstr(s: &std::ffi::CStr) -> *const c_void {
+    unsafe { CFStringCreateWithCString(std::ptr::null(), s.as_ptr(), CF_STRING_ENCODING_UTF8) }
+}
+
+fn cfstring_to_string(s: *const c_void) -> Option<String> {
+    if s.is_null() {
+        return None;
+    }
+    let mut buf = [0 as c_char; 128];
+    unsafe {
+        (CFStringGetCString(s, buf.as_mut_ptr(), buf.len() as isize, CF_STRING_ENCODING_UTF8) != 0)
+            .then(|| std::ffi::CStr::from_ptr(buf.as_ptr()).to_string_lossy().into_owned())
+    }
+}
+
+/// The PMU temperature sensors, by product name.
+pub struct Temps {
+    client: *const c_void,
+}
+
+// The client is used from the sampling thread only.
+unsafe impl Send for Temps {}
+
+impl Temps {
+    pub fn new() -> Temps {
+        unsafe {
+            let client = IOHIDEventSystemClientCreate(std::ptr::null());
+            if !client.is_null() {
+                let (page, usage): (i32, i32) = (0xff00, 5);
+                let keys = [cfstr(c"PrimaryUsagePage"), cfstr(c"PrimaryUsage")];
+                let vals = [
+                    CFNumberCreate(std::ptr::null(), K_CF_NUMBER_SINT32, &page as *const i32 as *const c_void),
+                    CFNumberCreate(std::ptr::null(), K_CF_NUMBER_SINT32, &usage as *const i32 as *const c_void),
+                ];
+                let dict = CFDictionaryCreate(std::ptr::null(), keys.as_ptr(), vals.as_ptr(), 2, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+                IOHIDEventSystemClientSetMatching(client, dict);
+                for p in keys.iter().chain(vals.iter()).chain([&dict]) {
+                    CFRelease(*p);
+                }
+            }
+            Temps { client }
+        }
+    }
+}
+
+impl Default for Temps {
+    fn default() -> Temps {
+        Temps::new()
+    }
+}
+
+impl Sampler for Temps {
+    fn name(&self) -> &'static str {
+        "temperature"
+    }
+    fn sample(&mut self, out: &mut Vec<Metric>) {
+        if self.client.is_null() {
+            return;
+        }
+        unsafe {
+            let services = IOHIDEventSystemClientCopyServices(self.client);
+            if services.is_null() {
+                return;
+            }
+            let product = cfstr(c"Product");
+            let mut max: Option<f64> = None;
+            let mut seen: Vec<String> = Vec::new();
+            for i in 0..CFArrayGetCount(services) {
+                let svc = CFArrayGetValueAtIndex(services, i);
+                let name_ref = IOHIDServiceClientCopyProperty(svc, product);
+                let name = cfstring_to_string(name_ref).unwrap_or_else(|| format!("sensor{i}"));
+                if !name_ref.is_null() {
+                    CFRelease(name_ref);
+                }
+                let ev = IOHIDServiceClientCopyEvent(svc, HID_EVENT_TYPE_TEMPERATURE, 0, 0);
+                if ev.is_null() {
+                    continue;
+                }
+                let c = IOHIDEventGetFloatValue(ev, (HID_EVENT_TYPE_TEMPERATURE << 16) as i32);
+                CFRelease(ev);
+                if !(-40.0..=150.0).contains(&c) || c == 0.0 {
+                    continue;
+                }
+                // Some products repeat; number them so each series stays distinct.
+                let n = seen.iter().filter(|s| **s == name).count();
+                seen.push(name.clone());
+                let label = if n == 0 { name } else { format!("{name} #{n}") };
+                max = Some(max.map_or(c, |m: f64| m.max(c)));
+                out.push(Metric::new("anvesana_temperature_celsius", "A temperature sensor", c).label("source", "hid").label("sensor", label));
+            }
+            CFRelease(product);
+            CFRelease(services);
+            if let Some(m) = max {
+                out.push(Metric::new("anvesana_temperature_max_celsius", "The hottest plausible sensor", m));
+            }
+        }
+    }
+}
