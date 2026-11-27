@@ -49,7 +49,7 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-2dbty8]] compute run, not yet described
 - [[RUN-20261127-2dbty8]] Not pages: in `probe rob` the X925 steps cleanly at N = 944-960 on 4 KiB pages and on THP alike (THP only lowers every trip by 8-26 ns); A725 at 222 both ways
 - [[RUN-20261127-2hsyz6]] Freeing each N's code (so the next N may reuse its address) alone reproduces the bent X925 curve; carrying the chases on and the clock probes do not. ooo method version 2 keeps the code mapped
-- [[RUN-20261127-2ksgew]] `characterise ooo` method version 2 on curiosity; planned
+- [[RUN-20261127-2ksgew]] Method version 2: clean single steps on both cores, both clusters identical. A725 ROB 222 (224), FP sched 56 (55); X925 NOP 954, int RF 247, FP RF 447, int sched 128 (112, +14 %), FP sched 155 (159, -3 %), store queue 109. The load filler stops at the integer register file (loads write registers), so it does not measure the load queue yet
 - [[RUN-20261127-2hsyz6]] compute run, not yet described
 - [[RUN-20261127-2ksgew]] compute run, not yet described
 
