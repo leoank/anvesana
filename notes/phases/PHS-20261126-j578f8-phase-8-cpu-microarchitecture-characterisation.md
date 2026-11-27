@@ -30,10 +30,10 @@ done ones. The project page's *Progress* lists this phase on one line.
 - [ ] Memory latency sweep
 - [ ] Memory bandwidth sweep: read, write, copy; private and shared; 1 to N threads
 - [ ] Core-to-core latency matrix
-- [ ] Out-of-order structure sizes: ROB, register files, schedulers, load and store queues
+- [x] Out-of-order structure sizes: ROB, register files, schedulers, load and store queues (`characterise ooo` v3; curiosity in [[EXP-20261126-j57bhy]])
 - [ ] Frontend: instruction bandwidth against footprint, BTB, direction predictor, return stack
 - [ ] Instruction throughput and latency table
-- [ ] TLB and store-to-load forwarding
+- [ ] TLB and store-to-load forwarding (TLB done: `characterise tlb` v2; forwarding to do)
 - [x] Characterisation records, `anvesana characterise`, HTML report (docs/library.md)
 - [ ] curiosity characterised ([[EXP-20261126-j57awm]], [[EXP-20261126-j57bkq]], [[EXP-20261126-j57bhy]])
 - [ ] rogue characterised ([[EXP-20261126-j57bak]])
