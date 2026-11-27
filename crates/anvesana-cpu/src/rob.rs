@@ -14,6 +14,8 @@
 //!   the integer register file, RUN-20261127-2ksgew).
 //! - [`Filler::FpLoad`]: L1-hit loads into FP registers, which take FP rename registers: the
 //!   load queue where it is smaller than the FP register file.
+//! - [`Filler::MixedLoad`]: loads alternating integer and FP destinations, so both register
+//!   files share the renaming (the A725's FP file stopped FP loads first, RUN-20261127-c8df6k).
 //!
 //! Each N needs its own code: [`generate`] emits it at run time (ADR-0024); [`statik`] has
 //! three NOP variants built into the binary, kept for EXP-20261126-j57a97's comparison.
@@ -37,12 +39,22 @@ pub enum Filler {
     FpDep,
     Load,
     FpLoad,
+    MixedLoad,
     Store,
 }
 
 impl Filler {
-    pub const ALL: [Filler; 8] =
-        [Filler::Nop, Filler::IntAdd, Filler::FpAdd, Filler::IntDep, Filler::FpDep, Filler::Load, Filler::FpLoad, Filler::Store];
+    pub const ALL: [Filler; 9] = [
+        Filler::Nop,
+        Filler::IntAdd,
+        Filler::FpAdd,
+        Filler::IntDep,
+        Filler::FpDep,
+        Filler::Load,
+        Filler::FpLoad,
+        Filler::MixedLoad,
+        Filler::Store,
+    ];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -53,6 +65,7 @@ impl Filler {
             Filler::FpDep => "fp-dep",
             Filler::Load => "load",
             Filler::FpLoad => "fp-load",
+            Filler::MixedLoad => "mixed-load",
             Filler::Store => "store",
         }
     }
@@ -67,6 +80,7 @@ impl Filler {
             Filler::FpDep => "FP schedulers",
             Filler::Load => "load queue",
             Filler::FpLoad => "load queue, FP destinations",
+            Filler::MixedLoad => "load queue, mixed destinations",
             Filler::Store => "store queue",
         }
     }
@@ -192,6 +206,8 @@ fn fillers(code: &mut Vec<u32>, filler: Filler, n: usize, l: u32) {
             Filler::FpDep => fadd_d(FP_DEST[i % (FP_DEST.len() - 1)], 29, 29),
             Filler::Load => ldr_off(31, 3, 8 * (i as u32 % 8)),
             Filler::FpLoad => ldr_d_off(v, 3, 8 * (i as u32 % 8)),
+            Filler::MixedLoad if i % 2 == 0 => ldr_off(d, 3, 8 * (i as u32 % 8)),
+            Filler::MixedLoad => ldr_d_off(v, 3, 8 * (i as u32 % 8)),
             Filler::Store => str_off(2, 3, 8 * (i as u32 % 8)),
         });
     }
