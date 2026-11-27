@@ -45,7 +45,7 @@ Each published figure reproduced within the tolerance, or the difference explain
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-1s17nb]] compute run, not yet described
-- [[RUN-20261127-1s17nb]] `anvesana characterise ooo` on curiosity, seven fillers, cpu0/5/10/15; planned after the memory run. Plan steps 2-4 (TLB, branch, store forwarding) come in later runs
+- [[RUN-20261127-1s17nb]] A725 steps cleanly: ROB edge at 222 (published 224) and FP schedulers at 56 (published 55) on both clusters; the X925's curves are the same for every filler, with a drop back to one miss at N = 512, so they show no structure. Plan steps 2-4 (TLB, branch, store forwarding) come in later runs
 - [[RUN-20261127-2dbty8]] compute run, not yet described
 - [[RUN-20261127-2dbty8]] X925 window curve on 4 KiB pages against THP, A725 as control; planned
 

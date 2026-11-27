@@ -1,0 +1,29 @@
+cpu0  Cortex-A725  nop (reorder buffer)                     edge   222  trip 150 ns at N=0, 544 ns at N=1600  (published 224, -1 %)
+cpu0  Cortex-A725  int-add (integer register file)          edge   165  trip 151 ns at N=0, 482 ns at N=800
+cpu0  Cortex-A725  fp-add (FP register file)                edge     -  trip 151 ns at N=0, 547 ns at N=800
+cpu0  Cortex-A725  int-dep (integer schedulers)             edge    79  trip 151 ns at N=0, 485 ns at N=800
+cpu0  Cortex-A725  fp-dep (FP schedulers)                   edge    56  trip 151 ns at N=0, 624 ns at N=800  (published 55, +2 %)
+cpu0  Cortex-A725  load (load queue)                        edge   164  trip 152 ns at N=0, 472 ns at N=800
+cpu0  Cortex-A725  store (store queue)                      edge    66  trip 152 ns at N=0, 601 ns at N=800
+cpu5  Cortex-X925  nop (reorder buffer)                     edge   960  trip 124 ns at N=0, 301 ns at N=1600  (published 525, +83 %)
+cpu5  Cortex-X925  int-add (integer register file)          edge    96  trip 125 ns at N=0, 313 ns at N=800
+cpu5  Cortex-X925  fp-add (FP register file)                edge    86  trip 125 ns at N=0, 327 ns at N=800
+cpu5  Cortex-X925  int-dep (integer schedulers)             edge    80  trip 124 ns at N=0, 320 ns at N=800  (published 112, -29 %)
+cpu5  Cortex-X925  fp-dep (FP schedulers)                   edge   144  trip 125 ns at N=0, 348 ns at N=800  (published 159, -9 %)
+cpu5  Cortex-X925  load (load queue)                        edge    91  trip 124 ns at N=0, 357 ns at N=800
+cpu5  Cortex-X925  store (store queue)                      edge    96  trip 124 ns at N=0, 605 ns at N=800
+cpu10 Cortex-A725  nop (reorder buffer)                     edge   222  trip 147 ns at N=0, 534 ns at N=1600  (published 224, -1 %)
+cpu10 Cortex-A725  int-add (integer register file)          edge   165  trip 150 ns at N=0, 467 ns at N=800
+cpu10 Cortex-A725  fp-add (FP register file)                edge   192  trip 149 ns at N=0, 541 ns at N=800
+cpu10 Cortex-A725  int-dep (integer schedulers)             edge    79  trip 149 ns at N=0, 470 ns at N=800
+cpu10 Cortex-A725  fp-dep (FP schedulers)                   edge    56  trip 149 ns at N=0, 600 ns at N=800  (published 55, +2 %)
+cpu10 Cortex-A725  load (load queue)                        edge   164  trip 149 ns at N=0, 465 ns at N=800
+cpu10 Cortex-A725  store (store queue)                      edge    66  trip 149 ns at N=0, 576 ns at N=800
+cpu15 Cortex-X925  nop (reorder buffer)                     edge   161  trip 119 ns at N=0, 293 ns at N=1600  (published 525, -69 %)
+cpu15 Cortex-X925  int-add (integer register file)          edge   192  trip 120 ns at N=0, 304 ns at N=800
+cpu15 Cortex-X925  fp-add (FP register file)                edge   224  trip 120 ns at N=0, 317 ns at N=800
+cpu15 Cortex-X925  int-dep (integer schedulers)             edge   102  trip 121 ns at N=0, 310 ns at N=800  (published 112, -9 %)
+cpu15 Cortex-X925  fp-dep (FP schedulers)                   edge   144  trip 120 ns at N=0, 339 ns at N=800  (published 159, -9 %)
+cpu15 Cortex-X925  load (load queue)                        edge    92  trip 121 ns at N=0, 349 ns at N=800
+cpu15 Cortex-X925  store (store queue)                      edge    96  trip 120 ns at N=0, 591 ns at N=800
+===RESULT=== {"cpu0.nop.edge": 222, "cpu0.int-add.edge": 165, "cpu0.int-dep.edge": 79, "cpu0.fp-dep.edge": 56, "cpu0.load.edge": 164, "cpu0.store.edge": 66, "cpu5.nop.edge": 960, "cpu5.int-add.edge": 96, "cpu5.fp-add.edge": 86, "cpu5.int-dep.edge": 80, "cpu5.fp-dep.edge": 144, "cpu5.load.edge": 91, "cpu5.store.edge": 96, "cpu10.nop.edge": 222, "cpu10.int-add.edge": 165, "cpu10.fp-add.edge": 192, "cpu10.int-dep.edge": 79, "cpu10.fp-dep.edge": 56, "cpu10.load.edge": 164, "cpu10.store.edge": 66, "cpu15.nop.edge": 161, "cpu15.int-add.edge": 192, "cpu15.fp-add.edge": 224, "cpu15.int-dep.edge": 102, "cpu15.fp-dep.edge": 144, "cpu15.load.edge": 92, "cpu15.store.edge": 96}

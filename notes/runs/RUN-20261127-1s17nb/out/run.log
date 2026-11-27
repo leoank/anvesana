@@ -1,0 +1,6 @@
+anvesana characterise -> /home/ank/anvesana-cpu/notes/runs/RUN-20261127-1s17nb/out/record
+targets: cpu0 A725 c56, cpu5 X925 c56, cpu10 A725 c1144, cpu15 X925 c1144
+ooo ...
+ooo: 443 s
+  cpu0 A725 c56 fp-add: no edge up to 800 fillers
+  An edge is the filler count where the time per trip crosses halfway from one DRAM miss to two; the structure holds about that many entries plus the load
