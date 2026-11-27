@@ -1,6 +1,6 @@
 # ADR-0025: On macOS, run per-core-type tests under QoS classes and label every measurement by the clock measured with it
 
-Status: accepted (pending review in REV-20261126-hzca32)
+Status: accepted (pending review in REV-20261126-hzca32); E-core placement amended by ADR-0027
 Date: 2026-11-26
 Rests on: EXP-20261126-j5790q
 

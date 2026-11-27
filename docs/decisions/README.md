@@ -31,6 +31,7 @@ and never renumbered. A decision that changes an earlier one supersedes it; both
 | [0024](ADR-0024-generate-structure-tests-at-run-time.md) | Generate the code for structure-size, branch and instruction-rate tests at run time | accepted (pending review) |
 | [0025](ADR-0025-label-macos-results-by-measured-clock.md) | On macOS, run per-core-type tests under QoS classes and label every measurement by its measured clock | accepted (pending review) |
 | [0026](ADR-0026-time-with-generic-counter-cycles-from-add-chain.md) | Time with the generic counter and convert to cycles with the add-chain clock measured on the same core at each repeat; the PMU is an optional cross-check | accepted (pending review) |
+| [0027](ADR-0027-macos-e-core-tests-under-taskpolicy.md) | On macOS, E-core tests run in a separate process under `taskpolicy -c background` | accepted (pending review) |
 
 Decisions that predate this notebook (one process per benchmark, per-benchmark `VERSION`,
 committed baselines, per-node extras from one `uv.lock`) are described in the top-level
