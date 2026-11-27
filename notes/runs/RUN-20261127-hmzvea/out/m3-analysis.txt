@@ -1,0 +1,63 @@
+== P-cores
+  latency (73 of 73 sizes kept, median clock 3.59 GHz)
+    L1 at 32K      1.12 ns =    4.0 cycles
+    L2 at 2M       7.01 ns =   25.2 cycles
+    SLC at 32M    61.01 ns =  220.1 cycles
+    DRAM at 1G   116.25 ns =  425.8 cycles
+  read-single  peak  169.4 GB/s =  46.3 B/cycle at 22 KiB;   82.6 GB/s at 1024 MiB
+  write        peak  116.8 GB/s =  31.4 B/cycle at 362 KiB;  112.4 GB/s at 1024 MiB
+  copy         peak  217.9 GB/s =  59.8 B/cycle at 256 KiB;  104.5 GB/s at 1024 MiB
+  forwarding 8-byte store, 8-byte load: exact 4.66 cycles, near-overlap median 5.00
+  forwarding 8-byte store, 4-byte load: exact 5.00 cycles, near-overlap median 5.01
+  return stack: 2.1 cycles per call below the edge; first depth over 2.5x: 51
+  tlb (cycles per load): 20:4.0 25:4.0 33:4.0 43:4.0 56:3.9 73:4.0 95:4.0 123:4.0 160:4.0 207:9.8 269:10.0 348:10.8 452:10.7 586:12.4 761:15.2 987:16.1 1280:20.0 1659:24.3 2152:29.3 2791:29.8 3620:60.3 4695:64.8 6088:64.8 7896:64.4 10240:64.4 13279:65.1
+  btb 4 B apart: at or under 1.3 cycles per branch up to 1024 branches; 2:1.0 4:1.0 6:1.0 9:1.0 13:1.0 19:1.0 26:1.0 38:1.0 53:1.0 76:1.0 107:1.0 152:1.0 215:1.0 304:1.0 430:1.0 608:1.0 861:1.0 1217:1.5 1722:2.0 2435:2.0 3444:2.3 4870:2.8 6888:2.9 9741:3.0 13777:3.0 19483:3.0 27554:3.0
+  btb 8 B apart: at or under 1.3 cycles per branch up to 608 branches; 2:1.0 4:1.0 6:1.0 9:1.0 13:1.0 19:1.0 26:1.0 38:1.0 53:1.0 76:1.0 107:1.0 152:1.0 215:1.0 304:1.0 430:1.0 608:1.2 861:2.1 1217:2.0 1722:2.3 2435:2.9 3444:2.9 4870:3.0 6888:3.0 9741:2.9 13777:3.0 19483:3.0 27554:3.2
+  btb 16 B apart: at or under 1.3 cycles per branch up to 304 branches; 2:1.0 4:1.0 6:1.0 9:1.0 13:1.0 19:1.0 26:1.0 38:1.0 53:1.0 76:1.0 107:1.0 152:1.0 215:1.0 304:1.2 430:1.9 608:2.1 861:2.1 1217:2.8 1722:2.8 2435:2.8 3444:2.9 4870:2.9 6888:3.0 9741:3.0 13777:3.3 19483:3.8 27554:4.2
+  btb 32 B apart: at or under 1.3 cycles per branch up to 152 branches; 2:1.0 4:1.0 6:1.0 9:1.0 13:1.0 19:1.0 26:1.0 38:1.0 53:1.0 76:1.0 107:1.0 152:1.1 215:2.0 304:2.1 430:1.9 608:2.0 861:2.8 1217:2.8 1722:2.9 2435:3.0 3444:3.0 4870:3.0 6888:3.4 9741:4.1 13777:4.8 19483:5.5 27554:6.0
+  btb 64 B apart: at or under 1.3 cycles per branch up to 76 branches; 2:1.0 4:1.0 6:1.0 9:1.0 13:1.0 19:1.0 26:1.0 38:1.0 53:1.0 76:1.0 107:1.9 152:2.3 215:1.9 304:2.5 430:2.8 608:2.9 861:2.9 1217:2.9 1722:2.9 2435:3.0 3444:4.0 4870:6.8 6888:9.3 9741:10.7 13777:11.1 19483:11.4 27554:11.3
+  direction   1 branches: 2:3.0 4:3.6 8:3.0 16:3.6 32:3.9 64:3.7 128:3.9 256:4.2 512:4.1 1024:4.3 2048:4.4 4096:4.4
+  direction   4 branches: 2:0.9 4:1.7 8:1.8 16:1.8 32:1.8 64:2.2 128:1.9 256:2.1 512:2.2 1024:2.3 2048:2.3 4096:2.3
+  direction  16 branches: 2:0.9 4:1.1 8:1.2 16:1.3 32:1.4 64:1.5 128:1.6 256:1.7 512:1.7 1024:1.7 2048:1.8 4096:2.9
+  direction  64 branches: 2:0.9 4:0.9 8:1.2 16:1.3 32:1.3 64:1.4 128:1.5 256:1.8 512:2.0 1024:2.5 2048:5.1 4096:7.7
+  direction 256 branches: 2:0.7 4:1.0 8:1.2 16:1.3 32:1.4 64:2.7 128:3.9 256:4.1 512:6.2 1024:7.9 2048:9.1 4096:9.2
+  direction 512 branches: 2:0.8 4:1.0 8:1.1 16:1.3 32:1.7 64:4.1 128:6.3 256:7.1 512:7.7 1024:8.8 2048:8.8 4096:9.4
+  ooo fp-dep edge: 160 (kept 2898 repeats in all)
+  ooo fp-load edge: 143 (kept 2898 repeats in all)
+  ooo int-dep edge: 715 (kept 2898 repeats in all)
+  ooo load edge: 143 (kept 2898 repeats in all)
+  ooo store edge: 640 (kept 2898 repeats in all)
+== E-cores
+  latency (71 of 73 sizes kept, median clock 2.46 GHz)
+    L1 at 32K      1.75 ns =    4.3 cycles
+    L2 at 2M      21.21 ns =   48.9 cycles
+    SLC at 32M   156.34 ns =  393.9 cycles
+    DRAM at 1G   144.91 ns =  351.7 cycles
+  read-single  peak   78.3 GB/s =  31.1 B/cycle at 64 KiB;    3.1 GB/s at 1024 MiB
+  write        peak   40.0 GB/s =  15.9 B/cycle at 64 KiB;    2.4 GB/s at 1024 MiB
+  copy         peak   78.4 GB/s =  31.8 B/cycle at 45 KiB;   28.4 GB/s at 724 MiB
+  forwarding 8-byte store, 8-byte load: exact 5.30 cycles, near-overlap median 5.23
+  forwarding 8-byte store, 4-byte load: exact 5.09 cycles, near-overlap median 5.08
+  return stack: 2.2 cycles per call below the edge; first depth over 2.5x: 41
+  tlb (cycles per load): 20:4.2 25:4.6 33:5.1 43:4.5 56:4.3 73:4.6 95:4.2 123:4.6 160:4.5 207:7.7 269:10.4 348:11.9 452:15.7 586:19.2 761:21.0 987:20.5 1280:21.9 1659:21.6 2152:29.3 2791:41.3 3620:36.6 4695:39.5 6088:46.5 7896:48.1 10240:68.3 13279:69.4
+  btb 4 B apart: at or under 1.3 cycles per branch up to 1024 branches; 2:1.0 4:1.0 6:1.0 9:1.0 13:1.1 19:1.1 26:1.0 38:1.0 53:1.0 76:1.0 107:1.0 152:1.0 215:1.0 304:1.0 430:1.0 608:1.0 861:1.0 1217:1.6 1722:2.8 2435:2.9 3444:3.0 4870:3.2 6888:3.1 9741:3.2 13777:3.1 19483:3.2 27554:3.2
+  btb 8 B apart: at or under 1.3 cycles per branch up to 608 branches; 2:1.1 4:1.2 6:1.1 9:1.1 13:1.0 19:1.0 26:1.0 38:1.0 53:1.0 76:1.0 107:1.0 152:1.1 215:1.1 304:1.0 430:1.0 608:1.3 861:2.8 1217:3.1 1722:2.9 2435:3.1 3444:3.1 4870:3.1 6888:3.0 9741:3.0 13777:3.0 19483:3.2 27554:3.2
+  btb 16 B apart: at or under 1.3 cycles per branch up to 304 branches; 2:1.0 4:1.0 6:1.0 9:1.0 13:1.0 19:1.1 26:1.0 38:1.0 53:1.0 76:1.0 107:1.0 152:1.0 215:1.0 304:1.3 430:2.5 608:3.1 861:3.1 1217:3.0 1722:3.1 2435:3.1 3444:3.1 4870:3.0 6888:3.0 9741:3.5 13777:3.8 19483:3.5 27554:3.6
+  btb 32 B apart: at or under 1.3 cycles per branch up to 152 branches; 2:1.0 4:1.1 6:1.1 9:1.1 13:1.0 19:1.0 26:1.0 38:1.0 53:1.0 76:1.0 107:1.1 152:1.1 215:2.1 304:3.3 430:3.3 608:2.8 861:3.0 1217:3.0 1722:3.2 2435:3.1 3444:3.0 4870:5.3 6888:5.0 9741:5.1 13777:4.8 19483:4.8 27554:5.3
+  btb 64 B apart: at or under 1.3 cycles per branch up to 76 branches; 2:1.0 4:1.0 6:1.0 9:1.1 13:1.0 19:1.0 26:1.0 38:1.0 53:1.1 76:1.0 107:2.1 152:2.7 215:2.8 304:2.9 430:2.9 608:2.9 861:3.0 1217:3.0 1722:3.0 2435:7.0 3444:8.0 4870:10.0 6888:7.6 9741:7.7 13777:7.3 19483:7.2 27554:7.0
+  direction   1 branches: 2:3.7 4:6.2 8:3.9 16:3.5 32:3.7 64:3.5 128:3.6 256:3.7 512:3.6 1024:3.7 2048:3.7 4096:4.1
+  direction   4 branches: 2:1.2 4:1.8 8:1.9 16:1.7 32:1.7 64:2.0 128:1.9 256:1.8 512:1.9 1024:1.9 2048:2.0 4096:3.0
+  direction  16 branches: 2:1.0 4:1.2 8:1.3 16:1.3 32:1.5 64:1.4 128:1.4 256:1.5 512:1.4 1024:1.4 2048:2.7 4096:6.4
+  direction  64 branches: 2:1.0 4:1.0 8:1.2 16:1.3 32:1.3 64:1.3 128:1.3 256:1.3 512:2.0 1024:5.8 2048:7.1 4096:8.1
+  direction 256 branches: 2:0.7 4:1.0 8:1.2 16:1.3 32:1.3 64:1.4 128:1.8 256:5.3 512:7.0 1024:8.1 2048:8.0 4096:8.2
+  direction 512 branches: 2:0.8 4:1.1 8:1.2 16:1.4 32:1.3 64:1.7 128:5.2 256:7.1 512:7.4 1024:9.4 2048:8.6 4096:9.0
+  ooo fp-add edge: 400 (kept 902 repeats in all)
+  ooo fp-dep edge: 320 (kept 902 repeats in all)
+  ooo fp-load edge: 576 (kept 902 repeats in all)
+  ooo int-add edge: 476 (kept 902 repeats in all)
+  ooo int-dep edge: 48 (kept 902 repeats in all)
+  ooo load edge: 400 (kept 902 repeats in all)
+  ooo mixed-load edge: 573 (kept 902 repeats in all)
+  ooo nop edge: 1566 (kept 902 repeats in all)
+  ooo store edge: 624 (kept 902 repeats in all)
+===RESULT=== {"P.latency.L1_ns": 1.12, "P.latency.L2_ns": 7.01, "P.latency.SLC_ns": 61.01, "P.latency.DRAM_ns": 116.25, "P.bandwidth.read-single.peak_GBps": 169.4, "P.bandwidth.write.peak_GBps": 116.8, "P.bandwidth.copy.peak_GBps": 217.9, "P.ras.edge": 51, "E.latency.L1_ns": 1.75, "E.latency.L2_ns": 21.21, "E.latency.SLC_ns": 156.34, "E.latency.DRAM_ns": 144.91, "E.bandwidth.read-single.peak_GBps": 78.3, "E.bandwidth.write.peak_GBps": 40.0, "E.bandwidth.copy.peak_GBps": 78.4, "E.ras.edge": 41}
