@@ -19,8 +19,10 @@ anvesana does two jobs for a fleet of GPU/ARM machines:
    latency and bandwidth curves through the memory hierarchy, core-to-core latency,
    out-of-order structure sizes, frontend and branch prediction, per core type and cluster
    (phase 8, ADR-0020, ADR-0021).
-4. **Continuous monitoring.** A node daemon feeding a Prometheus-compatible stack and Grafana
-   (phase 9, ADR-0022 proposed).
+4. **Continuous monitoring.** `anvesana monitor` on every node serves `/metrics` (Prometheus
+   format) and writes `telemetry.csv` for runs; vmagent on ghost001 scrapes it into
+   VictoriaMetrics for Grafana and forwards a keep-list to Grafana Cloud (phase 9, ADR-0022,
+   ADR-0028; the fleet side lives in neusis).
 
 The code is also a library: other projects use the Rust crates, the Python package or the
 flake's packages (ADR-0019; how: `docs/library.md`).
