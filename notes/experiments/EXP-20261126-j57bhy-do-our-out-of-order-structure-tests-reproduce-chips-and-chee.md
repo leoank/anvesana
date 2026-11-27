@@ -4,7 +4,7 @@ type: experiment
 schema_version: 1
 title: Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity?
 project: PRJ-0001
-status: planned           # planned | active | paused | concluded | abandoned
+status: active            # planned | active | paused | concluded | abandoned
 outcome: null             # null | positive | negative | inconclusive | infra
 influenced_by: [EXP-20261126-j579d9, EXP-20261126-j57a97]
 created: 2026-11-26
@@ -44,6 +44,8 @@ Each published figure reproduced within the tolerance, or the difference explain
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
+- [[RUN-20261127-1s17nb]] compute run, not yet described
+- [[RUN-20261127-1s17nb]] `anvesana characterise ooo` on curiosity, seven fillers, cpu0/5/10/15; planned after the memory run. Plan steps 2-4 (TLB, branch, store forwarding) come in later runs
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
