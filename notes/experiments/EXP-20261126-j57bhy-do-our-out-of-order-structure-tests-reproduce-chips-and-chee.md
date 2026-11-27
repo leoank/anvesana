@@ -90,9 +90,11 @@ had to be fixed along the way; the fixes are below. Three items stay open.
 - **BTB** ([[RUN-20261127-d7d3tp]]): X925 1.5 taken branches per cycle to 2048 branches and a
   slower level to 16384 (2048 / 16384). A725 levels at about 512-608 and 8192 (512 / 8192).
 
+- **A725 integer schedulers: 79** (four 20-entry queues = 80, from Chips and Cheese's A725
+  article, found after this conclusion's first draft).
+
 **Measured, nothing published to compare:**
 - Integer register file: X925 247, A725 165. FP register file: X925 447, A725 192.
-- Integer schedulers: A725 79.
 - Load queue ([[RUN-20261127-c8df6k]], [[RUN-20261127-cgdqvt]]): X925 about 384, A725 about
   210-216.
 - Store queue: X925 109, A725 66.

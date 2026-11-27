@@ -27,9 +27,9 @@ done ones. The project page's *Progress* lists this phase on one line.
 - [x] Latency kernel form and page handling ([[EXP-20261126-j579v6]]; ADR-0023)
 - [x] Code generation for structure-size tests ([[EXP-20261126-j57a97]]; ADR-0024)
 - [x] Topology: core types, clusters, caches (Linux sysfs, macOS sysctl)
-- [ ] Memory latency sweep
+- [x] Memory latency sweep (`characterise latency`, `latency-base-pages`; curiosity [[RUN-20261127-1ddvet]])
 - [ ] Memory bandwidth sweep: read, write, copy; private and shared; 1 to N threads
-- [ ] Core-to-core latency matrix
+- [x] Core-to-core latency matrix (`characterise c2c` v2; [[EXP-20261126-j57bkq]])
 - [x] Out-of-order structure sizes: ROB, register files, schedulers, load and store queues (`characterise ooo` v3; curiosity in [[EXP-20261126-j57bhy]])
 - [ ] Frontend: instruction bandwidth against footprint, BTB, direction predictor, return stack (BTB and direction done: `characterise btb`, `direction`; return stack needs varying return targets; instruction bandwidth to do)
 - [ ] Instruction throughput and latency table
