@@ -779,3 +779,65 @@ pub fn ras(targets: &[Target], opts: &Options) -> Test {
     }
     finish(t, t0)
 }
+
+pub const DIRECTION_VERSION: u32 = 1;
+
+/// Direction prediction: cycles per conditional branch against the length of each branch's
+/// random pattern, one series per number of branches. aarch64 only.
+pub fn direction(targets: &[Target], opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let counts = [1usize, 4, 16, 64, 256, 512];
+    let lengths: Vec<usize> = (1..=12).map(|e| 1usize << e).collect();
+    let params = json!({
+        "branches": counts, "pattern_lengths": lengths, "repeats": opts.repeats,
+        "min_ms": opts.min_time.as_millis() as u64, "clock_tolerance": opts.clock_tolerance,
+    });
+    let mut t = Test::new("direction", "Branch direction prediction", DIRECTION_VERSION, params);
+    if !cfg!(target_arch = "aarch64") {
+        t.unsupported = Some("the branch-pattern generator emits aarch64 only".into());
+        return finish(t, t0);
+    }
+    #[cfg(target_arch = "aarch64")]
+    for g in targets {
+        let opts = opts.clone();
+        let lengths = lengths.clone();
+        let run = on(g.placement, move || -> Result<Vec<(usize, Vec<Point>)>, String> {
+            let check = Check::calibrate(Duration::from_millis(200), opts.clock_tolerance);
+            let mut code = Vec::new();
+            let mut out = Vec::new();
+            for &b in &counts {
+                let (buf, f) = crate::branch::emit_pattern(b).map_err(|e| e.to_string())?;
+                code.push(buf);
+                let mut pts = Vec::new();
+                for &l in &lengths {
+                    let table = crate::branch::pattern_table(b, l, 0xb7a ^ (b * 8192 + l) as u64);
+                    let trips = crate::branch::pattern_trips_for(f, &table, b, opts.min_time);
+                    let r = clock::repeat(Some(&check), opts.repeats, || crate::branch::time_pattern(f, &table, b, trips));
+                    let mut p = r.point(l as f64);
+                    if let Some(gz) = r.ghz {
+                        p.y = r.value * gz;
+                    }
+                    pts.push(p);
+                }
+                out.push((b, pts));
+            }
+            Ok(out)
+        });
+        match run.and_then(|r| r) {
+            Ok(rows) => {
+                for (b, pts) in rows {
+                    t.series.push(Series {
+                        name: format!("{b} branches"),
+                        chart: g.label.clone(),
+                        x_unit: "pattern length".into(),
+                        y_unit: "cycles/branch".into(),
+                        placement: g.info.clone(),
+                        points: pts,
+                    });
+                }
+            }
+            Err(e) => t.notes.push(format!("{}: {e}", g.label)),
+        }
+    }
+    finish(t, t0)
+}

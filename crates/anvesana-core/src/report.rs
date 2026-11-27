@@ -130,7 +130,7 @@ fn chart(o: &mut String, series: &[&Series], xu: &str, yu: &str) {
     }
     // Sizes and page counts span decades: both go on a log2 axis.
     let bytes = xu == "B";
-    let logx = bytes || xu == "pages" || xu == "branches";
+    let logx = bytes || matches!(xu, "pages" | "branches" | "pattern length");
     // Latency spans two decades (1 ns in L1 to over 100 ns in DRAM): a log y axis keeps every level readable.
     let logy = yu == "ns";
     let (mut x0, mut x1, mut y0, mut y1) = (f64::MAX, f64::MIN, f64::MAX, f64::MIN);
