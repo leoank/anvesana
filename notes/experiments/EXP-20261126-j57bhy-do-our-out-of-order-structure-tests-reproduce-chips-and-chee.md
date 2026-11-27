@@ -60,6 +60,8 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-cgdqvt]] Load queues: X925 edge at N = 383 (FP loads in steps of 1; mixed loads agree), A725 between 209 and 216 (mixed loads, above both register files)
 - [[RUN-20261127-chjsk5]] compute run, not yet described
 - [[RUN-20261127-chjsk5]] L1 DTLBs as published: X925 96 entries (+6.0 cycles beyond), A725 48 (+4.8-5.0). The L2 TLBs are hidden by cache conflicts in the huge-page baseline (lines at i mod 64 use only 64 sets); TLB method version 2 randomises the line
+- [[RUN-20261127-cnjk8w]] compute run, not yet described
+- [[RUN-20261127-cnjk8w]] TLB reach with method version 2 (random line per page), for the L2 TLBs; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
