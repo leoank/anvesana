@@ -23,7 +23,7 @@ anvesana does two jobs for a fleet of GPU/ARM machines:
    (phase 9, ADR-0022 proposed).
 
 The code is also a library: other projects use the Rust crates, the Python package or the
-flake's packages (ADR-0019).
+flake's packages (ADR-0019; how: `docs/library.md`).
 
 Constraints:
 - Every node installs only what its profile needs, from one shared `uv.lock`
@@ -53,7 +53,7 @@ Constraints:
 | Inventory snapshot | `<machine>_<YYYY-MM-DD_HHMMSS>_<os>` | `<store>/<machine>/inventory/<snapshot>/` | Source: `inventory.json` (schema 1), plus raw files: `acpi/*.dat`, `smbios.bin`, `display/*.edid`, `display/color/*.icm`, `hid/*.bin`, `drivers/<pkg>/*.inf`, `power/*.txt`, `kernel.log` (ADR-0001, ADR-0004) |
 | Device | `match_id` (`acpi:NVDA0200`, `pci:10de:2e03`, `usb:…`, `wmi:<GUID>`) plus ACPI path | inside a snapshot | Join key for cross-OS comparison (ADR-0003) |
 | Firmware blob | `<sha256[:16]>_<name>` | `<store>/<machine>/inventory/firmware/` | Content-addressed copies, shared by a machine's snapshots (ADR-0005) |
-| Characterisation record | `<machine>_<YYYY-MM-DD_HHMMSS>_<os>` | `<store>/<machine>/characterise/<record>/` | Source: `characterise.json` (schema 1: topology, per test its method `VERSION`, placement and series), report HTML derived (ADR-0020) |
+| Characterisation record | `<machine>_<YYYY-MM-DD_HHMMSS>_<os>` | `<store>/<machine>/characterise/<record>/` | Source: `characterise.json` (schema 1: host, topology, per test its method version, parameters, placement, series and matrices with each point's measured clock and kept/dropped repeats), `report.html` derived (ADR-0020, ADR-0026) |
 | Bring-up log | one document | `docs/n1x-bringup-log.md` | Human-readable findings with confidence markers; the snapshots are its evidence |
 
 Run references accept a path, a run id, `<machine>[@latest|@-1|@<date>|@baseline[:<os>]]`.
