@@ -181,6 +181,16 @@ enum Probe {
         /// Filler kind for jit mode: nop, int-add, fp-add, int-dep, fp-dep, load, store.
         #[arg(long, default_value = "nop")]
         filler: rob::Filler,
+        /// As `characterise ooo` does: free each N's code before the next (its address may
+        /// be reused), carry the chases on across N, and probe the clock around each repeat.
+        #[arg(long)]
+        drop_code: bool,
+        #[arg(long)]
+        carry: bool,
+        #[arg(long)]
+        clock_check: bool,
+        #[arg(long, default_value_t = 50)]
+        min_ms: u64,
     },
 }
 
@@ -411,19 +421,29 @@ fn probe(p: Probe) {
             }
             emit(json!({"probe": "bandwidth", "placement": {"cpu": place.cpu, "qos": place.qos}, "op": op, "points": points}));
         }
-        Probe::Rob { place, mode, n, region, repeats, pages, filler } => {
+        Probe::Rob { place, mode, n, region, repeats, pages, filler, drop_code, carry, clock_check, min_ms } => {
             let pages = match pages.as_str() {
                 "base" => Pages::Base,
                 "huge" => Pages::Huge,
                 _ => die("--pages is base or huge"),
             };
-            rob_probe(place, &mode, &n, region, repeats, pages, filler)
+            let how = RobHow { drop_code, carry, clock_check, min_time: Duration::from_millis(min_ms) };
+            rob_probe(place, &mode, &n, region, repeats, pages, filler, how)
         }
     }
 }
 
+/// How `probe rob` runs each N; the defaults are the probe's own way, the flags `characterise ooo`'s.
+struct RobHow {
+    drop_code: bool,
+    carry: bool,
+    clock_check: bool,
+    min_time: Duration,
+}
+
 #[cfg(target_arch = "aarch64")]
-fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize, pages: Pages, filler: rob::Filler) {
+#[allow(clippy::too_many_arguments)]
+fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize, pages: Pages, filler: rob::Filler, how: RobHow) {
     let where_ = place.apply();
     let ns: Vec<usize> = if let Some((a, rest)) = n.split_once(':') {
         let (b, step) = rest.split_once(':').unwrap_or((rest, "1"));
@@ -438,6 +458,8 @@ fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize, p
     let huge = chase.buffer().huge_bytes();
     let mut points = Vec::new();
     let mut keep = Vec::new();
+    let check = how.clock_check.then(|| anvesana_cpu::clock::Check::calibrate(Duration::from_millis(200), if cfg!(target_os = "linux") { 0.02 } else { 0.10 }));
+    let mut st = rob::State::new(a, b);
     for n in ns {
         let mut emit_us = 0.0;
         let f: rob::RobFn = match mode {
@@ -452,14 +474,23 @@ fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize, p
             }
             _ => die("--mode is static or jit"),
         };
-        let t = rob::ns_per_iteration(f, a, b, Duration::from_millis(50), repeats);
-        points.push(json!([n, t, emit_us]));
+        if !how.carry {
+            st = rob::State::new(a, b);
+        }
+        let iters = rob::iterations_for(f, &mut st, how.min_time);
+        let r = anvesana_cpu::clock::repeat(check.as_ref(), repeats, || rob::time_call(f, &mut st, iters));
+        points.push(json!([n, r.value, emit_us]));
+        if how.drop_code {
+            keep.clear();
+        }
     }
     emit(json!({"probe": "rob", "placement": where_, "mode": mode, "filler": filler, "pages": pages, "huge_bytes": huge,
+                "drop_code": how.drop_code, "carry": how.carry, "clock_check": how.clock_check, "min_ms": how.min_time.as_millis() as u64,
                 "region": region, "points": points}));
 }
 
 #[cfg(not(target_arch = "aarch64"))]
-fn rob_probe(_: Place, _: &str, _: &str, _: usize, _: usize, _: Pages, _: rob::Filler) {
+#[allow(clippy::too_many_arguments)]
+fn rob_probe(_: Place, _: &str, _: &str, _: usize, _: usize, _: Pages, _: rob::Filler, _: RobHow) {
     die("the reorder-window probe is aarch64-only so far")
 }
