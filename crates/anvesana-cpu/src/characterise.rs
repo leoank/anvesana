@@ -436,3 +436,85 @@ pub fn core_to_core(topo: &Topology, opts: &Options) -> Test {
     }
     finish(t, t0)
 }
+
+pub const OOO_VERSION: u32 = 1;
+
+/// Sweep limits per filler: NOPs go further, as the M3 P-core's NOP edge is near 1400.
+fn ooo_max(f: crate::rob::Filler) -> usize {
+    if f == crate::rob::Filler::Nop { 1600 } else { 800 }
+}
+
+/// Out-of-order structure sizes (Henry Wong's method with Chips and Cheese's fillers): per
+/// target and filler, the time per loop trip against filler count, swept in steps of 16 and
+/// then in steps of 1 around the edge. Each point is clock-checked. aarch64 only.
+pub fn ooo(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
+    use crate::rob::{self, Filler};
+    let t0 = Instant::now();
+    let region = 256usize << 20;
+    let coarse = 16usize;
+    let params = json!({
+        "fillers": Filler::ALL.map(|f| f.name()), "region": region, "pattern": latency::Pattern::Long,
+        "coarse_step": coarse, "fine_step": 1, "max": Filler::ALL.map(ooo_max), "repeats": opts.repeats,
+        "min_ms": opts.min_time.as_millis() as u64, "clock_tolerance": opts.clock_tolerance,
+    });
+    let mut t = Test::new("ooo", "Out-of-order structures", OOO_VERSION, params);
+    if !cfg!(target_arch = "aarch64") {
+        t.unsupported = Some("the filler generator emits aarch64 only".into());
+        return finish(t, t0);
+    }
+    let line = topo.line_bytes as usize;
+    for g in targets {
+        let opts = opts.clone();
+        let run = on(g.placement, move || -> Result<Vec<(Filler, Vec<Point>, Option<usize>)>, String> {
+            let check = Check::calibrate(Duration::from_millis(200), opts.clock_tolerance);
+            let (_chase, a, b) = rob::chains(region, line, Pages::Base).map_err(|e| e.to_string())?;
+            let mut st = rob::State::new(a, b);
+            let mut out = Vec::new();
+            for f in Filler::ALL {
+                let mut measure = |n: usize| -> Result<Point, String> {
+                    let (_buf, func) = rob::emit(f, n).map_err(|e| e.to_string())?;
+                    let iters = rob::iterations_for(func, &mut st, opts.min_time);
+                    Ok(clock::repeat(Some(&check), opts.repeats, || rob::time_call(func, &mut st, iters)).point(n as f64))
+                };
+                let mut pts = Vec::new();
+                for n in (0..=ooo_max(f)).step_by(coarse) {
+                    pts.push(measure(n)?);
+                }
+                let xy = |pts: &[Point]| pts.iter().map(|p| (p.x as usize, p.y)).collect::<Vec<_>>();
+                let rough = rob::edge(&xy(&pts), 3);
+                if let Some(e) = rough {
+                    for n in e.saturating_sub(coarse) + 1..e {
+                        pts.push(measure(n)?);
+                    }
+                    pts.sort_by(|p, q| p.x.total_cmp(&q.x));
+                }
+                let fine = rough.and_then(|_| rob::edge(&xy(&pts), 3));
+                out.push((f, pts, fine));
+            }
+            Ok(out)
+        });
+        match run.and_then(|r| r) {
+            Ok(rows) => {
+                for (f, pts, e) in rows {
+                    match e {
+                        Some(n) => {
+                            t.headline.insert(format!("{} {} edge", g.label, f.name()), n as f64);
+                        }
+                        None => t.notes.push(format!("{} {}: no edge up to {} fillers", g.label, f.name(), ooo_max(f))),
+                    }
+                    t.series.push(Series {
+                        name: g.label.clone(),
+                        chart: format!("{} ({})", f.name(), f.structure()),
+                        x_unit: "fillers".into(),
+                        y_unit: "ns/trip".into(),
+                        placement: g.info.clone(),
+                        points: pts,
+                    });
+                }
+            }
+            Err(e) => t.notes.push(format!("{}: {e}", g.label)),
+        }
+    }
+    t.notes.push("An edge is the filler count where the time per trip crosses halfway from one DRAM miss to two; the structure holds about that many entries plus the load".into());
+    finish(t, t0)
+}

@@ -149,11 +149,11 @@ enum Probe {
 }
 
 /// Every test, in the order they run.
-const TESTS: [&str; 6] = ["clock", "latency", "latency-base-pages", "bandwidth", "bandwidth-mt", "c2c"];
+const TESTS: [&str; 7] = ["clock", "latency", "latency-base-pages", "bandwidth", "bandwidth-mt", "c2c", "ooo"];
 
 #[derive(Args)]
 struct Characterise {
-    /// Tests to run: clock, latency, latency-base-pages, bandwidth, bandwidth-mt, c2c (default: all).
+    /// Tests to run: clock, latency, latency-base-pages, bandwidth, bandwidth-mt, c2c, ooo (default: all).
     tests: Vec<String>,
     /// Machine id for the record (default: the host name).
     #[arg(long)]
@@ -229,6 +229,7 @@ fn characterise(c: Characterise) {
             "bandwidth" => ch::bandwidth(&topo, &targets, &opts),
             "bandwidth-mt" => ch::bandwidth_mt(&topo, &opts),
             "c2c" => ch::core_to_core(&topo, &opts),
+            "ooo" => ch::ooo(&topo, &targets, &opts),
             _ => unreachable!(),
         };
         eprintln!("{name}: {:.0} s{}", test.seconds, test.unsupported.as_ref().map(|u| format!(", not run: {u}")).unwrap_or_default());
@@ -358,12 +359,8 @@ fn rob_probe(place: Place, mode: &str, n: &str, region: usize, repeats: usize) {
         n.split(',').map(|s| s.parse().unwrap_or_else(|_| die("bad --n"))).collect()
     };
     let topo = Topology::detect().unwrap_or_else(|e| die(&e.to_string()));
-    let mut chase = latency::Chase::new(region, topo.line_bytes as usize, Pages::Base)
-        .unwrap_or_else(|e| die(&e.to_string()));
-    let a = chase.link(region, 1);
-    // The second chain starts half a lap ahead on the same cycle: the two never meet.
-    let lap = region / topo.line_bytes as usize;
-    let b = latency::chase(a, (lap / 2 / 16 * 16) as u64, latency::Kernel::Asm);
+    // Long pattern: the simple chain is learnt by a prefetcher on X925 and A725 (ADR-0023).
+    let (_chase, a, b) = rob::chains(region, topo.line_bytes as usize, Pages::Base).unwrap_or_else(|e| die(&e.to_string()));
     let mut points = Vec::new();
     let mut keep = Vec::new();
     for n in ns {
