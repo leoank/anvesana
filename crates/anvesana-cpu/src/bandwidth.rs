@@ -18,6 +18,10 @@ use std::time::{Duration, Instant};
 #[serde(rename_all = "kebab-case")]
 pub enum Op {
     Read,
+    /// Read with single 128-bit loads (`ldr q`) instead of pairs (`ldp q`), on aarch64; the
+    /// same as `Read` elsewhere. A core whose load paths each take one 128-bit load per cycle
+    /// may sustain more of these than pairs (EXP-20261126-j57awm, A725).
+    ReadSingle,
     Write,
     Copy,
 }
@@ -27,9 +31,10 @@ impl std::str::FromStr for Op {
     fn from_str(s: &str) -> Result<Self, String> {
         match s {
             "read" => Ok(Op::Read),
+            "read-single" => Ok(Op::ReadSingle),
             "write" => Ok(Op::Write),
             "copy" => Ok(Op::Copy),
-            _ => Err(format!("unknown op {s:?} (read, write, copy)")),
+            _ => Err(format!("unknown op {s:?} (read, read-single, write, copy)")),
         }
     }
 }
@@ -79,6 +84,24 @@ pub unsafe fn pass(op: Op, p: *mut u8, q: *mut u8, len: usize) {
                 out("v4") _, out("v5") _, out("v6") _, out("v7") _,
                 options(nostack, readonly),
             ),
+            Op::ReadSingle => core::arch::asm!(
+                "2:",
+                "ldr q0, [{p}]",
+                "ldr q1, [{p}, #16]",
+                "ldr q2, [{p}, #32]",
+                "ldr q3, [{p}, #48]",
+                "ldr q4, [{p}, #64]",
+                "ldr q5, [{p}, #80]",
+                "ldr q6, [{p}, #96]",
+                "ldr q7, [{p}, #112]",
+                "add {p}, {p}, #128",
+                "subs {n}, {n}, #1",
+                "b.ne 2b",
+                p = inout(reg) p => _, n = inout(reg) iters => _,
+                out("v0") _, out("v1") _, out("v2") _, out("v3") _,
+                out("v4") _, out("v5") _, out("v6") _, out("v7") _,
+                options(nostack, readonly),
+            ),
             Op::Write => core::arch::asm!(
                 "movi v0.16b, #1",
                 "movi v1.16b, #2",
@@ -119,7 +142,7 @@ pub unsafe fn pass(op: Op, p: *mut u8, q: *mut u8, len: usize) {
     unsafe {
         // SSE2, present on every x86_64; AVX kernels come with the first x86 machine to check them.
         match op {
-            Op::Read => core::arch::asm!(
+            Op::Read | Op::ReadSingle => core::arch::asm!(
                 "2:",
                 "movaps xmm0, [{p}]", "movaps xmm1, [{p} + 16]", "movaps xmm2, [{p} + 32]", "movaps xmm3, [{p} + 48]",
                 "movaps xmm4, [{p} + 64]", "movaps xmm5, [{p} + 80]", "movaps xmm6, [{p} + 96]", "movaps xmm7, [{p} + 112]",
@@ -156,7 +179,7 @@ pub unsafe fn pass(op: Op, p: *mut u8, q: *mut u8, len: usize) {
 /// Bytes a pass of `op` over a footprint of `bytes` moves.
 fn bytes_per_pass(op: Op, footprint: usize) -> usize {
     match op {
-        Op::Read | Op::Write => footprint / CHUNK * CHUNK,
+        Op::Read | Op::ReadSingle | Op::Write => footprint / CHUNK * CHUNK,
         Op::Copy => footprint / 2 / CHUNK * CHUNK * 2,
     }
 }

@@ -251,6 +251,7 @@ pub fn latency(topo: &Topology, targets: &[Target], pages: Pages, opts: &Options
 fn op_name(op: Op) -> &'static str {
     match op {
         Op::Read => "read",
+        Op::ReadSingle => "read-single",
         Op::Write => "write",
         Op::Copy => "copy",
     }

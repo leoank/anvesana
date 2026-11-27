@@ -131,6 +131,21 @@ enum Probe {
         #[arg(long, default_value_t = 20)]
         min_ms: u64,
     },
+    /// Bandwidth of one thread over one size, clock-checked (ADR-0026).
+    Bandwidth {
+        #[command(flatten)]
+        place: Place,
+        /// read, read-single (ldr q instead of ldp q), write or copy
+        #[arg(long, default_value = "read")]
+        op: anvesana_cpu::bandwidth::Op,
+        /// Footprint in bytes; comma-separated for several.
+        #[arg(long, default_value = "32768")]
+        size: String,
+        #[arg(long, default_value_t = 9)]
+        repeats: usize,
+        #[arg(long, default_value_t = 20)]
+        min_ms: u64,
+    },
     /// Reorder-window test, built-in or generated at run time.
     Rob {
         #[command(flatten)]
@@ -343,6 +358,25 @@ fn probe(p: Probe) {
             emit(json!({"probe": "latency", "placement": where_, "kernel": kernel, "pattern": pattern, "pages": pages,
                         "huge_bytes": huge, "stride": stride, "page_bytes": topo.page_bytes,
                         "on_cpu": placement::current_cpu(), "points": points}));
+        }
+        Probe::Bandwidth { place, op, size, repeats, min_ms } => {
+            let pl = match (place.cpu, place.qos) {
+                (Some(c), _) => anvesana_cpu::bandwidth::Placement::Cpu(c),
+                (None, Some(q)) => anvesana_cpu::bandwidth::Placement::Qos(q),
+                _ => anvesana_cpu::bandwidth::Placement::Any,
+            };
+            let pages = if cfg!(target_os = "linux") { Pages::Huge } else { Pages::Base };
+            let tol = if cfg!(target_os = "linux") { 0.02 } else { 0.10 };
+            let cfg = anvesana_cpu::bandwidth::Config { op, pages, shared: false, min_time: Duration::from_millis(min_ms), repeats, clock_tolerance: Some(tol) };
+            let mut points = Vec::new();
+            for s in size.split(',') {
+                let bytes: usize = s.parse().unwrap_or_else(|_| die("bad --size"));
+                let r = anvesana_cpu::bandwidth::measure(bytes, &[pl], cfg).unwrap_or_else(|e| die(&e.to_string()));
+                let ghz = r.ghz.unwrap_or(f64::NAN);
+                points.push(json!({"bytes": bytes, "gbps": r.value, "ghz": ghz, "bytes_per_cycle": r.value / ghz,
+                                   "spread": r.spread, "kept": r.kept, "dropped": r.dropped}));
+            }
+            emit(json!({"probe": "bandwidth", "placement": {"cpu": place.cpu, "qos": place.qos}, "op": op, "points": points}));
         }
         Probe::Rob { place, mode, n, region, repeats } => rob_probe(place, &mode, &n, region, repeats),
     }
