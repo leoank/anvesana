@@ -61,7 +61,7 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-chjsk5]] compute run, not yet described
 - [[RUN-20261127-chjsk5]] L1 DTLBs as published: X925 96 entries (+6.0 cycles beyond), A725 48 (+4.8-5.0). The L2 TLBs are hidden by cache conflicts in the huge-page baseline (lines at i mod 64 use only 64 sets); TLB method version 2 randomises the line
 - [[RUN-20261127-cnjk8w]] compute run, not yet described
-- [[RUN-20261127-cnjk8w]] TLB reach with method version 2 (random line per page), for the L2 TLBs; planned
+- [[RUN-20261127-cnjk8w]] With random lines the baseline stays flat: X925 L2 TLB edge between 1974 and 2347 pages (published 2048); A725 climbs gradually from about 900 to 2150 pages, centred near the published 1536; L1 DTLBs as before
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
