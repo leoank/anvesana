@@ -49,7 +49,7 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-1ddvet]] compute run, not yet described
 - [[RUN-20261127-1ddvet]] Latency L1-L3 within 0-11 % of GB10 and DRAM 116-139 ns; one-thread read matches GB10 except A725 L1 (32 vs 48 B/cycle); DRAM read cluster 0 56, cluster 1 86, all 108 GB/s: asymmetric as on GB10, cluster 1 below the predicted 100+
 - [[RUN-20261127-210epq]] compute run, not yet described
-- [[RUN-20261127-210epq]] A725 L1 read with ldr q against ldp q, X925 as control; planned
+- [[RUN-20261127-210epq]] A725 L1 read: 47.4 B/cycle with single ldr q (GB10 48) against 32 with ldp q pairs; X925 64 either way. The gap was our kernel; characterise reads with single loads from bandwidth method version 2
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

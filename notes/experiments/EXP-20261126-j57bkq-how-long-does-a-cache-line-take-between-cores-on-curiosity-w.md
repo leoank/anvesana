@@ -38,8 +38,10 @@ One line per run after its link, what was tried and what it showed; `yajna valid
 rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-1ddv2v]] compute run, not yet described
 - [[RUN-20261127-1ddv2v]] Four blocks: 28-44 ns within a cluster, 82-97 across; about half GB10's figures with the same definition; repeats spread up to 200 % (2 ms repeats, no warm-up), so not usable as is
-- [[RUN-20261127-1zjsyw]] Method version 2 (50 ms warm-up, 200 000 round trips per repeat); planned after the out-of-order run
+- [[RUN-20261127-1zjsyw]] Method version 2: 360 of 380 cells within 5 % (worst 12 %). Within a cluster 23-41 ns (X925 pairs 23-30, A725 39-41), across 84-101; still about half GB10's 50-60 and about 200 ns, with the same one-way definition
 - [[RUN-20261127-1zjsyw]] compute run, not yet described
+- [[RUN-20261127-2f6vsn]] compute run, not yet described
+- [[RUN-20261127-2f6vsn]] Pause between failed compare-and-swaps (ours) against an immediate retry (Chips and Cheese's), nine pairs; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
