@@ -12,6 +12,8 @@
 //! - [`Filler::Load`], [`Filler::Store`]: L1-hit loads or stores: the load or store queue.
 //!   The loads write `xzr`, so they take no rename register (loads into a register stopped at
 //!   the integer register file, RUN-20261127-2ksgew).
+//! - [`Filler::FpLoad`]: L1-hit loads into FP registers, which take FP rename registers: the
+//!   load queue where it is smaller than the FP register file.
 //!
 //! Each N needs its own code: [`generate`] emits it at run time (ADR-0024); [`statik`] has
 //! three NOP variants built into the binary, kept for EXP-20261126-j57a97's comparison.
@@ -34,11 +36,13 @@ pub enum Filler {
     IntDep,
     FpDep,
     Load,
+    FpLoad,
     Store,
 }
 
 impl Filler {
-    pub const ALL: [Filler; 7] = [Filler::Nop, Filler::IntAdd, Filler::FpAdd, Filler::IntDep, Filler::FpDep, Filler::Load, Filler::Store];
+    pub const ALL: [Filler; 8] =
+        [Filler::Nop, Filler::IntAdd, Filler::FpAdd, Filler::IntDep, Filler::FpDep, Filler::Load, Filler::FpLoad, Filler::Store];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -48,6 +52,7 @@ impl Filler {
             Filler::IntDep => "int-dep",
             Filler::FpDep => "fp-dep",
             Filler::Load => "load",
+            Filler::FpLoad => "fp-load",
             Filler::Store => "store",
         }
     }
@@ -61,6 +66,7 @@ impl Filler {
             Filler::IntDep => "integer schedulers",
             Filler::FpDep => "FP schedulers",
             Filler::Load => "load queue",
+            Filler::FpLoad => "load queue, FP destinations",
             Filler::Store => "store queue",
         }
     }
@@ -128,6 +134,10 @@ pub mod a64 {
     pub const fn ldr(t: u32, n: u32) -> u32 {
         ldr_off(t, n, 0)
     }
+    /// `ldr dT, [xN, #off]`.
+    pub const fn ldr_d_off(t: u32, n: u32, off: u32) -> u32 {
+        0xfd40_0000 | ((off / 8) << 10) | (n << 5) | t
+    }
     /// `str xT, [xN, #off]`.
     pub const fn str_off(t: u32, n: u32, off: u32) -> u32 {
         0xf900_0000 | ((off / 8) << 10) | (n << 5) | t
@@ -181,6 +191,7 @@ fn fillers(code: &mut Vec<u32>, filler: Filler, n: usize, l: u32) {
             Filler::FpDep if i == 0 => fmov_d_x(29, l),
             Filler::FpDep => fadd_d(FP_DEST[i % (FP_DEST.len() - 1)], 29, 29),
             Filler::Load => ldr_off(31, 3, 8 * (i as u32 % 8)),
+            Filler::FpLoad => ldr_d_off(v, 3, 8 * (i as u32 % 8)),
             Filler::Store => str_off(2, 3, 8 * (i as u32 % 8)),
         });
     }
@@ -322,6 +333,7 @@ mod tests {
             "ldr x1, [x1]",
             "ldr x7, [x3, #40]",
             "ldr xzr, [x3, #48]",
+            "ldr d17, [x3, #24]",
             "str x2, [x3, #56]",
             "add x4, x3, #1",
             "add x15, x0, #1",
@@ -336,12 +348,13 @@ mod tests {
 
     #[test]
     fn encodings_match_the_assembler() {
-        let want: &[u32] = unsafe { std::slice::from_raw_parts(reference as *const u32, 13) };
+        let want: &[u32] = unsafe { std::slice::from_raw_parts(reference as *const u32, 14) };
         let got = [
             a64::ldr(0, 0),
             a64::ldr(1, 1),
             a64::ldr_off(7, 3, 40),
             a64::ldr_off(31, 3, 48),
+            a64::ldr_d_off(17, 3, 24),
             a64::str_off(2, 3, 56),
             a64::add_imm(4, 3, 1),
             a64::add_imm(15, 0, 1),
