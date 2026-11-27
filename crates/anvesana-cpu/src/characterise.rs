@@ -214,9 +214,9 @@ pub fn latency(topo: &Topology, targets: &[Target], pages: Pages, opts: &Options
             let mut pts = Vec::new();
             let mut degraded = 0;
             for &size in &sizes {
-                let start = chase.link_long(size, 0x5eed ^ size as u64);
-                let loads = latency::loads_for(start, latency::Kernel::Asm, opts.min_time);
-                let r = clock::repeat(Some(&check), opts.repeats, || latency::time_pass(start, loads, latency::Kernel::Asm));
+                let mut p = chase.link_long(size, 0x5eed ^ size as u64);
+                let loads = latency::loads_for(&mut p, latency::Kernel::Asm, opts.min_time);
+                let r = clock::repeat(Some(&check), opts.repeats, || latency::time_pass(&mut p, loads, latency::Kernel::Asm));
                 degraded += r.degraded() as usize;
                 pts.push(r.point(size as f64));
             }

@@ -175,12 +175,13 @@ pub fn chase(start: *const usize, loads: u64, kernel: Kernel) -> *const usize {
     p
 }
 
-/// Loads per timed pass: doubled from 4096 until one pass takes `min_time`.
-pub fn loads_for(start: *const usize, kernel: Kernel, min_time: Duration) -> u64 {
+/// Loads per timed pass: doubled from 4096 until one pass takes `min_time`. The chase goes on
+/// from `p` and leaves it where it stopped.
+pub fn loads_for(p: &mut *const usize, kernel: Kernel, min_time: Duration) -> u64 {
     let mut loads: u64 = 1 << 12;
     loop {
         let t0 = Instant::now();
-        std::hint::black_box(chase(start, loads, kernel));
+        *p = chase(*p, loads, kernel);
         if t0.elapsed() >= min_time {
             return loads;
         }
@@ -188,17 +189,20 @@ pub fn loads_for(start: *const usize, kernel: Kernel, min_time: Duration) -> u64
     }
 }
 
-/// Nanoseconds per load over one pass of `loads` loads from `start`.
-pub fn time_pass(start: *const usize, loads: u64, kernel: Kernel) -> f64 {
+/// Nanoseconds per load over one pass of `loads` loads, going on from `p` (and leaving it
+/// where it stopped), so successive passes walk new parts of a chain larger than a pass.
+pub fn time_pass(p: &mut *const usize, loads: u64, kernel: Kernel) -> f64 {
     let t0 = Instant::now();
-    std::hint::black_box(chase(start, loads, kernel));
+    *p = chase(*p, loads, kernel);
     t0.elapsed().as_nanos() as f64 / (loads / 16 * 16) as f64
 }
 
 /// Nanoseconds per load: [`loads_for`] `min_time`, then the median of `repeats` passes.
 pub fn ns_per_load(start: *const usize, kernel: Kernel, min_time: Duration, repeats: usize) -> f64 {
-    let loads = loads_for(start, kernel, min_time);
-    let samples: Vec<f64> = (0..repeats.max(1)).map(|_| time_pass(start, loads, kernel)).collect();
+    let mut p = start;
+    let loads = loads_for(&mut p, kernel, min_time);
+    let samples: Vec<f64> = (0..repeats.max(1)).map(|_| time_pass(&mut p, loads, kernel)).collect();
+    std::hint::black_box(p);
     crate::median(&samples)
 }
 
