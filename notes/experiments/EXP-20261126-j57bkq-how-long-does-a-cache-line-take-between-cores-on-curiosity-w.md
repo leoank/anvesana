@@ -4,7 +4,7 @@ type: experiment
 schema_version: 1
 title: How long does a cache line take between cores on curiosity, within a cluster and across its two clusters?
 project: PRJ-0001
-status: planned           # planned | active | paused | concluded | abandoned
+status: active            # planned | active | paused | concluded | abandoned
 outcome: null             # null | positive | negative | inconclusive | infra
 influenced_by: [EXP-20261126-j579d9]
 created: 2026-11-26
@@ -36,6 +36,8 @@ A full matrix with under 5 % repeat-to-repeat spread per cell and its block stru
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
+- [[RUN-20261127-1ddv2v]] compute run, not yet described
+- [[RUN-20261127-1ddv2v]] `anvesana characterise c2c`: 20 x 20 matrix at offsets 0 and 64 on curiosity; planned, waiting for curiosity to be reachable
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

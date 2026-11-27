@@ -26,7 +26,7 @@ done ones. The project page's *Progress* lists this phase on one line.
 - [x] Core placement on macOS ([[EXP-20261126-j5790q]]; ADR-0025)
 - [x] Latency kernel form and page handling ([[EXP-20261126-j579v6]]; ADR-0023)
 - [x] Code generation for structure-size tests ([[EXP-20261126-j57a97]]; ADR-0024)
-- [ ] Topology: core types, clusters, caches (Linux sysfs, macOS sysctl)
+- [x] Topology: core types, clusters, caches (Linux sysfs, macOS sysctl)
 - [ ] Memory latency sweep
 - [ ] Memory bandwidth sweep: read, write, copy; private and shared; 1 to N threads
 - [ ] Core-to-core latency matrix
@@ -34,7 +34,7 @@ done ones. The project page's *Progress* lists this phase on one line.
 - [ ] Frontend: instruction bandwidth against footprint, BTB, direction predictor, return stack
 - [ ] Instruction throughput and latency table
 - [ ] TLB and store-to-load forwarding
-- [ ] Characterisation records, `anvesana characterise`, HTML report
+- [x] Characterisation records, `anvesana characterise`, HTML report (docs/library.md)
 - [ ] curiosity characterised ([[EXP-20261126-j57awm]], [[EXP-20261126-j57bkq]], [[EXP-20261126-j57bhy]])
 - [ ] rogue characterised ([[EXP-20261126-j57bak]])
 

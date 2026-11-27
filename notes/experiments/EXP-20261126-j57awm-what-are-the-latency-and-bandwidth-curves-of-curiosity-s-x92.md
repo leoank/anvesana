@@ -4,7 +4,7 @@ type: experiment
 schema_version: 1
 title: What are the latency and bandwidth curves of curiosity's X925 and A725 cores in each cluster, and does the 8 MB vs 16 MB L3 asymmetry show?
 project: PRJ-0001
-status: planned           # planned | active | paused | concluded | abandoned
+status: active            # planned | active | paused | concluded | abandoned
 outcome: null             # null | positive | negative | inconclusive | infra
 influenced_by: [EXP-20261126-j579v6]
 created: 2026-11-26
@@ -46,6 +46,8 @@ GB10 figure confirmed or a difference explained.
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
+- [[RUN-20261127-1ddvet]] compute run, not yet described
+- [[RUN-20261127-1ddvet]] `anvesana characterise` clock, latency (THP and 4 KiB), one-thread read/write/copy and many-thread read bandwidth on curiosity; planned, waiting for curiosity to be reachable
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
