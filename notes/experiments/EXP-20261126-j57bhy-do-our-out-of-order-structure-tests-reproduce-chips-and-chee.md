@@ -68,6 +68,8 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-d7d3tp]] BTB as published: X925 1.5 taken branches per cycle to 2048 branches (32 B apart) and a slower level to 16384; A725 a tiny zero-bubble level (16-38), then 1.9 cycles to about 512-608 and 2.5 to 8192
 - [[RUN-20261127-d8b4n2]] compute run, not yet described
 - [[RUN-20261127-d8b4n2]] No return-stack step to depth 128 on X925 or A725 (the X925 climbs smoothly from 2 to 6.5 cycles per call, the A725 wanders between 2 and 10); RAS method version 2 sweeps to 1024
+- [[RUN-20261127-dbfpt3]] compute run, not yet described
+- [[RUN-20261127-dbfpt3]] Return stack to depth 1024 and direction prediction; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
