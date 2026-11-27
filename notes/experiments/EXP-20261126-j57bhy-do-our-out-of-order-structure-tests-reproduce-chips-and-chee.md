@@ -52,6 +52,8 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-2ksgew]] Method version 2: clean single steps on both cores, both clusters identical. A725 ROB 222 (224), FP sched 56 (55); X925 NOP 954, int RF 247, FP RF 447, int sched 128 (112, +14 %), FP sched 155 (159, -3 %), store queue 109. The load filler stops at the integer register file (loads write registers), so it does not measure the load queue yet
 - [[RUN-20261127-2hsyz6]] compute run, not yet described
 - [[RUN-20261127-2ksgew]] compute run, not yet described
+- [[RUN-20261127-c3appq]] compute run, not yet described
+- [[RUN-20261127-c3appq]] Load queue with loads into xzr, both core types; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
