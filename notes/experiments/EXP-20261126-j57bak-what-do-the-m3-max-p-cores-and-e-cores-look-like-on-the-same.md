@@ -40,6 +40,8 @@ One line per run after its link, what was tried and what it showed; `yajna valid
 rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261127-hb7gaa]] compute run, not yet described
 - [[RUN-20261127-hb7gaa]] `taskpolicy -c background` keeps a one-thread process on the E-cores at a steady 2.41-2.49 GHz (`-b` throttles to about 1 GHz; 4 threads under the clamp starve); single-thread E-core tests run that way (ADR-0027)
+- [[RUN-20261127-hd7dtp]] compute run, not yet described
+- [[RUN-20261127-hd7dtp]] The whole suite on rogue: P-core record and E-core record under taskpolicy; running
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
