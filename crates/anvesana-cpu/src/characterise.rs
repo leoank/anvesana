@@ -446,7 +446,11 @@ pub fn core_to_core(topo: &Topology, opts: &Options) -> Test {
     finish(t, t0)
 }
 
-pub const OOO_VERSION: u32 = 1;
+/// 2: every N's code stays mapped until the target is done, so no N runs at an address an
+/// earlier N's code used. Reused addresses bent the X925's curves for every filler (steps at
+/// N = 32 and 96, a fall back to one miss at 512) though the caches were maintained
+/// (RUN-20261127-2hsyz6); the A725 was unaffected.
+pub const OOO_VERSION: u32 = 2;
 
 /// Sweep limits per filler: NOPs go further, as the M3 P-core's NOP edge is near 1400.
 fn ooo_max(f: crate::rob::Filler) -> usize {
@@ -479,9 +483,12 @@ pub fn ooo(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
             let (_chase, a, b) = rob::chains(region, line, Pages::Base).map_err(|e| e.to_string())?;
             let mut st = rob::State::new(a, b);
             let mut out = Vec::new();
+            // Held until this target is done: about 1000 functions of at most 13 KiB.
+            let mut code = Vec::new();
             for f in Filler::ALL {
                 let mut measure = |n: usize| -> Result<Point, String> {
-                    let (_buf, func) = rob::emit(f, n).map_err(|e| e.to_string())?;
+                    let (buf, func) = rob::emit(f, n).map_err(|e| e.to_string())?;
+                    code.push(buf);
                     let iters = rob::iterations_for(func, &mut st, opts.min_time);
                     Ok(clock::repeat(Some(&check), opts.repeats, || rob::time_call(func, &mut st, iters)).point(n as f64))
                 };
