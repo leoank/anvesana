@@ -68,6 +68,9 @@
     # through `overlays.default` (pkgs.anvesana) or `packages.<system>.anvesana`; Rust projects
     # depend on the crates by git (docs/library.md).
     overlays.default = final: _prev: { anvesana = final.callPackage ./nix/anvesana.nix { }; };
+    # services.anvesana-monitor (phase 9, ADR-0022): `anvesana monitor` serving /metrics.
+    nixosModules.anvesana-monitor = import ./nix/monitor-nixos.nix self.packages;
+    darwinModules.anvesana-monitor = import ./nix/monitor-darwin.nix self.packages;
     packages = forAll (pkgs: rec {
       anvesana = pkgs.callPackage ./nix/anvesana.nix { };
       default = anvesana;
