@@ -4,7 +4,7 @@ type: experiment
 schema_version: 1
 title: What do the M3 Max P-cores and E-cores look like on the same suite, and which tests does macOS prevent?
 project: PRJ-0001
-status: planned           # planned | active | paused | concluded | abandoned
+status: active            # planned | active | paused | concluded | abandoned
 outcome: null             # null | positive | negative | inconclusive | infra
 influenced_by: [EXP-20261126-j5790q]
 created: 2026-11-26
@@ -38,6 +38,8 @@ A record per core type and a written list of what macOS prevents.
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
+- [[RUN-20261127-hb7gaa]] compute run, not yet described
+- [[RUN-20261127-hb7gaa]] Whole-process E-core placement with taskpolicy; running
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
