@@ -727,15 +727,16 @@ pub fn btb(targets: &[Target], opts: &Options) -> Test {
     finish(t, t0)
 }
 
-pub const RAS_VERSION: u32 = 1;
+/// 2: depths to 1024 (1: to 128, where X925 and A725 showed no step, RUN-20261127-d8b4n2).
+pub const RAS_VERSION: u32 = 2;
 
 /// Return stack depth: cycles per call and return against the depth of nested calls, 1 to
-/// 128. aarch64 only.
+/// 64 in steps of 1, then to 1024 in steps of 8. aarch64 only.
 pub fn ras(targets: &[Target], opts: &Options) -> Test {
     let t0 = Instant::now();
-    let depths: Vec<usize> = (1..=128).collect();
+    let depths: Vec<usize> = (1..=64).chain((72..=1024).step_by(8)).collect();
     let params = json!({
-        "min_depth": 1, "max_depth": 128, "repeats": opts.repeats,
+        "min_depth": 1, "max_depth": 1024, "fine_to": 64, "coarse_step": 8, "repeats": opts.repeats,
         "min_ms": opts.min_time.as_millis() as u64, "clock_tolerance": opts.clock_tolerance,
     });
     let mut t = Test::new("ras", "Return stack", RAS_VERSION, params);
