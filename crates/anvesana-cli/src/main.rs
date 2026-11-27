@@ -226,7 +226,9 @@ fn monitor(a: MonitorArgs) {
     use anvesana_monitor as mon;
     let host = anvesana_sys::host::hostname();
     let info = vec![
-        ("machine", host.split('.').next().unwrap_or(&host).to_string()),
+        // `hostname`, not `machine`: the scraper adds `machine` to every series (ADR-0028), and
+        // a clash would be renamed `exported_machine`.
+        ("hostname", host.split('.').next().unwrap_or(&host).to_string()),
         ("version", env!("CARGO_PKG_VERSION").to_string()),
         ("kernel", anvesana_sys::host::kernel().unwrap_or_default()),
     ];
