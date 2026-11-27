@@ -23,11 +23,12 @@ of the phase. Checked by a dashboard showing curiosity and rogue live.
 ## Progress
 One item per piece of work, ticked when it lands; add items as the plan grows and keep the
 done ones. The project page's *Progress* lists this phase on one line.
-- [ ] Decision: Prometheus exposition as the interface (ADR-0022, proposed)
+- [x] Decision: Prometheus exposition, daemon in Rust (ADR-0022); VictoriaMetrics + vmagent + Grafana on ghost001, keep-list to Grafana Cloud (ADR-0028)
+- [ ] Sensor sources an unprivileged daemon can read on curiosity (Linux) and rogue (macOS)
 - [ ] Samplers ported from `hw/telemetry.py` with the same columns
 - [ ] Daemon with `/metrics`; per-run CSV mode for `bench run`
 - [ ] NixOS and nix-darwin modules
-- [ ] Metrics store and Grafana on a fleet host (neusis)
+- [ ] Metrics store and Grafana on ghost001, keep-list to Grafana Cloud (neusis)
 - [ ] Dashboards: node health, run overlay
 
 ## Notes
