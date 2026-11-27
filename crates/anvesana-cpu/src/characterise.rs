@@ -1,0 +1,438 @@
+//! The tests of `anvesana characterise`, each returning an [`anvesana_core::Test`] for a
+//! characterisation record (ADR-0020). Library users call them directly:
+//!
+//! ```no_run
+//! use anvesana_cpu::characterise::{self, Options};
+//! let topo = anvesana_sys::topology::Topology::detect().unwrap();
+//! let opts = Options::default();
+//! let targets = characterise::targets(&topo);
+//! let test = characterise::latency(&topo, &targets, anvesana_sys::mem::Pages::Huge, &opts);
+//! println!("{}", serde_json::to_string(&test).unwrap());
+//! ```
+//!
+//! Single-threaded tests run once per [`Target`]: on Linux the first CPU of every (cluster,
+//! core type); on macOS a user-interactive thread for P-cores and a background thread for
+//! E-cores (ADR-0025), with every repeat clock-checked (ADR-0026) so a repeat on the wrong
+//! core type is dropped.
+
+use crate::bandwidth::{self, Op, Placement};
+use crate::clock::{self, Check};
+use crate::{c2c, latency};
+use anvesana_core::{Matrix, Point, Series, Test};
+use anvesana_sys::mem::Pages;
+use anvesana_sys::placement::Qos;
+use anvesana_sys::topology::Topology;
+use serde_json::{Value, json};
+use std::time::{Duration, Instant};
+
+/// Method versions: bumped when a change moves results.
+pub const LATENCY_VERSION: u32 = 1;
+pub const BANDWIDTH_VERSION: u32 = 1;
+pub const C2C_VERSION: u32 = 1;
+pub const CLOCK_VERSION: u32 = 1;
+
+#[derive(Debug, Clone)]
+pub struct Options {
+    /// Largest test size in bytes (per thread for private multi-threaded bandwidth).
+    pub max_bytes: usize,
+    /// Latency sizes per doubling; bandwidth uses half as many.
+    pub per_octave: usize,
+    pub repeats: usize,
+    /// Time per timed repeat.
+    pub min_time: Duration,
+    /// Allowed clock deviation from the reference, a fraction (ADR-0026). 2 % on Linux, where
+    /// a pinned core's clock varies by at most 1.3 %; 10 % on macOS, where the P-core clock
+    /// wanders by 5 % and the check only has to tell core types apart (ADR-0025).
+    pub clock_tolerance: f64,
+    /// Round trips per core-to-core repeat.
+    pub round_trips: u64,
+    /// Byte offsets of the core-to-core value inside its 256-byte block: one matrix each.
+    pub c2c_offsets: Vec<usize>,
+}
+
+impl Default for Options {
+    fn default() -> Options {
+        Options {
+            max_bytes: 1 << 30,
+            per_octave: 4,
+            repeats: 5,
+            min_time: Duration::from_millis(20),
+            clock_tolerance: if cfg!(target_os = "linux") { 0.02 } else { 0.10 },
+            round_trips: 20_000,
+            c2c_offsets: vec![0, 64],
+        }
+    }
+}
+
+impl Options {
+    /// A minute-long smoke run: small sizes, few repeats.
+    pub fn quick() -> Options {
+        Options {
+            max_bytes: 64 << 20,
+            per_octave: 1,
+            repeats: 3,
+            min_time: Duration::from_millis(5),
+            round_trips: 2_000,
+            c2c_offsets: vec![0],
+            ..Options::default()
+        }
+    }
+}
+
+/// Where a single-threaded test runs, with a label for series names.
+#[derive(Debug, Clone)]
+pub struct Target {
+    pub label: String,
+    pub placement: Placement,
+    /// Recorded as the series' placement.
+    pub info: Value,
+}
+
+/// The targets of single-threaded tests on this machine.
+pub fn targets(topo: &Topology) -> Vec<Target> {
+    if topo.pinnable {
+        let mut seen: Vec<(Option<u64>, &str)> = Vec::new();
+        let mut out = Vec::new();
+        for c in &topo.cpus {
+            let key = (c.cluster, c.core_type.as_str());
+            if seen.contains(&key) {
+                continue;
+            }
+            seen.push(key);
+            let cl = c.cluster.map(|v| format!(" c{v}")).unwrap_or_default();
+            out.push(Target {
+                label: format!("cpu{} {}{cl}", c.id, short_type(&c.core_type)),
+                placement: Placement::Cpu(c.id),
+                info: json!({"cpu": c.id, "core_type": c.core_type, "cluster": c.cluster}),
+            });
+        }
+        out
+    } else {
+        // macOS: one target per core type in the order perflevels list them (P first).
+        let qos = [Qos::UserInteractive, Qos::Background];
+        topo.core_types()
+            .into_iter()
+            .zip(qos)
+            .map(|((ty, _), q)| Target {
+                label: format!("{} (QoS {})", ty, serde_json::to_value(q).unwrap().as_str().unwrap_or("")),
+                placement: Placement::Qos(q),
+                info: json!({"qos": q, "core_type": ty}),
+            })
+            .collect()
+    }
+}
+
+/// `Cortex-X925` -> `X925`; other names as they are.
+fn short_type(t: &str) -> &str {
+    t.strip_prefix("Cortex-").unwrap_or(t)
+}
+
+/// Runs `f` on a new thread placed at `pl`, so the caller's thread stays where it was.
+fn on<T: Send>(pl: Placement, f: impl FnOnce() -> T + Send) -> Result<T, String> {
+    std::thread::scope(|s| {
+        s.spawn(|| {
+            pl.apply().map_err(|e| e.to_string())?;
+            Ok(f())
+        })
+        .join()
+        .map_err(|_| "measurement thread panicked".to_string())?
+    })
+}
+
+fn finish(mut t: Test, t0: Instant) -> Test {
+    t.seconds = t0.elapsed().as_secs_f64();
+    t
+}
+
+/// The clock of every target (Linux: every CPU) after a 200 ms warm-up: the reference that
+/// converts ns into cycles, and a check against `cpuinfo_max_freq`.
+pub fn clocks(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let mut t = Test::new("clock", "Core clock", CLOCK_VERSION, json!({"adds": clock::PROBE_ADDS, "probes": 7, "warmup_ms": 200}));
+    let places: Vec<(String, Placement, Option<u64>)> = if topo.pinnable {
+        topo.cpus.iter().map(|c| (format!("cpu{} {}", c.id, short_type(&c.core_type)), Placement::Cpu(c.id), c.max_khz)).collect()
+    } else {
+        targets.iter().map(|g| (g.label.clone(), g.placement, None)).collect()
+    };
+    for (label, pl, max_khz) in places {
+        match on(pl, || Check::calibrate(Duration::from_millis(200), opts.clock_tolerance)) {
+            Ok(c) => {
+                t.headline.insert(format!("{label} GHz"), c.reference_ghz);
+                if let Some(k) = max_khz {
+                    let rated = k as f64 / 1e6;
+                    let off = c.reference_ghz / rated - 1.0;
+                    if off.abs() > 0.02 {
+                        t.notes.push(format!("{label}: {:.3} GHz is {:+.1} % from cpuinfo_max_freq {rated:.3}", c.reference_ghz, off * 100.0));
+                    }
+                }
+            }
+            Err(e) => t.notes.push(format!("{label}: {e}")),
+        }
+    }
+    // macOS: a background thread that runs at the P-core clock is on a P-core (EXP-20261126-j5790q).
+    if !topo.pinnable && targets.len() > 1 {
+        let ghz: Vec<Option<f64>> = targets.iter().map(|g| t.headline.get(&format!("{} GHz", g.label)).copied()).collect();
+        if let (Some(p), Some(e)) = (ghz[0], ghz[ghz.len() - 1]) {
+            if (e / p - 1.0).abs() <= opts.clock_tolerance {
+                t.notes.push(format!(
+                    "{} ran at {e:.2} GHz, the P-core clock ({p:.2}): its series describe P-cores, not E-cores",
+                    targets[targets.len() - 1].label
+                ));
+            }
+        }
+    }
+    finish(t, t0)
+}
+
+/// Memory latency against test size: the long-pattern pointer chase in assembly (ADR-0023),
+/// clock-checked per repeat, on `pages`.
+pub fn latency(topo: &Topology, targets: &[Target], pages: Pages, opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let stride = topo.line_bytes as usize;
+    let (name, title) = match pages {
+        Pages::Huge => ("latency", "Memory latency"),
+        Pages::Base => ("latency-base-pages", "Memory latency, base pages"),
+    };
+    let params = json!({
+        "pattern": latency::Pattern::Long, "kernel": latency::Kernel::Asm, "pages": pages, "stride": stride,
+        "min": 4096, "max": opts.max_bytes, "per_octave": opts.per_octave, "repeats": opts.repeats,
+        "min_ms": opts.min_time.as_millis() as u64, "clock_tolerance": opts.clock_tolerance,
+    });
+    let mut t = Test::new(name, title, LATENCY_VERSION, params);
+    if pages == Pages::Huge && topo.os != "linux" {
+        t.unsupported = Some(format!("{} offers no huge pages to programs; see latency-base-pages", topo.os));
+        return finish(t, t0);
+    }
+    let sizes = latency::sizes(4096, opts.max_bytes, opts.per_octave, stride);
+    for g in targets {
+        let opts = opts.clone();
+        let sizes = sizes.clone();
+        let run = on(g.placement, move || -> Result<(Vec<Point>, Option<u64>, usize), String> {
+            let check = Check::calibrate(Duration::from_millis(200), opts.clock_tolerance);
+            let mut chase = latency::Chase::new(opts.max_bytes, stride, pages).map_err(|e| e.to_string())?;
+            let huge = chase.buffer().huge_bytes();
+            let mut pts = Vec::new();
+            let mut degraded = 0;
+            for &size in &sizes {
+                let start = chase.link_long(size, 0x5eed ^ size as u64);
+                let loads = latency::loads_for(start, latency::Kernel::Asm, opts.min_time);
+                let r = clock::repeat(Some(&check), opts.repeats, || latency::time_pass(start, loads, latency::Kernel::Asm));
+                degraded += r.degraded() as usize;
+                pts.push(r.point(size as f64));
+            }
+            Ok((pts, huge, degraded))
+        });
+        match run.and_then(|r| r) {
+            Ok((pts, huge, degraded)) => {
+                if pages == Pages::Huge && huge.unwrap_or(0) < (opts.max_bytes as u64) / 2 {
+                    t.notes.push(format!("{}: only {} MiB of the buffer on huge pages", g.label, huge.unwrap_or(0) >> 20));
+                }
+                if degraded > 0 {
+                    t.notes.push(format!("{}: {degraded} sizes degraded (most repeats off-clock)", g.label));
+                }
+                if let (Some(first), Some(last)) = (pts.first(), pts.last()) {
+                    t.headline.insert(format!("{} 4K ns", g.label), first.y);
+                    t.headline.insert(format!("{} {}M ns", g.label, opts.max_bytes >> 20), last.y);
+                }
+                t.series.push(Series { name: g.label.clone(), chart: String::new(), x_unit: "B".into(), y_unit: "ns".into(), placement: g.info.clone(), points: pts });
+            }
+            Err(e) => t.notes.push(format!("{}: {e}", g.label)),
+        }
+    }
+    finish(t, t0)
+}
+
+fn op_name(op: Op) -> &'static str {
+    match op {
+        Op::Read => "read",
+        Op::Write => "write",
+        Op::Copy => "copy",
+    }
+}
+
+/// Single-threaded read, write and copy bandwidth against size, one chart per operation.
+pub fn bandwidth(topo: &Topology, targets: &[Target], opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let pages = if topo.os == "linux" { Pages::Huge } else { Pages::Base };
+    let per_octave = (opts.per_octave / 2).max(1);
+    let params = json!({
+        "ops": ["read", "write", "copy"], "pages": pages, "min": 16384, "max": opts.max_bytes,
+        "per_octave": per_octave, "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64,
+        "chunk": bandwidth::CHUNK, "clock_tolerance": opts.clock_tolerance,
+    });
+    let mut t = Test::new("bandwidth", "Memory bandwidth, one thread", BANDWIDTH_VERSION, params);
+    let sizes = latency::sizes(16384, opts.max_bytes, per_octave, bandwidth::CHUNK * 2);
+    for op in [Op::Read, Op::Write, Op::Copy] {
+        let cfg = bandwidth::Config { op, pages, shared: false, min_time: opts.min_time, repeats: opts.repeats, clock_tolerance: Some(opts.clock_tolerance) };
+        for g in targets {
+            let mut pts = Vec::new();
+            let mut err = None;
+            for &size in &sizes {
+                match bandwidth::measure(size, &[g.placement], cfg) {
+                    Ok(r) => pts.push(r.point(size as f64)),
+                    Err(e) => {
+                        err = Some(e.to_string());
+                        break;
+                    }
+                }
+            }
+            if let Some(e) = err {
+                t.notes.push(format!("{} {}: {e}", g.label, op_name(op)));
+                continue;
+            }
+            if op == Op::Read {
+                if let Some(p) = pts.iter().max_by(|a, b| a.y.total_cmp(&b.y)) {
+                    t.headline.insert(format!("{} peak read GB/s", g.label), p.y);
+                }
+                if let Some(p) = pts.last() {
+                    t.headline.insert(format!("{} {}M read GB/s", g.label, opts.max_bytes >> 20), p.y);
+                }
+            }
+            t.series.push(Series {
+                name: g.label.clone(),
+                chart: op_name(op).into(),
+                x_unit: "B".into(),
+                y_unit: "GB/s".into(),
+                placement: g.info.clone(),
+                points: pts,
+            });
+        }
+    }
+    finish(t, t0)
+}
+
+/// Thread groups for multi-threaded bandwidth: each cluster and the whole machine (Linux),
+/// or all P-cores and all cores (macOS).
+pub fn groups(topo: &Topology) -> Vec<(String, Vec<Placement>, Value)> {
+    if topo.pinnable {
+        let mut clusters: Vec<u64> = topo.cpus.iter().filter_map(|c| c.cluster).collect();
+        clusters.sort();
+        clusters.dedup();
+        let mut out = Vec::new();
+        if clusters.len() > 1 {
+            for cl in clusters {
+                let ids: Vec<usize> = topo.cpus.iter().filter(|c| c.cluster == Some(cl)).map(|c| c.id).collect();
+                out.push((format!("cluster {cl} ({} cores)", ids.len()), ids.iter().map(|&i| Placement::Cpu(i)).collect(), json!({"cpus": ids})));
+            }
+        }
+        let ids: Vec<usize> = topo.cpus.iter().map(|c| c.id).collect();
+        out.push((format!("all {} cores", ids.len()), ids.iter().map(|&i| Placement::Cpu(i)).collect(), json!({"cpus": ids})));
+        out
+    } else {
+        let types = topo.core_types();
+        let mut out = Vec::new();
+        if let Some((ty, ids)) = types.first() {
+            out.push((format!("{} {ty} (QoS user-interactive)", ids.len()), vec![Placement::Qos(Qos::UserInteractive); ids.len()], json!({"qos": "user-interactive", "threads": ids.len()})));
+        }
+        let n = topo.cpus.len();
+        out.push((format!("all {n} cores"), vec![Placement::Any; n], json!({"threads": n})));
+        out
+    }
+}
+
+/// Multi-threaded read bandwidth per thread group, with private arrays (x: per-thread size)
+/// and one shared array (x: total size).
+pub fn bandwidth_mt(topo: &Topology, opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let pages = if topo.os == "linux" { Pages::Huge } else { Pages::Base };
+    let per_octave = (opts.per_octave / 2).max(1);
+    let groups = groups(topo);
+    // Private arrays are capped at 8 GiB in total.
+    let max_private = |n: usize| opts.max_bytes.min((8usize << 30) / n.max(1));
+    let params = json!({
+        "op": "read", "pages": pages, "min": 16384, "max_shared": opts.max_bytes, "max_private_total": 8usize << 30,
+        "per_octave": per_octave, "repeats": opts.repeats, "min_ms": opts.min_time.as_millis() as u64,
+        "clock_tolerance": topo.pinnable.then_some(opts.clock_tolerance),
+    });
+    let mut t = Test::new("bandwidth-mt", "Memory bandwidth, many threads", BANDWIDTH_VERSION, params);
+    // Unpinned threads move between core types, so a thread's reference clock says nothing
+    // about its later repeats: the check runs only where threads are pinned.
+    let tolerance = topo.pinnable.then_some(opts.clock_tolerance);
+    if tolerance.is_none() {
+        t.notes.push(format!("{} cannot pin threads: repeats are not clock-checked", topo.os));
+    }
+    for shared in [false, true] {
+        for (label, pls, info) in &groups {
+            let n = pls.len();
+            let max = if shared { opts.max_bytes } else { max_private(n) };
+            let cfg = bandwidth::Config { op: Op::Read, pages, shared, min_time: opts.min_time, repeats: opts.repeats, clock_tolerance: tolerance };
+            let mut pts = Vec::new();
+            let mut err = None;
+            for size in latency::sizes(16384, max, per_octave, bandwidth::CHUNK * 2 * n) {
+                match bandwidth::measure(size, pls, cfg) {
+                    Ok(r) => pts.push(r.point(size as f64)),
+                    Err(e) => {
+                        err = Some(e.to_string());
+                        break;
+                    }
+                }
+            }
+            if let Some(e) = err {
+                t.notes.push(format!("{label}: {e}"));
+                continue;
+            }
+            if let (false, Some(p)) = (shared, pts.last()) {
+                t.headline.insert(format!("{label} DRAM read GB/s"), p.y);
+            }
+            t.series.push(Series {
+                name: label.clone(),
+                chart: if shared { "shared array, size in total".into() } else { "private arrays, size per thread".into() },
+                x_unit: "B".into(),
+                y_unit: "GB/s".into(),
+                placement: info.clone(),
+                points: pts,
+            });
+        }
+    }
+    finish(t, t0)
+}
+
+/// Core-to-core latency: compare-and-swap ping-pong between every ordered pair of CPUs, one
+/// matrix per line offset. Needs pinning (Linux).
+pub fn core_to_core(topo: &Topology, opts: &Options) -> Test {
+    let t0 = Instant::now();
+    let params = json!({"round_trips": opts.round_trips, "repeats": opts.repeats, "offsets": opts.c2c_offsets});
+    let mut t = Test::new("c2c", "Core-to-core latency", C2C_VERSION, params);
+    if !topo.pinnable {
+        t.unsupported = Some(format!("{} cannot pin threads to cores; a pair cannot be named (ADR-0025)", topo.os));
+        return finish(t, t0);
+    }
+    let cpus: Vec<usize> = topo.cpus.iter().map(|c| c.id).collect();
+    let groups: Vec<String> = topo.cpus.iter().map(|c| format!("{} c{}", short_type(&c.core_type), c.cluster.map(|v| v.to_string()).unwrap_or_default())).collect();
+    for &off in &opts.c2c_offsets {
+        let n = cpus.len();
+        let mut values = vec![vec![None; n]; n];
+        let mut spread = vec![vec![None; n]; n];
+        for i in 0..n {
+            for j in 0..n {
+                if i == j {
+                    continue;
+                }
+                match c2c::one_way_ns(Placement::Cpu(cpus[i]), Placement::Cpu(cpus[j]), opts.round_trips, opts.repeats, off) {
+                    Ok((v, s)) => {
+                        values[i][j] = Some(v);
+                        spread[i][j] = Some(s);
+                    }
+                    Err(e) => {
+                        t.notes.push(format!("{} -> {}: {e}", cpus[i], cpus[j]));
+                    }
+                }
+            }
+        }
+        let all: Vec<f64> = values.iter().flatten().flatten().copied().collect();
+        if !all.is_empty() {
+            let min = all.iter().copied().fold(f64::MAX, f64::min);
+            let max = all.iter().copied().fold(f64::MIN, f64::max);
+            t.headline.insert(format!("offset {off}: min ns"), min);
+            t.headline.insert(format!("offset {off}: median ns"), crate::median(&all));
+            t.headline.insert(format!("offset {off}: max ns"), max);
+            let worst = spread.iter().flatten().flatten().copied().fold(0.0, f64::max);
+            if worst > 0.05 {
+                let over = spread.iter().flatten().flatten().filter(|s| **s > 0.05).count();
+                t.notes.push(format!("offset {off}: {over} of {} cells spread over 5 % (worst {:.0} %)", all.len(), worst * 100.0));
+            }
+        }
+        t.matrices.push(Matrix { name: format!("one-way latency, value at byte {off}"), unit: "ns".into(), cpus: cpus.clone(), groups: groups.clone(), values, spread });
+    }
+    finish(t, t0)
+}

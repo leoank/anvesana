@@ -8,6 +8,7 @@
 //! caches shows); with a shared array all threads sweep one array, each from its own offset,
 //! which is the better view of a shared cache but can merge requests for the same lines.
 
+use crate::clock::{self, Repeats};
 use anvesana_sys::mem::{Buffer, Pages};
 use anvesana_sys::Unsupported;
 use std::sync::{Arc, Barrier};
@@ -196,21 +197,24 @@ pub struct Config {
     /// Time per timed repeat.
     pub min_time: Duration,
     pub repeats: usize,
+    /// Check every thread's clock around every repeat (ADR-0026): the allowed deviation from
+    /// its reference, a fraction.
+    pub clock_tolerance: Option<f64>,
 }
 
 /// GB/s for a footprint of `bytes` per thread (private) or in total (shared), with one worker
-/// per entry of `placements`. The median of `repeats`, each the bytes all threads moved over
-/// the longest thread's time.
-pub fn measure(bytes: usize, placements: &[Placement], cfg: Config) -> Result<f64, Unsupported> {
+/// per entry of `placements`. Each repeat is the bytes all threads moved over the longest
+/// thread's time; with a clock check, a repeat is dropped when any thread's probes were off,
+/// and `ghz` is the mean over threads and kept repeats.
+pub fn measure(bytes: usize, placements: &[Placement], cfg: Config) -> Result<Repeats, Unsupported> {
     let n = placements.len().max(1);
     let shared = if cfg.shared { Some(Arc::new(Buffer::new(bytes.max(CHUNK * n), cfg.pages)?)) } else { None };
-    // Each shared-array thread starts at its own offset and wraps around the whole array.
     let barrier = Arc::new(Barrier::new(n));
     let mut handles = Vec::new();
     for (i, &pl) in placements.iter().enumerate() {
         let barrier = barrier.clone();
         let shared = shared.clone();
-        handles.push(std::thread::spawn(move || -> Result<Vec<(u64, f64)>, Unsupported> {
+        handles.push(std::thread::spawn(move || -> Result<Vec<Sample>, Unsupported> {
             pl.apply()?;
             let own;
             let (base, footprint) = match &shared {
@@ -223,12 +227,14 @@ pub fn measure(bytes: usize, placements: &[Placement], cfg: Config) -> Result<f6
             // Shared arrays: thread i starts i/n of the way in, so threads do not walk in lockstep.
             let start = if shared.is_some() { footprint / n * i / CHUNK * CHUNK } else { 0 };
             let (src, dst, len) = split(cfg.op, base, footprint);
-            let warm = calibrate(cfg.op, base, footprint, cfg.min_time);
+            let check = cfg.clock_tolerance.map(|tol| clock::Check::calibrate(Duration::from_millis(100), tol));
+            let passes = calibrate(cfg.op, base, footprint, cfg.min_time);
             let mut out = Vec::new();
             for _ in 0..cfg.repeats.max(1) {
                 barrier.wait();
+                let before = check.map(|_| clock::measure_ghz(clock::PROBE_ADDS));
                 let t0 = Instant::now();
-                for _ in 0..warm {
+                for _ in 0..passes {
                     unsafe {
                         if start == 0 || cfg.op == Op::Copy {
                             pass(cfg.op, src, dst, len);
@@ -238,22 +244,53 @@ pub fn measure(bytes: usize, placements: &[Placement], cfg: Config) -> Result<f6
                         }
                     }
                 }
-                out.push((warm * bytes_per_pass(cfg.op, footprint) as u64, t0.elapsed().as_secs_f64()));
+                let secs = t0.elapsed().as_secs_f64();
+                let after = check.map(|_| clock::measure_ghz(clock::PROBE_ADDS));
+                let ok = match (check, before, after) {
+                    (Some(c), Some(b), Some(a)) => {
+                        (b / c.reference_ghz - 1.0).abs() <= c.tolerance && (a / c.reference_ghz - 1.0).abs() <= c.tolerance
+                    }
+                    _ => true,
+                };
+                let ghz = match (before, after) {
+                    (Some(b), Some(a)) => Some((a + b) / 2.0),
+                    _ => None,
+                };
+                out.push(Sample { bytes: passes * bytes_per_pass(cfg.op, footprint) as u64, secs, ok, ghz });
             }
             Ok(out)
         }));
     }
-    let per_thread: Vec<Vec<(u64, f64)>> = handles
+    let per_thread: Vec<Vec<Sample>> = handles
         .into_iter()
         .map(|h| h.join().map_err(|_| Unsupported("bandwidth worker panicked".into()))?)
         .collect::<Result<_, _>>()?;
     let reps = per_thread[0].len();
-    let gbps: Vec<f64> = (0..reps)
-        .map(|r| {
-            let total: u64 = per_thread.iter().map(|t| t[r].0).sum();
-            let longest = per_thread.iter().map(|t| t[r].1).fold(0.0, f64::max);
-            total as f64 / longest / 1e9
-        })
-        .collect();
-    Ok(crate::median(&gbps))
+    let (mut all, mut kept, mut ghz, mut ghz_all) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    for r in 0..reps {
+        let total: u64 = per_thread.iter().map(|t| t[r].bytes).sum();
+        let longest = per_thread.iter().map(|t| t[r].secs).fold(0.0, f64::max);
+        let v = total as f64 / longest / 1e9;
+        all.push(v);
+        ghz_all.extend(per_thread.iter().filter_map(|t| t[r].ghz));
+        if per_thread.iter().all(|t| t[r].ok) {
+            kept.push(v);
+            ghz.extend(per_thread.iter().filter_map(|t| t[r].ghz));
+        }
+    }
+    let use_ = if kept.is_empty() { &all } else { &kept };
+    Ok(Repeats {
+        value: crate::median(use_),
+        ghz: cfg.clock_tolerance.map(|_| clock::mean(if ghz.is_empty() { &ghz_all } else { &ghz })),
+        spread: crate::spread(use_),
+        kept: kept.len() as u32,
+        dropped: (all.len() - kept.len()) as u32,
+    })
+}
+
+struct Sample {
+    bytes: u64,
+    secs: f64,
+    ok: bool,
+    ghz: Option<f64>,
 }

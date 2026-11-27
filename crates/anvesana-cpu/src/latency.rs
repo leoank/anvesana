@@ -175,26 +175,30 @@ pub fn chase(start: *const usize, loads: u64, kernel: Kernel) -> *const usize {
     p
 }
 
-/// Nanoseconds per load: the load count doubles until one pass takes `min_time`, then
-/// `repeats` passes are timed and the median kept.
-pub fn ns_per_load(start: *const usize, kernel: Kernel, min_time: Duration, repeats: usize) -> f64 {
+/// Loads per timed pass: doubled from 4096 until one pass takes `min_time`.
+pub fn loads_for(start: *const usize, kernel: Kernel, min_time: Duration) -> u64 {
     let mut loads: u64 = 1 << 12;
-    let mut p = start;
     loop {
         let t0 = Instant::now();
-        p = chase(p, loads, kernel);
+        std::hint::black_box(chase(start, loads, kernel));
         if t0.elapsed() >= min_time {
-            break;
+            return loads;
         }
         loads *= 2;
     }
-    let mut samples = Vec::with_capacity(repeats);
-    for _ in 0..repeats.max(1) {
-        let t0 = Instant::now();
-        p = chase(p, loads, kernel);
-        samples.push(t0.elapsed().as_nanos() as f64 / (loads / 16 * 16) as f64);
-    }
-    std::hint::black_box(p);
+}
+
+/// Nanoseconds per load over one pass of `loads` loads from `start`.
+pub fn time_pass(start: *const usize, loads: u64, kernel: Kernel) -> f64 {
+    let t0 = Instant::now();
+    std::hint::black_box(chase(start, loads, kernel));
+    t0.elapsed().as_nanos() as f64 / (loads / 16 * 16) as f64
+}
+
+/// Nanoseconds per load: [`loads_for`] `min_time`, then the median of `repeats` passes.
+pub fn ns_per_load(start: *const usize, kernel: Kernel, min_time: Duration, repeats: usize) -> f64 {
+    let loads = loads_for(start, kernel, min_time);
+    let samples: Vec<f64> = (0..repeats.max(1)).map(|_| time_pass(start, loads, kernel)).collect();
     crate::median(&samples)
 }
 

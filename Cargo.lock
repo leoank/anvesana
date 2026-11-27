@@ -76,8 +76,10 @@ dependencies = [
 name = "anvesana-cpu"
 version = "0.5.0"
 dependencies = [
+ "anvesana-core",
  "anvesana-sys",
  "serde",
+ "serde_json",
 ]
 
 [[package]]

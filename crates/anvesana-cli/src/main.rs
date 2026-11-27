@@ -1,5 +1,7 @@
 //! `anvesana`: the command-line side of the Rust workspace. `topology` describes the CPU;
-//! `probe …` runs the measurements the phase 8 design experiments rest on, printing JSON.
+//! `characterise` measures it and writes a characterisation record with its HTML report
+//! (ADR-0020); `probe …` runs the measurements the phase 8 design experiments rest on,
+//! printing JSON.
 
 use anvesana_cpu::{clock, latency, rob};
 use anvesana_sys::mem::Pages;
@@ -7,6 +9,7 @@ use anvesana_sys::placement::{self, Qos};
 use anvesana_sys::topology::Topology;
 use clap::{Args, Parser, Subcommand};
 use serde_json::json;
+use std::path::PathBuf;
 use std::time::Duration;
 
 #[derive(Parser)]
@@ -20,6 +23,8 @@ struct Cli {
 enum Cmd {
     /// This machine's CPUs, core types, clusters and caches, as JSON.
     Topology,
+    /// Characterise the CPU: write a record and its report to the results store (ADR-0020).
+    Characterise(Characterise),
     /// Measurements behind the phase 8 design experiments.
     #[command(subcommand)]
     Probe(Probe),
@@ -143,6 +148,102 @@ enum Probe {
     },
 }
 
+/// Every test, in the order they run.
+const TESTS: [&str; 6] = ["clock", "latency", "latency-base-pages", "bandwidth", "bandwidth-mt", "c2c"];
+
+#[derive(Args)]
+struct Characterise {
+    /// Tests to run: clock, latency, latency-base-pages, bandwidth, bandwidth-mt, c2c (default: all).
+    tests: Vec<String>,
+    /// Machine id for the record (default: the host name).
+    #[arg(long)]
+    machine: Option<String>,
+    /// Results store (default: $ANVESANA_RESULTS_DIR, else ~/anvesana-results).
+    #[arg(long)]
+    store: Option<PathBuf>,
+    /// Write the record into this directory instead of the store.
+    #[arg(long)]
+    out: Option<PathBuf>,
+    /// A smoke run: sizes to 64 MiB, one per doubling, 3 repeats.
+    #[arg(long)]
+    quick: bool,
+    /// Largest test size in bytes.
+    #[arg(long)]
+    max: Option<usize>,
+    #[arg(long)]
+    repeats: Option<usize>,
+    /// Only render report.html again for an existing record (its directory or characterise.json).
+    #[arg(long)]
+    report: Option<PathBuf>,
+}
+
+fn characterise(c: Characterise) {
+    use anvesana_cpu::characterise as ch;
+    if let Some(path) = c.report {
+        let r = anvesana_core::Record::load(&path).unwrap_or_else(|e| die(&e.to_string()));
+        let dir = if path.is_dir() { path } else { path.parent().map(|p| p.to_path_buf()).unwrap_or_default() };
+        std::fs::write(dir.join("report.html"), anvesana_core::report::html(&r)).unwrap_or_else(|e| die(&e.to_string()));
+        eprintln!("{}", dir.join("report.html").display());
+        return;
+    }
+    let tests: Vec<String> = if c.tests.is_empty() { TESTS.iter().map(|s| s.to_string()).collect() } else { c.tests };
+    if let Some(bad) = tests.iter().find(|t| !TESTS.contains(&t.as_str())) {
+        die(&format!("unknown test {bad:?} (one of {})", TESTS.join(", ")));
+    }
+    let mut opts = if c.quick { ch::Options::quick() } else { ch::Options::default() };
+    if let Some(m) = c.max {
+        opts.max_bytes = m;
+    }
+    if let Some(r) = c.repeats {
+        opts.repeats = r;
+    }
+    let topo = Topology::detect().unwrap_or_else(|e| die(&e.to_string()));
+    let host = anvesana_sys::host::hostname();
+    let machine = c.machine.unwrap_or_else(|| host.split('.').next().unwrap_or(&host).to_string());
+    let (stamp, iso) = anvesana_sys::host::local_now();
+    let os = anvesana_sys::host::os_tag();
+    let mut rec = anvesana_core::Record {
+        schema: anvesana_core::SCHEMA,
+        id: format!("{machine}_{stamp}_{os}"),
+        machine,
+        hostname: host,
+        os: os.into(),
+        kernel: anvesana_sys::host::kernel(),
+        anvesana_version: env!("CARGO_PKG_VERSION").into(),
+        started_at: iso,
+        finished_at: None,
+        command: std::env::args().collect(),
+        topology: serde_json::to_value(&topo).unwrap(),
+        tests: Vec::new(),
+    };
+    let dir = c.out.unwrap_or_else(|| rec.dir(&anvesana_core::store_root(c.store.as_deref())));
+    let targets = ch::targets(&topo);
+    eprintln!("anvesana characterise -> {}", dir.display());
+    eprintln!("targets: {}", targets.iter().map(|t| t.label.as_str()).collect::<Vec<_>>().join(", "));
+    for name in TESTS.iter().filter(|t| tests.iter().any(|x| x == *t)) {
+        eprintln!("{name} ...");
+        let test = match *name {
+            "clock" => ch::clocks(&topo, &targets, &opts),
+            "latency" => ch::latency(&topo, &targets, Pages::Huge, &opts),
+            "latency-base-pages" => ch::latency(&topo, &targets, Pages::Base, &opts),
+            "bandwidth" => ch::bandwidth(&topo, &targets, &opts),
+            "bandwidth-mt" => ch::bandwidth_mt(&topo, &opts),
+            "c2c" => ch::core_to_core(&topo, &opts),
+            _ => unreachable!(),
+        };
+        eprintln!("{name}: {:.0} s{}", test.seconds, test.unsupported.as_ref().map(|u| format!(", not run: {u}")).unwrap_or_default());
+        for n in &test.notes {
+            eprintln!("  {n}");
+        }
+        rec.tests.push(test);
+        // Written after every test, so an interrupted run keeps what it measured.
+        rec.write(&dir).unwrap_or_else(|e| die(&e.to_string()));
+    }
+    rec.finished_at = Some(anvesana_sys::host::local_now().1);
+    rec.write(&dir).unwrap_or_else(|e| die(&e.to_string()));
+    println!("{}", dir.display());
+}
+
 fn die(msg: &str) -> ! {
     eprintln!("anvesana: {msg}");
     std::process::exit(2)
@@ -160,6 +261,7 @@ fn main() {
             println!("{}", serde_json::to_string_pretty(&t).unwrap());
         }
         Cmd::Probe(p) => probe(p),
+        Cmd::Characterise(c) => characterise(c),
     }
 }
 

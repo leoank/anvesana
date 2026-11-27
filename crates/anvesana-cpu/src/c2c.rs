@@ -13,8 +13,9 @@ use anvesana_sys::Unsupported;
 #[repr(C, align(256))]
 struct Line([u8; 256]);
 
-/// One-way nanoseconds between two placements: the median of `repeats` runs of `round_trips`.
-pub fn one_way_ns(a: Placement, b: Placement, round_trips: u64, repeats: usize, offset: usize) -> Result<f64, Unsupported> {
+/// One-way nanoseconds between two placements: the median of `repeats` runs of
+/// `round_trips`, and the spread across them.
+pub fn one_way_ns(a: Placement, b: Placement, round_trips: u64, repeats: usize, offset: usize) -> Result<(f64, f64), Unsupported> {
     assert!(offset % 8 == 0 && offset < 256);
     let line = Arc::new(Line([0; 256]));
     let barrier = Arc::new(Barrier::new(2));
@@ -52,5 +53,5 @@ pub fn one_way_ns(a: Placement, b: Placement, round_trips: u64, repeats: usize, 
     let hb = spawn(b, false);
     let ta = ha.join().map_err(|_| Unsupported("c2c thread panicked".into()))??;
     let _ = hb.join().map_err(|_| Unsupported("c2c thread panicked".into()))??;
-    Ok(crate::median(&ta))
+    Ok((crate::median(&ta), crate::spread(&ta)))
 }
