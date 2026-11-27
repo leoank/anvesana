@@ -8,6 +8,7 @@
 //! - [`bandwidth`]: read, write and copy bandwidth against size, 1 to N threads.
 //! - [`branch`]: branch target buffer reach, with generated chains of taken branches.
 //! - [`c2c`]: core-to-core latency by compare-and-swap ping-pong.
+//! - [`frontend`]: instruction bandwidth against code footprint.
 //! - [`forwarding`]: store-to-load forwarding latency against store and load offsets.
 //! - [`rob`]: the reorder-window test, with code generated at build time or at run time.
 //! - [`characterise`]: the tests behind `anvesana characterise`, each returning an
@@ -22,6 +23,7 @@ pub mod c2c;
 pub mod characterise;
 pub mod clock;
 pub mod forwarding;
+pub mod frontend;
 pub mod latency;
 pub mod rob;
 
