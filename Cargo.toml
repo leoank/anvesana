@@ -22,3 +22,12 @@ serde_json = "1"
 
 [profile.release]
 debug = 1          # symbols for perf annotate of the kernels
+
+# Smaller dev builds: line numbers (for backtraces) but no full debug info in our own
+# crates, none in dependencies. A yajna tools build measured 1.8 GiB -> 1.2 GiB (2026-11-27).
+# For a debugger session, override with CARGO_PROFILE_DEV_DEBUG=full.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
