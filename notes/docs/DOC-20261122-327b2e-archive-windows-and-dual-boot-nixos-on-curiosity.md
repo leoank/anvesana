@@ -97,11 +97,46 @@ clean-up below should bring it to about 110–120 GB.
   copies of `origin/neusis/curiosity`, with the same tree. The uncommitted changes in WSL match
   `origin/exp/nvpcf-throttle` (anvesana) and `origin/main` (neusis). spihid was the
   upstream v4 patch series applied from the mbox.
-- **Still to run, elevated:** `C:\Users\Ank Kumar\cleanup-admin.ps1`, then reboot. It
-  removes `$WinREAgent`, the Windows Update, Office and NVIDIA App download caches, and
-  the unused old NVIDIA display driver (`oem14.inf`, 32.0.16.1662; the GPU uses `oem81.inf`).
-  It then runs DISM component clean-up and sets the page file to a fixed 16 GB. It lists
-  System Restore's storage and leaves it alone ([[ADR-0016]]).
+- **Admin clean-up:** `C:\Users\Ank Kumar\cleanup-admin.ps1`, run elevated (started
+  2026-11-30), then reboot. It removes `$WinREAgent`, the Windows Update, Office and NVIDIA
+  App download caches, and the two unused old NVIDIA display driver packages (`oem14.inf`
+  nv_msi_woa 32.0.16.1662 and `oem81.inf` nv_msi_woaig 32.0.16.2101; the GPU now uses
+  `oem118.inf`, 32.0.16.2114). It then runs DISM component clean-up and sets the page file to
+  a fixed 16 GB. It lists System Restore's storage and leaves it alone ([[ADR-0016]]).
+
+### BIOS 111 and the drivers that came with it (2026-11-30)
+- **BIOS G2621NMS.111** ("Add Linux support", 2026-11-11) is flashed. The firmware records
+  the update as successful.
+  - Windows Update had already delivered the same capsule, byte for byte, as MSI's "System
+    Hardware Update". The firmware rejected it on restart (`LastAttemptStatus 0xC021005C`,
+    on battery at the time, cause not confirmed).
+  - The BIOS's *Load Capsule From USB* only reads **FAT32**, and SPARKDATA is exFAT. So
+    SPARKDATA was backed up, formatted FAT32 to flash from, then formatted back to exFAT,
+    labelled SPARKDATA, with its files restored and hash-checked. The initrd finds it by
+    label and mounts it as exFAT (ADR-0020 in neusis).
+  - A flash resets BIOS settings to defaults.
+- **The same MSI update replaced 20 of the 35 third-party drivers in use.** These include:
+  - GPU/NPU 32.0.16.1662 → 32.0.16.2114
+  - the audio chain: nvasd 2.23 → 2.34, SoundWire 2.9 → 2.23, nvadsp 2.28 → 2.33, DTS APO
+    2.5.30 → 2.5.32, Realtek MSI extension 10.0.407.1 → 10.0.447.1 (with a different
+    `RTKDAT_1462.dat`), Voice Clarity → 1.0.4.55794
+  - the platform drivers: nvpep 2.11 → 2.17.1.1, SPI, I2C, GPIO, nvSCP, nvsrootmbx, xHCI
+    filter, MeTelemetry
+  - new: nvsspm 2.2.0.0 (System Services Power Manager)
+  - MediaTek Wi-Fi 6.4.0.3912 and Bluetooth 1.1148
+
+  The colour profiles didn't change.
+- **Where the copies are** (OneDrive `sparkdata/`):
+  - `drivers/`: the 71 packages exported before the update. Windows baselines taken
+    before 2026-11-30 ran on these.
+  - `drivers_20261130/`: all 128 packages after it, checked file by file against the
+    DriverStore.
+  - `sound/`: both tuning-file versions. The new ones are named `*-10.0.447.1.dat`; SPARKDATA's
+    `sound/` has them too.
+- **For the experiments:** Windows measurements from now on use the new drivers. This
+  matters for the speaker sweep ([[EXP-20261121-h11gbm]]: the new tuning file; turn Voice
+  Clarity/audio enhancements off for the Yeti). It also matters for Windows baselines in
+  [[EXP-20261118-ejmvrd]], where the power drivers (nvpep, nvsspm) changed most.
 
 ### Stage 1, part A: on Windows, before anything changes
 1. **Finish the work that needs Windows:**
@@ -111,8 +146,7 @@ clean-up below should bring it to about 110–120 GB.
    - [x] **Colour profiles:** `C:\Windows\System32\spool\drivers\color\*.icm`, copied (2026-11-30).
    - [x] **Speaker tuning file** (`RTKDAT*` from the DriverStore), copied (2026-11-30).
    - [ ] **Any Windows baseline still missing** for [[EXP-20261118-ejmvrd]].
-2. **BIOS:** `G2621NMS.111_Linux.zip` (newer than the installed G2621NMS.10B) is in
-   Downloads. Flash it now, while flashing is easy.
+2. [x] **BIOS:** G2621NMS.111 flashed (2026-11-30); see the BIOS section above.
 3. **Check the BitLocker recovery key.** In an elevated PowerShell, `manage-bde -protectors
    -get C:` lists the 48-digit recovery password. Check it matches the copy you keep off the
    machine (stored on 2026-11-06). Part B needs it to unlock C: from Linux.
@@ -264,7 +298,8 @@ should record them.
 
 ## Next steps
 - [x] Clear C: before the archive: WSL, hermes, model caches, temp; WSL files kept on `kumar/curiosity/` (2026-11-30)
-- [ ] Finish the Windows-side work: speaker sweep, any missing baselines, flash G2621NMS.111 (A1–A2)
+- [x] Flash G2621NMS.111; re-export drivers and save the new tuning files (A2, 2026-11-30)
+- [ ] Finish the Windows-side work: speaker sweep, any missing baselines (A1), noting the 2026-11-30 driver set
 - [ ] Run `cleanup-admin.ps1` elevated and reboot; `powercfg /h off`; shut down (A5–A7)
 - [ ] From the live USB: capture `windows-c.wim` to `kumar/curiosity/`, `wimverify`, image the small partitions, `SHA256SUMS` (B, C)
 - [ ] Shrink C: to about 250 GB (D)

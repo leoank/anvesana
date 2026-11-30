@@ -1,4 +1,4 @@
-﻿---
+---
 id: AGS-20261130-kh08kj
 type: agent_session
 schema_version: 1
