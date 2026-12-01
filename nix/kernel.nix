@@ -37,6 +37,10 @@ linuxManualConfig {
   configfile = ./kernel/config-7.0.0-1022-nvidia;
   allowImportFromDerivation = true;
   inherit randstructSeed;
+  # What the config builds in, for NixOS's checks: systemd-boot (an installed NixOS) asserts
+  # efiBootStub, and Ubuntu's config has CONFIG_EFI_STUB=y. Only passthru, so the kernel
+  # derivation stays the same.
+  features = { efiBootStub = true; } // features;
   kernelPatches = kernelPatches ++ [
     # The delta also adds debian/canonical-certs.pem, which the config names
     # as CONFIG_SYSTEM_TRUSTED_KEYS.
