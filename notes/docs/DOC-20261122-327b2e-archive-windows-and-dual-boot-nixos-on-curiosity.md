@@ -262,6 +262,22 @@ cd / && umount /mnt/ceph
 Name the files in the `sha256sum` line; a `*` would also try to hash the `wsl-archive/` and
 `anvesana-data/` folders.
 
+**Done on 2026-12-01.** In `kumar/curiosity/`, all listed in `SHA256SUMS`:
+- `windows-c.wim`: 43.4 GB, one image ("curiosity C: 2026-12-01"), with 296,393 files and
+  63,497 directories. It holds 125.9 GB of data when restored, so a restore partition needs
+  at least about 130 GB. `wimverify` passed: integrity table, metadata, and all 87 GiB of file
+  data. `wiminfo` calls it "Windows 10 Pro" (the registry's product name; it is build 28000)
+  and "x86" (wimlib doesn't recognise ARM64; the HAL is `ACPIARM64`). Neither matters for
+  `wimapply` or DISM.
+- `nvme0n1p5.img.zst` (`BIOS_RVY`): 25.8 GB, hardly compressed, as it is already-compressed
+  images. `nvme0n1p4.img.zst` (WinRE): 971 MB. `nvme0n1p1.img.zst` (ESP): 13 MB, test-decoded to
+  p1's 314,572,800 bytes. `nvme0n1p2.img.zst` (MSR): 4 KB.
+- `gpt-nvme0n1.bin`, `partitions.sfdisk`.
+
+The read-backs (`--check`, `wimverify`, `sha256sum`) each read the whole WIM again over Wi-Fi
+and the SMB mount, and took as long as the upload. Over Wi-Fi, budget half a day for parts B
+and C.
+
 ### Stage 1, part D: shrink Windows
 **Target size:** Windows about **250 GB**; NixOS gets the remaining ~1.5 TB. After the
 clean-up, C: uses only about 110–120 GB.
@@ -345,7 +361,7 @@ should record them.
 - [x] Test `efibootmgr` writes from the live USB: works on BIOS 111 (2026-12-01)
 - [ ] Later, from the dual boot: speaker sweep, any missing Windows baselines (A1), noting the 2026-11-30 driver set
 - [x] Run `cleanup-admin.ps1` elevated and reboot; `powercfg /h off`; shut down (A5–A7; done, reported 2026-12-01)
-- [ ] From the live USB: capture `windows-c.wim` to `kumar/curiosity/`, `wimverify`, image the small partitions, `SHA256SUMS` (B, C)
+- [x] From the live USB: capture `windows-c.wim` to `kumar/curiosity/`, `wimverify`, image the small partitions, `SHA256SUMS` (B, C; 2026-12-01)
 - [ ] Shrink C: to about 250 GB (D); while in Windows, check `manage-bde -status C:` says "Protection On" (suspended with a clear key on 2026-12-01)
 - [ ] Settle the install design in neusis (filesystem, LUKS, swap); new ADR superseding ADR-0014's no-install rule
 - [ ] Install NixOS with `canTouchEfiVariables = true`, check the boot entry, fix the clock (E)
