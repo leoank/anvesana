@@ -29,6 +29,11 @@ written straight to the lab share, instead of from Windows' recovery environment
 USB drive. There's no USB drive big enough, and WinRE has no network on this laptop. Parts B
 and C now run in a single live-USB session.
 
+**Changed on 2026-12-01:** after BIOS 111, Linux can write boot entries on this machine
+(tested with `efibootmgr`), so NixOS registers its own entry and the `bcdedit` step is gone.
+The Windows baselines and the speaker sweep no longer have to be finished before the shrink;
+they are done later from the dual boot.
+
 ## Body
 
 ### What the disk holds now
@@ -47,10 +52,12 @@ Three facts shape the plan:
   *unlocked* volume, as files, into a WIM. Linux's `cryptsetup` opens BitLocker with the
   48-digit recovery password, and wimlib reads NTFS directly. That captures only the used
   space, compressed.
-- **Linux can't edit boot entries on this machine.** `/sys/firmware/efi/efivars` is empty on
-  the live system, so the NixOS installer can't register its boot loader. The entry is added
-  from Windows (`bcdedit`) or in the firmware setup. This probably also means fwupd can't apply
-  BIOS capsules, so BIOS updates need Windows. That is one reason to keep a small Windows.
+- **Linux can edit boot entries since BIOS 111.** On the old BIOS `/sys/firmware/efi/efivars`
+  was empty on the live system, so the installer couldn't register its boot loader. On BIOS 111
+  it is populated, and on 2026-12-01 `efibootmgr` created an entry and put it first in
+  `BootOrder` from the live USB; the test entry was then deleted. So the installer can register
+  its own entry. Whether fwupd can apply BIOS capsules from Linux is untested; until it is,
+  BIOS updates stay a reason to keep a small Windows.
 - **The ESP is only 300 MB.** That is too small for several NixOS kernels and initrds. NixOS
   gets its own 1 GB boot partition (XBOOTLDR) in the freed space, and the ESP holds only the
   boot loader.
@@ -139,13 +146,16 @@ clean-up below should bring it to about 110–120 GB.
   [[EXP-20261118-ejmvrd]], where the power drivers (nvpep, nvsspm) changed most.
 
 ### Stage 1, part A: on Windows, before anything changes
-1. **Finish the work that needs Windows:**
-   - [ ] **Speakers ([[EXP-20261121-h11gbm]]):** use the same Yeti position and gain as on Linux.
-     From the anvesana checkout:
-     `uv run --with sounddevice python scripts/speaker-sweep.py measure notes/runs/<run>/windows`.
+1. **Work that needs Windows.** The measurements are deferred to the dual boot (2026-12-01):
+   a Windows shrunk to about 250 GB doesn't change performance or the speaker profile, and
+   the archive keeps the full Windows anyway.
    - [x] **Colour profiles:** `C:\Windows\System32\spool\drivers\color\*.icm`, copied (2026-11-30).
    - [x] **Speaker tuning file** (`RTKDAT*` from the DriverStore), copied (2026-11-30).
-   - [ ] **Any Windows baseline still missing** for [[EXP-20261118-ejmvrd]].
+   - **Later, from the dual boot:**
+     - [ ] **Speakers ([[EXP-20261121-h11gbm]]):** use the same Yeti position and gain as on
+       Linux. From the anvesana checkout:
+       `uv run --with sounddevice python scripts/speaker-sweep.py measure notes/runs/<run>/windows`.
+     - [ ] **Any Windows baseline still missing** for [[EXP-20261118-ejmvrd]].
 2. [x] **BIOS:** G2621NMS.111 flashed (2026-11-30); see the BIOS section above.
 3. **Check the BitLocker recovery key.** In an elevated PowerShell, `manage-bde -protectors
    -get C:` lists the 48-digit recovery password. Check it matches the copy you keep off the
@@ -162,30 +172,67 @@ clean-up below should bring it to about 110–120 GB.
 Everything runs as root, so Ank runs it. Join the lab Wi-Fi first. Then:
 ```
 sudo -i
-nix shell nixpkgs#wimlib nixpkgs#cifs-utils nixpkgs#cryptsetup nixpkgs#gptfdisk nixpkgs#zstd
+# nixpkgs' wimlib wraps mkwinpeimg with syslinux, which is x86-only, so it doesn't
+# evaluate on aarch64; swap syslinux for an empty directory (and skip the test suite)
+nix shell --impure --expr '
+let p = (builtins.getFlake "nixpkgs").legacyPackages.aarch64-linux;
+in p.symlinkJoin {
+  name = "wim-tools";
+  paths = [
+    ((p.wimlib.override { syslinux = p.emptyDirectory; }).overrideAttrs { doCheck = false; })
+    p.cifs-utils p.cryptsetup p.gptfdisk p.zstd
+  ];
+}'
 
-# the share; asks for the lab password
+# the share: a credentials file, typed in without echo; no domain needed
+umask 077
+read -rsp 'SMB password: ' p; echo
+printf 'username=kumar\npassword=%s\n' "$p" > /root/.cephcred; unset p
 mkdir -p /mnt/ceph
-mount -t cifs //cephfs.lmb.internal/cephfs /mnt/ceph -o username=<lab user>,domain=<DOMAIN>
-mkdir -p /mnt/ceph/kumar/curiosity && cd /mnt/ceph/kumar/curiosity
+mount.cifs //10.1.2.70/cephfs/kumar /mnt/ceph -o credentials=/root/.cephcred,rw
+mkdir -p /mnt/ceph/curiosity && cd /mnt/ceph/curiosity
 
-# unlock C: read-only with the 48-digit recovery password (with its dashes)
-cryptsetup bitlkDump /dev/nvme0n1p3          # protectors; a "Recovery passphrase" must be listed
-cryptsetup bitlkOpen --readonly /dev/nvme0n1p3 winc
+# unlock C: read-only, with cryptsetup patched for newer BitLocker metadata (below);
+# it asks for the 48-digit recovery password (with its dashes) unless BitLocker is suspended
+CS=$(nix build --impure --no-link --print-out-paths -f ~ank/workspace/repos/leoank/anvesana/main/scripts/cryptsetup-bitlk.nix | grep -- '-bin$')/bin/cryptsetup
+$CS bitlkDump /dev/nvme0n1p3          # protectors; a "recovery passphrase" must be listed
+$CS bitlkOpen --readonly /dev/nvme0n1p3 winc
+head -c 11 /dev/mapper/winc | od -c | head -1   # must show N T F S
 ```
-Leave out the files Windows recreates, as DISM does by default:
+**Unlocking C: (2026-12-01).**
+- **Stock cryptsetup 2.8.6 can't open C:.** It stops with "Unexpected metadata entry value
+  '36' found when parsing supported Volume Master Key": Windows wrote a metadata entry type
+  cryptsetup doesn't know, into a protector cryptsetup can use. (It worked before the BIOS 111
+  reboot, so the entry probably came with the clear key below.)
+- **The fix:** `scripts/cryptsetup-bitlk.nix` skips the unknown entry, as cryptsetup already
+  does for protectors it can't use. A wrong key still fails, because the VMK is
+  AES-CCM authenticated, and the NTFS signature check above confirms the decryption.
+- **C:'s protectors** are a recovery passphrase, TPM+PIN, and a **clear key**. The clear key
+  means BitLocker protection is **suspended**, most likely by Windows for the BIOS 111
+  update. cryptsetup then opens C: without asking for a password, and so can anyone with the
+  disk. Check that Windows resumes it: `manage-bde -status C:` should say "Protection On".
+- **The mapping doesn't survive a reboot.** Open C: again in each live-USB session.
+
+**Mounting the share from the live USB (worked out on 2026-12-01).**
+- **Call `mount.cifs` directly, not `mount -t cifs`.** `mount` looks for its helper only in
+  fixed system directories, and doesn't find the one `nix shell` puts on PATH. It then hands
+  the options straight to the kernel. The kernel can't resolve hostnames ("No route to host"),
+  can't parse `uid=<name>`, and ignores `credentials=` and `PASSWD`. So it logs in with no
+  user at all. A packet capture showed the kernel's NTLM login with user and domain `NULL`,
+  next to `smbclient`'s `WORKGROUP\kumar`. The server accepts that anonymous session and then
+  refuses it the share (`STATUS_ACCESS_DENIED` on TREE_CONNECT).
+- **Mount `cephfs/kumar`, not the top level.** Only `kumar/` is Ank's, so `/mnt/ceph` is
+  `kumar/` and the paths below drop that level. The `kumar` share (Home Directories) is the
+  same directory.
+- **No domain, `vers=` or `seal` is needed.** `smbclient -L //10.1.2.70 -A /root/.cephcred`
+  (from `nixpkgs#samba`) is a quick check of the credentials, independent of the mount.
+- **The credentials file** is on the live system's RAM disk and goes away at reboot.
+
+Leave out the files Windows recreates, as DISM does by default. A `printf` rather than a
+heredoc, because a pasted heredoc picks up leading spaces and its `EOF` no longer matches:
 ```
-cat > /root/wimcapture.ini <<'EOF'
-[ExclusionList]
-\$ntfs.log
-\hiberfil.sys
-\pagefile.sys
-\swapfile.sys
-\System Volume Information
-\RECYCLER
-\$Recycle.Bin
-\Windows\CSC
-EOF
+printf '%s\n' '[ExclusionList]' '\$ntfs.log' '\hiberfil.sys' '\pagefile.sys' '\swapfile.sys' '\System Volume Information' '\RECYCLER' '\$Recycle.Bin' '\Windows\CSC' > /root/wimcapture.ini
+cat /root/wimcapture.ini   # nine lines, none indented
 ```
 Capture. A source that's a block device makes wimlib read NTFS directly. Expect about an
 hour for ~110 GB of data; Wi-Fi sets the pace:
@@ -204,7 +251,7 @@ The WIM holds C:'s files decrypted, so it must be kept like the laptop itself: o
 ### Stage 1, part C: the small partitions, in the same session
 These copies are small, about 28 GB before compression:
 ```
-cd /mnt/ceph/kumar/curiosity
+cd /mnt/ceph/curiosity
 sgdisk --backup=gpt-nvme0n1.bin /dev/nvme0n1
 sfdisk --dump /dev/nvme0n1 > partitions.sfdisk
 for p in 1 2 4 5; do dd if=/dev/nvme0n1p$p bs=4M status=progress | zstd -T0 -10 > nvme0n1p$p.img.zst; done
@@ -246,19 +293,15 @@ should record them.
    - in the free space, create a 1 GB XBOOTLDR partition (type `ea00`, FAT32) and the root
      partition;
    - install from the neusis flake, with the ESP (p1) at `/efi` and XBOOTLDR at `/boot`, and
-     `boot.loader.efi.canTouchEfiVariables = false`.
+     `boot.loader.efi.canTouchEfiVariables = true`.
 
    The filesystem, encryption (LUKS) and swap or hibernation are design choices for neusis,
    to settle before the install.
-2. **Boot Windows** (still the firmware's default). In an elevated **cmd** (in PowerShell,
-   quote the braces), add the NixOS entry and put it first:
-   ```
-   bcdedit /copy {bootmgr} /d "NixOS"
-   bcdedit /set {<the id it printed>} path \EFI\systemd\systemd-bootaa64.efi
-   bcdedit /set {fwbootmgr} displayorder {<the id>} /addfirst
-   ```
-   systemd-boot finds Windows Boot Manager on the ESP by itself and lists it. If the firmware
-   ignores the entry, add a boot option in the BIOS setup that points at the same file.
+2. **The boot entry.** With `canTouchEfiVariables = true` the install registers the NixOS
+   entry and puts it first in `BootOrder`; check with `efibootmgr -v`. systemd-boot finds
+   Windows Boot Manager on the ESP by itself and lists it. If the entry is missing, add it by
+   hand with `efibootmgr -c -d /dev/nvme0n1 -p 1 -L NixOS -l '\EFI\systemd\systemd-bootaa64.efi'`
+   (the `bcdedit` route from Windows also works, but isn't needed).
 3. **BitLocker may ask for the recovery key** the first time Windows is started through
    systemd-boot, because the measured boot chain changed. Enter it, then run
    `manage-bde -protectors -disable C: -RebootCount 1` and reboot through systemd-boot again,
@@ -283,9 +326,9 @@ should record them.
   1. From NixOS or the live USB, make an NTFS partition at least as big as the WIM's data
      (`wiminfo` shows the total), mount the share, and apply:
      ```
-     nix shell nixpkgs#wimlib nixpkgs#ntfs3g
+     # the wim-tools shell and the mount from part B (plain nixpkgs#wimlib fails on aarch64), plus nixpkgs#ntfs3g
      mkfs.ntfs -f -L Windows /dev/nvme0n1pN
-     wimapply /mnt/ceph/kumar/curiosity/windows-c.wim 1 /dev/nvme0n1pN
+     wimapply /mnt/ceph/curiosity/windows-c.wim 1 /dev/nvme0n1pN
      ```
   2. Boot the Windows 11 ARM64 USB, press **Shift+F10**, and in `diskpart` assign the new
      partition W: and the ESP S:. Then `bcdboot W:\Windows /s S: /f UEFI`.
@@ -299,9 +342,10 @@ should record them.
 ## Next steps
 - [x] Clear C: before the archive: WSL, hermes, model caches, temp; WSL files kept on `kumar/curiosity/` (2026-11-30)
 - [x] Flash G2621NMS.111; re-export drivers and save the new tuning files (A2, 2026-11-30)
-- [ ] Finish the Windows-side work: speaker sweep, any missing baselines (A1), noting the 2026-11-30 driver set
-- [ ] Run `cleanup-admin.ps1` elevated and reboot; `powercfg /h off`; shut down (A5–A7)
+- [x] Test `efibootmgr` writes from the live USB: works on BIOS 111 (2026-12-01)
+- [ ] Later, from the dual boot: speaker sweep, any missing Windows baselines (A1), noting the 2026-11-30 driver set
+- [x] Run `cleanup-admin.ps1` elevated and reboot; `powercfg /h off`; shut down (A5–A7; done, reported 2026-12-01)
 - [ ] From the live USB: capture `windows-c.wim` to `kumar/curiosity/`, `wimverify`, image the small partitions, `SHA256SUMS` (B, C)
-- [ ] Shrink C: to about 250 GB (D)
+- [ ] Shrink C: to about 250 GB (D); while in Windows, check `manage-bde -status C:` says "Protection On" (suspended with a clear key on 2026-12-01)
 - [ ] Settle the install design in neusis (filesystem, LUKS, swap); new ADR superseding ADR-0014's no-install rule
-- [ ] Install NixOS, add the boot entry from Windows, fix the clock (E)
+- [ ] Install NixOS with `canTouchEfiVariables = true`, check the boot entry, fix the clock (E)
