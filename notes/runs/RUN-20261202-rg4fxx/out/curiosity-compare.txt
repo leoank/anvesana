@@ -1,0 +1,18 @@
+rows: python 203, rust 202, paired 202
+column                    n     python       rust   med |d|   max |d|  phase of max
+cpu_util_pct            202       5.70       5.70      0.00     15.60  cpu
+soc_temp_c              202      63.80      83.70     15.45    101.50  idle
+ram_used_gb             202       3.73       3.76      0.00      0.10  gpu
+ram_total_gb            202      61.66      61.66      0.00      0.00  idle
+ram_pct                 202       6.05       6.10      0.00      0.20  gpu
+gpu_util_pct            202      62.50      45.50      0.00     46.00  gpu
+gpu_temp_c              202      65.50      64.00      0.00     10.00  gpu
+gpu_power_w             202      26.95      32.12      0.00     31.12  gpu
+gpu_clock_mhz           202    2434.00    2421.00      0.00   1566.00  gpu
+cpu_freq_mhz            202    3406.00    3406.00      0.00      0.00  idle
+thermal_max_c           202      63.80      83.70     15.45    101.50  idle
+gpu_sm_clock_mhz        202    2434.00    2421.00      0.00   1566.00  gpu
+gpu_throttle_reasons    202    1024.00    1024.00      0.00   1024.00  gpu
+on_ac                   202       1.00       1.00      0.00      0.00  idle
+phases: cpu gpu idle
+phase labels equal in 202/202 pairs

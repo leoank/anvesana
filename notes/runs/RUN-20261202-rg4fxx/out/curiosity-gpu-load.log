@@ -1,0 +1,28 @@
+================================================================
+ NVIDIA RTX Spark - Blackwell GPU Compute Benchmark
+ Target duration: 40s per compute test
+================================================================
+
+[Hardware Detection]
+  GPU Model           : NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)
+  Compute Capability  : 12.1
+  Streaming Multiprocs: 48 SMs (~6144 CUDA cores)
+  Max SM Clock        : 3003 MHz
+  Total Memory        : 66.21 GB (unified)
+
+[2/3] FP32 CUDA-core FMA (40s)...
+  -> Sustained FP32                  :      29.65 TFLOPS  [72.8 W avg, 2524 MHz SM, 74 C peak]
+
+[3/3] Legacy FP16 mma.sync m16n8k16, dependent chain (40s)...
+  -> Sustained FP16 MMA              :     124.32 TFLOPS  [54.6 W avg, 2550 MHz SM, 71 C peak]
+
+================ GPU Benchmark Summary =========================
+ gpu.fp32_fma                                        29.65 TFLOPS
+ gpu.fp32_fma.avg_power                              72.78 W
+ gpu.fp32_fma.efficiency                              0.41 TFLOPS/W
+ gpu.fp32_fma.avg_sm_clock                        2,523.55 MHz
+ gpu.fp16_mma_legacy                                124.32 TFLOPS
+ gpu.fp16_mma_legacy.avg_power                       54.64 W
+ gpu.fp16_mma_legacy.efficiency                       2.28 TFLOPS/W
+ gpu.fp16_mma_legacy.avg_sm_clock                 2,550.43 MHz
+================================================================

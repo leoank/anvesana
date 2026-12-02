@@ -59,7 +59,7 @@ switches to the Rust logger where it is built, keeping the Python one as the fal
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261202-rg4fxx]] compute run, not yet described
+- [[RUN-20261202-rg4fxx]] both hosts: CPU, RAM, clock, NVML and AC columns agree (median |d| 0 on curiosity); curiosity temperatures wrong in both (Python sees only zone 9, Rust lets bogus zone 2 through), rogue RAM 0.18 GB apart (different page sets); fixed in b332eb4
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

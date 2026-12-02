@@ -1,0 +1,634 @@
+pmgr voltage-states0: [(1, 665), (1, 715), (1, 825)]
+pmgr voltage-states1: [(64250, 640), (49648, 690), (38460, 745), (31386, 815), (26383, 935), (25520, 935)]
+pmgr voltage-states1-sram: [(1020000000, 790), (1320000000, 800), (1704000000, 840), (2088000000, 895), (2484000000, 990), (2568000000, 990)]
+pmgr voltage-states2: [(1, 635), (1, 715), (1, 775), (1, 875), (1, 935)]
+pmgr voltage-states5: [(60014, 665), (48330, 690), (41062, 710), (34785, 755), (30173, 795), (27036, 820), (25051, 860), (23339, 900), (21933, 920), (20844, 960), (19931, 985), (19162, 1030), (18639, 1070), (18326, 1070), (18083, 1070), (17674, 1070), (17337, 1070), (16960, 1070), (16549, 1140), (16157, 1140)]
+pmgr voltage-states5-sram: [(1092000000, 790), (1356000000, 800), (1596000000, 810), (1884000000, 840), (2172000000, 870), (2424000000, 900), (2616000000, 925), (2808000000, 950), (2988000000, 980), (3144000000, 1005), (3288000000, 1025), (3420000000, 1050), (3516000000, 1080), (3576000000, 1080), (3624000000, 1080), (3708000000, 1080), (3780000000, 1080), (3864000000, 1080), (3960000000, 1200), (4056000000, 1200)]
+pmgr voltage-states8: [(708000000, 670), (984000000, 725), (1260000000, 755), (1536000000, 815), (1812000000, 855), (2088000000, 935), (2364000000, 1015)]
+pmgr voltage-states9: [(0, 125), (338000000, 645), (618000000, 675), (796000000, 735), (832000000, 775), (924000000, 775), (952000000, 815), (1056000000, 815), (1064000000, 875), (1182000000, 875), (1182000000, 945), (1312000000, 945), (1242000000, 970), (1380000000, 970)]
+pmgr voltage-states9-sram: [(0, 815), (338000000, 815), (618000000, 815), (796000000, 815), (832000000, 815), (924000000, 815), (952000000, 815), (1056000000, 815), (1064000000, 875), (1182000000, 875), (1182000000, 945), (1312000000, 945), (1242000000, 970), (1380000000, 970)]
+pmgr voltage-states11: [(1, 680), (1, 750), (1, 815)]
+pmgr voltage-states13: [(60014, 665), (48330, 685), (41062, 700), (34785, 750), (30173, 795), (27036, 825), (25051, 860), (23339, 890), (21933, 905), (20844, 945), (19931, 970), (19162, 1015), (18639, 1055), (18326, 1055), (18083, 1055), (17674, 1055), (17337, 1055), (16960, 1055), (16549, 1125), (16157, 1125)]
+pmgr voltage-states13-sram: [(1092000000, 790), (1356000000, 800), (1596000000, 810), (1884000000, 840), (2172000000, 870), (2424000000, 900), (2616000000, 925), (2808000000, 950), (2988000000, 980), (3144000000, 1005), (3288000000, 1025), (3420000000, 1050), (3516000000, 1080), (3576000000, 1080), (3624000000, 1080), (3708000000, 1080), (3780000000, 1080), (3864000000, 1080), (3960000000, 1200), (4056000000, 1200)]
+pmgr voltage-states14: [(0, 125), (338000000, 615), (618000000, 690), (796000000, 740), (832000000, 780), (924000000, 780), (952000000, 815), (1056000000, 815), (1064000000, 875), (1182000000, 875), (1182000000, 935), (1312000000, 935), (1242000000, 960), (1380000000, 960)]
+pmgr voltage-states14-sram: [(0, 815), (338000000, 815), (618000000, 815), (796000000, 815), (832000000, 815), (924000000, 815), (952000000, 815), (1056000000, 815), (1064000000, 875), (1182000000, 875), (1182000000, 935), (1312000000, 935), (1242000000, 960), (1380000000, 960)]
+pmgr voltage-states15: [(0, 125), (338000000, 625), (618000000, 680), (796000000, 735), (832000000, 780), (924000000, 780), (952000000, 815), (1056000000, 815), (1064000000, 880), (1182000000, 880), (1182000000, 945), (1312000000, 945), (1242000000, 975), (1380000000, 975)]
+pmgr voltage-states15-sram: [(0, 815), (338000000, 815), (618000000, 815), (796000000, 815), (832000000, 815), (924000000, 815), (952000000, 815), (1056000000, 815), (1064000000, 880), (1182000000, 880), (1182000000, 945), (1312000000, 945), (1242000000, 975), (1380000000, 975)]
+pmgr voltage-states16: [(0, 125), (338000000, 625), (618000000, 690), (796000000, 735), (832000000, 770), (924000000, 770), (952000000, 800), (1056000000, 800), (1064000000, 870), (1182000000, 870), (1182000000, 940), (1312000000, 940), (1242000000, 970), (1380000000, 970)]
+pmgr voltage-states16-sram: [(0, 815), (338000000, 815), (618000000, 815), (796000000, 815), (832000000, 815), (924000000, 815), (952000000, 815), (1056000000, 815), (1064000000, 870), (1182000000, 870), (1182000000, 940), (1312000000, 940), (1242000000, 970), (1380000000, 970)]
+pmgr voltage-states21: [(0, 715)]
+pmgr voltage-states30: [(1, 670), (1, 750), (1, 905)]
+pmgr voltage-states31: [(400000000, 640), (552000000, 690), (760000000, 740), (980000000, 820), (1098000000, 880), (1200000000, 900)]
+interval 2.008 s, 612 channels, sample+delta 5.35 ms
+Energy Model |  | EACC_CPU0 | f1 mJ | 274
+Energy Model |  | EACC_CPU1 | f1 mJ | 289
+Energy Model |  | EACC_CPU2 | f1 mJ | 281
+Energy Model |  | EACC_CPU3 | f1 mJ | 261
+Energy Model |  | PACC0_CPU0 | f1 mJ | 3216
+Energy Model |  | PACC0_CPU1 | f1 mJ | 2655
+Energy Model |  | PACC0_CPU2 | f1 mJ | 1177
+Energy Model |  | PACC0_CPU3 | f1 mJ | 2782
+Energy Model |  | PACC0_CPU4 | f1 mJ | 5916
+Energy Model |  | PACC0_CPU5 | f1 mJ | 0
+Energy Model |  | PACC1_CPU0 | f1 mJ | 466
+Energy Model |  | PACC1_CPU1 | f1 mJ | 62
+Energy Model |  | PACC1_CPU2 | f1 mJ | 35
+Energy Model |  | PACC1_CPU3 | f1 mJ | 421
+Energy Model |  | PACC1_CPU4 | f1 mJ | 380
+Energy Model |  | PACC1_CPU5 | f1 mJ | 0
+Energy Model |  | EACC_CPM | f1 mJ | 569
+Energy Model |  | PACC0_CPM | f1 mJ | 700
+Energy Model |  | PACC1_CPM | f1 mJ | 161
+Energy Model |  | EACC_CPU0_SRAM | f1 mJ | 60
+Energy Model |  | EACC_CPU1_SRAM | f1 mJ | 63
+Energy Model |  | EACC_CPU2_SRAM | f1 mJ | 61
+Energy Model |  | EACC_CPU3_SRAM | f1 mJ | 57
+Energy Model |  | PACC0_CPU0_SRAM | f1 mJ | 300
+Energy Model |  | PACC0_CPU1_SRAM | f1 mJ | 245
+Energy Model |  | PACC0_CPU2_SRAM | f1 mJ | 101
+Energy Model |  | PACC0_CPU3_SRAM | f1 mJ | 252
+Energy Model |  | PACC0_CPU4_SRAM | f1 mJ | 554
+Energy Model |  | PACC0_CPU5_SRAM | f1 mJ | 0
+Energy Model |  | PACC1_CPU0_SRAM | f1 mJ | 46
+Energy Model |  | PACC1_CPU1_SRAM | f1 mJ | 6
+Energy Model |  | PACC1_CPU2_SRAM | f1 mJ | 3
+Energy Model |  | PACC1_CPU3_SRAM | f1 mJ | 41
+Energy Model |  | PACC1_CPU4_SRAM | f1 mJ | 37
+Energy Model |  | PACC1_CPU5_SRAM | f1 mJ | 0
+Energy Model |  | EACC_CPM_SRAM | f1 mJ | 165
+Energy Model |  | PACC0_CPM_SRAM | f1 mJ | 340
+Energy Model |  | PACC1_CPM_SRAM | f1 mJ | 30
+Energy Model |  | EACC_CPU | f1 mJ | 2079
+Energy Model |  | PACC0_CPU | f1 mJ | 18241
+Energy Model |  | PACC1_CPU | f1 mJ | 1688
+Energy Model |  | CPU Energy | f1 mJ | 22008
+Energy Model |  | ECPUDTL00 | f1 mJ | 0
+Energy Model |  | ECPUDTL01 | f1 mJ | 0
+Energy Model |  | ECPUDTL02 | f1 mJ | 0
+Energy Model |  | ECPUDTL03 | f1 mJ | 0
+Energy Model |  | ECPUDTL04 | f1 mJ | 0
+Energy Model |  | ECPUDTL05 | f1 mJ | 274
+Energy Model |  | ECPUDTL10 | f1 mJ | 0
+Energy Model |  | ECPUDTL11 | f1 mJ | 0
+Energy Model |  | ECPUDTL12 | f1 mJ | 0
+Energy Model |  | ECPUDTL13 | f1 mJ | 0
+Energy Model |  | ECPUDTL14 | f1 mJ | 0
+Energy Model |  | ECPUDTL15 | f1 mJ | 288
+Energy Model |  | ECPUDTL20 | f1 mJ | 0
+Energy Model |  | ECPUDTL21 | f1 mJ | 0
+Energy Model |  | ECPUDTL22 | f1 mJ | 0
+Energy Model |  | ECPUDTL23 | f1 mJ | 0
+Energy Model |  | ECPUDTL24 | f1 mJ | 0
+Energy Model |  | ECPUDTL25 | f1 mJ | 281
+Energy Model |  | ECPUDTL30 | f1 mJ | 0
+Energy Model |  | ECPUDTL31 | f1 mJ | 0
+Energy Model |  | ECPUDTL32 | f1 mJ | 0
+Energy Model |  | ECPUDTL33 | f1 mJ | 0
+Energy Model |  | ECPUDTL34 | f1 mJ | 0
+Energy Model |  | ECPUDTL35 | f1 mJ | 262
+Energy Model |  | PCPUDTL00 | f1 mJ | 0
+Energy Model |  | PCPUDTL01 | f1 mJ | 0
+Energy Model |  | PCPUDTL02 | f1 mJ | 0
+Energy Model |  | PCPUDTL03 | f1 mJ | 0
+Energy Model |  | PCPUDTL04 | f1 mJ | 7
+Energy Model |  | PCPUDTL05 | f1 mJ | 2
+Energy Model |  | PCPUDTL06 | f1 mJ | 0
+Energy Model |  | PCPUDTL07 | f1 mJ | 3
+Energy Model |  | PCPUDTL08 | f1 mJ | 3
+Energy Model |  | PCPUDTL09 | f1 mJ | 1
+Energy Model |  | PCPUDTL0a | f1 mJ | 5
+Energy Model |  | PCPUDTL0b | f1 mJ | 8
+Energy Model |  | PCPUDTL0c | f1 mJ | 0
+Energy Model |  | PCPUDTL0d | f1 mJ | 0
+Energy Model |  | PCPUDTL0e | f1 mJ | 0
+Energy Model |  | PCPUDTL0f | f1 mJ | 1
+Energy Model |  | PCPUDTL010 | f1 mJ | 7
+Energy Model |  | PCPUDTL011 | f1 mJ | 8
+Energy Model |  | PCPUDTL012 | f1 mJ | 1
+Energy Model |  | PCPUDTL013 | f1 mJ | 3170
+Energy Model |  | PCPUDTL10 | f1 mJ | 0
+Energy Model |  | PCPUDTL11 | f1 mJ | 0
+Energy Model |  | PCPUDTL12 | f1 mJ | 0
+Energy Model |  | PCPUDTL13 | f1 mJ | 0
+Energy Model |  | PCPUDTL14 | f1 mJ | 2
+Energy Model |  | PCPUDTL15 | f1 mJ | 1
+Energy Model |  | PCPUDTL16 | f1 mJ | 1
+Energy Model |  | PCPUDTL17 | f1 mJ | 2
+Energy Model |  | PCPUDTL18 | f1 mJ | 6
+Energy Model |  | PCPUDTL19 | f1 mJ | 2
+Energy Model |  | PCPUDTL1a | f1 mJ | 6
+Energy Model |  | PCPUDTL1b | f1 mJ | 3
+Energy Model |  | PCPUDTL1c | f1 mJ | 0
+Energy Model |  | PCPUDTL1d | f1 mJ | 0
+Energy Model |  | PCPUDTL1e | f1 mJ | 0
+Energy Model |  | PCPUDTL1f | f1 mJ | 0
+Energy Model |  | PCPUDTL110 | f1 mJ | 0
+Energy Model |  | PCPUDTL111 | f1 mJ | 1
+Energy Model |  | PCPUDTL112 | f1 mJ | 5
+Energy Model |  | PCPUDTL113 | f1 mJ | 2626
+Energy Model |  | PCPUDTL20 | f1 mJ | 0
+Energy Model |  | PCPUDTL21 | f1 mJ | 0
+Energy Model |  | PCPUDTL22 | f1 mJ | 0
+Energy Model |  | PCPUDTL23 | f1 mJ | 0
+Energy Model |  | PCPUDTL24 | f1 mJ | 0
+Energy Model |  | PCPUDTL25 | f1 mJ | 0
+Energy Model |  | PCPUDTL26 | f1 mJ | 1
+Energy Model |  | PCPUDTL27 | f1 mJ | 1
+Energy Model |  | PCPUDTL28 | f1 mJ | 4
+Energy Model |  | PCPUDTL29 | f1 mJ | 1
+Energy Model |  | PCPUDTL2a | f1 mJ | 5
+Energy Model |  | PCPUDTL2b | f1 mJ | 4
+Energy Model |  | PCPUDTL2c | f1 mJ | 0
+Energy Model |  | PCPUDTL2d | f1 mJ | 0
+Energy Model |  | PCPUDTL2e | f1 mJ | 0
+Energy Model |  | PCPUDTL2f | f1 mJ | 7
+Energy Model |  | PCPUDTL210 | f1 mJ | 3
+Energy Model |  | PCPUDTL211 | f1 mJ | 1
+Energy Model |  | PCPUDTL212 | f1 mJ | 0
+Energy Model |  | PCPUDTL213 | f1 mJ | 1147
+Energy Model |  | PCPUDTL30 | f1 mJ | 0
+Energy Model |  | PCPUDTL31 | f1 mJ | 0
+Energy Model |  | PCPUDTL32 | f1 mJ | 0
+Energy Model |  | PCPUDTL33 | f1 mJ | 0
+Energy Model |  | PCPUDTL34 | f1 mJ | 4
+Energy Model |  | PCPUDTL35 | f1 mJ | 1
+Energy Model |  | PCPUDTL36 | f1 mJ | 0
+Energy Model |  | PCPUDTL37 | f1 mJ | 2
+Energy Model |  | PCPUDTL38 | f1 mJ | 4
+Energy Model |  | PCPUDTL39 | f1 mJ | 1
+Energy Model |  | PCPUDTL3a | f1 mJ | 5
+Energy Model |  | PCPUDTL3b | f1 mJ | 7
+Energy Model |  | PCPUDTL3c | f1 mJ | 0
+Energy Model |  | PCPUDTL3d | f1 mJ | 0
+Energy Model |  | PCPUDTL3e | f1 mJ | 0
+Energy Model |  | PCPUDTL3f | f1 mJ | 2
+Energy Model |  | PCPUDTL310 | f1 mJ | 11
+Energy Model |  | PCPUDTL311 | f1 mJ | 1
+Energy Model |  | PCPUDTL312 | f1 mJ | 1
+Energy Model |  | PCPUDTL313 | f1 mJ | 2744
+Energy Model |  | PCPUDTL40 | f1 mJ | 0
+Energy Model |  | PCPUDTL41 | f1 mJ | 0
+Energy Model |  | PCPUDTL42 | f1 mJ | 0
+Energy Model |  | PCPUDTL43 | f1 mJ | 0
+Energy Model |  | PCPUDTL44 | f1 mJ | 6
+Energy Model |  | PCPUDTL45 | f1 mJ | 2
+Energy Model |  | PCPUDTL46 | f1 mJ | 3
+Energy Model |  | PCPUDTL47 | f1 mJ | 7
+Energy Model |  | PCPUDTL48 | f1 mJ | 6
+Energy Model |  | PCPUDTL49 | f1 mJ | 2
+Energy Model |  | PCPUDTL4a | f1 mJ | 5
+Energy Model |  | PCPUDTL4b | f1 mJ | 6
+Energy Model |  | PCPUDTL4c | f1 mJ | 0
+Energy Model |  | PCPUDTL4d | f1 mJ | 0
+Energy Model |  | PCPUDTL4e | f1 mJ | 0
+Energy Model |  | PCPUDTL4f | f1 mJ | 1
+Energy Model |  | PCPUDTL410 | f1 mJ | 3
+Energy Model |  | PCPUDTL411 | f1 mJ | 11
+Energy Model |  | PCPUDTL412 | f1 mJ | 0
+Energy Model |  | PCPUDTL413 | f1 mJ | 5864
+Energy Model |  | PCPU1DTL00 | f1 mJ | 8
+Energy Model |  | PCPU1DTL01 | f1 mJ | 0
+Energy Model |  | PCPU1DTL02 | f1 mJ | 1
+Energy Model |  | PCPU1DTL03 | f1 mJ | 1
+Energy Model |  | PCPU1DTL04 | f1 mJ | 4
+Energy Model |  | PCPU1DTL05 | f1 mJ | 2
+Energy Model |  | PCPU1DTL06 | f1 mJ | 5
+Energy Model |  | PCPU1DTL07 | f1 mJ | 6
+Energy Model |  | PCPU1DTL08 | f1 mJ | 6
+Energy Model |  | PCPU1DTL09 | f1 mJ | 10
+Energy Model |  | PCPU1DTL0a | f1 mJ | 8
+Energy Model |  | PCPU1DTL0b | f1 mJ | 13
+Energy Model |  | PCPU1DTL0c | f1 mJ | 13
+Energy Model |  | PCPU1DTL0d | f1 mJ | 12
+Energy Model |  | PCPU1DTL0e | f1 mJ | 11
+Energy Model |  | PCPU1DTL0f | f1 mJ | 3
+Energy Model |  | PCPU1DTL010 | f1 mJ | 32
+Energy Model |  | PCPU1DTL011 | f1 mJ | 37
+Energy Model |  | PCPU1DTL012 | f1 mJ | 87
+Energy Model |  | PCPU1DTL013 | f1 mJ | 41139
+Energy Model |  | PCPU1DTL10 | f1 mJ | 6
+Energy Model |  | PCPU1DTL11 | f1 mJ | 0
+Energy Model |  | PCPU1DTL12 | f1 mJ | 0
+Energy Model |  | PCPU1DTL13 | f1 mJ | 1
+Energy Model |  | PCPU1DTL14 | f1 mJ | 4
+Energy Model |  | PCPU1DTL15 | f1 mJ | 0
+Energy Model |  | PCPU1DTL16 | f1 mJ | 4
+Energy Model |  | PCPU1DTL17 | f1 mJ | 0
+Energy Model |  | PCPU1DTL18 | f1 mJ | 0
+Energy Model |  | PCPU1DTL19 | f1 mJ | 1
+Energy Model |  | PCPU1DTL1a | f1 mJ | 4
+Energy Model |  | PCPU1DTL1b | f1 mJ | 2
+Energy Model |  | PCPU1DTL1c | f1 mJ | 7
+Energy Model |  | PCPU1DTL1d | f1 mJ | 0
+Energy Model |  | PCPU1DTL1e | f1 mJ | 0
+Energy Model |  | PCPU1DTL1f | f1 mJ | 1
+Energy Model |  | PCPU1DTL110 | f1 mJ | 15
+Energy Model |  | PCPU1DTL111 | f1 mJ | 11
+Energy Model |  | PCPU1DTL112 | f1 mJ | 27
+Energy Model |  | PCPU1DTL113 | f1 mJ | 22716
+Energy Model |  | PCPU1DTL20 | f1 mJ | 5
+Energy Model |  | PCPU1DTL21 | f1 mJ | 0
+Energy Model |  | PCPU1DTL22 | f1 mJ | 1
+Energy Model |  | PCPU1DTL23 | f1 mJ | 1
+Energy Model |  | PCPU1DTL24 | f1 mJ | 3
+Energy Model |  | PCPU1DTL25 | f1 mJ | 0
+Energy Model |  | PCPU1DTL26 | f1 mJ | 4
+Energy Model |  | PCPU1DTL27 | f1 mJ | 0
+Energy Model |  | PCPU1DTL28 | f1 mJ | 0
+Energy Model |  | PCPU1DTL29 | f1 mJ | 0
+Energy Model |  | PCPU1DTL2a | f1 mJ | 4
+Energy Model |  | PCPU1DTL2b | f1 mJ | 1
+Energy Model |  | PCPU1DTL2c | f1 mJ | 3
+Energy Model |  | PCPU1DTL2d | f1 mJ | 1
+Energy Model |  | PCPU1DTL2e | f1 mJ | 0
+Energy Model |  | PCPU1DTL2f | f1 mJ | 9
+Energy Model |  | PCPU1DTL210 | f1 mJ | 18
+Energy Model |  | PCPU1DTL211 | f1 mJ | 16
+Energy Model |  | PCPU1DTL212 | f1 mJ | 33
+Energy Model |  | PCPU1DTL213 | f1 mJ | 19199
+Energy Model |  | PCPU1DTL30 | f1 mJ | 8
+Energy Model |  | PCPU1DTL31 | f1 mJ | 0
+Energy Model |  | PCPU1DTL32 | f1 mJ | 1
+Energy Model |  | PCPU1DTL33 | f1 mJ | 3
+Energy Model |  | PCPU1DTL34 | f1 mJ | 7
+Energy Model |  | PCPU1DTL35 | f1 mJ | 7
+Energy Model |  | PCPU1DTL36 | f1 mJ | 5
+Energy Model |  | PCPU1DTL37 | f1 mJ | 4
+Energy Model |  | PCPU1DTL38 | f1 mJ | 4
+Energy Model |  | PCPU1DTL39 | f1 mJ | 1
+Energy Model |  | PCPU1DTL3a | f1 mJ | 9
+Energy Model |  | PCPU1DTL3b | f1 mJ | 9
+Energy Model |  | PCPU1DTL3c | f1 mJ | 27
+Energy Model |  | PCPU1DTL3d | f1 mJ | 8
+Energy Model |  | PCPU1DTL3e | f1 mJ | 12
+Energy Model |  | PCPU1DTL3f | f1 mJ | 15
+Energy Model |  | PCPU1DTL310 | f1 mJ | 35
+Energy Model |  | PCPU1DTL311 | f1 mJ | 30
+Energy Model |  | PCPU1DTL312 | f1 mJ | 48
+Energy Model |  | PCPU1DTL313 | f1 mJ | 40523
+Energy Model |  | PCPU1DTL40 | f1 mJ | 7
+Energy Model |  | PCPU1DTL41 | f1 mJ | 1
+Energy Model |  | PCPU1DTL42 | f1 mJ | 1
+Energy Model |  | PCPU1DTL43 | f1 mJ | 1
+Energy Model |  | PCPU1DTL44 | f1 mJ | 6
+Energy Model |  | PCPU1DTL45 | f1 mJ | 7
+Energy Model |  | PCPU1DTL46 | f1 mJ | 8
+Energy Model |  | PCPU1DTL47 | f1 mJ | 24
+Energy Model |  | PCPU1DTL48 | f1 mJ | 9
+Energy Model |  | PCPU1DTL49 | f1 mJ | 9
+Energy Model |  | PCPU1DTL4a | f1 mJ | 19
+Energy Model |  | PCPU1DTL4b | f1 mJ | 21
+Energy Model |  | PCPU1DTL4c | f1 mJ | 25
+Energy Model |  | PCPU1DTL4d | f1 mJ | 2
+Energy Model |  | PCPU1DTL4e | f1 mJ | 18
+Energy Model |  | PCPU1DTL4f | f1 mJ | 21
+Energy Model |  | PCPU1DTL410 | f1 mJ | 36
+Energy Model |  | PCPU1DTL411 | f1 mJ | 68
+Energy Model |  | PCPU1DTL412 | f1 mJ | 56
+Energy Model |  | PCPU1DTL413 | f1 mJ | 41929
+Energy Model |  | GPU0 | f1 mJ | 0
+Energy Model |  | GPU CS0 | f1 mJ | 0
+Energy Model |  | GPU SRAM0 | f1 mJ | 0
+Energy Model |  | GPU CS SRAM0 | f1 mJ | 0
+Energy Model |  | ANE0 | f1 mJ | 0
+Energy Model |  | ISP0 | f1 mJ | 10
+Energy Model |  | AVE0 | f1 mJ | 10
+Energy Model |  | MSR0 | f1 mJ | 10
+Energy Model |  | DCS0 | f1 mJ | 3152
+Energy Model |  | DRAM0 | f1 mJ | 3046
+Energy Model |  | AMCC0 | f1 mJ | 4858
+Energy Model |  | DISP0 | f1 mJ | 31
+Energy Model |  | DISPEXT0 | f1 mJ | 83
+Energy Model |  | PCIe Port 0 Energy | f1 uJ | 0
+Energy Model |  | PCIe Port 1 Energy | f1 uJ | 0
+Energy Model |  | apciec0 Energy | f1 uJ | 0
+Energy Model |  | apciec2 Energy | f1 uJ | 0
+Energy Model |  | apciec1 Energy | f1 uJ | 0
+Energy Model |  | GPU Energy | f1 nJ | 0
+CPU Stats | CPU Complex Voltage States | ECPU | state | V0=0 V1=0 V2=0 V3=0 V4=0 V5=48212641
+CPU Stats | CPU Core Performance States | ECPU000 | state | DOWN=0 IDLE=17276514 V0P5=0 V1P4=0 V2P3=0 V3P2=0 V4P1=0 V5P0=30936115
+CPU Stats | CPU Core Performance States | ECPU010 | state | DOWN=0 IDLE=12784181 V0P5=0 V1P4=0 V2P3=0 V3P2=0 V4P1=0 V5P0=35428448
+CPU Stats | CPU Core Performance States | ECPU020 | state | DOWN=0 IDLE=13894504 V0P5=0 V1P4=0 V2P3=0 V3P2=0 V4P1=0 V5P0=34318125
+CPU Stats | CPU Core Performance States | ECPU030 | state | DOWN=0 IDLE=14677578 V0P5=0 V1P4=0 V2P3=0 V3P2=0 V4P1=0 V5P0=33535051
+CPU Stats | CPU Complex Voltage State Time | ECPM v1 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | ECPM v1 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | ECPM v2 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | ECPM v2 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | ECPM v3 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | ECPM v3 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | ECPM v4 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | ECPM v4 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | ECPM v5 | f1 us | 1105542
+CPU Stats | CPU Complex Voltage State Time | ECPM v5 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | ECPM v6 | f1 us | 902800
+CPU Stats | CPU Complex Voltage State Time | ECPM v6 idle | f1 us | 751
+CPU Stats | CPU Complex DVD States | ECPU | state | 0-9%=0 10-19%=0 20-29%=0 30-39%=0 40-49%=0 50-59%=0 60-69%=0 70-79%=0 80-89%=0 90-99%=0 100%=48212224
+CPU Stats | CPU Complex Voltage States | PCPU | state | V0=0 V1=0 V2=0 V3=19363 V4=189787 V5=66143 V6=47747 V7=129945 V8=167820 V9=25042 V10=67807 V11=86183 V12=0 V13=0 V14=0 V15=84303 V16=79550 V17=156955 V18=57055 V19=47034895
+CPU Stats | CPU Core Performance States | PCPU000 | state | DOWN=0 IDLE=24102886 V0P19=0 V1P18=0 V2P17=0 V3P16=19363 V4P15=189787 V5P14=48046 V6P13=22999 V7P12=99724 V8P11=117945 V9P10=18755 V10P9=67807 V11P8=86183 V12P7=0 V13P6=0 V14P5=0 V15P4=6381 V16P3=77793 V17P2=95955 V18P1=37306 V19P0=23221589
+CPU Stats | CPU Core Performance States | PCPU010 | state | DOWN=0 IDLE=27737176 V0P19=0 V1P18=0 V2P17=0 V3P16=0 V4P15=47657 V5P14=50126 V6P13=23720 V7P12=45274 V8P11=154868 V9P10=24856 V10P9=67807 V11P8=73152 V12P7=0 V13P6=0 V14P5=0 V15P4=207 V16P3=8696 V17P2=18584 V18P1=57055 V19P0=19903341
+CPU Stats | CPU Core Performance States | PCPU020 | state | DOWN=0 IDLE=36568884 V0P19=0 V1P18=0 V2P17=0 V3P16=0 V4P15=29990 V5P14=49892 V6P13=9177 V7P12=30891 V8P11=78632 V9P10=23133 V10P9=67807 V11P8=85719 V12P7=0 V13P6=0 V14P5=0 V15P4=84303 V16P3=77677 V17P2=2199 V18P1=470 V19P0=11103745
+CPU Stats | CPU Core Performance States | PCPU030 | state | DOWN=0 IDLE=25593613 V0P19=0 V1P18=0 V2P17=0 V3P16=19363 V4P15=148466 V5P14=61892 V6P13=21732 V7P12=99477 V8P11=49884 V9P10=20056 V10P9=67807 V11P8=86183 V12P7=0 V13P6=0 V14P5=0 V15P4=36451 V16P3=75046 V17P2=24672 V18P1=18575 V19P0=21889302
+CPU Stats | CPU Core Performance States | PCPU040 | state | DOWN=0 IDLE=8774116 V0P19=0 V1P18=0 V2P17=0 V3P16=401 V4P15=170665 V5P14=65503 V6P13=35044 V7P12=128042 V8P11=133890 V9P10=19525 V10P9=67807 V11P8=71621 V12P7=0 V13P6=0 V14P5=0 V15P4=24321 V16P3=79550 V17P2=65919 V18P1=0 V19P0=38576115
+CPU Stats | CPU Complex Voltage State Time | PCPM v6 | f1 us | 7908
+CPU Stats | CPU Complex Voltage State Time | PCPM v6 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v7 | f1 us | 2798
+CPU Stats | CPU Complex Voltage State Time | PCPM v7 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v8 | f1 us | 2005
+CPU Stats | CPU Complex Voltage State Time | PCPM v8 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v9 | f1 us | 5384
+CPU Stats | CPU Complex Voltage State Time | PCPM v9 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v10 | f1 us | 6967
+CPU Stats | CPU Complex Voltage State Time | PCPM v10 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v11 | f1 us | 1073
+CPU Stats | CPU Complex Voltage State Time | PCPM v11 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v12 | f1 us | 2828
+CPU Stats | CPU Complex Voltage State Time | PCPM v12 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v13 | f1 us | 3591
+CPU Stats | CPU Complex Voltage State Time | PCPM v13 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v14 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v14 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v15 | f1 us | 141593
+CPU Stats | CPU Complex Voltage State Time | PCPM v15 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v16 | f1 us | 823377
+CPU Stats | CPU Complex Voltage State Time | PCPM v16 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v17 | f1 us | 482317
+CPU Stats | CPU Complex Voltage State Time | PCPM v17 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v18 | f1 us | 528373
+CPU Stats | CPU Complex Voltage State Time | PCPM v18 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v19 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v19 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v20 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v20 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v21 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM v21 idle | f1 us | 0
+CPU Stats | CPU Complex DVD States | PCPU | state | 0-9%=0 10-19%=0 20-29%=0 30-39%=0 40-49%=0 50-59%=0 60-69%=0 70-79%=0 80-89%=0 90-99%=0 100%=48212226
+CPU Stats | CPU Complex Voltage States | PCPU1 | state | V0=14159863 V1=0 V2=187000 V3=547827 V4=189878 V5=321688 V6=496060 V7=561683 V8=187601 V9=378515 V10=1152483 V11=520489 V12=154422 V13=93838 V14=529564 V15=0 V16=451999 V17=273873 V18=209220 V19=27796538
+CPU Stats | CPU Core Performance States | PCPU100 | state | DOWN=13578675 IDLE=31481869 V0P19=3392468 V1P18=79253 V2P17=125953 V3P16=169913 V4P15=187092 V5P14=68859 V6P13=145298 V7P12=97319 V8P11=182548 V9P10=122270 V10P9=129654 V11P8=173569 V12P7=151763 V13P6=95654 V14P5=150279 V15P4=78759 V16P3=330740 V17P2=407613 V18P1=679404 V19P0=335969707
+CPU Stats | CPU Core Performance States | PCPU110 | state | DOWN=13578675 IDLE=34099828 V0P19=3038880 V1P18=46055 V2P17=60946 V3P16=123697 V4P15=116850 V5P14=9283 V6P13=122223 V7P12=13841 V8P11=5105 V9P10=18214 V10P9=89329 V11P8=72288 V12P7=84277 V13P6=17946 V14P5=58064 V15P4=18757 V16P3=182029 V17P2=209473 V18P1=369171 V19P0=215952059
+CPU Stats | CPU Core Performance States | PCPU120 | state | DOWN=13578675 IDLE=34274407 V0P19=3003837 V1P18=45398 V2P17=59717 V3P16=109798 V4P15=100329 V5P14=3724 V6P13=107487 V7P12=11086 V8P11=12838 V9P10=5083 V10P9=87077 V11P8=52206 V12P7=81465 V13P6=19354 V14P5=56537 V15P4=71088 V16P3=224977 V17P2=193376 V18P1=403559 V19P0=181346824
+CPU Stats | CPU Core Performance States | PCPU130 | state | DOWN=13578675 IDLE=31724812 V0P19=3346039 V1P18=86251 V2P17=98793 V3P16=203072 V4P15=250147 V5P14=126472 V6P13=157652 V7P12=77766 V8P11=80758 V9P10=33151 V10P9=152616 V11P8=139851 V12P7=232638 V13P6=73472 V14P5=157686 V15P4=156384 V16P3=369482 V17P2=365529 V18P1=596531 V19P0=334168556
+CPU Stats | CPU Core Performance States | PCPU140 | state | DOWN=13578675 IDLE=31923056 V0P19=3326794 V1P18=90863 V2P17=113579 V3P16=168128 V4P15=205636 V5P14=141677 V6P13=183667 V7P12=307416 V8P11=130985 V9P10=123242 V10P9=260879 V11P8=235656 V12P7=203500 V13P6=47400 V14P5=160051 V15P4=163635 V16P3=347785 V17P2=548337 V18P1=608603 V19P0=339760711
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v6 | f1 us | 642
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v6 idle | f1 us | 7352
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v7 | f1 us | 4867
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v7 idle | f1 us | 8639
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v8 | f1 us | 1725
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v8 idle | f1 us | 19182
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v9 | f1 us | 1119
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v9 idle | f1 us | 22526
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v10 | f1 us | 507
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v10 idle | f1 us | 7392
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v11 | f1 us | 1001
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v11 idle | f1 us | 14923
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v12 | f1 us | 5147
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v12 idle | f1 us | 43303
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v13 | f1 us | 1246
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v13 idle | f1 us | 20590
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v14 | f1 us | 738
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v14 idle | f1 us | 5778
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v15 | f1 us | 12090
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v15 idle | f1 us | 3551
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v16 | f1 us | 7606
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v16 idle | f1 us | 19954
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v17 | f1 us | 53285
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v17 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v18 | f1 us | 259550
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v18 idle | f1 us | 876264
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v19 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v19 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v20 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v20 idle | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v21 | f1 us | 0
+CPU Stats | CPU Complex Voltage State Time | PCPM1 v21 idle | f1 us | 0
+CPU Stats | CPU Complex DVD States | PCPU1 | state | 0-9%=0 10-19%=0 20-29%=0 30-39%=0 40-49%=0 50-59%=0 60-69%=0 70-79%=0 80-89%=0 90-99%=0 100%=48212256
+CPU Stats | CPU Complex Performance States | ECPU | state | DOWN=0 IDLE=25022 V0P5=0 V1P4=0 V2P3=0 V3P2=0 V4P1=0 V5P0=48187621
+CPU Stats | CPU Complex Performance States | ECPM | state | DOWN=0 IDLE=0 V0P5=0 V1P4=0 V2P3=0 V3P2=0 V4P1=26533002 V5P0=21667211
+CPU Stats | CPU Complex Performance States | ECPM_IDLE | state | DOWN=0 NON_IDLE=0 V0P5=0 V1P4=0 V2P3=0 V3P2=0 V4P1=0 V5P0=18015
+CPU Stats | CPU Complex Performance States | PCPU | state | DOWN=0 IDLE=0 V0P19=0 V1P18=0 V2P17=0 V3P16=19363 V4P15=189787 V5P14=66143 V6P13=47747 V7P12=129945 V8P11=167820 V9P10=25042 V10P9=67807 V11P8=86183 V12P7=0 V13P6=0 V14P5=0 V15P4=84303 V16P3=79550 V17P2=156955 V18P1=57055 V19P0=47034902
+CPU Stats | CPU Complex Performance States | PCPM | state | DOWN=0 IDLE=0 V0P19=0 V1P18=0 V2P17=0 V3P16=0 V4P15=189794 V5P14=67146 V6P13=48115 V7P12=129229 V8P11=167212 V9P10=25752 V10P9=67870 V11P8=86162 V12P7=0 V13P6=3398239 V14P5=19761032 V15P4=11575612 V16P3=12680957 V17P2=0 V18P1=0 V19P0=0
+CPU Stats | CPU Complex Performance States | PCPM_IDLE | state | DOWN=0 NON_IDLE=0 V0P19=0 V1P18=0 V2P17=0 V3P16=0 V4P15=0 V5P14=0 V6P13=0 V7P12=0 V8P11=0 V9P10=0 V10P9=0 V11P8=0 V12P7=0 V13P6=0 V14P5=0 V15P4=0 V16P3=0 V17P2=0 V18P1=0 V19P0=0
+CPU Stats | CPU Complex Performance States | PCPU1 | state | DOWN=13579523 IDLE=27874555 V0P19=24729 V1P18=0 V2P17=1071 V3P16=43865 V4P15=1223 V5P14=85991 V6P13=8980 V7P12=1224 V8P11=1330 V9P10=1319 V10P9=42818 V11P8=903 V12P7=1734 V13P6=0 V14P5=1041 V15P4=0 V16P3=34988 V17P2=64004 V18P1=798 V19P0=6437049
+CPU Stats | CPU Complex Performance States | PCPM1 | state | DOWN=13544708 IDLE=0 V0P19=0 V1P18=0 V2P17=0 V3P16=0 V4P15=15406 V5P14=116785 V6P13=41409 V7P12=26855 V8P11=12168 V9P10=24018 V10P9=123521 V11P8=29925 V12P7=17701 V13P6=290162 V14P5=182544 V15P4=1278830 V16P3=6229192 V17P2=0 V18P1=0 V19P0=0
+CPU Stats | CPU Complex Performance States | PCPM1_IDLE | state | DOWN=0 NON_IDLE=0 V0P19=0 V1P18=0 V2P17=0 V3P16=0 V4P15=176449 V5P14=207345 V6P13=460365 V7P12=540621 V8P11=177394 V9P10=358172 V10P9=1039267 V11P8=494151 V12P7=138661 V13P6=85204 V14P5=478873 V15P4=0 V16P3=21030335 V17P2=0 V18P1=0 V19P0=0
+GPU Stats | Power Zone Filters | GPU Power Zone Filter 0 | f1 events | 0
+GPU Stats | Power Zone Filters | GPU Power Zone Filter 1 | f1 events | 0
+GPU Stats | Power Zone Filters | GPU Power Zone Filter 2 | f1 events | 0
+GPU Stats | Power Zone Filters | GPU Power Zone Filter 3 | f1 events | 0
+GPU Stats | Power Zone Filters | GPU Power Zone Filter 4 | f1 events | 0
+GPU Stats | Power Zone Filters | GPU Power Filter | f1 events | 0
+GPU Stats | Temperature | Average Sum | f1  | 0
+GPU Stats | Temperature | Average Sum Count | f1  | 0
+GPU Stats | Temperature | Min | f1  | 0
+GPU Stats | Temperature | Max | f1  | 0
+GPU Stats | Temperature | Tg0a Latest | f1  | 0
+GPU Stats | Temperature | Tg0a Sum | f1  | 0
+GPU Stats | Temperature | Tg0a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg0a Min | f1  | 0
+GPU Stats | Temperature | Tg0a Max | f1  | 0
+GPU Stats | Temperature | Tg1a Latest | f1  | 0
+GPU Stats | Temperature | Tg1a Sum | f1  | 0
+GPU Stats | Temperature | Tg1a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg1a Min | f1  | 0
+GPU Stats | Temperature | Tg1a Max | f1  | 0
+GPU Stats | Temperature | Tg3a Latest | f1  | 0
+GPU Stats | Temperature | Tg3a Sum | f1  | 0
+GPU Stats | Temperature | Tg3a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg3a Min | f1  | 0
+GPU Stats | Temperature | Tg3a Max | f1  | 0
+GPU Stats | Temperature | Tg5a Latest | f1  | 0
+GPU Stats | Temperature | Tg5a Sum | f1  | 0
+GPU Stats | Temperature | Tg5a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg5a Min | f1  | 0
+GPU Stats | Temperature | Tg5a Max | f1  | 0
+GPU Stats | Temperature | Tg17a Latest | f1  | 0
+GPU Stats | Temperature | Tg17a Sum | f1  | 0
+GPU Stats | Temperature | Tg17a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg17a Min | f1  | 0
+GPU Stats | Temperature | Tg17a Max | f1  | 0
+GPU Stats | Temperature | Tg19a Latest | f1  | 0
+GPU Stats | Temperature | Tg19a Sum | f1  | 0
+GPU Stats | Temperature | Tg19a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg19a Min | f1  | 0
+GPU Stats | Temperature | Tg19a Max | f1  | 0
+GPU Stats | Temperature | Tg21a Latest | f1  | 0
+GPU Stats | Temperature | Tg21a Sum | f1  | 0
+GPU Stats | Temperature | Tg21a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg21a Min | f1  | 0
+GPU Stats | Temperature | Tg21a Max | f1  | 0
+GPU Stats | Temperature | Tg31a Latest | f1  | 0
+GPU Stats | Temperature | Tg31a Sum | f1  | 0
+GPU Stats | Temperature | Tg31a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg31a Min | f1  | 0
+GPU Stats | Temperature | Tg31a Max | f1  | 0
+GPU Stats | Temperature | Tg32a Latest | f1  | 0
+GPU Stats | Temperature | Tg32a Sum | f1  | 0
+GPU Stats | Temperature | Tg32a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg32a Min | f1  | 0
+GPU Stats | Temperature | Tg32a Max | f1  | 0
+GPU Stats | Temperature | Tg33a Latest | f1  | 0
+GPU Stats | Temperature | Tg33a Sum | f1  | 0
+GPU Stats | Temperature | Tg33a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg33a Min | f1  | 0
+GPU Stats | Temperature | Tg33a Max | f1  | 0
+GPU Stats | Temperature | Tg35a Latest | f1  | 0
+GPU Stats | Temperature | Tg35a Sum | f1  | 0
+GPU Stats | Temperature | Tg35a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg35a Min | f1  | 0
+GPU Stats | Temperature | Tg35a Max | f1  | 0
+GPU Stats | Temperature | Tg37a Latest | f1  | 0
+GPU Stats | Temperature | Tg37a Sum | f1  | 0
+GPU Stats | Temperature | Tg37a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg37a Min | f1  | 0
+GPU Stats | Temperature | Tg37a Max | f1  | 0
+GPU Stats | Temperature | Tg44a Latest | f1  | 0
+GPU Stats | Temperature | Tg44a Sum | f1  | 0
+GPU Stats | Temperature | Tg44a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg44a Min | f1  | 0
+GPU Stats | Temperature | Tg44a Max | f1  | 0
+GPU Stats | Temperature | Tg49a Latest | f1  | 0
+GPU Stats | Temperature | Tg49a Sum | f1  | 0
+GPU Stats | Temperature | Tg49a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg49a Min | f1  | 0
+GPU Stats | Temperature | Tg49a Max | f1  | 0
+GPU Stats | Temperature | Tg51a Latest | f1  | 0
+GPU Stats | Temperature | Tg51a Sum | f1  | 0
+GPU Stats | Temperature | Tg51a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg51a Min | f1  | 0
+GPU Stats | Temperature | Tg51a Max | f1  | 0
+GPU Stats | Temperature | Tg53a Latest | f1  | 0
+GPU Stats | Temperature | Tg53a Sum | f1  | 0
+GPU Stats | Temperature | Tg53a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg53a Min | f1  | 0
+GPU Stats | Temperature | Tg53a Max | f1  | 0
+GPU Stats | Temperature | Tg60a Latest | f1  | 0
+GPU Stats | Temperature | Tg60a Sum | f1  | 0
+GPU Stats | Temperature | Tg60a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg60a Min | f1  | 0
+GPU Stats | Temperature | Tg60a Max | f1  | 0
+GPU Stats | Temperature | Tg63a Latest | f1  | 0
+GPU Stats | Temperature | Tg63a Sum | f1  | 0
+GPU Stats | Temperature | Tg63a Sum Count | f1  | 0
+GPU Stats | Temperature | Tg63a Min | f1  | 0
+GPU Stats | Temperature | Tg63a Max | f1  | 0
+GPU Stats | GPU Performance States | GPUPH | state | OFF=48217757 P1=0 P2=0 P3=0 P4=0 P5=0 P6=0 P7=0 P8=0 P9=0 P10=0 P11=0 P12=0 P13=0 P14=0 P15=0
+GPU Stats | AFR Performance States | AFRSTATE | state | OFF=0 P1=48217757 P2=0 P3=0 P4=0 P5=0 P6=0 P7=0 P8=0 P9=0 P10=0 P11=0 P12=0 P13=0 P14=0 P15=0
+GPU Stats | GPU Boost Controller Performance States | BSTGPUPH | state | OFF=0 P1=0 P2=0 P3=0 P4=0 P5=0 P6=0 P7=0 P8=0 P9=0 P10=0 P11=0 P12=0 P13=0 P14=0 P15=0
+GPU Stats | GPU Software Performance States | GPU_SW | state | SW_OFF=48217757 SW_P1=0 SW_P2=0 SW_P3=0 SW_P4=0 SW_P5=0 SW_P6=0 SW_P7=0 SW_P8=0 SW_P9=0 SW_P10=0 SW_P11=0 SW_P12=0 SW_P13=0 SW_P14=0 SW_P15=0
+GPU Stats | Fender State | FENDER | state | OFF=48217757 ON=0
+GPU Stats | DVD Request States | GPUDVDH | state | 0-9%=48217986 10-19%=0 20-29%=0 30-39%=0 40-49%=0 50-59%=0 60-69%=0 70-79%=0 80-89%=0 90-99%=0 100%=0
+GPU Stats | CLTM-induced GPU Performance States | GPU_CLTM | state | OFF=0 P1=0 P2=0 P3=0 P4=0 P5=0 P6=0 P7=0 P8=0 P9=0 P10=0 P11=0 P12=0 P13=0 P14=0 P15=0 NO_CLTM=48217757
+GPU Stats | Active Time Histogram | GPU Active Time | f3 24Mticks | 0
+GPU Stats | Idle Time Histogram | GPU Idle Time | f3 24Mticks | 0
+GPU Stats | Fender Active Time Histogram | Fender Active Time | f3 24Mticks | 0
+GPU Stats | Fender Idle Time Histogram | Fender Idle Time | f3 24Mticks | 0
+GPU Stats | UV Warn State | UVWarn Instances | f1 events | 0
+GPU Stats | UV Warn State | UVWarn Active | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 0 (<100us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 1 (<200us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 2 (<300us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 3 (<400us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 4 (<500us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 5 (<1000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 6 (<2000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 7 (<4000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 8 (<10000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 9 (<20000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket 10 (<40000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | TA CtxSwitch Latency Histogram Bucket Max (>=40000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 0 (<100us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 1 (<200us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 2 (<300us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 3 (<400us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 4 (<500us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 5 (<1000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 6 (<2000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 7 (<4000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 8 (<10000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 9 (<20000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket 10 (<40000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | 3D CtxSwitch Latency Histogram Bucket Max (>=40000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 0 (<100us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 1 (<200us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 2 (<300us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 3 (<400us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 4 (<500us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 5 (<1000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 6 (<2000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 7 (<4000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 8 (<10000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 9 (<20000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket 10 (<40000us) | f1 events | 0
+GPU Stats | Context Switch Latencies | CL CtxSwitch Latency Histogram Bucket Max (>=40000us) | f1 events | 0
+GPU Stats | Issue Counts | Total Restarts | f1 events | 0
+GPU Stats | Issue Counts | Unknown Restarts | f1 events | 0
+GPU Stats | Issue Counts | mediaserverd Restarts | f1 events | 0
+GPU Stats | Issue Counts | 36223 | f1 events | 0
+GPU Stats | Issue Counts | 41819 | f1 events | 0
+GPU Stats | Issue Counts | 42822 | f1 events | 0
+GPU Stats | Issue Counts | DM Kill Count | f1 events | 0
+GPU Stats | Issue Counts | GTP Kill Count | f1 events | 0
+GPU Stats | Issue Counts | FRG Kill Count | f1 events | 0
+GPU Stats | Issue Counts | CDM Kill Count | f1 events | 0
+GPU Stats | Issue Counts | Memless Render Failed | f1 events | 0
+GPU Stats | vChannel Selection | GTP Single | f1 events | 0
+GPU Stats | vChannel Selection | GTP Dependent | f1 events | 0
+GPU Stats | vChannel Selection | GTP Idle | f1 events | 0
+GPU Stats | vChannel Selection | GTP Alloc New | f1 events | 0
+GPU Stats | vChannel Selection | GTP Round robin | f1 events | 0
+GPU Stats | vChannel Selection | FRG Single | f1 events | 0
+GPU Stats | vChannel Selection | FRG Dependent | f1 events | 0
+GPU Stats | vChannel Selection | FRG Idle | f1 events | 0
+GPU Stats | vChannel Selection | FRG Alloc New | f1 events | 0
+GPU Stats | vChannel Selection | FRG Round robin | f1 events | 0
+GPU Stats | vChannel Selection | CDM Single | f1 events | 0
+GPU Stats | vChannel Selection | CDM Dependent | f1 events | 0
+GPU Stats | vChannel Selection | CDM Idle | f1 events | 0
+GPU Stats | vChannel Selection | CDM Alloc New | f1 events | 0
+GPU Stats | vChannel Selection | CDM Round robin | f1 events | 0
+GPU Stats | GTP vChannel Usage | Channel 0 | f1 events | 0
+GPU Stats | GTP vChannel Usage | Channel 1 | f1 events | 0
+GPU Stats | GTP vChannel Usage | Channel 2 | f1 events | 0
+GPU Stats | GTP vChannel Usage | Channel 3 | f1 events | 0
+GPU Stats | GTP vChannel Usage | Invalid | f1 events | 0
+GPU Stats | FRG vChannel Usage | Channel 0 | f1 events | 0
+GPU Stats | FRG vChannel Usage | Channel 1 | f1 events | 0
+GPU Stats | FRG vChannel Usage | Channel 2 | f1 events | 0
+GPU Stats | FRG vChannel Usage | Channel 3 | f1 events | 0
+GPU Stats | FRG vChannel Usage | Invalid | f1 events | 0
+GPU Stats | CDM vChannel Usage | Channel 0 | f1 events | 0
+GPU Stats | CDM vChannel Usage | Channel 1 | f1 events | 0
+GPU Stats | CDM vChannel Usage | Channel 2 | f1 events | 0
+GPU Stats | CDM vChannel Usage | Channel 3 | f1 events | 0
+GPU Stats | CDM vChannel Usage | Invalid | f1 events | 0
+GPU Stats | UMA Pool Memory Usage | Total Number of UMA Pages | f1  | 0
+GPU Stats | UMA Pool Memory Usage | Total Number of UMA Pools | f1  | 0
+GPU Stats | UMA Pool Memory Usage | Total memory of UMA HW Pools | f1  | 0
+GPU Stats | UMA Pool Memory Usage | Total memory of Backup Lists | f1  | 262144
+GPU Stats | UMA Pool Memory Usage | Shaders with only Ideal exceeding HW Max | f1  | 0
+GPU Stats | UMA Pool Memory Usage | Shaders with only Min exceeding HW Max | f1  | 0
+GPU Stats | UMA Pool Memory Usage | Shaders with both Min and Ideal exceeding HW Max | f1  | 0
+GPU Stats | UMA Allocation Size Stats | Min of Minimum UMA Allocation Size | f1  | 0
+GPU Stats | UMA Allocation Size Stats | Max of Minimum UMA Allocation Size | f1  | 0
+GPU Stats | UMA Allocation Size Stats | Avg of Minimum UMA Allocation Size | f1  | 0
+GPU Stats | UMA Allocation Size Stats | Min of Ideal UMA Allocation Size | f1  | 0
+GPU Stats | UMA Allocation Size Stats | Max of Ideal UMA Allocation Size | f1  | 0
+GPU Stats | UMA Allocation Size Stats | Avg of Ideal UMA Allocation Size | f1  | 0
+GPU Stats | UMA Allocation Size Stats | Total submissions | f1  | 0
+GPU Stats | UMA Metric Reserved Pages Histogram | UMA HW Reserved Pages Distribution | f3  | 0
+GPU Stats | UMA Metric Mapped Pages Histogram | UMA HW Mapped Pages Distribution | f3  | 0
+GPU Stats | GPU Discrete Power Zone Residency | PZRSDNCY | state | NO_ZONE=48217757 SLOWCLTM=0 ZONE0=0 ZONE1=0 ZONE2=0 ZONE3=0 ZONE4=0
+GPU Stats | GPU Power Controller States | PWRCTRL | state | IDLE_OFF=48217757 PERF=0 POWER=0 PWR_ZONE=0 FAST_DIE=0 UT=0 PRFLIMIT=0 PPMLIMIT=0 CLTMLIMI=0 PPMTARGE=0 DEADLINE=0 DEADAWAR=0 PRFBOOST=0 PMULOOP=0 STANDBY=0 SE=0 CORE_EFF=0 TURB0=0 AVGPERF=0 AVMR=0
+GPU Stats | AFR Power Controller States | AFRCTRL | state | IDLE_OFF=0 PERF=48217757 POWER=0 PWR_ZONE=0 FAST_DIE=0 UT=0 PRFLIMIT=0 PPMLIMIT=0 CLTMLIMI=0 PPMTARGE=0 DEADLINE=0 DEADAWAR=0 PRFBOOST=0 PMULOOP=0 STANDBY=0 SE=0 CORE_EFF=0 TURB0=0 AVGPERF=0 AVMR=0
+GPU Stats | PMU Loop Lost Performance Reason Code States | PMU_RC | state | NONE=48217757 GPU0_TH=0 GPU1_TH=0 GPU2_TH=0 GPU3_TH=0 GPU4_TH=0 GPU5_TH=0 GPU6_TH=0 GPU7_TH=0 AFR0_TH=0 AFR1_TH=0 GPU0_EMT=0 GPU1_EMT=0 GPU2_EMT=0 GPU3_EMT=0 GPU4_EMT=0 GPU5_EMT=0 GPU6_EMT=0 GPU7_EMT=0 AFR0_EMT=0 AFR1_EMT=0 FAB0_TH=0 FAB0_EMT=0 INVALID=0
+GPU Stats | PPM Target as % of Max GPU Power | GPU_PPM | state | 0-9%=0 10-19%=0 20-29%=0 30-39%=0 40-49%=0 50-59%=0 60-69%=0 70-79%=48218243 80-89%=0 90-99%=0 100%=0
+GPU Stats | UT Engagement centi-% Histogram | GPU UT Engagement centi-% | f3  | 0
+GPU Stats | Spill Buffer Usage Histogram | Spill Buffer Usage | f3 KiB | 0
+GPU Stats | Spill Buffer Metadata Usage Histogram | Spill Buffer Metadata Usage | f3 KiB | 0
+GPU Stats | Spill Buffer Metadata Unused Blocks Per Task Histogram | Spill Buffer Unused Blocks per Task | f3  | 0
+GPU Stats | GPU Throttler Counters | Throttle Counter HWPI  | f1  | 0
+GPU Stats | GPU Throttler Counters | Throttle Counter DPE   | f1  | 0
+GPU Stats | GPU Throttler Counters | Throttle Counter Misc  | f1  | 0
+GPU Stats | GPU Throttler Counters | Throttle Counter IVDM  | f1  | 0
+GPU Stats | GPU Throttler Counters | Throttle Counter Total | f1  | 0
+GPU Stats | GPU Throttler Counters | IVDM: Min Active Throttle Percent | f1  | 0
+GPU Stats | GPU Throttler Counters | IVDM: Max Throttle Percent        | f1  | 0

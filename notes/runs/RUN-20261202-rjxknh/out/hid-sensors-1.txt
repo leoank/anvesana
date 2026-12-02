@@ -1,0 +1,45 @@
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev6"}
+anvesana_temperature_celsius{source="hid",sensor="gas gauge battery"}
+anvesana_temperature_celsius{source="hid",sensor="NAND CH0 temp"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie1 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev2"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie10"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev3"}
+anvesana_temperature_celsius{source="hid",sensor="gas gauge battery #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev5"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie2"}
+anvesana_temperature_celsius{source="hid",sensor="gas gauge battery #2"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tcal"}
+anvesana_temperature_celsius{source="hid",sensor="gas gauge battery #3"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev6 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev4"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie4"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev4 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie2 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie10 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie8"}
+anvesana_temperature_celsius{source="hid",sensor="gas gauge battery #4"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie8 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tcal #1"}
+anvesana_temperature_celsius{source="hid",sensor="gas gauge battery #5"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie3"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie9"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie6"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie9 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie7"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie5"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev8"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie5 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie3 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev3 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie6 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev2 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie4 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev1 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev7"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev7 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev5 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdie7 #1"}
+anvesana_temperature_celsius{source="hid",sensor="PMU tdev8 #1"}
