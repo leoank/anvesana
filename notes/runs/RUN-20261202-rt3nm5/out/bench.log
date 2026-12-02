@@ -1,0 +1,51 @@
+================================================================
+ Benchmark run bbaum-pc-7_2026-12-02_223538_linux
+ Machine : bbaum-pc-7 - MSI laptop, NVIDIA RTX Spark N1X: 20-core ARM64 CPU, Blackwell GPU (sm_121, 48 SMs, 6,144 cores), 128 GB unified LPDDR5X with a configurable CPU/GPU split, NPU. Windows 11 on ARM now, moving to Linux.
+ Store   : /tmp/nix-shell.13XMRs/tmp.iD8dvHfBij/bbaum-pc-7/bbaum-pc-7_2026-12-02_223538_linux
+ Plan    : cpu
+ Settings: 20s per sustained test, 0s cooldown
+================================================================
+ Telemetry: anvesana monitor (Rust)
+
+[idle] 10s baseline...
+
+[1/1] cpu
+================================================================
+ NVIDIA RTX Spark - CPU & Memory Benchmark
+ Workers: 20 | Duration: 20s per test
+================================================================
+
+[1/4] FP64 math recurrence, 20 processes (20s)...
+  -> Throughput                      :   1,753.65 MOps/s  (87.7 per core)
+
+[2/4] FP64 math recurrence, single core (7s)...
+  -> Single-core throughput          :     135.37 MOps/s
+
+[3/4] FP64 GEMM 4096^3 via numpy BLAS (20s)...
+  -> DGEMM                           :     402.18 GFLOPS
+
+[4/4] Memory streaming copy, 20 x 64 MiB buffers (20s)...
+  -> All-core copy bandwidth         :     156.43 GB/s
+  -> Single-core copy bandwidth      :      47.94 GB/s
+
+================ CPU & Memory Summary ==========================
+ cpu.math_mops                                    1,753.65 MOps/s
+ cpu.math_mops_1core                                135.37 MOps/s
+ cpu.fp64_gemm                                      402.18 GFLOPS
+ cpu.mem_copy_bandwidth                             156.43 GB/s
+ cpu.mem_copy_bandwidth_1core                        47.94 GB/s
+================================================================
+
+[cooldown] 10s thermal descent...
+
+================================================================
+ Results
+================================================================
+ cpu.math_mops                                1,753.65 MOps/s
+ cpu.math_mops_1core                            135.37 MOps/s
+ cpu.fp64_gemm                                  402.18 GFLOPS
+ cpu.mem_copy_bandwidth                         156.43 GB/s
+ cpu.mem_copy_bandwidth_1core                    47.94 GB/s
+
+ Status: complete
+ Saved : /tmp/nix-shell.13XMRs/tmp.iD8dvHfBij/bbaum-pc-7/bbaum-pc-7_2026-12-02_223538_linux/run.json

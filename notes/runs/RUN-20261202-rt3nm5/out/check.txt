@@ -1,0 +1,5 @@
+status complete | telemetry anvesana monitor (Rust)
+rows 102 | phases ['cooldown_final', 'cpu', 'idle']
+soc_temp_c 45.8..98.3 | hottest real zone 45.8..98.3
+cpu_freq_mhz filled 102 | gpu_power_w filled 102
+phase_telemetry phases ['_all', 'cooldown_final', 'cpu', 'idle']

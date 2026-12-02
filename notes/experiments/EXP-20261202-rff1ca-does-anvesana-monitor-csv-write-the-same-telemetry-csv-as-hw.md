@@ -4,8 +4,8 @@ type: experiment
 schema_version: 1
 title: Does anvesana monitor --csv write the same telemetry.csv as hw/monitor.py, sampled side by side on curiosity and rogue?
 project: PRJ-0001
-status: active            # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded          # planned | active | paused | concluded | abandoned
+outcome: positive           # null | positive | negative | inconclusive | infra
 influenced_by: [EXP-20261127-jtq8tp]
 created: 2026-12-02
 author: agent:claude-anvesana-cpu-microarchitecture
@@ -60,7 +60,20 @@ switches to the Rust logger where it is built, keeping the Python one as the fal
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261202-rg4fxx]] both hosts: CPU, RAM, clock, NVML and AC columns agree (median |d| 0 on curiosity); curiosity temperatures wrong in both (Python sees only zone 9, Rust lets bogus zone 2 through), rogue RAM 0.18 GB apart (different page sets); fixed in b332eb4
-- [[RUN-20261202-rt3nm5]] compute run, not yet described
+- [[RUN-20261202-rt3nm5]] curiosity end to end: `bench run` picks the Rust logger, records it in run.json, and soc_temp_c equals the hottest real zone (45.8-98.3 °C) with zones 1 and 2 ignored
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+Draft, for the author to approve. Positive, with two corrections. Side by side at 1 s, the
+Rust logger matches `hw/monitor.py` on CPU utilisation, RAM, clock, every NVML column and AC
+state: median difference 0 on curiosity, with the few rows past tolerance at load changes
+(RUN-20261202-rg4fxx). The temperature columns differed because both were wrong on
+curiosity: Python reports only zone 9 (all ten zones share the key `acpitz`), and Rust let
+zone 2, which is not a temperature, through its range check. On rogue the RAM definition
+differed by 0.18 GB. Both are fixed in b332eb4 (`--ignore-zone`, psutil's page set), and
+`bench run` now logs with the Rust monitor where it is built, records the logger in
+run.json, and on curiosity reports the hottest real zone (RUN-20261202-rt3nm5). The rogue RAM fix has
+not been re-measured side by side.
+
+Consequences: curiosity's earlier Linux runs carry zone 9 alone as `soc_temp_c` and
+`thermal_max_c`, not the hottest zone; comparisons of those columns across the switch need
+that caveat. Windows keeps the Python logger, whose readings this experiment did not touch.
