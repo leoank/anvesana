@@ -217,6 +217,9 @@ struct MonitorArgs {
     /// Stop when this file appears.
     #[arg(long)]
     stop_file: Option<PathBuf>,
+    /// A Linux thermal zone whose reading is not a temperature (`thermal_zone1`); repeatable.
+    #[arg(long = "ignore-zone")]
+    ignore_zones: Vec<String>,
     /// Take two samples a second apart, print the second in the Prometheus format and exit.
     #[arg(long)]
     once: bool,
@@ -233,7 +236,7 @@ fn monitor(a: MonitorArgs) {
         ("kernel", anvesana_sys::host::kernel().unwrap_or_default()),
     ];
     if a.once {
-        let mut ss = mon::samplers();
+        let mut ss = mon::samplers(&a.ignore_zones);
         mon::sample_all(&mut ss);
         std::thread::sleep(Duration::from_secs(1));
         print!("{}", mon::prom::render(&mon::sample_all(&mut ss)));
@@ -249,6 +252,7 @@ fn monitor(a: MonitorArgs) {
         duration: a.duration.map(Duration::from_secs_f64),
         phase_file: a.phase_file,
         stop_file: a.stop_file,
+        ignore_zones: a.ignore_zones,
         info,
     };
     mon::daemon::run(cfg).unwrap_or_else(|e| die(&e.to_string()));

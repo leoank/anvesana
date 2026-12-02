@@ -40,14 +40,17 @@ pub trait Sampler: Send {
     fn sample(&mut self, out: &mut Vec<Metric>);
 }
 
-/// Every sampler this OS has.
-pub fn samplers() -> Vec<Box<dyn Sampler>> {
+/// Every sampler this OS has. `ignore_zones` names Linux thermal zones (`thermal_zone1`) whose
+/// readings are not temperatures; a range check cannot catch them all (curiosity's zone 2
+/// drifts through 60-130 °C, EXP-20261202-rff1ca).
+pub fn samplers(ignore_zones: &[String]) -> Vec<Box<dyn Sampler>> {
+    let _ = ignore_zones;
     let mut v: Vec<Box<dyn Sampler>> = Vec::new();
     #[cfg(target_os = "linux")]
     {
         v.push(Box::new(linux::Cpu::default()));
         v.push(Box::new(linux::Memory));
-        v.push(Box::new(linux::Thermal::detect()));
+        v.push(Box::new(linux::Thermal::detect(ignore_zones)));
         v.push(Box::new(linux::Hwmon::detect()));
         v.push(Box::new(linux::PowerSupply::detect()));
     }

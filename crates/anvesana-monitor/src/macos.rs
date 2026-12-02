@@ -62,8 +62,9 @@ impl Sampler for Cpu {
     }
 }
 
-/// Memory: total (`hw.memsize`) and available (free, inactive, speculative and purgeable pages,
-/// roughly what Activity Monitor leaves out of "used").
+/// Memory: total (`hw.memsize`) and available, free plus inactive pages as psutil counts them,
+/// so `ram_used_gb` matches the Python logger's records (EXP-20261202-rff1ca: adding
+/// speculative and purgeable pages read 0.18 GB more).
 pub struct Memory;
 
 impl Sampler for Memory {
@@ -84,7 +85,7 @@ impl Sampler for Memory {
             let mut count = libc::HOST_VM_INFO64_COUNT;
             if libc::host_statistics64(host, libc::HOST_VM_INFO64, &mut vm as *mut _ as *mut c_int, &mut count) == 0 {
                 let page = libc::sysconf(libc::_SC_PAGESIZE) as f64;
-                let avail = (vm.free_count as u64 + vm.inactive_count as u64 + vm.speculative_count as u64 + vm.purgeable_count as u64) as f64 * page;
+                let avail = (vm.free_count as u64 + vm.inactive_count as u64) as f64 * page;
                 out.push(Metric::new("anvesana_memory_bytes", "Memory, total and available", avail).label("kind", "available"));
             }
         }

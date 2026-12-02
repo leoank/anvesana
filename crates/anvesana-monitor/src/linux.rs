@@ -97,12 +97,12 @@ pub struct Thermal {
 }
 
 impl Thermal {
-    pub fn detect() -> Thermal {
+    pub fn detect(ignore: &[String]) -> Thermal {
         let mut zones = Vec::new();
         if let Ok(rd) = fs::read_dir("/sys/class/thermal") {
             for e in rd.flatten() {
                 let name = e.file_name().to_string_lossy().to_string();
-                if !name.starts_with("thermal_zone") {
+                if !name.starts_with("thermal_zone") || ignore.contains(&name) {
                     continue;
                 }
                 let kind = read_trim(&e.path().join("type")).unwrap_or_default();

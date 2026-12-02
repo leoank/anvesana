@@ -25,6 +25,12 @@ in
       default = 5;
       description = "Seconds between samples.";
     };
+    ignoreZones = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      example = [ "thermal_zone1" "thermal_zone2" ];
+      description = "Thermal zones whose readings are not temperatures (`--ignore-zone`).";
+    };
     openFirewall = lib.mkOption {
       type = lib.types.bool;
       default = false;
@@ -38,7 +44,7 @@ in
       wantedBy = [ "multi-user.target" ];
       after = [ "network.target" ];
       serviceConfig = {
-        ExecStart = "${lib.getExe cfg.package} monitor --listen ${cfg.listen} --interval ${toString cfg.interval}";
+        ExecStart = "${lib.getExe cfg.package} monitor --listen ${cfg.listen} --interval ${toString cfg.interval}${lib.concatMapStrings (z: " --ignore-zone ${z}") cfg.ignoreZones}";
         DynamicUser = true;
         SupplementaryGroups = [ "video" ];
         Restart = "always";

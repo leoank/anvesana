@@ -20,6 +20,8 @@ pub struct Config {
     pub phase_file: Option<PathBuf>,
     /// Stop when this file appears.
     pub stop_file: Option<PathBuf>,
+    /// Thermal zones to leave out (see [`crate::samplers`]).
+    pub ignore_zones: Vec<String>,
     /// Labels for `anvesana_info`: machine, version, kernel.
     pub info: Vec<(&'static str, String)>,
 }
@@ -58,7 +60,7 @@ pub fn run(cfg: Config) -> std::io::Result<()> {
         }
         None => None,
     };
-    let mut ss = samplers();
+    let mut ss = samplers(&cfg.ignore_zones);
     // Utilisation is a delta: prime it so the first served sample has it.
     sample_all(&mut ss);
     let t0 = Instant::now();
