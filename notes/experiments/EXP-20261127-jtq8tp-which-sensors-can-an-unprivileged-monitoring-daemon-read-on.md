@@ -4,8 +4,8 @@ type: experiment
 schema_version: 1
 title: Which sensors can an unprivileged monitoring daemon read on curiosity (Linux) and rogue (macOS), from which interfaces, at what cost per sample?
 project: PRJ-0001
-status: active            # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded          # planned | active | paused | concluded | abandoned
+outcome: positive           # null | positive | negative | inconclusive | infra
 influenced_by: []
 created: 2026-11-27
 author: agent:claude-anvesana-cpu-microarchitecture
@@ -61,4 +61,27 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261202-s9q8yw]] rogue, IOReport power against powermetrics paired by second: CPU within 2-6 % (sampler slightly low), GPU within tens of mW; the load only reached about 15 W
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+Draft, for the author to approve. Positive, with two limits. An unprivileged daemon reads every
+`telemetry.csv` column on both nodes.
+- **curiosity:** sysfs, /proc and NVML by dlopen (RUN-20261127-jtz7v9, RUN-20261127-jxeh9n,
+  RUN-20261202-rg5knd).
+  - Cost: about 31 ms a sample, nearly all of it ACPI-backed hwmon and battery reads.
+  - No CPU or SoC power source.
+  - NVML has no memory figures or memory clock on the unified-memory N1X.
+  - Two ACPI zones are not temperatures and are left out by name (EXP-20261202-rff1ca).
+- **rogue:** Mach, IOKit power sources, the HID event system for 45 temperature sensors, and
+  IOReport for power by rail, CPU cluster clocks and GPU residency (RUN-20261202-rjxknh).
+  - No root needed; powermetrics is not needed either.
+  - IOReport power matches powermetrics within 2-6 % on CPU and tens of mW on GPU
+    (RUN-20261202-s9q8yw).
+
+H1's predictions were wrong in two places:
+- curiosity's full sample takes 31 ms, not under 5 ms.
+- rogue's temperatures come from HID, not the SMC.
+
+Limits:
+- **CPU clock on rogue:** the cluster clock is the performance state, not the effective clock
+  (a P core measured 3.61 GHz in the 4.05 GHz state, RUN-20261202-rr3pxd).
+- **GPU clock on rogue:** not mapped, since its states do not match the pmgr table and no GPU
+  load was run.
+- **Load tested:** power agreement was checked only up to about 15 W.

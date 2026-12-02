@@ -24,7 +24,7 @@ of the phase. Checked by a dashboard showing curiosity and rogue live.
 One item per piece of work, ticked when it lands; add items as the plan grows and keep the
 done ones. The project page's *Progress* lists this phase on one line.
 - [x] Decision: Prometheus exposition, daemon in Rust (ADR-0022); VictoriaMetrics + vmagent + Grafana on ghost001, keep-list to Grafana Cloud (ADR-0028)
-- [ ] Sensor sources an unprivileged daemon can read on curiosity (Linux) and rogue (macOS) ([[EXP-20261127-jtq8tp]]; NVML up on the installed curiosity; IOReport power, cluster clocks and GPU residency on rogue without root. Open: IOReport power against `powermetrics` on a quiet machine, the GPU clock mapping)
+- [x] Sensor sources an unprivileged daemon can read on curiosity (Linux) and rogue (macOS) ([[EXP-20261127-jtq8tp]], draft positive: every column without root; IOReport power within 2-6 % of powermetrics; the macOS cluster clock is nominal and the Apple GPU clock unmapped)
 - [x] Samplers ported from `hw/telemetry.py` with the same columns (`anvesana-monitor`: Linux sysfs and /proc, NVML by dlopen, macOS Mach, IOKit power sources and HID temperatures)
 - [x] Daemon with `/metrics`; per-run CSV mode for `bench run` (the Rust logger matches `hw/monitor.py`, [[EXP-20261202-rff1ca]]; `bench run` uses it where built and records which logger in run.json)
 - [x] NixOS and nix-darwin modules (`nixosModules`/`darwinModules.anvesana-monitor`; checked in neusis's tests)
