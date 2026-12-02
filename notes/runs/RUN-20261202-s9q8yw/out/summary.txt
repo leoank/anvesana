@@ -1,0 +1,17 @@
+powermetrics, all samples in order (W):
+  cpu: n=58 first 20 s median 13.51, next 20 s median 15.52, last median 9.46
+  gpu: n=116 first 20 s median 0.03, next 20 s median 0.05, last median 0.04
+  ane: n=58 first 20 s median 0.00, next 20 s median 0.00, last median 0.00
+sampler by phase (W):
+  all-cores  ane   n=12 median 0.00
+  all-cores  cpu   n=12 median 14.89
+  all-cores  dram  n=12 median 1.60
+  all-cores  gpu   n=12 median 0.03
+  idle       ane   n=14 median 0.00
+  idle       cpu   n=14 median 12.49
+  idle       dram  n=14 median 1.79
+  idle       gpu   n=14 median 0.05
+  idle-after ane   n=14 median 0.00
+  idle-after cpu   n=14 median 8.46
+  idle-after dram  n=14 median 1.66
+  idle-after gpu   n=14 median 0.04

@@ -58,7 +58,7 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261202-rg5knd]] curiosity installed, driver matching: NVML up without root in 0.3 ms; GPU utilisation, temperature, power, clocks and event bits, but no memory figures or memory clock (not supported on the N1X's unified memory)
 - [[RUN-20261202-rjxknh]] rogue: IOReport without root (612 channels, 5-10 ms): energy per rail in each channel's own unit, cluster performance-state residency that maps one to one onto pmgr's frequency tables; GPU states do not match their table; HID sensor names stable in 3 processes
 - [[RUN-20261202-rr3pxd]] rogue, the IOReport sampler against references: P clusters report their top state (4.05 GHz) while a P core measures 3.61, so the cluster figure is nominal, not effective; power not judged (four cores busy throughout), needs powermetrics side by side
-- [[RUN-20261202-s9q8yw]] compute run, not yet described
+- [[RUN-20261202-s9q8yw]] rogue, IOReport power against powermetrics paired by second: CPU within 2-6 % (sampler slightly low), GPU within tens of mW; the load only reached about 15 W
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

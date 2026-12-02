@@ -1,0 +1,160 @@
+1796253552 idle anvesana_power_watts{rail="cpu"} 9.700438185180408
+1796253552 idle anvesana_power_watts{rail="ane"} 0
+1796253552 idle anvesana_power_watts{rail="dram"} 1.6556239035268796
+1796253552 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.01613840434912817
+1796253554 idle anvesana_power_watts{rail="cpu"} 9.429763977355277
+1796253554 idle anvesana_power_watts{rail="ane"} 0
+1796253554 idle anvesana_power_watts{rail="dram"} 1.5235863194853505
+1796253554 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0
+1796253555 idle anvesana_power_watts{rail="cpu"} 9.863738206916995
+1796253555 idle anvesana_power_watts{rail="ane"} 0
+1796253555 idle anvesana_power_watts{rail="dram"} 1.5860154403958742
+1796253555 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.03620619657078187
+1796253556 idle anvesana_power_watts{rail="cpu"} 10.198521222392571
+1796253556 idle anvesana_power_watts{rail="ane"} 0
+1796253556 idle anvesana_power_watts{rail="dram"} 1.5522170173815468
+1796253556 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.028436000943865596
+1796253558 idle anvesana_power_watts{rail="cpu"} 11.331604117732253
+1796253558 idle anvesana_power_watts{rail="ane"} 0
+1796253558 idle anvesana_power_watts{rail="dram"} 1.6933820683911756
+1796253558 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.044154843728363306
+1796253559 idle anvesana_power_watts{rail="cpu"} 12.485850814861925
+1796253559 idle anvesana_power_watts{rail="ane"} 0
+1796253559 idle anvesana_power_watts{rail="dram"} 1.8706790724762508
+1796253559 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.06350966443805636
+1796253561 idle anvesana_power_watts{rail="cpu"} 12.345527721983569
+1796253561 idle anvesana_power_watts{rail="ane"} 0
+1796253561 idle anvesana_power_watts{rail="dram"} 2.044335854637459
+1796253561 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.06648649706779779
+1796253562 idle anvesana_power_watts{rail="cpu"} 13.202953302145763
+1796253562 idle anvesana_power_watts{rail="ane"} 0
+1796253562 idle anvesana_power_watts{rail="dram"} 2.2187849715874886
+1796253562 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.04853639718048728
+1796253564 idle anvesana_power_watts{rail="cpu"} 15.753444724275514
+1796253564 idle anvesana_power_watts{rail="ane"} 0
+1796253564 idle anvesana_power_watts{rail="dram"} 2.7112895625523725
+1796253564 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.03558911466103226
+1796253565 idle anvesana_power_watts{rail="cpu"} 13.172905060421707
+1796253565 idle anvesana_power_watts{rail="ane"} 0
+1796253565 idle anvesana_power_watts{rail="dram"} 2.0812316485832767
+1796253565 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.053767105241295174
+1796253567 idle anvesana_power_watts{rail="cpu"} 12.500456125901174
+1796253567 idle anvesana_power_watts{rail="ane"} 0
+1796253567 idle anvesana_power_watts{rail="dram"} 1.6425271412682338
+1796253567 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.025560822552570587
+1796253568 idle anvesana_power_watts{rail="cpu"} 16.233798178896038
+1796253568 idle anvesana_power_watts{rail="ane"} 0
+1796253568 idle anvesana_power_watts{rail="dram"} 1.9620856977083225
+1796253568 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.06158154385009083
+1796253570 idle anvesana_power_watts{rail="cpu"} 14.373335837939134
+1796253570 idle anvesana_power_watts{rail="ane"} 0
+1796253570 idle anvesana_power_watts{rail="dram"} 1.8488136026853728
+1796253570 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.09126123598268211
+1796253571 idle anvesana_power_watts{rail="cpu"} 14.778958234077939
+1796253571 idle anvesana_power_watts{rail="ane"} 0
+1796253571 idle anvesana_power_watts{rail="dram"} 1.728191982966065
+1796253571 idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.09064313263680324
+1796253573 all-cores anvesana_power_watts{rail="cpu"} 15.111585517297604
+1796253573 all-cores anvesana_power_watts{rail="ane"} 0
+1796253573 all-cores anvesana_power_watts{rail="dram"} 1.5897452426138938
+1796253573 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.10076486084752287
+1796253574 all-cores anvesana_power_watts{rail="cpu"} 17.2291461799152
+1796253574 all-cores anvesana_power_watts{rail="ane"} 0
+1796253574 all-cores anvesana_power_watts{rail="dram"} 2.0704851543965033
+1796253574 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.09154076210587787
+1796253576 all-cores anvesana_power_watts{rail="cpu"} 15.039121481474869
+1796253576 all-cores anvesana_power_watts{rail="ane"} 0
+1796253576 all-cores anvesana_power_watts{rail="dram"} 1.6061017638373705
+1796253576 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.06651973314537592
+1796253578 all-cores anvesana_power_watts{rail="cpu"} 13.596457578827689
+1796253578 all-cores anvesana_power_watts{rail="ane"} 0
+1796253578 all-cores anvesana_power_watts{rail="dram"} 1.2542928099720103
+1796253578 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.04115738913024306
+1796253579 all-cores anvesana_power_watts{rail="cpu"} 15.637882080676953
+1796253579 all-cores anvesana_power_watts{rail="ane"} 0
+1796253579 all-cores anvesana_power_watts{rail="dram"} 1.7173557672065431
+1796253579 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.006744595401078839
+1796253581 all-cores anvesana_power_watts{rail="cpu"} 13.804088178568286
+1796253581 all-cores anvesana_power_watts{rail="ane"} 0
+1796253581 all-cores anvesana_power_watts{rail="dram"} 1.3264171322390803
+1796253581 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.021569872737691998
+1796253583 all-cores anvesana_power_watts{rail="cpu"} 13.49003538601432
+1796253583 all-cores anvesana_power_watts{rail="ane"} 0
+1796253583 all-cores anvesana_power_watts{rail="dram"} 1.3039626125393067
+1796253583 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.007193210124510294
+1796253584 all-cores anvesana_power_watts{rail="cpu"} 13.911111694836508
+1796253584 all-cores anvesana_power_watts{rail="ane"} 0
+1796253584 all-cores anvesana_power_watts{rail="dram"} 1.5078477711186424
+1796253584 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.014297977174147032
+1796253586 all-cores anvesana_power_watts{rail="cpu"} 15.085003796313226
+1796253586 all-cores anvesana_power_watts{rail="ane"} 0
+1796253586 all-cores anvesana_power_watts{rail="dram"} 1.757836923147723
+1796253586 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.008319943149515004
+1796253587 all-cores anvesana_power_watts{rail="cpu"} 14.280924854191106
+1796253587 all-cores anvesana_power_watts{rail="ane"} 0
+1796253587 all-cores anvesana_power_watts{rail="dram"} 1.4925659705393268
+1796253587 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.021032379371704414
+1796253589 all-cores anvesana_power_watts{rail="cpu"} 15.434763886312435
+1796253589 all-cores anvesana_power_watts{rail="ane"} 0
+1796253589 all-cores anvesana_power_watts{rail="dram"} 1.9360346479487986
+1796253589 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.11526737285903511
+1796253591 all-cores anvesana_power_watts{rail="cpu"} 14.740380487963156
+1796253591 all-cores anvesana_power_watts{rail="ane"} 0
+1796253591 all-cores anvesana_power_watts{rail="dram"} 1.9852426589160868
+1796253591 all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.1355501124568272
+1796253592 idle-after anvesana_power_watts{rail="cpu"} 11.438553860010215
+1796253592 idle-after anvesana_power_watts{rail="ane"} 0
+1796253592 idle-after anvesana_power_watts{rail="dram"} 2.4101527199750956
+1796253592 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.16211927475390414
+1796253594 idle-after anvesana_power_watts{rail="cpu"} 9.474511529900528
+1796253594 idle-after anvesana_power_watts{rail="ane"} 0
+1796253594 idle-after anvesana_power_watts{rail="dram"} 2.179204704329562
+1796253594 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.10935230623217496
+1796253595 idle-after anvesana_power_watts{rail="cpu"} 8.414417848359902
+1796253595 idle-after anvesana_power_watts{rail="ane"} 0
+1796253595 idle-after anvesana_power_watts{rail="dram"} 1.8213188717099102
+1796253595 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.07360173788099579
+1796253597 idle-after anvesana_power_watts{rail="cpu"} 7.7606807897844945
+1796253597 idle-after anvesana_power_watts{rail="ane"} 0
+1796253597 idle-after anvesana_power_watts{rail="dram"} 1.5578147048762536
+1796253597 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.04449166875490497
+1796253598 idle-after anvesana_power_watts{rail="cpu"} 8.131023848726162
+1796253598 idle-after anvesana_power_watts{rail="ane"} 0
+1796253598 idle-after anvesana_power_watts{rail="dram"} 1.6488564902756362
+1796253598 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.05458946198205352
+1796253600 idle-after anvesana_power_watts{rail="cpu"} 8.657237240143006
+1796253600 idle-after anvesana_power_watts{rail="ane"} 0
+1796253600 idle-after anvesana_power_watts{rail="dram"} 1.6138234665176399
+1796253600 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.038128412011771466
+1796253601 idle-after anvesana_power_watts{rail="cpu"} 8.513135876940916
+1796253601 idle-after anvesana_power_watts{rail="ane"} 0
+1796253601 idle-after anvesana_power_watts{rail="dram"} 1.577287444106793
+1796253601 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.038193540164652144
+1796253603 idle-after anvesana_power_watts{rail="cpu"} 8.06951929459524
+1796253603 idle-after anvesana_power_watts{rail="ane"} 0
+1796253603 idle-after anvesana_power_watts{rail="dram"} 1.5115678957880554
+1796253603 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.02301625941572542
+1796253604 idle-after anvesana_power_watts{rail="cpu"} 8.677679406708602
+1796253604 idle-after anvesana_power_watts{rail="ane"} 0
+1796253604 idle-after anvesana_power_watts{rail="dram"} 1.8509335930043365
+1796253604 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.0022951966925050652
+1796253606 idle-after anvesana_power_watts{rail="cpu"} 13.836309987529246
+1796253606 idle-after anvesana_power_watts{rail="ane"} 0.0009443935559026173
+1796253606 idle-after anvesana_power_watts{rail="dram"} 2.2910987666197498
+1796253606 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.02516655551406352
+1796253607 idle-after anvesana_power_watts{rail="cpu"} 8.184016898173255
+1796253607 idle-after anvesana_power_watts{rail="ane"} 0
+1796253607 idle-after anvesana_power_watts{rail="dram"} 1.698479475250842
+1796253607 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.03857590975985995
+1796253609 idle-after anvesana_power_watts{rail="cpu"} 7.1508320410485515
+1796253609 idle-after anvesana_power_watts{rail="ane"} 0
+1796253609 idle-after anvesana_power_watts{rail="dram"} 1.27146770631382
+1796253609 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.038047029659778846
+1796253610 idle-after anvesana_power_watts{rail="cpu"} 9.859210826345304
+1796253610 idle-after anvesana_power_watts{rail="ane"} 0
+1796253610 idle-after anvesana_power_watts{rail="dram"} 1.6682506123846474
+1796253610 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.028837922079263983
+1796253611 idle-after anvesana_power_watts{rail="cpu"} 7.278989405961562
+1796253611 idle-after anvesana_power_watts{rail="ane"} 0
+1796253611 idle-after anvesana_power_watts{rail="dram"} 1.3491068721250241
+1796253611 idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.029232210509903673
