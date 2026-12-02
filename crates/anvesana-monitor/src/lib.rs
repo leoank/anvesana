@@ -62,6 +62,7 @@ pub fn samplers(ignore_zones: &[String]) -> Vec<Box<dyn Sampler>> {
         v.push(Box::new(macos::Memory));
         v.push(Box::new(macos::Power));
         v.push(Box::new(macos::Temps::new()));
+        v.push(Box::new(macos::IoReport::new()));
     }
     v.push(Box::new(nvml::Nvml::default()));
     v

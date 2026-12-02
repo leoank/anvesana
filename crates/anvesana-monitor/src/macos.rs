@@ -1,6 +1,7 @@
 //! macOS samplers readable without root (RUN-20261127-jtz9z0): CPU utilisation from Mach's
 //! per-CPU load counters, memory from `host_statistics64`, and the AC state from IOKit's power
-//! sources. Temperatures and power (SMC, IOReport) are not here yet.
+//! sources; temperatures from the HID event system; power, CPU cluster clocks and GPU active
+//! residency from IOReport (RUN-20261202-rjxknh).
 
 use crate::{Metric, Sampler};
 use std::ffi::{c_char, c_int, c_uint, c_void};
@@ -255,5 +256,126 @@ impl Sampler for Temps {
                 out.push(Metric::new("anvesana_temperature_max_celsius", "The hottest plausible sensor", m));
             }
         }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Power and clocks from IOReport (RUN-20261202-rjxknh): energy counters per interval give
+// watts; each CPU cluster's residency in its performance states, weighted by the `pmgr`
+// frequency of each state, gives its average clock while active.
+
+use crate::ioreport::{Channel, Subscription, pmgr_voltage_states};
+
+/// Energy channels reported as `anvesana_power_watts{rail}`; "GPU Energy" becomes the GPU's
+/// own power metric.
+const RAILS: [(&str, &str); 3] = [("CPU Energy", "cpu"), ("ANE0", "ane"), ("DRAM0", "dram")];
+
+/// pmgr table for each cluster's performance states (M1-M3; RUN-20261202-rjxknh on M3 Max).
+const CLUSTER_TABLES: [(&str, &str); 3] = [("ECPU", "voltage-states1-sram"), ("PCPU", "voltage-states5-sram"), ("PCPU1", "voltage-states5-sram")];
+
+fn joules(c: &Channel) -> Option<f64> {
+    let scale = match c.unit.as_str() {
+        "mJ" => 1e-3,
+        "uJ" => 1e-6,
+        "nJ" => 1e-9,
+        _ => return None,
+    };
+    Some(c.value as f64 * scale)
+}
+
+/// Average frequency over the active (`V<k>P<n>`) states, the k-th state at `table[k]`; none
+/// when the state count and the table disagree or the cluster was never active.
+pub fn active_frequency(states: &[(String, i64)], table: &[f64]) -> Option<f64> {
+    let active: Vec<i64> = states.iter().filter(|(n, _)| n.starts_with('V')).map(|(_, r)| *r).collect();
+    if active.len() != table.len() {
+        return None;
+    }
+    let total: i64 = active.iter().sum();
+    (total > 0).then(|| active.iter().zip(table).map(|(r, f)| *r as f64 * f).sum::<f64>() / total as f64)
+}
+
+pub struct IoReport {
+    sub: Option<Subscription>,
+    tables: Vec<(String, Vec<f64>)>,
+}
+
+unsafe impl Send for IoReport {}
+
+impl IoReport {
+    pub fn new() -> IoReport {
+        let sub = Subscription::new(&[("Energy Model", None), ("CPU Stats", Some("CPU Complex Performance States")), ("GPU Stats", Some("GPU Performance States"))]).ok();
+        let tables = pmgr_voltage_states()
+            .into_iter()
+            .map(|(k, v)| {
+                let hz: Vec<f64> = v.iter().map(|(f, _)| *f as f64).collect();
+                // M1-M3 store Hz; later chips kHz.
+                let scale = if hz.iter().cloned().fold(0.0, f64::max) < 1e8 { 1e3 } else { 1.0 };
+                (k, hz.into_iter().map(|f| f * scale).collect())
+            })
+            .collect();
+        IoReport { sub, tables }
+    }
+}
+
+impl Default for IoReport {
+    fn default() -> IoReport {
+        IoReport::new()
+    }
+}
+
+impl Sampler for IoReport {
+    fn name(&self) -> &'static str {
+        "ioreport"
+    }
+    fn sample(&mut self, out: &mut Vec<Metric>) {
+        let Some(sub) = self.sub.as_mut() else { return };
+        let Some((chs, dt)) = sub.delta() else { return };
+        if dt <= 0.0 {
+            return;
+        }
+        for c in &chs {
+            match (c.group.as_str(), c.subgroup.as_str()) {
+                ("Energy Model", _) => {
+                    if let Some((_, rail)) = RAILS.iter().find(|(n, _)| *n == c.name) {
+                        if let Some(j) = joules(c) {
+                            out.push(Metric::new("anvesana_power_watts", "Power by rail (IOReport energy over the interval)", j / dt).label("rail", *rail));
+                        }
+                    } else if c.name == "GPU Energy" {
+                        if let Some(j) = joules(c) {
+                            out.push(Metric::new("anvesana_gpu_power_watts", "GPU power draw", j / dt).label("gpu", "0").label("name", "Apple GPU"));
+                        }
+                    }
+                }
+                ("CPU Stats", "CPU Complex Performance States") => {
+                    let Some((_, key)) = CLUSTER_TABLES.iter().find(|(n, _)| *n == c.name) else { continue };
+                    let Some((_, table)) = self.tables.iter().find(|(k, _)| k == key) else { continue };
+                    if let Some(f) = active_frequency(&c.states, table) {
+                        out.push(Metric::new("anvesana_cpu_frequency_hertz", "Average clock while active (IOReport residency x pmgr table)", f).label("cluster", c.name.clone()));
+                    }
+                }
+                ("GPU Stats", "GPU Performance States") if c.name == "GPUPH" => {
+                    let total: i64 = c.states.iter().map(|(_, r)| r).sum();
+                    let off: i64 = c.states.iter().filter(|(n, _)| n == "OFF").map(|(_, r)| r).sum();
+                    if total > 0 {
+                        out.push(Metric::new("anvesana_gpu_utilization_ratio", "GPU busy fraction (Apple: active residency)", (total - off) as f64 / total as f64).label("gpu", "0").label("name", "Apple GPU"));
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::active_frequency;
+
+    #[test]
+    fn active_frequency_weights_states_and_skips_idle() {
+        let s = |v: &[(&str, i64)]| v.iter().map(|(n, r)| (n.to_string(), *r)).collect::<Vec<_>>();
+        let table = [1e9, 2e9, 3e9];
+        assert_eq!(active_frequency(&s(&[("IDLE", 100), ("V0P2", 1), ("V1P1", 0), ("V2P0", 3)]), &table), Some(2.5e9));
+        assert_eq!(active_frequency(&s(&[("IDLE", 100), ("V0P1", 1), ("V1P0", 1)]), &table), None);
+        assert_eq!(active_frequency(&s(&[("IDLE", 100), ("V0P2", 0), ("V1P1", 0), ("V2P0", 0)]), &table), None);
     }
 }
