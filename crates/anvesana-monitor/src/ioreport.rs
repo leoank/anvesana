@@ -36,12 +36,12 @@ unsafe extern "C" {
 
 const UTF8: u32 = 0x0800_0100;
 
-pub fn cfstr(s: &str) -> Ref {
+fn cfstr(s: &str) -> Ref {
     let c = std::ffi::CString::new(s).unwrap();
     unsafe { CFStringCreateWithCString(std::ptr::null(), c.as_ptr(), UTF8) }
 }
 
-pub fn string(s: Ref) -> String {
+fn string(s: Ref) -> String {
     if s.is_null() {
         return String::new();
     }
