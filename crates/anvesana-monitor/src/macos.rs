@@ -262,7 +262,8 @@ impl Sampler for Temps {
 // ---------------------------------------------------------------------------------------------
 // Power and clocks from IOReport (RUN-20261202-rjxknh): energy counters per interval give
 // watts; each CPU cluster's residency in its performance states, weighted by the `pmgr`
-// frequency of each state, gives its average clock while active.
+// frequency of each state, gives its nominal clock while active. That is the DVFS state: a
+// P core measured 3.61 GHz while its cluster sat in the 4.05 GHz state (RUN-20261202-rr3pxd).
 
 use crate::ioreport::{Channel, Subscription, pmgr_voltage_states};
 
@@ -350,7 +351,7 @@ impl Sampler for IoReport {
                     let Some((_, key)) = CLUSTER_TABLES.iter().find(|(n, _)| *n == c.name) else { continue };
                     let Some((_, table)) = self.tables.iter().find(|(k, _)| k == key) else { continue };
                     if let Some(f) = active_frequency(&c.states, table) {
-                        out.push(Metric::new("anvesana_cpu_frequency_hertz", "Average clock while active (IOReport residency x pmgr table)", f).label("cluster", c.name.clone()));
+                        out.push(Metric::new("anvesana_cpu_frequency_hertz", "Nominal clock: performance-state frequency (Linux scaling_cur_freq; macOS IOReport residency x pmgr table, above the effective clock under a cap, RUN-20261202-rr3pxd)", f).label("cluster", c.name.clone()));
                     }
                 }
                 ("GPU Stats", "GPU Performance States") if c.name == "GPUPH" => {

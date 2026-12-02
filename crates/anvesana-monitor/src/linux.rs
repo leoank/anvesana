@@ -67,7 +67,7 @@ impl Sampler for Cpu {
             cpus.sort();
             for (id, p) in cpus {
                 if let Some(khz) = read_num(&p.join("cpufreq/scaling_cur_freq")) {
-                    out.push(Metric::new("anvesana_cpu_frequency_hertz", "Current CPU clock (scaling_cur_freq)", khz * 1e3).label("cpu", id.to_string()));
+                    out.push(Metric::new("anvesana_cpu_frequency_hertz", "Nominal clock: performance-state frequency (Linux scaling_cur_freq; macOS IOReport residency x pmgr table, above the effective clock under a cap, RUN-20261202-rr3pxd)", khz * 1e3).label("cpu", id.to_string()));
                 }
             }
         }
