@@ -36,7 +36,7 @@ commands and pastes the output; I read the shrink diagnostics and say what to cl
      (`vssadmin delete shadows /for=C: /oldest`) too → **1,141,540 MB**.
   2. `\$Extend\$UsnJrnl:$J` (NTFS change journal) at ~765 GB. `fsutil usn deletejournal /d C:`
      → **1,284,459 MB** (C: ~627 GB).
-  3. `\pagefile.sys` at ~626 GB: the current blocker.
+  3. `\pagefile.sys` at ~626 GB: removing the page-file setting and rebooting (below).
 - **Decided without a separate ADR:** deleting the 30/11 and 20/11 restore points. System
   Restore stays on, so [[ADR-0016]] holds; its gate needs only a restore point made today
   (`rtx-spark-state.ps1`), and the 02/12 14:24 one is kept. `windows-c.wim` (2026-12-01) is the
