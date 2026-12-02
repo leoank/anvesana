@@ -331,7 +331,7 @@
     },
     {
       "type": "timeseries",
-      "title": "CPU clock (mean over CPUs)",
+      "title": "CPU clock, nominal (mean over CPUs; macOS over clusters)",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
@@ -833,6 +833,51 @@
         }
       ],
       "id": 18
+    },
+    {
+      "type": "timeseries",
+      "title": "Power by rail (macOS IOReport)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 52,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "watt",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "refId": "A",
+          "expr": "anvesana_power_watts{machine=~\"$machine\"}",
+          "legendFormat": "{{machine}} {{rail}}"
+        }
+      ],
+      "id": 19
     }
   ],
   "annotations": {

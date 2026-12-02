@@ -29,7 +29,7 @@ panels = [
     stat("GPU power", "sum by (machine) (anvesana_gpu_power_watts" + M + ")", "watt", 16, 0),
     stat("NVML up", "anvesana_nvml_up" + M, "bool_yes_no", 20, 0),
     ts("CPU utilisation", [("anvesana_cpu_utilization_ratio" + ALL, "{{machine}}")], "percentunit", 0, 4, maxv=1),
-    ts("CPU clock (mean over CPUs)", [("avg by (machine) (anvesana_cpu_frequency_hertz" + M + ")", "{{machine}}")], "hertz", 12, 4),
+    ts("CPU clock, nominal (mean over CPUs; macOS over clusters)", [("avg by (machine) (anvesana_cpu_frequency_hertz" + M + ")", "{{machine}}")], "hertz", 12, 4),
     ts("Hottest temperature", [("anvesana_temperature_max_celsius" + M, "{{machine}}")], "celsius", 0, 12),
     ts("Temperatures (every sensor)", [("anvesana_temperature_celsius" + M, "{{machine}} {{sensor}}")], "celsius", 12, 12),
     ts("Memory used", [("anvesana_memory_bytes" + TOT + " - ignoring(kind) anvesana_memory_bytes" + AV, "{{machine}}")], "bytes", 0, 20),
@@ -40,6 +40,7 @@ panels = [
     ts("GPU clocks", [("anvesana_gpu_clock_hertz" + M, "{{machine}} gpu{{gpu}} {{clock}}")], "hertz", 12, 36),
     ts("GPU clock-event reasons (NVML bitmask)", [("anvesana_gpu_clock_event_reasons" + M, "{{machine}} gpu{{gpu}}")], "none", 0, 44),
     ts("Sampler time per sample", [("anvesana_sampler_duration_seconds" + M, "{{machine}} {{sampler}}")], "s", 12, 44),
+    ts("Power by rail (macOS IOReport)", [("anvesana_power_watts" + M, "{{machine}} {{rail}}")], "watt", 0, 52),
 ]
 for i, p in enumerate(panels):
     p["id"] = i + 1
