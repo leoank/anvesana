@@ -20,6 +20,10 @@ pub struct Config {
     pub phase_file: Option<PathBuf>,
     /// Stop when this file appears.
     pub stop_file: Option<PathBuf>,
+    /// A benchmark run's id. With it, `/metrics` serves only the run's phase,
+    /// `anvesana_bench_phase{run, phase} 1`, for the run-overlay dashboard: the node's own
+    /// metrics come from the always-on daemon.
+    pub run_id: Option<String>,
     /// Thermal zones to leave out (see [`crate::samplers`]).
     pub ignore_zones: Vec<String>,
     /// Labels for `anvesana_info`: machine, version, kernel.
@@ -48,9 +52,15 @@ fn local_iso_ms() -> String {
 pub fn run(cfg: Config) -> std::io::Result<()> {
     let page = Arc::new(Mutex::new(String::from("# no sample yet\n")));
     if let Some(addr) = &cfg.listen {
-        let listener = TcpListener::bind(addr)?;
-        let page = page.clone();
-        std::thread::spawn(move || serve(listener, page));
+        match TcpListener::bind(addr) {
+            Ok(listener) => {
+                let page = page.clone();
+                std::thread::spawn(move || serve(listener, page));
+            }
+            // A benchmark run keeps its CSV when the port is taken.
+            Err(e) if cfg.csv.is_some() => eprintln!("anvesana monitor: not serving on {addr}: {e}"),
+            Err(e) => return Err(e),
+        }
     }
     let mut csv = match &cfg.csv {
         Some(p) => {
@@ -81,14 +91,22 @@ pub fn run(cfg: Config) -> std::io::Result<()> {
             info = info.label(k, v.clone());
         }
         ms.push(info);
-        *page.lock().unwrap() = prom::render(&ms);
+        let phase = cfg.phase_file.as_ref().and_then(|p| std::fs::read_to_string(p).ok()).map(|s| s.trim().to_string()).unwrap_or_default();
+        *page.lock().unwrap() = match &cfg.run_id {
+            Some(run) => prom::render(&[bench_phase(run, &phase)]),
+            None => prom::render(&ms),
+        };
         if let Some(f) = csv.as_mut() {
-            let phase = cfg.phase_file.as_ref().and_then(|p| std::fs::read_to_string(p).ok()).map(|s| s.trim().to_string()).unwrap_or_default();
             let row = crate::csv::row(&ms, &local_iso_ms(), elapsed.as_secs_f64(), &phase);
             writeln!(f, "{}", row.join(","))?;
             f.flush()?;
         }
     }
+}
+
+/// The run's current phase as a metric: one series per (run, phase), present while it lasts.
+pub fn bench_phase(run: &str, phase: &str) -> Metric {
+    Metric::new("anvesana_bench_phase", "1 while a benchmark run is in this phase", 1.0).label("run", run).label("phase", phase)
 }
 
 /// A minimal HTTP/1.1 server: `GET /metrics` returns the last sample, anything else 404.
@@ -119,5 +137,14 @@ fn serve(listener: TcpListener, page: Arc<Mutex<String>>) {
             };
             let _ = write!(stream, "HTTP/1.1 {status}\r\nContent-Type: {ctype}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn bench_phase_renders_run_and_phase() {
+        let page = crate::prom::render(&[super::bench_phase("rogue_2026-12-02_120000", "cpu")]);
+        assert!(page.contains("anvesana_bench_phase{run=\"rogue_2026-12-02_120000\",phase=\"cpu\"} 1"), "{page}");
     }
 }

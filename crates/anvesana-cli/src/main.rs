@@ -217,6 +217,10 @@ struct MonitorArgs {
     /// Stop when this file appears.
     #[arg(long)]
     stop_file: Option<PathBuf>,
+    /// A benchmark run's id: `/metrics` then serves only `anvesana_bench_phase{run, phase}`
+    /// (the phase from --phase-file), for the run-overlay dashboard.
+    #[arg(long)]
+    run_id: Option<String>,
     /// A Linux thermal zone whose reading is not a temperature (`thermal_zone1`); repeatable.
     #[arg(long = "ignore-zone")]
     ignore_zones: Vec<String>,
@@ -253,6 +257,7 @@ fn monitor(a: MonitorArgs) {
         phase_file: a.phase_file,
         stop_file: a.stop_file,
         ignore_zones: a.ignore_zones,
+        run_id: a.run_id,
         info,
     };
     mon::daemon::run(cfg).unwrap_or_else(|e| die(&e.to_string()));

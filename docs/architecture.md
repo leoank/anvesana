@@ -20,7 +20,8 @@ anvesana does two jobs for a fleet of GPU/ARM machines:
    out-of-order structure sizes, frontend and branch prediction, per core type and cluster
    (phase 8, ADR-0020, ADR-0021).
 4. **Continuous monitoring.** `anvesana monitor` on every node serves `/metrics` (Prometheus
-   format) and writes `telemetry.csv` for runs; vmagent on ghost001 scrapes it into
+   format, :9478) and writes `telemetry.csv` for runs, serving the run's phase on :9479 while
+   it lasts; vmagent on ghost001 scrapes both into
    VictoriaMetrics for Grafana and forwards a keep-list to Grafana Cloud (phase 9, ADR-0022,
    ADR-0028; the fleet side lives in neusis).
 
@@ -74,7 +75,7 @@ flowchart LR
   CLI --> INV[inventory command]
   CLI --> QRY[health · history · compare · show · fleet]
   RUN -->|one process each| SUITE[suite/*<br/>cpu gpu tensor cublaslt tensorrt cutlass llm disk]
-  RUN -->|separate process| MON[hw/monitor<br/>telemetry.csv]
+  RUN -->|separate process| MON[anvesana monitor, else hw/monitor<br/>telemetry.csv · phase on :9479]
   RUN --> ENV[framework/environment]
   RUN --> STORE[(results store)]
   QRY --> STORE
@@ -97,7 +98,7 @@ checked against the Python numbers on the same machine:
 | `anvesana-core` | Record types shared by the tools (series and points so far) |
 | `anvesana-sys` | Topology from sysfs or `sysctl hw.perflevel*`; pinning (Linux) or QoS class (macOS); the generic counter and timer costs; buffers on base or 2 MiB pages with the huge-page share read back; executable memory (`MAP_JIT` on macOS); cycle counting on the core type's own PMU |
 | `anvesana-cpu` | Add-chain clock, pointer-chase latency (asm and Rust kernels), the reorder-window test built in and generated at run time |
-| `anvesana-monitor` | Placeholder for phase 9 |
+| `anvesana-monitor` | Samplers (Linux sysfs and /proc, NVML by dlopen, macOS Mach, IOKit, HID temperatures, IOReport), the daemon serving `/metrics`, `telemetry.csv` rows |
 | `anvesana-cli` | `anvesana topology`, `anvesana probe …` (JSON for the design experiments) |
 | `anvesana-py` | PyO3 module `anvesana._native` |
 
@@ -106,7 +107,8 @@ aarch64/x86_64 Linux and aarch64 macOS, with a Rust dev shell on each.
 
 **Benchmark framework** (`src/anvesana/framework/`, `suite/`, `hw/`):
 - **`runner`.** Resolves the machine profile, starts the telemetry monitor in its own
-  process (rows tagged by phase), then runs an idle baseline and each benchmark in a fresh
+  process (rows tagged by phase; the Rust `anvesana monitor` where it is built, which also
+  serves the phase on :9479, else `hw/monitor.py`; EXP-20261202-rff1ca), then runs an idle baseline and each benchmark in a fresh
   Python process with cooldowns. A crash or leaked GPU memory can't affect the next
   benchmark, and TensorRT / TensorRT-RTX never share a process. It writes `run.json`, then
   optionally health-checks.
