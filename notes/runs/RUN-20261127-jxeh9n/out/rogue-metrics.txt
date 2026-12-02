@@ -1,0 +1,30 @@
+# HELP anvesana_cpu_utilization_ratio Fraction of time busy since the last sample
+# TYPE anvesana_cpu_utilization_ratio gauge
+anvesana_cpu_utilization_ratio{cpu="0"} 0.42857142857142855
+anvesana_cpu_utilization_ratio{cpu="1"} 0.39
+anvesana_cpu_utilization_ratio{cpu="2"} 0.42
+anvesana_cpu_utilization_ratio{cpu="3"} 0.49
+anvesana_cpu_utilization_ratio{cpu="4"} 0.44
+anvesana_cpu_utilization_ratio{cpu="5"} 0.42
+anvesana_cpu_utilization_ratio{cpu="6"} 0.41836734693877553
+anvesana_cpu_utilization_ratio{cpu="7"} 0.43564356435643564
+anvesana_cpu_utilization_ratio{cpu="8"} 0.25
+anvesana_cpu_utilization_ratio{cpu="9"} 0.12121212121212122
+anvesana_cpu_utilization_ratio{cpu="10"} 0.04040404040404041
+anvesana_cpu_utilization_ratio{cpu="11"} 0.1111111111111111
+anvesana_cpu_utilization_ratio{cpu="12"} 0.1188118811881188
+anvesana_cpu_utilization_ratio{cpu="13"} 0.13861386138613863
+anvesana_cpu_utilization_ratio{cpu="all"} 0.3015759312320917
+# HELP anvesana_sampler_duration_seconds Time one sampler took for one sample
+# TYPE anvesana_sampler_duration_seconds gauge
+anvesana_sampler_duration_seconds{sampler="cpu"} 0.000033292
+anvesana_sampler_duration_seconds{sampler="memory"} 0.00001725
+anvesana_sampler_duration_seconds{sampler="power_supply"} 0.000207292
+anvesana_sampler_duration_seconds{sampler="nvml"} 0.000000041
+# HELP anvesana_memory_bytes Memory, total and available
+# TYPE anvesana_memory_bytes gauge
+anvesana_memory_bytes{kind="total"} 38654705664
+anvesana_memory_bytes{kind="available"} 16004939776
+# HELP anvesana_ac_online 1 on mains power, 0 on battery
+# TYPE anvesana_ac_online gauge
+anvesana_ac_online 1

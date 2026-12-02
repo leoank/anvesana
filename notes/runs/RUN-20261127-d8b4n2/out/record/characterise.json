@@ -1,0 +1,5355 @@
+{
+  "schema": 1,
+  "id": "curiosity_2026-11-27_120643_linux",
+  "machine": "curiosity",
+  "hostname": "curiosity",
+  "os": "linux",
+  "kernel": "7.0.14",
+  "anvesana_version": "0.5.0",
+  "started_at": "2026-11-27T12:06:43+00:00",
+  "finished_at": "2026-11-27T12:08:30+00:00",
+  "command": [
+    "/home/ank/anvesana-cpu/target/release/anvesana",
+    "characterise",
+    "ras",
+    "--out",
+    "/home/ank/anvesana-cpu/notes/runs/RUN-20261127-d8b4n2/out/record"
+  ],
+  "topology": {
+    "arch": "aarch64",
+    "cpus": [
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              0
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              0
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              0
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-A725",
+        "id": 0,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              1
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              1
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              1
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-A725",
+        "id": 1,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              2
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              2
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              2
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-A725",
+        "id": 2,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              3
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              3
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              3
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-A725",
+        "id": 3,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              4
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              4
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              4
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-A725",
+        "id": 4,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              5
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              5
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              5
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-X925",
+        "id": 5,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              6
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              6
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              6
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-X925",
+        "id": 6,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              7
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              7
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              7
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-X925",
+        "id": 7,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              8
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              8
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              8
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-X925",
+        "id": 8,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              9
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              9
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              9
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "size_bytes": 8388608,
+            "ways": 16
+          }
+        ],
+        "cluster": 56,
+        "core_type": "Cortex-X925",
+        "id": 9,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              10
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              10
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              10
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-A725",
+        "id": 10,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              11
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              11
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              11
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-A725",
+        "id": 11,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              12
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              12
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              12
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-A725",
+        "id": 12,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              13
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              13
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              13
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-A725",
+        "id": 13,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              14
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              14
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              14
+            ],
+            "size_bytes": 524288,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-A725",
+        "id": 14,
+        "max_khz": 2808000,
+        "midr": 1091557489
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              15
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              15
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              15
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-X925",
+        "id": 15,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              16
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              16
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              16
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-X925",
+        "id": 16,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              17
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              17
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              17
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-X925",
+        "id": 17,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              18
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              18
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              18
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-X925",
+        "id": 18,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      },
+      {
+        "caches": [
+          {
+            "kind": "Data",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              19
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Instruction",
+            "level": 1,
+            "line_bytes": 64,
+            "shared_with": [
+              19
+            ],
+            "size_bytes": 65536,
+            "ways": 4
+          },
+          {
+            "kind": "Unified",
+            "level": 2,
+            "line_bytes": 64,
+            "shared_with": [
+              19
+            ],
+            "size_bytes": 2097152,
+            "ways": 8
+          },
+          {
+            "kind": "Unified",
+            "level": 3,
+            "line_bytes": 64,
+            "shared_with": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "size_bytes": 16777216,
+            "ways": 16
+          }
+        ],
+        "cluster": 1144,
+        "core_type": "Cortex-X925",
+        "id": 19,
+        "max_khz": 4004000,
+        "midr": 1091557457
+      }
+    ],
+    "line_bytes": 64,
+    "model": "Prestige N16 Flip AI+ C1XMT",
+    "os": "linux",
+    "page_bytes": 4096,
+    "pinnable": true
+  },
+  "tests": [
+    {
+      "name": "ras",
+      "title": "Return stack",
+      "method_version": 1,
+      "params": {
+        "clock_tolerance": 0.02,
+        "max_depth": 128,
+        "min_depth": 1,
+        "min_ms": 20,
+        "repeats": 5
+      },
+      "series": [
+        {
+          "name": "cpu0 A725 c56",
+          "chart": "",
+          "x_unit": "call depth",
+          "y_unit": "cycles/call",
+          "placement": {
+            "cluster": 56,
+            "core_type": "Cortex-A725",
+            "cpu": 0
+          },
+          "points": [
+            {
+              "x": 1.0,
+              "y": 2.261879292575404,
+              "ghz": 2.800572501860853,
+              "spread": 0.1514499523988753,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 2.0,
+              "y": 2.5103641898893105,
+              "ghz": 2.799219408172263,
+              "spread": 0.00784486724918213,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 3.0,
+              "y": 4.783052728659149,
+              "ghz": 2.7994637981261508,
+              "spread": 0.0022200449293034706,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 4.0,
+              "y": 2.256760013434321,
+              "ghz": 2.8028971697972858,
+              "spread": 0.017724467684286593,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 5.0,
+              "y": 4.170649171808756,
+              "ghz": 2.801094374816259,
+              "spread": 0.003392191375420112,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 6.0,
+              "y": 2.6237895022621305,
+              "ghz": 2.800630655809781,
+              "spread": 0.012517533148094461,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 7.0,
+              "y": 4.090334877035146,
+              "ghz": 2.798793951234381,
+              "spread": 0.03701878814839444,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 8.0,
+              "y": 3.9303607479193317,
+              "ghz": 2.8038590064348865,
+              "spread": 0.007173511774288124,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 9.0,
+              "y": 3.92889091137896,
+              "ghz": 2.8019159152122954,
+              "spread": 0.01781266925056652,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 10.0,
+              "y": 2.9521911457357364,
+              "ghz": 2.8040520594699476,
+              "spread": 0.002605182293238708,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 11.0,
+              "y": 5.5356548866509865,
+              "ghz": 2.801734511871037,
+              "spread": 0.0024875061930958483,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 12.0,
+              "y": 4.076086479779118,
+              "ghz": 2.800960993917485,
+              "spread": 0.031026481497043075,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 13.0,
+              "y": 5.6402554651976535,
+              "ghz": 2.794346702138968,
+              "spread": 0.004006686218048886,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 14.0,
+              "y": 8.665463172190483,
+              "ghz": 2.801502222631243,
+              "spread": 0.016055278120488167,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 15.0,
+              "y": 9.041263078889244,
+              "ghz": 2.80175572099874,
+              "spread": 0.0025729413545880413,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 16.0,
+              "y": 3.4670144175499633,
+              "ghz": 2.7989114862996005,
+              "spread": 0.0025545239874941498,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 17.0,
+              "y": 3.9767027939038027,
+              "ghz": 2.8008889167117386,
+              "spread": 0.003223588197493171,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 18.0,
+              "y": 4.648622249242,
+              "ghz": 2.8014648821581742,
+              "spread": 0.010186798794096742,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 19.0,
+              "y": 4.119794283935178,
+              "ghz": 2.7998756682148254,
+              "spread": 0.0021629862391053523,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 20.0,
+              "y": 7.019062108694654,
+              "ghz": 2.799034871709992,
+              "spread": 0.0034787421011861198,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 21.0,
+              "y": 6.221830296969594,
+              "ghz": 2.795644734294226,
+              "spread": 0.03686778124097825,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 22.0,
+              "y": 10.397270222857365,
+              "ghz": 2.8010944833335722,
+              "spread": 0.2029607996610629,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 23.0,
+              "y": 7.621064883612904,
+              "ghz": 2.8018095359725734,
+              "spread": 0.14050773820698104,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 24.0,
+              "y": 4.5155480284671246,
+              "ghz": 2.8011786446065434,
+              "spread": 0.008348012484796987,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 25.0,
+              "y": 5.50260931809584,
+              "ghz": 2.802214956253474,
+              "spread": 0.003673342362734768,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 26.0,
+              "y": 7.456183090662798,
+              "ghz": 2.8005399041948693,
+              "spread": 0.06479965880646425,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 27.0,
+              "y": 8.40354550084661,
+              "ghz": 2.7988411249795995,
+              "spread": 0.05609158765940464,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 28.0,
+              "y": 4.131096503065971,
+              "ghz": 2.8025115563418255,
+              "spread": 0.001924634531782723,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 29.0,
+              "y": 7.746146711270432,
+              "ghz": 2.7937002056874407,
+              "spread": 0.004485712906190493,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 30.0,
+              "y": 7.215967550228519,
+              "ghz": 2.8019150004403253,
+              "spread": 0.004333910533041183,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 31.0,
+              "y": 5.352487550470089,
+              "ghz": 2.8009183689407804,
+              "spread": 0.004243317402124993,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 32.0,
+              "y": 4.884349573898206,
+              "ghz": 2.80105646516971,
+              "spread": 0.0059307514879048725,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 33.0,
+              "y": 7.69003128246843,
+              "ghz": 2.798541891913522,
+              "spread": 0.005025293687961513,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 34.0,
+              "y": 4.999235216839056,
+              "ghz": 2.7994868909303903,
+              "spread": 0.010945807485728001,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 35.0,
+              "y": 6.722942405336354,
+              "ghz": 2.8001033589568682,
+              "spread": 0.10071717300588146,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 36.0,
+              "y": 7.029505343660201,
+              "ghz": 2.7992772105293042,
+              "spread": 0.0029234311353496982,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 37.0,
+              "y": 7.425438639935058,
+              "ghz": 2.801310247993663,
+              "spread": 0.014444286097238057,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 38.0,
+              "y": 6.992149295459738,
+              "ghz": 2.7961226164793604,
+              "spread": 0.0040947810830443175,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 39.0,
+              "y": 7.433607759196843,
+              "ghz": 2.7981538052467734,
+              "spread": 0.0018091193184991928,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 40.0,
+              "y": 7.525292820848689,
+              "ghz": 2.8007115266712472,
+              "spread": 0.01580114328541379,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 41.0,
+              "y": 5.448726738711252,
+              "ghz": 2.794377875973131,
+              "spread": 0.018746188664336243,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 42.0,
+              "y": 5.11133818158898,
+              "ghz": 2.799051256623211,
+              "spread": 0.07702826482740067,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 43.0,
+              "y": 5.460189935267793,
+              "ghz": 2.8023863923491126,
+              "spread": 0.0023749226562226507,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 44.0,
+              "y": 7.122948125700023,
+              "ghz": 2.798778917827244,
+              "spread": 0.002971611591370133,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 45.0,
+              "y": 5.480335753545275,
+              "ghz": 2.801495475090175,
+              "spread": 0.0027040945488840413,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 46.0,
+              "y": 7.336549076021726,
+              "ghz": 2.8026235875018366,
+              "spread": 0.003072160756338868,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 47.0,
+              "y": 7.122317158178878,
+              "ghz": 2.7957202709095,
+              "spread": 0.006330069094601903,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 48.0,
+              "y": 5.1659932668961766,
+              "ghz": 2.800644127686426,
+              "spread": 0.002852550891307939,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 49.0,
+              "y": 5.853739201333795,
+              "ghz": 2.79842225247548,
+              "spread": 0.05740666127116293,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 50.0,
+              "y": 5.178910194547638,
+              "ghz": 2.79857347860858,
+              "spread": 0.0037342341406364017,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 51.0,
+              "y": 5.805832880711947,
+              "ghz": 2.7998971589783532,
+              "spread": 0.0068433197426929025,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 52.0,
+              "y": 7.256980115707385,
+              "ghz": 2.802622966858742,
+              "spread": 0.005057068452848963,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 53.0,
+              "y": 7.370320314254806,
+              "ghz": 2.7987293878895665,
+              "spread": 0.001998020291614657,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 54.0,
+              "y": 7.1287146757837965,
+              "ghz": 2.8023210265563856,
+              "spread": 0.0966686386937258,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 55.0,
+              "y": 6.730208064810546,
+              "ghz": 2.7995756437359254,
+              "spread": 0.05698055369426432,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 56.0,
+              "y": 7.187291917157836,
+              "ghz": 2.8011693593149585,
+              "spread": 0.052892634740555236,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 57.0,
+              "y": 6.894021819341202,
+              "ghz": 2.8001013894952798,
+              "spread": 0.04074160403070144,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 58.0,
+              "y": 5.256257916558689,
+              "ghz": 2.802843216484419,
+              "spread": 0.14964205335439865,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 59.0,
+              "y": 5.62625577225381,
+              "ghz": 2.7988771613615757,
+              "spread": 0.09527987497141409,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 60.0,
+              "y": 5.256002746649381,
+              "ghz": 2.801229855446703,
+              "spread": 0.012262521255367774,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 61.0,
+              "y": 6.468137959775288,
+              "ghz": 2.79889852889052,
+              "spread": 0.11460645327076052,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 62.0,
+              "y": 6.666995121898321,
+              "ghz": 2.8008071218343162,
+              "spread": 0.015423565044454668,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 63.0,
+              "y": 5.493626460261078,
+              "ghz": 2.79856994169726,
+              "spread": 0.002847225039047027,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 64.0,
+              "y": 6.643180702994665,
+              "ghz": 2.798230638456881,
+              "spread": 0.009216801011554122,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 65.0,
+              "y": 6.785226888200237,
+              "ghz": 2.796087053073393,
+              "spread": 0.11920050856623876,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 66.0,
+              "y": 5.272437741149901,
+              "ghz": 2.7976723312740126,
+              "spread": 0.00810848998028612,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 67.0,
+              "y": 7.123766426239415,
+              "ghz": 2.801045283212838,
+              "spread": 0.00993848099516803,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 68.0,
+              "y": 6.064049606060062,
+              "ghz": 2.8002244333741393,
+              "spread": 0.17426287848490968,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 69.0,
+              "y": 6.9404335011790215,
+              "ghz": 2.7967982836477674,
+              "spread": 0.004122097827117542,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 70.0,
+              "y": 6.471130253630189,
+              "ghz": 2.7994341108848024,
+              "spread": 0.09544914334491682,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 71.0,
+              "y": 6.494538928828547,
+              "ghz": 2.8026908294166586,
+              "spread": 0.1898862023872458,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 72.0,
+              "y": 6.690300467095575,
+              "ghz": 2.7954621432915236,
+              "spread": 0.06181155277783492,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 73.0,
+              "y": 5.489731612329203,
+              "ghz": 2.8026046392664328,
+              "spread": 0.0010078024456437408,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 74.0,
+              "y": 6.81045115379846,
+              "ghz": 2.800536577969796,
+              "spread": 0.02149386654470213,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 75.0,
+              "y": 6.670433776236068,
+              "ghz": 2.797412702486756,
+              "spread": 0.02354841599617757,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 76.0,
+              "y": 5.992991239787286,
+              "ghz": 2.7998201065429487,
+              "spread": 0.18266876645698227,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 77.0,
+              "y": 6.293585415929715,
+              "ghz": 2.800964128603171,
+              "spread": 0.11800307702053124,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 78.0,
+              "y": 6.758533321443848,
+              "ghz": 2.8017725010838226,
+              "spread": 0.06984670966143015,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 79.0,
+              "y": 6.453344682491355,
+              "ghz": 2.802015750428718,
+              "spread": 0.11332954880341162,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 80.0,
+              "y": 6.377106717509311,
+              "ghz": 2.7979962665601192,
+              "spread": 0.0006955991823947575,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 81.0,
+              "y": 6.523712473308503,
+              "ghz": 2.8010912079813366,
+              "spread": 0.07220239733157452,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 82.0,
+              "y": 6.552210565519704,
+              "ghz": 2.8018966012365816,
+              "spread": 0.12992550811595777,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 83.0,
+              "y": 6.386333744421548,
+              "ghz": 2.800583318053045,
+              "spread": 0.13622133327383637,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 84.0,
+              "y": 6.578757027523782,
+              "ghz": 2.8026382861776145,
+              "spread": 0.04636525625200394,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 85.0,
+              "y": 6.591502132390852,
+              "ghz": 2.80312324939043,
+              "spread": 0.06338208430999168,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 86.0,
+              "y": 6.293933585150115,
+              "ghz": 2.7997739155375365,
+              "spread": 0.0014005099278390665,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 87.0,
+              "y": 6.594246683404044,
+              "ghz": 2.79462685411329,
+              "spread": 0.06287588740702055,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 88.0,
+              "y": 6.638355647877975,
+              "ghz": 2.803299057868718,
+              "spread": 0.006763479895839193,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 89.0,
+              "y": 6.475962710051166,
+              "ghz": 2.7975533428507084,
+              "spread": 0.0055631299862542154,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 90.0,
+              "y": 6.3986342730591685,
+              "ghz": 2.798189581356498,
+              "spread": 0.0037409726139548596,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 91.0,
+              "y": 6.367706343826793,
+              "ghz": 2.8002157750866763,
+              "spread": 0.14700567629626468,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 92.0,
+              "y": 5.278524204628602,
+              "ghz": 2.7946146352984993,
+              "spread": 0.0035686232137401245,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 93.0,
+              "y": 6.503070540210663,
+              "ghz": 2.799888646225857,
+              "spread": 0.02367921562028718,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 94.0,
+              "y": 6.50914423874729,
+              "ghz": 2.795828225015598,
+              "spread": 0.012032139159061567,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 95.0,
+              "y": 6.281240721786378,
+              "ghz": 2.793921882257577,
+              "spread": 0.010182259159682386,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 96.0,
+              "y": 6.3154888679495285,
+              "ghz": 2.7994068398851204,
+              "spread": 0.033563612238782084,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 97.0,
+              "y": 5.5931781150295805,
+              "ghz": 2.788957692777032,
+              "spread": 0.011398234167319552,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 98.0,
+              "y": 5.285250496033296,
+              "ghz": 2.796388730718589,
+              "spread": 0.023074694993356796,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 99.0,
+              "y": 6.474380137463689,
+              "ghz": 2.8019265402608142,
+              "spread": 0.01766941227215657,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 100.0,
+              "y": 6.446105370153536,
+              "ghz": 2.8009150488855505,
+              "spread": 0.01753817517767612,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 101.0,
+              "y": 6.5004893951450295,
+              "ghz": 2.7998740717843087,
+              "spread": 0.015296629140880817,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 102.0,
+              "y": 6.436892207761726,
+              "ghz": 2.801027029363465,
+              "spread": 0.004655281614007182,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 103.0,
+              "y": 6.134619351759903,
+              "ghz": 2.799786403672931,
+              "spread": 0.10224504769090567,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 104.0,
+              "y": 5.965354643280373,
+              "ghz": 2.80196047552589,
+              "spread": 0.14390690961957323,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 105.0,
+              "y": 5.440969772152598,
+              "ghz": 2.8034015548062103,
+              "spread": 0.15160983272624914,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 106.0,
+              "y": 6.357834222115626,
+              "ghz": 2.8022270325729353,
+              "spread": 0.029395346966272384,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 107.0,
+              "y": 5.412550405746022,
+              "ghz": 2.7949196698599734,
+              "spread": 0.13189791450852795,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 108.0,
+              "y": 6.0792863442531155,
+              "ghz": 2.7958519284544425,
+              "spread": 0.005877048164134441,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 109.0,
+              "y": 6.137976071630672,
+              "ghz": 2.8014402886759564,
+              "spread": 0.012215315871007165,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 110.0,
+              "y": 6.297538767184841,
+              "ghz": 2.795557859389209,
+              "spread": 0.00465436713384391,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 111.0,
+              "y": 6.08613644926269,
+              "ghz": 2.8019279945325133,
+              "spread": 0.061781003880043706,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 112.0,
+              "y": 5.291325175881184,
+              "ghz": 2.7985087285922554,
+              "spread": 0.014242251725231378,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 113.0,
+              "y": 5.80735503464888,
+              "ghz": 2.7999071364259716,
+              "spread": 0.07344355745832486,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 114.0,
+              "y": 5.3010457008713,
+              "ghz": 2.796297921470022,
+              "spread": 0.017492172876435317,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 115.0,
+              "y": 5.5578735941816,
+              "ghz": 2.7966996288362034,
+              "spread": 0.05538474706893285,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 116.0,
+              "y": 6.3060263819986835,
+              "ghz": 2.8016834238944672,
+              "spread": 0.01340949655660956,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 117.0,
+              "y": 6.284944532061666,
+              "ghz": 2.8027110224548073,
+              "spread": 0.11424463381405946,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 118.0,
+              "y": 6.213688025194261,
+              "ghz": 2.7963308417849593,
+              "spread": 0.0558787052558499,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 119.0,
+              "y": 6.309021022898365,
+              "ghz": 2.8005558235093746,
+              "spread": 0.0029147238992305543,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 120.0,
+              "y": 6.231645418154472,
+              "ghz": 2.8015430029514548,
+              "spread": 0.001140564417608557,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 121.0,
+              "y": 6.2847457072720605,
+              "ghz": 2.7994498211012875,
+              "spread": 0.00161550593604348,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 122.0,
+              "y": 6.268514940527463,
+              "ghz": 2.8007418562903674,
+              "spread": 0.009989502506016393,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 123.0,
+              "y": 6.301568388341447,
+              "ghz": 2.7997827408855365,
+              "spread": 0.03569316581464905,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 124.0,
+              "y": 6.241608512942076,
+              "ghz": 2.8017122446630895,
+              "spread": 0.000701281368546073,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 125.0,
+              "y": 6.028532809312311,
+              "ghz": 2.7984650222554364,
+              "spread": 0.011778791245573928,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 126.0,
+              "y": 6.156662899872828,
+              "ghz": 2.7988861316289406,
+              "spread": 0.005289649475457367,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 127.0,
+              "y": 6.0274415429847155,
+              "ghz": 2.799334954843454,
+              "spread": 0.026862591203500853,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 128.0,
+              "y": 6.2059915737390074,
+              "ghz": 2.8006613052432954,
+              "spread": 0.003953904424468356,
+              "kept": 5,
+              "dropped": 0
+            }
+          ]
+        },
+        {
+          "name": "cpu5 X925 c56",
+          "chart": "",
+          "x_unit": "call depth",
+          "y_unit": "cycles/call",
+          "placement": {
+            "cluster": 56,
+            "core_type": "Cortex-X925",
+            "cpu": 5
+          },
+          "points": [
+            {
+              "x": 1.0,
+              "y": 1.9983304828871251,
+              "ghz": 3.9906213545465015,
+              "spread": 0.0004732598794562094,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 2.0,
+              "y": 2.089626908409468,
+              "ghz": 3.9955649818175942,
+              "spread": 0.08213186435458539,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 3.0,
+              "y": 3.5994006211358207,
+              "ghz": 3.995998726009385,
+              "spread": 0.009864106222008546,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 4.0,
+              "y": 2.614796239855136,
+              "ghz": 3.99550741658812,
+              "spread": 0.0007213389362181547,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 5.0,
+              "y": 2.6566509264022553,
+              "ghz": 3.996549487532909,
+              "spread": 0.08054688030994513,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 6.0,
+              "y": 3.7930501200289752,
+              "ghz": 3.9958679566254647,
+              "spread": 0.014923466264185442,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 7.0,
+              "y": 4.383935547376747,
+              "ghz": 3.99587714070706,
+              "spread": 0.007059916747559253,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 8.0,
+              "y": 4.018800262079113,
+              "ghz": 3.999052438813867,
+              "spread": 0.016903969047804328,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 9.0,
+              "y": 3.8861336940319813,
+              "ghz": 3.994678075661375,
+              "spread": 0.005020121167601254,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 10.0,
+              "y": 4.480333044461375,
+              "ghz": 4.00044407295785,
+              "spread": 0.012742365099417287,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 11.0,
+              "y": 4.857015626060459,
+              "ghz": 3.9968484771426005,
+              "spread": 0.015791105952803627,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 12.0,
+              "y": 4.723926583764794,
+              "ghz": 3.9924999512512143,
+              "spread": 0.00914297109769549,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 13.0,
+              "y": 4.640901120583036,
+              "ghz": 3.9957125042678143,
+              "spread": 0.0016906923024328116,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 14.0,
+              "y": 4.959531995195073,
+              "ghz": 3.996567150043913,
+              "spread": 0.0010789805412424612,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 15.0,
+              "y": 5.275929044180132,
+              "ghz": 3.995120180539631,
+              "spread": 0.007952621948427708,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 16.0,
+              "y": 5.1458137824285695,
+              "ghz": 3.996769588276314,
+              "spread": 0.005616199067505312,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 17.0,
+              "y": 4.975577388798043,
+              "ghz": 3.9909652619084026,
+              "spread": 0.001655177527959108,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 18.0,
+              "y": 5.2056479382197915,
+              "ghz": 3.995824915179597,
+              "spread": 0.0009057710941732144,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 19.0,
+              "y": 5.443060595805625,
+              "ghz": 3.995445453079939,
+              "spread": 0.00019752147940162426,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 20.0,
+              "y": 5.316223655257518,
+              "ghz": 3.992016585994745,
+              "spread": 0.00033285516435568527,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 21.0,
+              "y": 5.195992231906063,
+              "ghz": 3.999424072499603,
+              "spread": 0.006647119577438299,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 22.0,
+              "y": 5.362598836811362,
+              "ghz": 3.9960812402559958,
+              "spread": 0.00040988667726812335,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 23.0,
+              "y": 5.549390356521403,
+              "ghz": 3.9943154962836784,
+              "spread": 0.00027266251212490424,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 24.0,
+              "y": 5.452455960921765,
+              "ghz": 3.9965861336186395,
+              "spread": 0.002424709222321348,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 25.0,
+              "y": 5.334969433612558,
+              "ghz": 3.9965612518569045,
+              "spread": 0.00037172788798450496,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 26.0,
+              "y": 5.474621363151065,
+              "ghz": 3.9976741286523287,
+              "spread": 0.000867810800210687,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 27.0,
+              "y": 5.631374205886037,
+              "ghz": 3.9972841048599728,
+              "spread": 0.0005411515219999438,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 28.0,
+              "y": 5.546596039276967,
+              "ghz": 3.991983557891106,
+              "spread": 0.0009844107268068521,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 29.0,
+              "y": 5.430783842962152,
+              "ghz": 3.9963337790494933,
+              "spread": 0.0026669473775913785,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 30.0,
+              "y": 5.552108809338193,
+              "ghz": 3.996159236381646,
+              "spread": 0.0009269308416514013,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 31.0,
+              "y": 5.682770144122298,
+              "ghz": 3.9931171407652926,
+              "spread": 0.000562381307842493,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 32.0,
+              "y": 5.64753771867224,
+              "ghz": 3.995828487174119,
+              "spread": 0.0008886979324878874,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 33.0,
+              "y": 5.569020320208101,
+              "ghz": 3.991962554559732,
+              "spread": 0.0012237014599318177,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 34.0,
+              "y": 5.692894383646574,
+              "ghz": 3.9952678665021386,
+              "spread": 0.0012308595028444045,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 35.0,
+              "y": 5.8468252131900735,
+              "ghz": 3.995208210082121,
+              "spread": 0.0007441556190862571,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 36.0,
+              "y": 5.790838958421823,
+              "ghz": 3.993224410022377,
+              "spread": 0.006401599943297537,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 37.0,
+              "y": 5.706007641778983,
+              "ghz": 3.998467041653934,
+              "spread": 0.0007166897573943719,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 38.0,
+              "y": 5.816993438250276,
+              "ghz": 3.997104443001495,
+              "spread": 0.000755469332045974,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 39.0,
+              "y": 5.943927510965272,
+              "ghz": 3.9957353879065054,
+              "spread": 0.000670192258219074,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 40.0,
+              "y": 5.892927899448964,
+              "ghz": 3.9955163892751564,
+              "spread": 0.001078544136121064,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 41.0,
+              "y": 5.807833729030913,
+              "ghz": 3.9958090420044754,
+              "spread": 0.005704339955296607,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 42.0,
+              "y": 5.909210127841746,
+              "ghz": 3.998185112886314,
+              "spread": 0.0003751101163891709,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 43.0,
+              "y": 6.01963245917731,
+              "ghz": 3.9947090121567355,
+              "spread": 0.0004215215851872982,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 44.0,
+              "y": 5.973954701209341,
+              "ghz": 3.9962336832167074,
+              "spread": 0.0005952976272102467,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 45.0,
+              "y": 5.892294417500297,
+              "ghz": 3.996829212511112,
+              "spread": 0.004543102475212664,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 46.0,
+              "y": 5.981212337944793,
+              "ghz": 3.9969921998279787,
+              "spread": 0.0007461956008374368,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 47.0,
+              "y": 6.081549381804609,
+              "ghz": 3.99348389888229,
+              "spread": 0.0004570720791903487,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 48.0,
+              "y": 6.0306861343371425,
+              "ghz": 3.993845775483571,
+              "spread": 0.0006450481841415652,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 49.0,
+              "y": 5.956740822086208,
+              "ghz": 3.992249395704108,
+              "spread": 0.00446174864357381,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 50.0,
+              "y": 6.043585611174507,
+              "ghz": 3.995470072531077,
+              "spread": 0.0010487452029081374,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 51.0,
+              "y": 6.139092473509821,
+              "ghz": 3.994184722860666,
+              "spread": 0.0010278467085936248,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 52.0,
+              "y": 6.096806093457315,
+              "ghz": 3.9982474514291844,
+              "spread": 0.002190679777518237,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 53.0,
+              "y": 6.0229353262726955,
+              "ghz": 3.994012020109359,
+              "spread": 0.0006346569568654761,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 54.0,
+              "y": 6.100916026988744,
+              "ghz": 3.9962491748029363,
+              "spread": 0.002036086606560117,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 55.0,
+              "y": 6.1819601656409064,
+              "ghz": 3.9915651479348924,
+              "spread": 0.001342060728695695,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 56.0,
+              "y": 6.143182402295532,
+              "ghz": 3.9922838554137976,
+              "spread": 0.001432236082512741,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 57.0,
+              "y": 6.078066378541416,
+              "ghz": 3.9906077665212756,
+              "spread": 0.0014988770505587276,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 58.0,
+              "y": 6.141495890874676,
+              "ghz": 3.993872132546611,
+              "spread": 0.0005947344126976017,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 59.0,
+              "y": 6.226374965802902,
+              "ghz": 3.9966792978795866,
+              "spread": 0.0004954128760200169,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 60.0,
+              "y": 6.179026245890207,
+              "ghz": 3.99562297900102,
+              "spread": 0.0009820940507991164,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 61.0,
+              "y": 6.127554132348509,
+              "ghz": 3.9951151766669484,
+              "spread": 0.0016296549994800971,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 62.0,
+              "y": 6.181847609966178,
+              "ghz": 3.9935948701590354,
+              "spread": 0.000987655616474444,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 63.0,
+              "y": 6.253002680496133,
+              "ghz": 3.991152403192612,
+              "spread": 0.00040936169064831855,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 64.0,
+              "y": 6.217745195266756,
+              "ghz": 3.9944116990750453,
+              "spread": 0.0007639878373075034,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 65.0,
+              "y": 6.16043609708385,
+              "ghz": 3.992865722951831,
+              "spread": 0.0003980317361079666,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 66.0,
+              "y": 6.230668738589658,
+              "ghz": 3.9993319146969455,
+              "spread": 0.0013338410039115368,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 67.0,
+              "y": 6.291655716713716,
+              "ghz": 3.9956305948310993,
+              "spread": 0.0003355110515980831,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 68.0,
+              "y": 6.254819465172099,
+              "ghz": 3.995746365226526,
+              "spread": 0.00105103395572904,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 69.0,
+              "y": 6.201924347200884,
+              "ghz": 3.9975042387157416,
+              "spread": 0.0006374696605919635,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 70.0,
+              "y": 6.25529718872628,
+              "ghz": 3.9945220608830523,
+              "spread": 0.0005401303899329998,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 71.0,
+              "y": 6.324697171029703,
+              "ghz": 3.997104037493538,
+              "spread": 0.0015537940758342198,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 72.0,
+              "y": 6.289623771899165,
+              "ghz": 3.9962955787805052,
+              "spread": 0.0003215546764644362,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 73.0,
+              "y": 6.233378864799179,
+              "ghz": 3.996683158533738,
+              "spread": 0.0007269308270837994,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 74.0,
+              "y": 6.280244429342504,
+              "ghz": 3.991940685308485,
+              "spread": 0.0009588917434355313,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 75.0,
+              "y": 6.345702451447741,
+              "ghz": 3.9949343096042953,
+              "spread": 0.0005476794437083359,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 76.0,
+              "y": 6.315956183482018,
+              "ghz": 3.9977867677244205,
+              "spread": 0.0003929402164715841,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 77.0,
+              "y": 6.261728365504008,
+              "ghz": 3.9955431638497196,
+              "spread": 0.0008037332167148145,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 78.0,
+              "y": 6.313067842184814,
+              "ghz": 3.999782195320126,
+              "spread": 0.0005423737552577947,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 79.0,
+              "y": 6.369872235138148,
+              "ghz": 3.9955396914673313,
+              "spread": 0.0008097932401224943,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 80.0,
+              "y": 6.334420544091481,
+              "ghz": 3.994502070954681,
+              "spread": 0.004829458415374138,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 81.0,
+              "y": 6.290016258328788,
+              "ghz": 3.9971643910206525,
+              "spread": 0.0003179533191615825,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 82.0,
+              "y": 6.338700650175184,
+              "ghz": 3.997990321223033,
+              "spread": 0.00019905521540518873,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 83.0,
+              "y": 6.389085647117994,
+              "ghz": 3.9955577949754777,
+              "spread": 0.0004387216334517921,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 84.0,
+              "y": 6.356389132386783,
+              "ghz": 3.9930819281138286,
+              "spread": 0.0007038545020455601,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 85.0,
+              "y": 6.315569214139517,
+              "ghz": 3.9973962452141145,
+              "spread": 0.0002881760636728482,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 86.0,
+              "y": 6.359473670959063,
+              "ghz": 3.997581228525911,
+              "spread": 0.00032656438126716253,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 87.0,
+              "y": 6.410206129275383,
+              "ghz": 3.9959419606066504,
+              "spread": 0.0007377735262138535,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 88.0,
+              "y": 6.378543155442847,
+              "ghz": 3.9955831043878796,
+              "spread": 0.000685180450810366,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 89.0,
+              "y": 6.338687169647461,
+              "ghz": 3.9987999830679497,
+              "spread": 0.0005935464939750893,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 90.0,
+              "y": 6.379590110181842,
+              "ghz": 3.9977730878686337,
+              "spread": 0.0005597180336406784,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 91.0,
+              "y": 6.424374241098929,
+              "ghz": 3.993792306026613,
+              "spread": 0.0005036864253876168,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 92.0,
+              "y": 6.397509967437034,
+              "ghz": 3.9964074751734735,
+              "spread": 0.0012271267749706667,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 93.0,
+              "y": 6.358793246235993,
+              "ghz": 3.997829048970975,
+              "spread": 0.0007439476117290653,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 94.0,
+              "y": 6.39471220845373,
+              "ghz": 3.9954506428236143,
+              "spread": 0.00080692237160314,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 95.0,
+              "y": 6.447903981992497,
+              "ghz": 3.99750956700165,
+              "spread": 0.0006580175071691076,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 96.0,
+              "y": 6.41508888563826,
+              "ghz": 3.9945272010015302,
+              "spread": 0.0007118053038304088,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 97.0,
+              "y": 6.365923657419518,
+              "ghz": 3.9912043238004475,
+              "spread": 0.0005089095163811598,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 98.0,
+              "y": 6.41238446308084,
+              "ghz": 3.9970967626344276,
+              "spread": 0.00044795857836545946,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 99.0,
+              "y": 6.458564385317414,
+              "ghz": 3.9964556735844154,
+              "spread": 0.0006706605238410028,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 100.0,
+              "y": 6.429209029774818,
+              "ghz": 3.9940566901188523,
+              "spread": 0.000760619872966862,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 101.0,
+              "y": 6.390305692133791,
+              "ghz": 3.995470905481141,
+              "spread": 0.0004730525135046594,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 102.0,
+              "y": 6.4289214753239685,
+              "ghz": 3.997411846850775,
+              "spread": 0.0012769325045178998,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 103.0,
+              "y": 6.469441919866919,
+              "ghz": 3.9952288438189028,
+              "spread": 0.0005730723249934793,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 104.0,
+              "y": 6.44728644424197,
+              "ghz": 3.9970883406672058,
+              "spread": 0.007440625896530921,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 105.0,
+              "y": 6.399990835880522,
+              "ghz": 3.991025379152229,
+              "spread": 0.0015391320750493974,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 106.0,
+              "y": 6.437862836528712,
+              "ghz": 3.9935644696861843,
+              "spread": 0.0003808038260224793,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 107.0,
+              "y": 6.488350758104925,
+              "ghz": 3.998616472609762,
+              "spread": 0.0009625097952641245,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 108.0,
+              "y": 6.459167717822809,
+              "ghz": 3.9974350600888764,
+              "spread": 0.0007491704301522778,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 109.0,
+              "y": 6.416792470463847,
+              "ghz": 3.994509502065754,
+              "spread": 0.0010513089576463335,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 110.0,
+              "y": 6.456933121689866,
+              "ghz": 3.9989921367665238,
+              "spread": 0.008023539082375195,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 111.0,
+              "y": 6.494872297441874,
+              "ghz": 3.9957476174068747,
+              "spread": 0.001251659611845086,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 112.0,
+              "y": 6.475578664530302,
+              "ghz": 3.9996247527091855,
+              "spread": 0.001118155823782224,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 113.0,
+              "y": 6.43313127746121,
+              "ghz": 3.995558943765763,
+              "spread": 0.0003670486970002028,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 114.0,
+              "y": 6.466187808936764,
+              "ghz": 3.996872929776117,
+              "spread": 0.0007366690026786146,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 115.0,
+              "y": 6.49898204522943,
+              "ghz": 3.9930975082486584,
+              "spread": 0.00036001108403698986,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 116.0,
+              "y": 6.481222295056821,
+              "ghz": 3.9943571941650533,
+              "spread": 0.0016616202209773366,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 117.0,
+              "y": 6.4455774033379845,
+              "ghz": 3.9960703949304324,
+              "spread": 0.0004650360636417868,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 118.0,
+              "y": 6.471652431382357,
+              "ghz": 3.9927802558587815,
+              "spread": 0.0010524680703350516,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 119.0,
+              "y": 6.516740003543654,
+              "ghz": 3.9950701478194213,
+              "spread": 0.0013087064213083291,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 120.0,
+              "y": 6.493795176385234,
+              "ghz": 3.9970406677045593,
+              "spread": 0.0005841850448394813,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 121.0,
+              "y": 6.458859269542388,
+              "ghz": 3.995631917213754,
+              "spread": 0.0005416799873056948,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 122.0,
+              "y": 6.485791564690444,
+              "ghz": 3.995869931452453,
+              "spread": 0.0008562890064203472,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 123.0,
+              "y": 6.517890205447341,
+              "ghz": 3.9929098939171617,
+              "spread": 0.0003094604812620251,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 124.0,
+              "y": 6.5036612005786765,
+              "ghz": 3.9979077394482703,
+              "spread": 0.0005706945241540901,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 125.0,
+              "y": 6.463228757428911,
+              "ghz": 3.9938625772392924,
+              "spread": 0.0004170239141358698,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 126.0,
+              "y": 6.493628233851162,
+              "ghz": 3.993647187977923,
+              "spread": 0.000720990574987459,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 127.0,
+              "y": 6.533091260978148,
+              "ghz": 3.9966916044492073,
+              "spread": 0.0061683486339680635,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 128.0,
+              "y": 6.50666390640539,
+              "ghz": 3.993533950404122,
+              "spread": 0.0007954603737888198,
+              "kept": 5,
+              "dropped": 0
+            }
+          ]
+        },
+        {
+          "name": "cpu10 A725 c1144",
+          "chart": "",
+          "x_unit": "call depth",
+          "y_unit": "cycles/call",
+          "placement": {
+            "cluster": 1144,
+            "core_type": "Cortex-A725",
+            "cpu": 10
+          },
+          "points": [
+            {
+              "x": 1.0,
+              "y": 5.162805282212701,
+              "ghz": 2.795670432569818,
+              "spread": 0.0010504239313457507,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 2.0,
+              "y": 2.501320182217709,
+              "ghz": 2.800270449070598,
+              "spread": 0.0007986056430884044,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 3.0,
+              "y": 4.7749141692356405,
+              "ghz": 2.8017670220833546,
+              "spread": 0.0006550415865370729,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 4.0,
+              "y": 2.2527227618441183,
+              "ghz": 2.797803367577954,
+              "spread": 0.005181956817371981,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 5.0,
+              "y": 4.158172792956479,
+              "ghz": 2.798772651403068,
+              "spread": 0.001951398209987351,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 6.0,
+              "y": 2.6270386964050636,
+              "ghz": 2.7937404428328643,
+              "spread": 0.015617313014696516,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 7.0,
+              "y": 3.945259258188057,
+              "ghz": 2.800984715461578,
+              "spread": 0.009058168231180122,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 8.0,
+              "y": 4.1485231801978095,
+              "ghz": 2.801570775517871,
+              "spread": 0.026070015652016054,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 9.0,
+              "y": 3.914486122667262,
+              "ghz": 2.800411142785188,
+              "spread": 0.007412707382494829,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 10.0,
+              "y": 3.579630634865704,
+              "ghz": 2.8011984713396885,
+              "spread": 0.002350504857412837,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 11.0,
+              "y": 5.527251751281417,
+              "ghz": 2.8004995427338786,
+              "spread": 0.0023158866591776314,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 12.0,
+              "y": 4.098608048440689,
+              "ghz": 2.801548639582388,
+              "spread": 0.017956609979123007,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 13.0,
+              "y": 5.628217199953513,
+              "ghz": 2.800518528197286,
+              "spread": 0.0006086086013007888,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 14.0,
+              "y": 7.857388071888187,
+              "ghz": 2.8028836751513184,
+              "spread": 0.0030536321081156286,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 15.0,
+              "y": 5.639232613028577,
+              "ghz": 2.802294473429074,
+              "spread": 0.0007976815925400467,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 16.0,
+              "y": 3.458547471854712,
+              "ghz": 2.8008374391457322,
+              "spread": 0.0011962670559647161,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 17.0,
+              "y": 4.432717350155668,
+              "ghz": 2.8018831724978357,
+              "spread": 0.0017973650985085513,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 18.0,
+              "y": 3.5599941395306067,
+              "ghz": 2.796334214663969,
+              "spread": 0.0004368086169822804,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 19.0,
+              "y": 4.447204112375563,
+              "ghz": 2.800486900500304,
+              "spread": 0.00694968100713534,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 20.0,
+              "y": 6.9692282790255895,
+              "ghz": 2.802690190245618,
+              "spread": 0.03673377397219805,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 21.0,
+              "y": 6.374145291874308,
+              "ghz": 2.8006598393691013,
+              "spread": 0.2609484284100561,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 22.0,
+              "y": 7.061484117523695,
+              "ghz": 2.8022694374435515,
+              "spread": 0.6947250285217282,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 23.0,
+              "y": 6.971831157527229,
+              "ghz": 2.8010005730261573,
+              "spread": 0.3267614032554443,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 24.0,
+              "y": 3.774742933437238,
+              "ghz": 2.7965855636961408,
+              "spread": 0.05715352683780501,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 25.0,
+              "y": 4.861254777364673,
+              "ghz": 2.8006263166812984,
+              "spread": 0.003435432397472521,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 26.0,
+              "y": 4.8961833083620565,
+              "ghz": 2.8020952787445554,
+              "spread": 0.010495367526160823,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 27.0,
+              "y": 4.989255556090602,
+              "ghz": 2.798122532317311,
+              "spread": 0.0005331056382736495,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 28.0,
+              "y": 3.974207455859204,
+              "ghz": 2.8019917026698815,
+              "spread": 0.3013421667103235,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 29.0,
+              "y": 4.988119947449215,
+              "ghz": 2.802154977964372,
+              "spread": 0.045635797409582374,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 30.0,
+              "y": 6.42925460236991,
+              "ghz": 2.8035312513130903,
+              "spread": 0.3294619928277835,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 31.0,
+              "y": 5.335919934111868,
+              "ghz": 2.8014995966385663,
+              "spread": 0.0021346156188156913,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 32.0,
+              "y": 4.944537707055976,
+              "ghz": 2.8017736122357717,
+              "spread": 0.010614444892480427,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 33.0,
+              "y": 5.03379533422168,
+              "ghz": 2.8000034114291394,
+              "spread": 0.008271099232807808,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 34.0,
+              "y": 5.772294381806263,
+              "ghz": 2.7986466229767792,
+              "spread": 0.24289140021435957,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 35.0,
+              "y": 5.889733183615695,
+              "ghz": 2.8001718882080056,
+              "spread": 0.000507842843924005,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 36.0,
+              "y": 7.061684387762964,
+              "ghz": 2.8007722991486443,
+              "spread": 0.0006848699202091915,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 37.0,
+              "y": 7.516288794691272,
+              "ghz": 2.799790310814661,
+              "spread": 0.030792568205546763,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 38.0,
+              "y": 5.031239373041933,
+              "ghz": 2.801943758791885,
+              "spread": 0.0025734797743508023,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 39.0,
+              "y": 5.112284504762878,
+              "ghz": 2.800541400117937,
+              "spread": 0.0024257840396356674,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 40.0,
+              "y": 7.042421622349112,
+              "ghz": 2.798962017141763,
+              "spread": 0.31792932777672184,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 41.0,
+              "y": 5.453419770030244,
+              "ghz": 2.8028986606697357,
+              "spread": 0.0008891277366632291,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 42.0,
+              "y": 5.069080715998601,
+              "ghz": 2.800653348981783,
+              "spread": 0.031867337599185926,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 43.0,
+              "y": 5.4434643686487245,
+              "ghz": 2.8006115866402306,
+              "spread": 0.0008573481178414831,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 44.0,
+              "y": 5.1011249034046795,
+              "ghz": 2.800417935205206,
+              "spread": 0.0008506712392446727,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 45.0,
+              "y": 6.398828546596676,
+              "ghz": 2.7996037637254987,
+              "spread": 0.16236997614035587,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 46.0,
+              "y": 7.410210796634149,
+              "ghz": 2.8003532701635594,
+              "spread": 0.016027618895371423,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 47.0,
+              "y": 6.993145460435781,
+              "ghz": 2.801559310150151,
+              "spread": 0.017247353739994427,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 48.0,
+              "y": 5.151080430183977,
+              "ghz": 2.8023034476698063,
+              "spread": 0.0008660839335290555,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 49.0,
+              "y": 5.602989206366216,
+              "ghz": 2.8005846624176804,
+              "spread": 0.0007521073539856956,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 50.0,
+              "y": 5.167174186908932,
+              "ghz": 2.8015132648314713,
+              "spread": 0.0013613943040423648,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 51.0,
+              "y": 5.224796744628905,
+              "ghz": 2.8014022474238596,
+              "spread": 0.007448016304030716,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 52.0,
+              "y": 5.181137399632877,
+              "ghz": 2.798720693434708,
+              "spread": 0.000857845274004838,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 53.0,
+              "y": 7.422656730059664,
+              "ghz": 2.8008310579793956,
+              "spread": 0.008684810115615602,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 54.0,
+              "y": 7.18348265494304,
+              "ghz": 2.8011685490402685,
+              "spread": 0.0039156340832854405,
+              "kept": 3,
+              "dropped": 2
+            },
+            {
+              "x": 55.0,
+              "y": 6.71451291841937,
+              "ghz": 2.8041247981068476,
+              "spread": 0.0016072346413982998,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 56.0,
+              "y": 5.2108602708484835,
+              "ghz": 2.799523105784873,
+              "spread": 0.0010452497896672795,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 57.0,
+              "y": 6.701510948378448,
+              "ghz": 2.800996749612377,
+              "spread": 0.0007608411613724437,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 58.0,
+              "y": 7.179447640361092,
+              "ghz": 2.8021707936901166,
+              "spread": 0.008765064971463832,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 59.0,
+              "y": 5.733082720010729,
+              "ghz": 2.7982677876832147,
+              "spread": 0.21488087290369456,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 60.0,
+              "y": 5.237208959000718,
+              "ghz": 2.8020581555913893,
+              "spread": 0.000564363130103297,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 61.0,
+              "y": 5.485534597396012,
+              "ghz": 2.802516778550615,
+              "spread": 0.00036188818667820343,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 62.0,
+              "y": 6.64508655052725,
+              "ghz": 2.801430290481568,
+              "spread": 0.07470440949469148,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 63.0,
+              "y": 5.84488894333049,
+              "ghz": 2.8030304632922283,
+              "spread": 0.0005273063620635115,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 64.0,
+              "y": 6.645023624785204,
+              "ghz": 2.800467182751893,
+              "spread": 0.0060066675662860565,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 65.0,
+              "y": 5.292512588398904,
+              "ghz": 2.7995885694225255,
+              "spread": 0.09650128989775707,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 66.0,
+              "y": 5.26219018278306,
+              "ghz": 2.804402644880489,
+              "spread": 0.0007506022406315435,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 67.0,
+              "y": 6.678551075557878,
+              "ghz": 2.800512283465807,
+              "spread": 0.07858595231993512,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 68.0,
+              "y": 6.928235384137218,
+              "ghz": 2.799105901987665,
+              "spread": 0.05719649451324286,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 69.0,
+              "y": 7.020686212819549,
+              "ghz": 2.800740824881007,
+              "spread": 0.0014884385325259217,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 70.0,
+              "y": 6.4867914571220835,
+              "ghz": 2.800456412739602,
+              "spread": 0.001355137623165804,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 71.0,
+              "y": 6.073318858885618,
+              "ghz": 2.8004388876113095,
+              "spread": 0.07021299994299425,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 72.0,
+              "y": 5.277760667847093,
+              "ghz": 2.8052238633972264,
+              "spread": 0.0007119057220549105,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 73.0,
+              "y": 6.533655137272507,
+              "ghz": 2.8020872674280044,
+              "spread": 0.0010104704985331447,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 74.0,
+              "y": 6.455037737490361,
+              "ghz": 2.801176917837337,
+              "spread": 0.0015877929507971712,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 75.0,
+              "y": 5.461199410650987,
+              "ghz": 2.7987246677739135,
+              "spread": 0.002222499909812414,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 76.0,
+              "y": 5.275142096717918,
+              "ghz": 2.7963320055738508,
+              "spread": 0.002375102002469218,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 77.0,
+              "y": 5.4484444797100915,
+              "ghz": 2.792592165739832,
+              "spread": 0.0038195045839565286,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 78.0,
+              "y": 6.672943690269007,
+              "ghz": 2.7991634170113744,
+              "spread": 0.21123049330415913,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 79.0,
+              "y": 5.739458873389028,
+              "ghz": 2.804577186223433,
+              "spread": 0.06135267699832418,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 80.0,
+              "y": 6.420406755985109,
+              "ghz": 2.802915772968519,
+              "spread": 0.000766023001673521,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 81.0,
+              "y": 5.659122636754967,
+              "ghz": 2.801804227771277,
+              "spread": 0.06254703233623653,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 82.0,
+              "y": 5.272053084803115,
+              "ghz": 2.7988137263340076,
+              "spread": 0.0029604037904825717,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 83.0,
+              "y": 6.776911342869112,
+              "ghz": 2.8027017028710257,
+              "spread": 0.0004379348770309812,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 84.0,
+              "y": 6.114463129517322,
+              "ghz": 2.8022873906230314,
+              "spread": 0.008803450232860121,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 85.0,
+              "y": 6.64850138386966,
+              "ghz": 2.8035000621796065,
+              "spread": 0.0523572953052419,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 86.0,
+              "y": 6.552904417458774,
+              "ghz": 2.801667930074493,
+              "spread": 0.0015183844104645983,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 87.0,
+              "y": 5.303888430799106,
+              "ghz": 2.8002636474402514,
+              "spread": 0.002134957936068937,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 88.0,
+              "y": 6.425187750920259,
+              "ghz": 2.8033029141683565,
+              "spread": 0.0011590296393999546,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 89.0,
+              "y": 6.341564065754346,
+              "ghz": 2.8004556696574237,
+              "spread": 0.02166339579968726,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 90.0,
+              "y": 6.4990752231258115,
+              "ghz": 2.8018988101665667,
+              "spread": 0.01791154918125474,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 91.0,
+              "y": 5.428624282460188,
+              "ghz": 2.794149023162306,
+              "spread": 0.003334197107514422,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 92.0,
+              "y": 6.197741258579117,
+              "ghz": 2.7990607313134865,
+              "spread": 0.0013416618764884047,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 93.0,
+              "y": 6.371221795732651,
+              "ghz": 2.7986713837240664,
+              "spread": 0.1492236499075947,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 94.0,
+              "y": 6.4745982252119525,
+              "ghz": 2.801010396693993,
+              "spread": 0.005393344480676463,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 95.0,
+              "y": 5.429317287691734,
+              "ghz": 2.802585375562722,
+              "spread": 0.007396372312732502,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 96.0,
+              "y": 6.476780361404667,
+              "ghz": 2.8011987590396172,
+              "spread": 0.038849394997767434,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 97.0,
+              "y": 5.602053110978617,
+              "ghz": 2.803445781862073,
+              "spread": 0.0004912220624832389,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 98.0,
+              "y": 5.284870920341714,
+              "ghz": 2.800177756061683,
+              "spread": 0.01990474576651524,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 99.0,
+              "y": 6.46543823261239,
+              "ghz": 2.8023546040001373,
+              "spread": 0.053663180684437595,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 100.0,
+              "y": 6.432348566907107,
+              "ghz": 2.8008994608320057,
+              "spread": 0.006049551788402963,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 101.0,
+              "y": 6.423840663755133,
+              "ghz": 2.7985468051112705,
+              "spread": 0.008553085628001845,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 102.0,
+              "y": 6.402945976777672,
+              "ghz": 2.796915958776716,
+              "spread": 0.0019389812769784842,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 103.0,
+              "y": 5.296785041653987,
+              "ghz": 2.800619331643227,
+              "spread": 0.00046805709113742304,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 104.0,
+              "y": 5.277961195231884,
+              "ghz": 2.8039724556195127,
+              "spread": 0.0006273100538790134,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 105.0,
+              "y": 6.190248794624499,
+              "ghz": 2.7990391108351806,
+              "spread": 0.00549864775339391,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 106.0,
+              "y": 6.37942230536799,
+              "ghz": 2.800924421327395,
+              "spread": 0.024142564104476325,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 107.0,
+              "y": 6.130745757880166,
+              "ghz": 2.800607447866219,
+              "spread": 0.16651970695959709,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 108.0,
+              "y": 6.284903019930255,
+              "ghz": 2.8002407864452166,
+              "spread": 0.0004985609874328354,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 109.0,
+              "y": 6.4188999240142905,
+              "ghz": 2.802443781171875,
+              "spread": 0.0007964911362856429,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 110.0,
+              "y": 6.275904840111082,
+              "ghz": 2.8031841194866582,
+              "spread": 0.006559758906106004,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 111.0,
+              "y": 5.939152887864692,
+              "ghz": 2.80188546156439,
+              "spread": 0.10988191467177501,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 112.0,
+              "y": 6.242259448706121,
+              "ghz": 2.800035695652231,
+              "spread": 0.15457362422464624,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 113.0,
+              "y": 5.780653089656722,
+              "ghz": 2.8012672631713746,
+              "spread": 0.074227986498381,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 114.0,
+              "y": 5.2717011198208965,
+              "ghz": 2.796960008599813,
+              "spread": 0.09030358067004533,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 115.0,
+              "y": 5.999653316861915,
+              "ghz": 2.799051506200829,
+              "spread": 0.0742908376758845,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 116.0,
+              "y": 6.308523285564529,
+              "ghz": 2.8034914680219445,
+              "spread": 0.04700887476525294,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 117.0,
+              "y": 6.045077231682782,
+              "ghz": 2.7998335771615515,
+              "spread": 0.06905762997789582,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 118.0,
+              "y": 6.209279769085159,
+              "ghz": 2.803947546587127,
+              "spread": 0.019712957697518504,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 119.0,
+              "y": 6.257173560902672,
+              "ghz": 2.8003250353382754,
+              "spread": 0.05132432464614918,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 120.0,
+              "y": 6.280503324701626,
+              "ghz": 2.7974906525820744,
+              "spread": 0.0008912660514687889,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 121.0,
+              "y": 6.212629385500428,
+              "ghz": 2.7995608356852664,
+              "spread": 0.07465488908094278,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 122.0,
+              "y": 6.229719274134329,
+              "ghz": 2.8027833474380808,
+              "spread": 0.0012150222156199302,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 123.0,
+              "y": 6.002500440390949,
+              "ghz": 2.800549664110376,
+              "spread": 0.04020313101225055,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 124.0,
+              "y": 5.267749744518866,
+              "ghz": 2.8005393187551526,
+              "spread": 0.1826649511624957,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 125.0,
+              "y": 6.111310802959199,
+              "ghz": 2.798635789637838,
+              "spread": 0.014729914166316931,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 126.0,
+              "y": 6.181367737894421,
+              "ghz": 2.8030973488329987,
+              "spread": 0.03249370162265177,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 127.0,
+              "y": 6.017052571461752,
+              "ghz": 2.800868563875718,
+              "spread": 0.03631108588408789,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 128.0,
+              "y": 6.186605742465034,
+              "ghz": 2.801759553671167,
+              "spread": 0.10539115234883711,
+              "kept": 5,
+              "dropped": 0
+            }
+          ]
+        },
+        {
+          "name": "cpu15 X925 c1144",
+          "chart": "",
+          "x_unit": "call depth",
+          "y_unit": "cycles/call",
+          "placement": {
+            "cluster": 1144,
+            "core_type": "Cortex-X925",
+            "cpu": 15
+          },
+          "points": [
+            {
+              "x": 1.0,
+              "y": 1.999162404323075,
+              "ghz": 3.992998459565001,
+              "spread": 0.0005976334370669818,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 2.0,
+              "y": 2.056590243832233,
+              "ghz": 3.9951029850463278,
+              "spread": 0.05251592131013608,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 3.0,
+              "y": 3.6002238139210094,
+              "ghz": 3.998188195839977,
+              "spread": 0.006783133284032545,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 4.0,
+              "y": 2.6135511545513945,
+              "ghz": 3.995395415791014,
+              "spread": 0.0001968170043331177,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 5.0,
+              "y": 2.429022686572437,
+              "ghz": 3.998585028181664,
+              "spread": 0.0008628619732470007,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 6.0,
+              "y": 3.753465907378446,
+              "ghz": 3.9952715417987235,
+              "spread": 0.011293542695648183,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 7.0,
+              "y": 4.380240180521484,
+              "ghz": 3.989514586754878,
+              "spread": 0.005258843606590936,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 8.0,
+              "y": 4.085848695396646,
+              "ghz": 3.996278495786425,
+              "spread": 0.006082170839865016,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 9.0,
+              "y": 3.89381658652466,
+              "ghz": 3.995332222524889,
+              "spread": 0.0024150306628817194,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 10.0,
+              "y": 4.49162201674547,
+              "ghz": 3.996280377816612,
+              "spread": 0.00879463767143251,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 11.0,
+              "y": 4.928934675549819,
+              "ghz": 3.996813253647042,
+              "spread": 0.009128655238195971,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 12.0,
+              "y": 4.760406166992013,
+              "ghz": 3.9925771032574886,
+              "spread": 0.013112866252023625,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 13.0,
+              "y": 4.639873439514939,
+              "ghz": 3.9961078562471632,
+              "spread": 0.0019611757273915995,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 14.0,
+              "y": 4.951902980918975,
+              "ghz": 3.9923321765280493,
+              "spread": 0.000481094840049172,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 15.0,
+              "y": 5.275986993049799,
+              "ghz": 3.998632304912731,
+              "spread": 0.0008072038899593564,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 16.0,
+              "y": 5.131541972973857,
+              "ghz": 3.9956142169336024,
+              "spread": 0.0043641137330745735,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 17.0,
+              "y": 4.9825023264952595,
+              "ghz": 3.9994612621331393,
+              "spread": 0.001170788634443351,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 18.0,
+              "y": 5.207380547356264,
+              "ghz": 3.998567664977139,
+              "spread": 0.006642106082812783,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 19.0,
+              "y": 5.4431914427587635,
+              "ghz": 3.997355979946577,
+              "spread": 0.00044056124081384853,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 20.0,
+              "y": 5.332833579443814,
+              "ghz": 3.9974355702032724,
+              "spread": 0.005038398392585062,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 21.0,
+              "y": 5.189226245121502,
+              "ghz": 3.9954453587208887,
+              "spread": 0.0011010378546667957,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 22.0,
+              "y": 5.361082316695531,
+              "ghz": 3.9938220654487337,
+              "spread": 0.0012162982545196456,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 23.0,
+              "y": 5.55080012928818,
+              "ghz": 3.9985075063766464,
+              "spread": 0.005255018235066842,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 24.0,
+              "y": 5.458659225147403,
+              "ghz": 3.9962779045105004,
+              "spread": 0.0005026923568448967,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 25.0,
+              "y": 5.33292387049236,
+              "ghz": 3.998656225799621,
+              "spread": 0.0005386481938252731,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 26.0,
+              "y": 5.468260037198125,
+              "ghz": 3.996000118578936,
+              "spread": 0.0007848273783170495,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 27.0,
+              "y": 5.63184188528819,
+              "ghz": 4.000674959526593,
+              "spread": 0.004266710920618699,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 28.0,
+              "y": 5.549816253386636,
+              "ghz": 3.9970760557377423,
+              "spread": 0.0004270264154889117,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 29.0,
+              "y": 5.430895166947048,
+              "ghz": 3.996678767557346,
+              "spread": 0.0014899955059095482,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 30.0,
+              "y": 5.54992901446271,
+              "ghz": 3.9982995752678123,
+              "spread": 0.0010443151468293357,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 31.0,
+              "y": 5.690090021906516,
+              "ghz": 4.000308474976376,
+              "spread": 0.0006214970231684061,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 32.0,
+              "y": 5.642035674962785,
+              "ghz": 3.9949872427580275,
+              "spread": 0.0009831980999831774,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 33.0,
+              "y": 5.566440942438343,
+              "ghz": 3.9937723856598764,
+              "spread": 0.0005447346313797062,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 34.0,
+              "y": 5.688386148853266,
+              "ghz": 3.995985425494247,
+              "spread": 0.000532798118182222,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 35.0,
+              "y": 5.843168629834583,
+              "ghz": 3.9964742954337495,
+              "spread": 0.0014814027394898462,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 36.0,
+              "y": 5.785452395741663,
+              "ghz": 3.9992070773897304,
+              "spread": 0.0019782745780364008,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 37.0,
+              "y": 5.701540397250732,
+              "ghz": 3.9987641260057694,
+              "spread": 0.00071151987188601,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 38.0,
+              "y": 5.811993117178408,
+              "ghz": 3.997931062694744,
+              "spread": 0.0013611857120799915,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 39.0,
+              "y": 5.940129955619514,
+              "ghz": 3.9975861385718545,
+              "spread": 0.0009079048744766661,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 40.0,
+              "y": 5.8910865154749725,
+              "ghz": 3.9978580160422217,
+              "spread": 0.0005902376250080575,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 41.0,
+              "y": 5.801135899897816,
+              "ghz": 3.996659586552501,
+              "spread": 0.0007384359298822685,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 42.0,
+              "y": 5.905474118078188,
+              "ghz": 3.9988165526802506,
+              "spread": 0.001166596011402315,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 43.0,
+              "y": 6.019012887588228,
+              "ghz": 3.9980790189761697,
+              "spread": 0.00037144924486523,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 44.0,
+              "y": 5.969930935264802,
+              "ghz": 3.9978545854796037,
+              "spread": 0.0005035115028647573,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 45.0,
+              "y": 5.893210805652379,
+              "ghz": 3.99986855302582,
+              "spread": 0.0005822665207624571,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 46.0,
+              "y": 5.971799027599223,
+              "ghz": 3.9994219038684165,
+              "spread": 0.001645273044569327,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 47.0,
+              "y": 6.074282981559442,
+              "ghz": 3.992537681774086,
+              "spread": 0.004494069008960751,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 48.0,
+              "y": 6.03343860495503,
+              "ghz": 3.9998049060950853,
+              "spread": 0.0007102032311348813,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 49.0,
+              "y": 5.959599230286724,
+              "ghz": 3.996564001325544,
+              "spread": 0.0005864218478356428,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 50.0,
+              "y": 6.035496617983195,
+              "ghz": 3.993111346208167,
+              "spread": 0.00028350077242796697,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 51.0,
+              "y": 6.14088948900499,
+              "ghz": 3.9996546956085623,
+              "spread": 0.00038189307500559875,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 52.0,
+              "y": 6.0921539835402925,
+              "ghz": 3.9956149061873503,
+              "spread": 0.000833667483542351,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 53.0,
+              "y": 6.023744040584342,
+              "ghz": 3.997366107386033,
+              "spread": 0.0004676953257262778,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 54.0,
+              "y": 6.097293171309221,
+              "ghz": 3.9969507124256167,
+              "spread": 0.0013951738783144064,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 55.0,
+              "y": 6.182484513563708,
+              "ghz": 3.9957832072920247,
+              "spread": 0.0014452559711449358,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 56.0,
+              "y": 6.140464345539004,
+              "ghz": 3.99942665985549,
+              "spread": 0.0006290032851302193,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 57.0,
+              "y": 6.078724072858744,
+              "ghz": 3.9974077884590633,
+              "spread": 0.008170454202876836,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 58.0,
+              "y": 6.144501534245044,
+              "ghz": 3.9986426900272902,
+              "spread": 0.0003971970387077503,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 59.0,
+              "y": 6.218960892221096,
+              "ghz": 3.994623216059555,
+              "spread": 0.0007016975548979813,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 60.0,
+              "y": 6.174992336369639,
+              "ghz": 3.9957585365923856,
+              "spread": 0.0009004464259266505,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 61.0,
+              "y": 6.128178405941601,
+              "ghz": 4.001427088891392,
+              "spread": 0.0004651721731164144,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 62.0,
+              "y": 6.185070365845848,
+              "ghz": 3.9982475545395117,
+              "spread": 0.0004187748094443133,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 63.0,
+              "y": 6.257159622470983,
+              "ghz": 3.9965241554020836,
+              "spread": 0.0018470942434589232,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 64.0,
+              "y": 6.210679318913741,
+              "ghz": 3.9918043179834286,
+              "spread": 0.0008201368733660857,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 65.0,
+              "y": 6.16872602012897,
+              "ghz": 3.9985332682202523,
+              "spread": 0.0014845501223493965,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 66.0,
+              "y": 6.212872202818735,
+              "ghz": 3.9932208016736794,
+              "spread": 0.0009284647844262636,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 67.0,
+              "y": 6.288654551379778,
+              "ghz": 3.9961985483959928,
+              "spread": 0.00040460655946718933,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 68.0,
+              "y": 6.2539710153573465,
+              "ghz": 3.99861846010986,
+              "spread": 0.006227877162391624,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 69.0,
+              "y": 6.192816156311625,
+              "ghz": 3.994370925766553,
+              "spread": 0.00031779449479519005,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 70.0,
+              "y": 6.250210177044386,
+              "ghz": 3.9948480831336637,
+              "spread": 0.0004101715008689243,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 71.0,
+              "y": 6.324814917403974,
+              "ghz": 3.998086524395788,
+              "spread": 0.0006183983774106582,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 72.0,
+              "y": 6.2831692055298465,
+              "ghz": 3.9947529213443174,
+              "spread": 0.000667235856219995,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 73.0,
+              "y": 6.228990002535041,
+              "ghz": 3.9961142161437864,
+              "spread": 0.005725418023234486,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 74.0,
+              "y": 6.289014771825598,
+              "ghz": 3.9992242106163807,
+              "spread": 0.0009419932946574091,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 75.0,
+              "y": 6.342959806797146,
+              "ghz": 3.9960390749983943,
+              "spread": 0.00092387103373043,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 76.0,
+              "y": 6.310505501641815,
+              "ghz": 3.9976503146479887,
+              "spread": 0.0005758767820193424,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 77.0,
+              "y": 6.263935330869471,
+              "ghz": 3.998708966712755,
+              "spread": 0.00047410276502387076,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 78.0,
+              "y": 6.301033670162576,
+              "ghz": 3.9945361142588296,
+              "spread": 0.0013031980299210242,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 79.0,
+              "y": 6.370752201215474,
+              "ghz": 3.99865356295293,
+              "spread": 0.0006337991073834579,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 80.0,
+              "y": 6.3370777943066905,
+              "ghz": 3.995214745621343,
+              "spread": 0.0005685669392500008,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 81.0,
+              "y": 6.2882019642488265,
+              "ghz": 3.9978415643628944,
+              "spread": 0.0004584648839911613,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 82.0,
+              "y": 6.335335176562297,
+              "ghz": 3.997601863354549,
+              "spread": 0.003592122411265531,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 83.0,
+              "y": 6.388588838235122,
+              "ghz": 3.9967469186897673,
+              "spread": 0.00025667834528701825,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 84.0,
+              "y": 6.357351225545083,
+              "ghz": 3.996739223559681,
+              "spread": 0.0007034789431964271,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 85.0,
+              "y": 6.311504269116794,
+              "ghz": 3.9963417959952707,
+              "spread": 0.0004164725226313165,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 86.0,
+              "y": 6.356788800448895,
+              "ghz": 3.997222044930285,
+              "spread": 0.004701557952750254,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 87.0,
+              "y": 6.411245201941645,
+              "ghz": 3.9991187505004504,
+              "spread": 0.00024065564674039935,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 88.0,
+              "y": 6.3815665676357725,
+              "ghz": 3.9984724163497947,
+              "spread": 0.0002937451672265064,
+              "kept": 4,
+              "dropped": 1
+            },
+            {
+              "x": 89.0,
+              "y": 6.330152420212681,
+              "ghz": 3.994973144279166,
+              "spread": 0.0009707759856508,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 90.0,
+              "y": 6.37223850909384,
+              "ghz": 3.9933817335209114,
+              "spread": 0.004638024067713657,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 91.0,
+              "y": 6.429623150781024,
+              "ghz": 3.9983907551913163,
+              "spread": 0.0003353470055537467,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 92.0,
+              "y": 6.398475176227575,
+              "ghz": 3.9958975785371678,
+              "spread": 0.0009123204432336224,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 93.0,
+              "y": 6.356978314710185,
+              "ghz": 3.994108913247996,
+              "spread": 0.0005278341201449549,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 94.0,
+              "y": 6.391562411328085,
+              "ghz": 3.994730620715238,
+              "spread": 0.004196222040668744,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 95.0,
+              "y": 6.441027863245724,
+              "ghz": 3.9964207000121403,
+              "spread": 0.0008331414915425177,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 96.0,
+              "y": 6.411771426607606,
+              "ghz": 3.9942198581197346,
+              "spread": 0.0007993018621778295,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 97.0,
+              "y": 6.380925988677437,
+              "ghz": 3.999770788571715,
+              "spread": 0.000725734127893916,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 98.0,
+              "y": 6.410913203182085,
+              "ghz": 3.9973932313496947,
+              "spread": 0.00025086696672320364,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 99.0,
+              "y": 6.455364151390783,
+              "ghz": 3.995764827224278,
+              "spread": 0.0004915185385107596,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 100.0,
+              "y": 6.429542743015239,
+              "ghz": 3.995291299284438,
+              "spread": 0.0015823141875971965,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 101.0,
+              "y": 6.390729123426078,
+              "ghz": 3.9971704181321273,
+              "spread": 0.00031069392325488136,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 102.0,
+              "y": 6.415562393319056,
+              "ghz": 3.98984463479855,
+              "spread": 0.0005857878462766706,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 103.0,
+              "y": 6.469284774660915,
+              "ghz": 3.9959302123224747,
+              "spread": 0.0013916069028936892,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 104.0,
+              "y": 6.444050965207127,
+              "ghz": 3.9968711638878816,
+              "spread": 0.0002701375558453694,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 105.0,
+              "y": 6.408690307438002,
+              "ghz": 3.9986044268608856,
+              "spread": 0.001732184854154148,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 106.0,
+              "y": 6.442473562704766,
+              "ghz": 3.9970899248071445,
+              "spread": 0.0008873951705286906,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 107.0,
+              "y": 6.483086211944712,
+              "ghz": 3.9969935355025283,
+              "spread": 0.0005373673632586599,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 108.0,
+              "y": 6.461603034176642,
+              "ghz": 3.999910492019919,
+              "spread": 0.0006507413952120446,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 109.0,
+              "y": 6.418365519389096,
+              "ghz": 3.996043298951572,
+              "spread": 0.0007084072637543427,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 110.0,
+              "y": 6.451221143949916,
+              "ghz": 3.995913334133479,
+              "spread": 0.0005086548874967875,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 111.0,
+              "y": 6.493808217674066,
+              "ghz": 3.9961905175572654,
+              "spread": 0.0007843632549333067,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 112.0,
+              "y": 6.468651880112024,
+              "ghz": 3.994988757547742,
+              "spread": 0.0005243620748734492,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 113.0,
+              "y": 6.42876596395904,
+              "ghz": 3.9939919398278887,
+              "spread": 0.000669794724359889,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 114.0,
+              "y": 6.459010018448541,
+              "ghz": 3.9940011757779565,
+              "spread": 0.0015440606016990479,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 115.0,
+              "y": 6.497266444303179,
+              "ghz": 3.9923430082669844,
+              "spread": 0.00143167325139877,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 116.0,
+              "y": 6.484207545203171,
+              "ghz": 3.998341501445595,
+              "spread": 0.0007150427498716849,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 117.0,
+              "y": 6.447287089298209,
+              "ghz": 3.9978054404181598,
+              "spread": 0.0010959285631193668,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 118.0,
+              "y": 6.477124729787408,
+              "ghz": 3.9967455703771635,
+              "spread": 0.000565569541814158,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 119.0,
+              "y": 6.515193606579196,
+              "ghz": 3.9973949697517788,
+              "spread": 0.0005998383280525014,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 120.0,
+              "y": 6.494219233481325,
+              "ghz": 3.9984282842671677,
+              "spread": 0.0005085658626651996,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 121.0,
+              "y": 6.462464985583014,
+              "ghz": 3.999804775641537,
+              "spread": 0.0007642697939496306,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 122.0,
+              "y": 6.48490338511236,
+              "ghz": 3.995339968129366,
+              "spread": 0.0005801214490821886,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 123.0,
+              "y": 6.522202295411808,
+              "ghz": 3.9962123665605724,
+              "spread": 0.0006238879537368,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 124.0,
+              "y": 6.496266825381523,
+              "ghz": 3.9939157696295196,
+              "spread": 0.0064512285307373,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 125.0,
+              "y": 6.4643299723052365,
+              "ghz": 3.9963565917201826,
+              "spread": 0.0005065271402744245,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 126.0,
+              "y": 6.49896374403107,
+              "ghz": 3.9978528113555063,
+              "spread": 0.00044101556498135495,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 127.0,
+              "y": 6.523065703045906,
+              "ghz": 3.9916918955994696,
+              "spread": 0.00043290181741922223,
+              "kept": 5,
+              "dropped": 0
+            },
+            {
+              "x": 128.0,
+              "y": 6.514193925368466,
+              "ghz": 3.9990310175184733,
+              "spread": 0.0004022081932355695,
+              "kept": 5,
+              "dropped": 0
+            }
+          ]
+        }
+      ],
+      "matrices": [],
+      "headline": {},
+      "seconds": 106.810931628
+    }
+  ]
+}

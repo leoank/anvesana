@@ -1,0 +1,19 @@
+cpu0  read         16 KiB    89.3 GB/s   31.9 B/cycle  spread 0.3 %  kept 8/9
+cpu0  read         32 KiB    89.4 GB/s   31.9 B/cycle  spread 0.5 %  kept 7/9
+cpu0  read         48 KiB    89.4 GB/s   31.9 B/cycle  spread 0.3 %  kept 7/9
+cpu0  read-single  16 KiB   130.1 GB/s   46.5 B/cycle  spread 0.6 %  kept 9/9
+cpu0  read-single  32 KiB   132.4 GB/s   47.3 B/cycle  spread 0.4 %  kept 6/9
+cpu0  read-single  48 KiB   132.6 GB/s   47.3 B/cycle  spread 0.5 %  kept 7/9
+cpu10 read         16 KiB    89.6 GB/s   32.0 B/cycle  spread 0.2 %  kept 9/9
+cpu10 read         32 KiB    89.6 GB/s   32.0 B/cycle  spread 0.3 %  kept 9/9
+cpu10 read         48 KiB    89.6 GB/s   32.0 B/cycle  spread 0.2 %  kept 9/9
+cpu10 read-single  16 KiB   130.3 GB/s   46.5 B/cycle  spread 0.4 %  kept 9/9
+cpu10 read-single  32 KiB   132.6 GB/s   47.4 B/cycle  spread 0.2 %  kept 9/9
+cpu10 read-single  48 KiB   132.8 GB/s   47.4 B/cycle  spread 0.2 %  kept 9/9
+cpu5  read         16 KiB   255.7 GB/s   63.9 B/cycle  spread 1.0 %  kept 9/9
+cpu5  read         32 KiB   250.3 GB/s   62.6 B/cycle  spread 0.6 %  kept 9/9
+cpu5  read         48 KiB   251.7 GB/s   63.0 B/cycle  spread 0.6 %  kept 9/9
+cpu5  read-single  16 KiB   255.6 GB/s   64.0 B/cycle  spread 0.9 %  kept 9/9
+cpu5  read-single  32 KiB   249.6 GB/s   62.4 B/cycle  spread 1.1 %  kept 9/9
+cpu5  read-single  48 KiB   251.5 GB/s   62.9 B/cycle  spread 0.6 %  kept 9/9
+===RESULT=== {"cpu0.read.16K_Bpc": 31.9, "cpu0.read.32K_Bpc": 31.9, "cpu0.read.48K_Bpc": 31.9, "cpu0.read-single.16K_Bpc": 46.5, "cpu0.read-single.32K_Bpc": 47.3, "cpu0.read-single.48K_Bpc": 47.3, "cpu10.read.16K_Bpc": 32.0, "cpu10.read.32K_Bpc": 32.0, "cpu10.read.48K_Bpc": 32.0, "cpu10.read-single.16K_Bpc": 46.5, "cpu10.read-single.32K_Bpc": 47.4, "cpu10.read-single.48K_Bpc": 47.4, "cpu5.read.16K_Bpc": 63.9, "cpu5.read.32K_Bpc": 62.6, "cpu5.read.48K_Bpc": 63.0, "cpu5.read-single.16K_Bpc": 64.0, "cpu5.read-single.32K_Bpc": 62.4, "cpu5.read-single.48K_Bpc": 62.9}

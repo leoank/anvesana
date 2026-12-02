@@ -1,0 +1,33 @@
+# anvesana's Rust side (ADR-0019). The Python package in src/anvesana stays the entry point for
+# the benchmark suite and imports crates/anvesana-py as anvesana._native.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2024"
+rust-version = "1.88"    # naked functions (rob::statik)
+repository = "https://github.com/leoank/anvesana"
+
+[workspace.dependencies]
+anvesana-core = { path = "crates/anvesana-core" }
+anvesana-sys = { path = "crates/anvesana-sys" }
+anvesana-cpu = { path = "crates/anvesana-cpu" }
+anvesana-monitor = { path = "crates/anvesana-monitor" }
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+debug = 1          # symbols for perf annotate of the kernels
+
+# Smaller dev builds: line numbers (for backtraces) but no full debug info in our own
+# crates, none in dependencies. A yajna tools build measured 1.8 GiB -> 1.2 GiB (2026-11-27).
+# For a debugger session, override with CARGO_PROFILE_DEV_DEBUG=full.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

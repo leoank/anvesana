@@ -1,0 +1,42 @@
+== id
+uid=501(ank) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),701(com.apple.sharepoint.group.1),33(_appstore),98(_lpadmin),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae)
+== sysctl
+hw.memsize: 38654705664
+hw.perflevel0.logicalcpu: 10
+hw.perflevel1.logicalcpu: 4
+vm.loadavg: { 12.56 18.46 14.57 }
+machdep.cpu.brand_string: Apple M3 Max
+== pmset
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=25624675)	100%; charged; 0:00 remaining present: true
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+== AppleSmartBattery (selected keys)
+      "CurrentCapacity" = 100
+      "ExternalConnected" = Yes
+      "InstantAmperage" = 0
+      "Temperature" = 3073
+      "IsCharging" = No
+      "Voltage" = 12865
+== SMC and IOReport services
+  78 class AppleARMPMUPowerSensor
+  44 class AppleARMPMUTempSensor
+   4 class AppleSMCChargerUtil
+  16 class AppleSMCClient
+   5 class AppleSMCInterface
+   1 class AppleSMCKeysEndpoint
+   1 class AppleSMCPMU
+   1 class AppleSMCSensorDispatcher
+   1 class AppleSMCSensorDispatcherUserClient
+== IOReport framework
+ls: /usr/lib/libIOReport.dylib: No such file or directory
+ls: /System/Library/PrivateFrameworks/IOReport.framework: No such file or directory
+== powermetrics without root
+powermetrics must be invoked as the superuser
+== vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3841.
+Pages active:                                 516314.
+Pages inactive:                               513129.
+Pages speculative:                              1629.

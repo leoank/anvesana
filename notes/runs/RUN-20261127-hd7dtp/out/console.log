@@ -1,0 +1,66 @@
+/Users/ank/workspace/repos/leoank/anvesana/cpu-microarchitecture/notes/runs/RUN-20261127-hd7dtp/out/p-cores
+/Users/ank/workspace/repos/leoank/anvesana/cpu-microarchitecture/notes/runs/RUN-20261127-hd7dtp/out/e-cores
+== p-cores: rogue_2026-11-27_155106_macos
+  clock                    0 s, repeats kept 0, dropped 0
+      Performance (QoS user-interactive) GHz: 3.78
+  latency              not run: macos offers no huge pages to programs; see latency-base-pages
+  latency-base-pages      23 s, repeats kept 365, dropped 0
+      Performance (QoS user-interactive) 1024M ns: 116
+      Performance (QoS user-interactive) 4K ns: 1.11
+  bandwidth               22 s, repeats kept 493, dropped 2
+      Performance (QoS user-interactive) 1024M read GB/s: 82.6
+      Performance (QoS user-interactive) peak read GB/s: 169
+  bandwidth-mt            30 s, repeats kept 645, dropped 0
+      note: macos cannot pin threads: repeats are not clock-checked
+      10 Performance (QoS user-interactive) DRAM read GB/s: 41.7
+      all 14 cores DRAM read GB/s: 82.8
+  c2c                  not run: macos cannot pin threads to cores; a pair cannot be named (ADR-0025)
+  ooo                    126 s, repeats kept 2898, dropped 97
+      note: Performance (QoS user-interactive) nop: no edge up to 1600 fillers
+      note: Performance (QoS user-interactive) int-add: no edge up to 800 fillers
+      note: Performance (QoS user-interactive) fp-add: no edge up to 800 fillers
+      note: Performance (QoS user-interactive) mixed-load: no edge up to 800 fillers
+      note: An edge is the filler count where the time per trip crosses halfway from one DRAM miss to two; the structure holds about that many entries plus the load
+      Performance (QoS user-interactive) fp-dep edge: 160
+      Performance (QoS user-interactive) fp-load edge: 143
+      Performance (QoS user-interactive) int-dep edge: 715
+      Performance (QoS user-interactive) load edge: 143
+      Performance (QoS user-interactive) store edge: 640
+  tlb                     19 s, repeats kept 385, dropped 5
+  forwarding              26 s, repeats kept 0, dropped 0
+      Performance (QoS user-interactive) 8-byte store, 4-byte load, exact match cycles: 4.99
+      Performance (QoS user-interactive) 8-byte store, 8-byte load, exact match cycles: 4.73
+  btb                     57 s, repeats kept 1340, dropped 10
+  ras                     40 s, repeats kept 918, dropped 2
+  direction               16 s, repeats kept 356, dropped 4
+== e-cores: rogue_2026-11-27_155705_macos
+  clock                    0 s, repeats kept 0, dropped 0
+      Efficiency (QoS background) GHz: 1.63
+  latency              not run: macos offers no huge pages to programs; see latency-base-pages
+  latency-base-pages      36 s, repeats kept 166, dropped 199
+      note: Efficiency (QoS background): 40 sizes degraded (most repeats off-clock)
+      Efficiency (QoS background) 1024M ns: 155
+      Efficiency (QoS background) 4K ns: 4.38
+  bandwidth               31 s, repeats kept 133, dropped 362
+      Efficiency (QoS background) 1024M read GB/s: 17.2
+      Efficiency (QoS background) peak read GB/s: 72.4
+  c2c                  not run: macos cannot pin threads to cores; a pair cannot be named (ADR-0025)
+  ooo                    148 s, repeats kept 179, dropped 3041
+      note: Efficiency (QoS background) store: no edge up to 800 fillers
+      note: An edge is the filler count where the time per trip crosses halfway from one DRAM miss to two; the structure holds about that many entries plus the load
+      Efficiency (QoS background) fp-add edge: 164
+      Efficiency (QoS background) fp-dep edge: 58
+      Efficiency (QoS background) fp-load edge: 43
+      Efficiency (QoS background) int-add edge: 158
+      Efficiency (QoS background) int-dep edge: 734
+      Efficiency (QoS background) load edge: 43
+      Efficiency (QoS background) mixed-load edge: 752
+      Efficiency (QoS background) nop edge: 704
+  tlb                     18 s, repeats kept 288, dropped 102
+  forwarding              34 s, repeats kept 0, dropped 0
+      Efficiency (QoS background) 8-byte store, 4-byte load, exact match cycles: 4.77
+      Efficiency (QoS background) 8-byte store, 8-byte load, exact match cycles: 5.5
+  btb                     58 s, repeats kept 1149, dropped 201
+  ras                     42 s, repeats kept 645, dropped 275
+  direction               15 s, repeats kept 293, dropped 67
+===RESULT=== {"p-cores.clock.Performance (QoS user-interactive) GHz": 3.78, "p-cores.latency-base-pages.Performance (QoS user-interactive) 1024M ns": 116.249, "p-cores.latency-base-pages.Performance (QoS user-interactive) 4K ns": 1.114, "p-cores.bandwidth.Performance (QoS user-interactive) 1024M read GB/s": 82.575, "p-cores.bandwidth.Performance (QoS user-interactive) peak read GB/s": 169.427, "p-cores.bandwidth-mt.10 Performance (QoS user-interactive) DRAM read GB/s": 41.72, "p-cores.bandwidth-mt.all 14 cores DRAM read GB/s": 82.811, "p-cores.ooo.Performance (QoS user-interactive) fp-dep edge": 160.0, "p-cores.ooo.Performance (QoS user-interactive) fp-load edge": 143.0, "p-cores.ooo.Performance (QoS user-interactive) int-dep edge": 715.0, "p-cores.ooo.Performance (QoS user-interactive) load edge": 143.0, "p-cores.ooo.Performance (QoS user-interactive) store edge": 640.0, "p-cores.forwarding.Performance (QoS user-interactive) 8-byte store, 4-byte load, exact match cycles": 4.99, "p-cores.forwarding.Performance (QoS user-interactive) 8-byte store, 8-byte load, exact match cycles": 4.732, "e-cores.clock.Efficiency (QoS background) GHz": 1.634, "e-cores.latency-base-pages.Efficiency (QoS background) 1024M ns": 154.766, "e-cores.latency-base-pages.Efficiency (QoS background) 4K ns": 4.383, "e-cores.bandwidth.Efficiency (QoS background) 1024M read GB/s": 17.165, "e-cores.bandwidth.Efficiency (QoS background) peak read GB/s": 72.413, "e-cores.ooo.Efficiency (QoS background) fp-add edge": 164.0, "e-cores.ooo.Efficiency (QoS background) fp-dep edge": 58.0, "e-cores.ooo.Efficiency (QoS background) fp-load edge": 43.0, "e-cores.ooo.Efficiency (QoS background) int-add edge": 158.0, "e-cores.ooo.Efficiency (QoS background) int-dep edge": 734.0, "e-cores.ooo.Efficiency (QoS background) load edge": 43.0, "e-cores.ooo.Efficiency (QoS background) mixed-load edge": 752.0, "e-cores.ooo.Efficiency (QoS background) nop edge": 704.0, "e-cores.forwarding.Efficiency (QoS background) 8-byte store, 4-byte load, exact match cycles": 4.772, "e-cores.forwarding.Efficiency (QoS background) 8-byte store, 8-byte load, exact match cycles": 5.501}

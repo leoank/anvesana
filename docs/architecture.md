@@ -15,6 +15,18 @@ anvesana does two jobs for a fleet of GPU/ARM machines:
 2. **Platform bring-up.** On a new SoC, record what the hardware is and which driver runs
    each part, so that an OS port (here: Linux on the NVIDIA RTX Spark N1X, which ships with
    Windows on ARM) has a reference and a measurable gap list.
+3. **CPU characterisation.** Measure each machine's CPU the way Chips and Cheese do:
+   latency and bandwidth curves through the memory hierarchy, core-to-core latency,
+   out-of-order structure sizes, frontend and branch prediction, per core type and cluster
+   (phase 8, ADR-0020, ADR-0021).
+4. **Continuous monitoring.** `anvesana monitor` on every node serves `/metrics` (Prometheus
+   format, :9478) and writes `telemetry.csv` for runs, serving the run's phase on :9479 while
+   it lasts; vmagent on ghost001 scrapes both into
+   VictoriaMetrics for Grafana and forwards a keep-list to Grafana Cloud (phase 9, ADR-0022,
+   ADR-0028; the fleet side lives in neusis).
+
+The code is also a library: other projects use the Rust crates, the Python package or the
+flake's packages (ADR-0019; how: `docs/library.md`).
 
 Constraints:
 - Every node installs only what its profile needs, from one shared `uv.lock`
@@ -29,6 +41,9 @@ Constraints:
   JSON (ADR-0004).
 - The same code runs on Windows and Linux. Windows paths use CIM, PowerShell and ctypes;
   Linux paths use sysfs.
+- Characterisation runs on Linux and macOS, aarch64 and x86_64. What an OS cannot do (pinning
+  on macOS, huge pages for user programs on macOS, the PMU without root) is reported as
+  unsupported, never approximated silently.
 
 ## Data model
 
@@ -41,6 +56,7 @@ Constraints:
 | Inventory snapshot | `<machine>_<YYYY-MM-DD_HHMMSS>_<os>` | `<store>/<machine>/inventory/<snapshot>/` | Source: `inventory.json` (schema 1), plus raw files: `acpi/*.dat`, `smbios.bin`, `display/*.edid`, `display/color/*.icm`, `hid/*.bin`, `drivers/<pkg>/*.inf`, `power/*.txt`, `kernel.log` (ADR-0001, ADR-0004) |
 | Device | `match_id` (`acpi:NVDA0200`, `pci:10de:2e03`, `usb:…`, `wmi:<GUID>`) plus ACPI path | inside a snapshot | Join key for cross-OS comparison (ADR-0003) |
 | Firmware blob | `<sha256[:16]>_<name>` | `<store>/<machine>/inventory/firmware/` | Content-addressed copies, shared by a machine's snapshots (ADR-0005) |
+| Characterisation record | `<machine>_<YYYY-MM-DD_HHMMSS>_<os>` | `<store>/<machine>/characterise/<record>/` | Source: `characterise.json` (schema 1: host, topology, per test its method version, parameters, placement, series and matrices with each point's measured clock and kept/dropped repeats), `report.html` derived (ADR-0020, ADR-0026) |
 | Bring-up log | one document | `docs/n1x-bringup-log.md` | Human-readable findings with confidence markers; the snapshots are its evidence |
 
 Run references accept a path, a run id, `<machine>[@latest|@-1|@<date>|@baseline[:<os>]]`.
@@ -59,7 +75,7 @@ flowchart LR
   CLI --> INV[inventory command]
   CLI --> QRY[health · history · compare · show · fleet]
   RUN -->|one process each| SUITE[suite/*<br/>cpu gpu tensor cublaslt tensorrt cutlass llm disk]
-  RUN -->|separate process| MON[hw/monitor<br/>telemetry.csv]
+  RUN -->|separate process| MON[anvesana monitor, else hw/monitor<br/>telemetry.csv · phase on :9479]
   RUN --> ENV[framework/environment]
   RUN --> STORE[(results store)]
   QRY --> STORE
@@ -74,9 +90,25 @@ flowchart LR
   LIVE[flake.nix · nix/<br/>NixOS live USB] -.->|native Linux| RUN
 ```
 
+**Rust workspace** (`crates/`, ADR-0019). Python modules move here one at a time, each
+checked against the Python numbers on the same machine:
+
+| Crate | Holds |
+|---|---|
+| `anvesana-core` | Record types shared by the tools (series and points so far) |
+| `anvesana-sys` | Topology from sysfs or `sysctl hw.perflevel*`; pinning (Linux) or QoS class (macOS); the generic counter and timer costs; buffers on base or 2 MiB pages with the huge-page share read back; executable memory (`MAP_JIT` on macOS); cycle counting on the core type's own PMU |
+| `anvesana-cpu` | Add-chain clock, pointer-chase latency (asm and Rust kernels), the reorder-window test built in and generated at run time |
+| `anvesana-monitor` | Samplers (Linux sysfs and /proc, NVML by dlopen, macOS Mach, IOKit, HID temperatures, IOReport), the daemon serving `/metrics`, `telemetry.csv` rows |
+| `anvesana-cli` | `anvesana topology`, `anvesana probe …` (JSON for the design experiments) |
+| `anvesana-py` | PyO3 module `anvesana._native` |
+
+The flake exports the CLI as `packages.<system>.anvesana` and `overlays.default` for
+aarch64/x86_64 Linux and aarch64 macOS, with a Rust dev shell on each.
+
 **Benchmark framework** (`src/anvesana/framework/`, `suite/`, `hw/`):
 - **`runner`.** Resolves the machine profile, starts the telemetry monitor in its own
-  process (rows tagged by phase), then runs an idle baseline and each benchmark in a fresh
+  process (rows tagged by phase; the Rust `anvesana monitor` where it is built, which also
+  serves the phase on :9479, else `hw/monitor.py`; EXP-20261202-rff1ca), then runs an idle baseline and each benchmark in a fresh
   Python process with cooldowns. A crash or leaked GPU memory can't affect the next
   benchmark, and TensorRT / TensorRT-RTX never share a process. It writes `run.json`, then
   optionally health-checks.
@@ -134,6 +166,9 @@ writes LF on Windows (ADR-0012).
 
 ## Stack
 
+- **Rust (edition 2024, ≥ 1.88), Cargo workspace.** libc for OS calls, serde for records, clap
+  for the CLI, PyO3 for the bindings. Kernels are inline assembly per ISA.
+
 - **Python ≥ 3.12, managed by uv.** One lock for the fleet; per-node extras; `uv run bench`.
 - **numpy, psutil (core).** CPU, memory and disk benchmarks; telemetry; run records.
 - **Extras:**
@@ -161,6 +196,9 @@ writes LF on Windows (ADR-0012).
 | 4. Close the gap list | Drivers, firmware and quirks for each GAP / MISSING, controllers before devices behind them | `inventory compare` exits 0 for the SoC blocks |
 | 5. Benchmarks on Linux | Same suite on Linux, including the Linux-only TensorRT and CUTLASS | Linux baseline promoted; `bench compare <machine>@baseline:windows <machine>@baseline:linux` |
 | 6. Platform controls on Linux | Power-mode, keyboard RGB and backlight tools on Linux | Modes switch via `MSI_ACPI` (or a kernel driver); RGB via hidraw |
+| 7. Rust workspace and library API | Cargo workspace, Python bindings, flake packages and overlay | `nix build .#anvesana` on Linux and macOS; Python imports `anvesana._native`; `bench` unchanged |
+| 8. CPU microarchitecture characterisation | `anvesana characterise` and its records | curiosity reproduces Chips and Cheese's GB10, X925 and A725 figures; rogue characterised per core type |
+| 9. Continuous monitoring | `anvesana monitor` with `/metrics`, Nix modules, Grafana dashboards | Live dashboards for curiosity and rogue |
 
 Each phase is a `PHS` page in `notes/phases/` with its work as a checklist, listed one line each
 on the project page's *Progress* (`notes/README.md`); the RTX Spark replication is tracked

@@ -1,0 +1,556 @@
+{
+  "os": "macos",
+  "arch": "aarch64",
+  "model": "Apple M3 Max",
+  "page_bytes": 16384,
+  "line_bytes": 128,
+  "cpus": [
+    {
+      "id": 0,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "core_type": "Performance",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 196608,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 16777216,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "core_type": "Efficiency",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 4194304,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "core_type": "Efficiency",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 4194304,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "core_type": "Efficiency",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 4194304,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "core_type": "Efficiency",
+      "midr": null,
+      "max_khz": null,
+      "cluster": null,
+      "caches": [
+        {
+          "level": 1,
+          "kind": "Data",
+          "size_bytes": 65536,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "kind": "Instruction",
+          "size_bytes": 131072,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "kind": "Unified",
+          "size_bytes": 4194304,
+          "line_bytes": 128,
+          "ways": null,
+          "shared_with": [
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "pinnable": false
+}

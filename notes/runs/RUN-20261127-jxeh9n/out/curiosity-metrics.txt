@@ -1,0 +1,89 @@
+# HELP anvesana_cpu_utilization_ratio Fraction of time busy since the last sample
+# TYPE anvesana_cpu_utilization_ratio gauge
+anvesana_cpu_utilization_ratio{cpu="all"} 0.04688255195746738
+anvesana_cpu_utilization_ratio{cpu="0"} 0.04950495049504955
+anvesana_cpu_utilization_ratio{cpu="1"} 0.04854368932038833
+anvesana_cpu_utilization_ratio{cpu="2"} 0.029126213592232997
+anvesana_cpu_utilization_ratio{cpu="3"} 0.038461538461538436
+anvesana_cpu_utilization_ratio{cpu="4"} 0.1456310679611651
+anvesana_cpu_utilization_ratio{cpu="5"} 0.01904761904761909
+anvesana_cpu_utilization_ratio{cpu="6"} 0
+anvesana_cpu_utilization_ratio{cpu="7"} 0
+anvesana_cpu_utilization_ratio{cpu="8"} 0
+anvesana_cpu_utilization_ratio{cpu="9"} 0.019230769230769273
+anvesana_cpu_utilization_ratio{cpu="10"} 0.10679611650485432
+anvesana_cpu_utilization_ratio{cpu="11"} 0.0980392156862745
+anvesana_cpu_utilization_ratio{cpu="12"} 0.03809523809523807
+anvesana_cpu_utilization_ratio{cpu="13"} 0.18000000000000005
+anvesana_cpu_utilization_ratio{cpu="14"} 0.009708737864077666
+anvesana_cpu_utilization_ratio{cpu="15"} 0.019230769230769273
+anvesana_cpu_utilization_ratio{cpu="16"} 0.028846153846153855
+anvesana_cpu_utilization_ratio{cpu="17"} 0.038461538461538436
+anvesana_cpu_utilization_ratio{cpu="18"} 0.03809523809523807
+anvesana_cpu_utilization_ratio{cpu="19"} 0.06666666666666665
+# HELP anvesana_cpu_frequency_hertz Current CPU clock (scaling_cur_freq)
+# TYPE anvesana_cpu_frequency_hertz gauge
+anvesana_cpu_frequency_hertz{cpu="0"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="1"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="2"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="3"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="4"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="5"} 4004000000
+anvesana_cpu_frequency_hertz{cpu="6"} 4004000000
+anvesana_cpu_frequency_hertz{cpu="7"} 4004000000
+anvesana_cpu_frequency_hertz{cpu="8"} 4004000000
+anvesana_cpu_frequency_hertz{cpu="9"} 4004000000
+anvesana_cpu_frequency_hertz{cpu="10"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="11"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="12"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="13"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="14"} 2808000000
+anvesana_cpu_frequency_hertz{cpu="15"} 4004000000
+anvesana_cpu_frequency_hertz{cpu="16"} 4004000000
+anvesana_cpu_frequency_hertz{cpu="17"} 4004000000
+anvesana_cpu_frequency_hertz{cpu="18"} 4004000000
+anvesana_cpu_frequency_hertz{cpu="19"} 4004000000
+# HELP anvesana_sampler_duration_seconds Time one sampler took for one sample
+# TYPE anvesana_sampler_duration_seconds gauge
+anvesana_sampler_duration_seconds{sampler="cpu"} 0.002199736
+anvesana_sampler_duration_seconds{sampler="memory"} 0.000074498
+anvesana_sampler_duration_seconds{sampler="thermal"} 0.001010362
+anvesana_sampler_duration_seconds{sampler="hwmon"} 0.014188525
+anvesana_sampler_duration_seconds{sampler="power_supply"} 0.013092385
+anvesana_sampler_duration_seconds{sampler="nvml"} 0.000001184
+# HELP anvesana_memory_bytes Memory, total and available
+# TYPE anvesana_memory_bytes gauge
+anvesana_memory_bytes{kind="total"} 128898502656
+anvesana_memory_bytes{kind="available"} 105729437696
+# HELP anvesana_temperature_celsius A temperature sensor
+# TYPE anvesana_temperature_celsius gauge
+anvesana_temperature_celsius{source="thermal",sensor="thermal_zone0:acpitz"} 48.8
+anvesana_temperature_celsius{source="thermal",sensor="thermal_zone3:acpitz"} 45.1
+anvesana_temperature_celsius{source="thermal",sensor="thermal_zone4:acpitz"} 47.2
+anvesana_temperature_celsius{source="thermal",sensor="thermal_zone5:acpitz"} 44.6
+anvesana_temperature_celsius{source="thermal",sensor="thermal_zone6:acpitz"} 48.8
+anvesana_temperature_celsius{source="thermal",sensor="thermal_zone7:acpitz"} 46.4
+anvesana_temperature_celsius{source="thermal",sensor="thermal_zone8:acpitz"} 45.6
+anvesana_temperature_celsius{source="thermal",sensor="thermal_zone9:acpitz"} 45.4
+anvesana_temperature_celsius{source="hwmon",sensor="mt7925_phy0:temp1"} 36
+anvesana_temperature_celsius{source="hwmon",sensor="nvme:Composite"} 33.85
+anvesana_temperature_celsius{source="hwmon",sensor="nvme:Sensor 1"} 33.85
+anvesana_temperature_celsius{source="hwmon",sensor="nvme:Sensor 2"} 39.85
+# HELP anvesana_temperature_max_celsius The hottest plausible thermal zone
+# TYPE anvesana_temperature_max_celsius gauge
+anvesana_temperature_max_celsius 48.8
+# HELP anvesana_fan_speed Fan speed as the driver reports it (rpm, or a level)
+# TYPE anvesana_fan_speed gauge
+anvesana_fan_speed{fan="acpi_fan:fan1"} 2
+# HELP anvesana_ac_online 1 on mains power, 0 on battery
+# TYPE anvesana_ac_online gauge
+anvesana_ac_online 1
+# HELP anvesana_battery_power_watts Battery charge or discharge power
+# TYPE anvesana_battery_power_watts gauge
+anvesana_battery_power_watts{battery="BAT0"} 0.017707
+# HELP anvesana_battery_capacity_ratio Battery charge
+# TYPE anvesana_battery_capacity_ratio gauge
+anvesana_battery_capacity_ratio{battery="BAT0"} 1
+# HELP anvesana_nvml_up 1 when NVML is running; 0 when it failed to start (see the daemon's log)
+# TYPE anvesana_nvml_up gauge
+anvesana_nvml_up 0

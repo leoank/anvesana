@@ -1,0 +1,4 @@
+anvesana_sampler_duration_seconds{sampler="cpu"} 0.000039375
+anvesana_sampler_duration_seconds{sampler="memory"} 0.000017916
+anvesana_sampler_duration_seconds{sampler="power_supply"} 0.000211125
+anvesana_sampler_duration_seconds{sampler="nvml"} 0.000000042

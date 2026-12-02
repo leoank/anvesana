@@ -1,0 +1,9 @@
+          background_1:   1998 slices, P  99.50 %, median 3.664 GHz, min 1.843, max 4.027
+         background_10:  17680 slices, P  11.24 %, median 0.479 GHz, min 0.001, max 4.054
+         background_14:  21321 slices, P   9.34 %, median 0.310 GHz, min 0.002, max 4.039
+          background_4:   7804 slices, P  25.38 %, median 1.284 GHz, min 0.010, max 4.048
+    user-interactive_1:   1998 slices, P  99.70 %, median 3.626 GHz, min 1.555, max 4.041
+   user-interactive_10:  19958 slices, P  78.60 %, median 3.556 GHz, min 0.589, max 3.585
+   user-interactive_14:  27071 slices, P  44.06 %, median 3.007 GHz, min 0.003, max 3.671
+    user-interactive_4:   7990 slices, P  98.35 %, median 3.597 GHz, min 1.096, max 4.021
+===RESULT=== {"p_frac_background_1": 0.995, "median_ghz_background_1": 3.664, "p_frac_background_10": 0.1124, "median_ghz_background_10": 0.479, "p_frac_background_14": 0.0934, "median_ghz_background_14": 0.31, "p_frac_background_4": 0.2538, "median_ghz_background_4": 1.284, "p_frac_user-interactive_1": 0.997, "median_ghz_user-interactive_1": 3.626, "p_frac_user-interactive_10": 0.786, "median_ghz_user-interactive_10": 3.556, "p_frac_user-interactive_14": 0.4406, "median_ghz_user-interactive_14": 3.007, "p_frac_user-interactive_4": 0.9835, "median_ghz_user-interactive_4": 3.597}

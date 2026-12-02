@@ -1,0 +1,15 @@
+[package]
+name = "anvesana-py"
+description = "Python bindings for anvesana, imported as anvesana._native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+anvesana-sys.workspace = true
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py312"] }
+serde_json.workspace = true

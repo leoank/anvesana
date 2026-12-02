@@ -1,0 +1,10 @@
+[package]
+name = "anvesana-sys"
+description = "Machine access for anvesana: CPU topology, thread placement, timers, memory, executable code"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+libc.workspace = true
+serde.workspace = true

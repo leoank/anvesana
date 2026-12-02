@@ -1,9 +1,14 @@
 {
-  description = "anvesana: NixOS live image for native-Linux benchmarks on NVIDIA RTX Spark (N1X) laptops";
+  description = "anvesana: node health benchmarks, CPU microarchitecture characterisation and monitoring, plus the NixOS live image for NVIDIA RTX Spark (N1X) laptops";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
-  outputs = { self, nixpkgs }: {
+  outputs = { self, nixpkgs }: let
+    # The Cargo workspace (ADR-0019) builds on every platform the fleet and its users run.
+    systems = [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" ];
+    forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+    rustTools = pkgs: [ pkgs.cargo pkgs.rustc pkgs.clippy pkgs.rustfmt pkgs.rust-analyzer pkgs.maturin ];
+  in nixpkgs.lib.recursiveUpdate {
     # nix build .#rtx-spark-live            (stock + osi boot entries)
     # ANVESANA_ACPI_OVERRIDE=$PWD/nix/local/acpi/acpi-override.cpio \
     #   nix build --impure .#rtx-spark-live (adds the sspm boot entry)
@@ -51,12 +56,38 @@
         runScript = "bash";
       };
     in pkgs.mkShell {
-      packages = [ pkgs.uv pkgs.python312 fhs ];
+      packages = [ pkgs.uv pkgs.python312 fhs ] ++ rustTools pkgs;
       env = {
         UV_PYTHON = "${pkgs.python312}/bin/python3.12";
         UV_PYTHON_DOWNLOADS = "never";
         LD_LIBRARY_PATH = "/run/opengl-driver/lib:${pkgs.lib.makeLibraryPath [ pkgs.stdenv.cc.cc.lib pkgs.zlib ]}";
       };
     };
+  } {
+    # nix build .#anvesana: the `anvesana` CLI (crates/anvesana-cli). Other flakes use it
+    # through `overlays.default` (pkgs.anvesana) or `packages.<system>.anvesana`; Rust projects
+    # depend on the crates by git (docs/library.md).
+    overlays.default = final: _prev: { anvesana = final.callPackage ./nix/anvesana.nix { }; };
+    # services.anvesana-monitor (phase 9, ADR-0022): `anvesana monitor` serving /metrics.
+    nixosModules.anvesana-monitor = import ./nix/monitor-nixos.nix self.packages;
+    darwinModules.anvesana-monitor = import ./nix/monitor-darwin.nix self.packages;
+    packages = forAll (pkgs: rec {
+      anvesana = pkgs.callPackage ./nix/anvesana.nix { };
+      default = anvesana;
+    });
+
+    # nix develop on macOS and x86_64 Linux: Rust and the Python side (uv). aarch64-linux keeps
+    # the CUDA-ready shell above, with the same Rust tools.
+    devShells = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (system: let
+      pkgs = nixpkgs.legacyPackages.${system};
+    in {
+      default = pkgs.mkShell {
+        packages = [ pkgs.uv pkgs.python312 ] ++ rustTools pkgs;
+        env = {
+          UV_PYTHON = "${pkgs.python312}/bin/python3.12";
+          UV_PYTHON_DOWNLOADS = "never";
+        };
+      };
+    });
   };
 }

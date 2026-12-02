@@ -1,0 +1,4 @@
+anvesana characterise -> /home/ank/anvesana-cpu/notes/runs/RUN-20261127-d5ajs6/out/record
+targets: cpu0 A725 c56, cpu5 X925 c56, cpu10 A725 c1144, cpu15 X925 c1144
+forwarding ...
+forwarding: 125 s

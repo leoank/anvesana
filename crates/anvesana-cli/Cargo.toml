@@ -1,0 +1,19 @@
+[package]
+name = "anvesana-cli"
+description = "The anvesana command-line tool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "anvesana"
+path = "src/main.rs"
+
+[dependencies]
+anvesana-core.workspace = true
+anvesana-sys.workspace = true
+anvesana-cpu.workspace = true
+anvesana-monitor.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true

@@ -46,6 +46,11 @@ id = "disk"
 # NVIDIA quotes the N1X as "1 PFLOP of FP4 AI compute", which is NVFP4 with 2:4
 # sparsity. The other entries are derived from it with Blackwell's 2x per
 # precision halving and 2x for sparsity; they are not separately published.
+[telemetry]
+# Linux: zones 1 and 2 (ACPI LNXTHERM:01, :02) decay steadily and rise with load; they are
+# not temperatures (EXP-20261202-rff1ca).
+ignore_zones = ["thermal_zone1", "thermal_zone2"]
+
 [expected]
 "tensor.nvfp4_sparse" = 1000
 "tensor.nvfp4" = 500

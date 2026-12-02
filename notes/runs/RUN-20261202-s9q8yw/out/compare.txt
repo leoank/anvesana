@@ -1,0 +1,9 @@
+offset +0: 39 pairs, CPU median |d| 1.39 W
+offset -1: 38 pairs, CPU median |d| 1.22 W
+offset +1: 38 pairs, CPU median |d| 0.77 W
+
+by phase at offset +1 (medians, W):
+phase         n  cpu ours   cpu pm  ratio  gpu ours  gpu pm
+idle         13     12.50    13.38  0.937     0.049   0.037
+all-cores    12     14.89    15.52  0.981     0.031   0.033
+idle-after   13      8.51     9.27  0.959     0.038   0.040

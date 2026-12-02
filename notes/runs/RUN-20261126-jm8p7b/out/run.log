@@ -1,0 +1,49 @@
+cpu0-long (Cortex-A725): 4K:1.4 5K:1.4 8K:1.4 11K:1.4 16K:1.4 22K:1.4 32K:1.4 45K:1.4 64K:1.4 90K:2.5 128K:2.9 181K:3.1 256K:3.2 362K:3.2 512K:3.3 724K:11.3 1024K:15.5 1448K:18.4 2048K:20.3 2896K:21.4 4096K:22.0 5792K:22.4 8192K:23.5 11585K:46.3 16384K:61.9 23170K:88.6 32768K:106.9 46340K:118.7 65536K:121.8 92681K:123.1 131072K:126.7 185363K:126.9 262144K:127.8 370727K:128.1 524288K:128.9 741455K:134.7 1048576K:138.8
+      L1 at        32 KiB:    1.43 ns =    4.0 cycles (published 1.43 ns, +0 %)
+      L2 at       384 KiB:    3.23 ns =    9.0 cycles (published 3.2 ns, +1 %)
+      L3 at      6144 KiB:   22.38 ns =   62.6 cycles (published 21.0 ns, +7 %)
+     SLC at     16384 KiB:   61.95 ns =  173.4 cycles (published 47.0 ns, +32 %)
+    DRAM at   1048576 KiB:  138.79 ns =  388.5 cycles
+cpu0-simple (Cortex-A725): 4K:1.4 5K:1.4 8K:1.4 11K:1.4 16K:1.4 22K:1.4 32K:1.4 45K:1.4 64K:1.4 90K:3.3 128K:3.3 181K:3.3 256K:3.3 362K:3.3 512K:3.3 724K:3.9 1024K:3.9 1448K:3.9 2048K:4.0 2896K:4.1 4096K:4.0 5792K:4.0 8192K:4.3 11585K:7.5 16384K:23.1 23170K:48.7 32768K:69.6 46340K:103.5 65536K:114.5 92681K:120.7 131072K:125.6 185363K:125.4 262144K:126.6 370727K:127.5 524288K:128.4 741455K:134.2 1048576K:138.2
+      L1 at        32 KiB:    1.43 ns =    4.0 cycles (published 1.43 ns, +0 %)
+      L2 at       384 KiB:    3.27 ns =    9.1 cycles (published 3.2 ns, +2 %)
+      L3 at      6144 KiB:    4.05 ns =   11.3 cycles (published 21.0 ns, -81 %)
+     SLC at     16384 KiB:   23.11 ns =   64.7 cycles (published 47.0 ns, -51 %)
+    DRAM at   1048576 KiB:  138.25 ns =  387.0 cycles
+cpu10-long (Cortex-A725): 4K:1.4 5K:1.4 8K:1.4 11K:1.4 16K:1.4 22K:1.4 32K:1.4 45K:1.4 64K:1.4 90K:2.5 128K:2.9 181K:3.1 256K:3.2 362K:3.2 512K:3.3 724K:11.5 1024K:15.9 1448K:18.9 2048K:20.8 2896K:21.9 4096K:22.6 5792K:22.9 8192K:23.1 11585K:23.2 16384K:24.8 23170K:60.2 32768K:87.0 46340K:109.7 65536K:122.5 92681K:124.6 131072K:125.7 185363K:126.7 262144K:127.3 370727K:127.2 524288K:127.7 741455K:133.3 1048576K:137.2
+      L1 at        32 KiB:    1.43 ns =    4.0 cycles (published 1.43 ns, +0 %)
+      L2 at       384 KiB:    3.22 ns =    9.0 cycles (published 3.2 ns, +0 %)
+      L3 at     12288 KiB:   23.26 ns =   65.1 cycles (published 21.0 ns, +11 %)
+     SLC at     24576 KiB:   67.16 ns =  188.0 cycles (published 47.0 ns, +43 %)
+    DRAM at   1048576 KiB:  137.17 ns =  383.9 cycles
+cpu10-simple (Cortex-A725): 4K:1.4 5K:1.4 8K:1.4 11K:1.4 16K:1.4 22K:1.4 32K:1.4 45K:1.4 64K:1.4 90K:3.3 128K:3.3 181K:3.3 256K:3.2 362K:3.2 512K:3.3 724K:3.9 1024K:3.9 1448K:4.0 2048K:4.1 2896K:4.2 4096K:3.9 5792K:4.0 8192K:4.3 11585K:7.4 16384K:12.4 23170K:26.6 32768K:50.7 46340K:85.0 65536K:105.0 92681K:112.5 131072K:122.2 185363K:120.7 262144K:124.3 370727K:124.4 524288K:126.2 741455K:133.1 1048576K:136.8
+      L1 at        32 KiB:    1.43 ns =    4.0 cycles (published 1.43 ns, -0 %)
+      L2 at       384 KiB:    3.25 ns =    9.1 cycles (published 3.2 ns, +2 %)
+      L3 at     12288 KiB:    8.16 ns =   22.8 cycles (published 21.0 ns, -61 %)
+     SLC at     24576 KiB:   30.79 ns =   86.2 cycles (published 47.0 ns, -34 %)
+    DRAM at   1048576 KiB:  136.76 ns =  382.8 cycles
+cpu15-long (Cortex-X925): 4K:1.0 5K:1.0 8K:1.0 11K:1.0 16K:1.0 22K:1.0 32K:1.0 45K:1.0 64K:1.0 90K:1.4 128K:1.9 181K:2.4 256K:2.6 362K:2.8 512K:2.8 724K:2.9 1024K:2.9 1448K:2.9 2048K:3.0 2896K:7.3 4096K:9.8 5792K:11.8 8192K:13.2 11585K:14.0 16384K:14.9 23170K:40.8 32768K:58.5 46340K:76.1 65536K:88.1 92681K:97.5 131072K:105.8 185363K:109.0 262144K:110.2 370727K:112.3 524288K:113.9 741455K:115.2 1048576K:115.8
+      L1 at        32 KiB:    1.00 ns =    4.0 cycles (published 1.0 ns, +0 %)
+      L2 at      1536 KiB:    2.93 ns =   11.7 cycles (published 3.0 ns, -2 %)
+      L3 at     12288 KiB:   14.09 ns =   56.3 cycles (published 14.0 ns, +1 %)
+     SLC at     24576 KiB:   45.39 ns =  181.3 cycles (published 42.0 ns, +8 %)
+    DRAM at   1048576 KiB:  115.84 ns =  462.7 cycles
+cpu15-simple (Cortex-X925): 4K:1.0 5K:1.0 8K:1.0 11K:1.0 16K:1.0 22K:1.0 32K:1.0 45K:1.0 64K:1.0 90K:1.1 128K:1.2 181K:1.3 256K:1.4 362K:1.1 512K:1.3 724K:2.9 1024K:2.9 1448K:2.9 2048K:3.0 2896K:3.6 4096K:4.0 5792K:4.4 8192K:4.5 11585K:4.3 16384K:4.1 23170K:3.9 32768K:4.5 46340K:62.4 65536K:92.5 92681K:101.3 131072K:109.8 185363K:110.6 262144K:113.6 370727K:112.7 524288K:114.6 741455K:114.9 1048576K:115.8
+      L1 at        32 KiB:    1.00 ns =    4.0 cycles (published 1.0 ns, +0 %)
+      L2 at      1536 KiB:    2.94 ns =   11.8 cycles (published 3.0 ns, -2 %)
+      L3 at     12288 KiB:    4.26 ns =   17.0 cycles (published 14.0 ns, -70 %)
+     SLC at     24576 KiB:    3.92 ns =   15.7 cycles (published 42.0 ns, -91 %)
+    DRAM at   1048576 KiB:  115.77 ns =  462.4 cycles
+cpu5-long (Cortex-X925): 4K:1.0 5K:1.0 8K:1.0 11K:1.0 16K:1.0 22K:1.0 32K:1.0 45K:1.0 64K:1.0 90K:1.4 128K:1.9 181K:2.4 256K:2.6 362K:2.8 512K:2.8 724K:2.9 1024K:2.9 1448K:2.9 2048K:3.0 2896K:8.3 4096K:11.4 5792K:13.9 8192K:15.8 11585K:32.8 16384K:49.4 23170K:66.4 32768K:84.0 46340K:92.2 65536K:101.4 92681K:110.1 131072K:114.2 185363K:114.4 262144K:115.7 370727K:117.3 524288K:118.5 741455K:119.3 1048576K:119.9
+      L1 at        32 KiB:    1.00 ns =    4.0 cycles (published 1.0 ns, +0 %)
+      L2 at      1536 KiB:    2.93 ns =   11.7 cycles (published 3.0 ns, -2 %)
+      L3 at      6144 KiB:   14.20 ns =   56.7 cycles (published 14.0 ns, +1 %)
+     SLC at     16384 KiB:   49.36 ns =  197.1 cycles (published 42.0 ns, +18 %)
+    DRAM at   1048576 KiB:  119.87 ns =  478.8 cycles
+cpu5-simple (Cortex-X925): 4K:1.0 5K:1.0 8K:1.0 11K:1.0 16K:1.0 22K:1.0 32K:1.0 45K:1.0 64K:1.0 90K:1.1 128K:1.2 181K:1.3 256K:1.4 362K:1.1 512K:1.3 724K:2.9 1024K:2.9 1448K:2.9 2048K:3.0 2896K:3.7 4096K:4.2 5792K:4.6 8192K:4.7 11585K:4.5 16384K:4.2 23170K:4.2 32768K:6.1 46340K:78.8 65536K:107.3 92681K:111.2 131072K:115.3 185363K:114.8 262144K:116.1 370727K:117.6 524288K:118.6 741455K:119.1 1048576K:119.7
+      L1 at        32 KiB:    1.00 ns =    4.0 cycles (published 1.0 ns, +0 %)
+      L2 at      1536 KiB:    2.94 ns =   11.7 cycles (published 3.0 ns, -2 %)
+      L3 at      6144 KiB:    4.70 ns =   18.8 cycles (published 14.0 ns, -66 %)
+     SLC at     16384 KiB:    4.23 ns =   16.9 cycles (published 42.0 ns, -90 %)
+    DRAM at   1048576 KiB:  119.74 ns =  478.2 cycles
+===RESULT=== {"cpu0-long.L1_ns": 1.43, "cpu0-long.L1_cycles": 4.0, "cpu0-long.L2_ns": 3.23, "cpu0-long.L2_cycles": 9.0, "cpu0-long.L3_ns": 22.38, "cpu0-long.L3_cycles": 62.6, "cpu0-long.SLC_ns": 61.95, "cpu0-long.SLC_cycles": 173.4, "cpu0-long.DRAM_ns": 138.79, "cpu0-long.DRAM_cycles": 388.5, "cpu0-simple.L1_ns": 1.43, "cpu0-simple.L1_cycles": 4.0, "cpu0-simple.L2_ns": 3.27, "cpu0-simple.L2_cycles": 9.1, "cpu0-simple.L3_ns": 4.05, "cpu0-simple.L3_cycles": 11.3, "cpu0-simple.SLC_ns": 23.11, "cpu0-simple.SLC_cycles": 64.7, "cpu0-simple.DRAM_ns": 138.25, "cpu0-simple.DRAM_cycles": 387.0, "cpu10-long.L1_ns": 1.43, "cpu10-long.L1_cycles": 4.0, "cpu10-long.L2_ns": 3.22, "cpu10-long.L2_cycles": 9.0, "cpu10-long.L3_ns": 23.26, "cpu10-long.L3_cycles": 65.1, "cpu10-long.SLC_ns": 67.16, "cpu10-long.SLC_cycles": 188.0, "cpu10-long.DRAM_ns": 137.17, "cpu10-long.DRAM_cycles": 383.9, "cpu10-simple.L1_ns": 1.43, "cpu10-simple.L1_cycles": 4.0, "cpu10-simple.L2_ns": 3.25, "cpu10-simple.L2_cycles": 9.1, "cpu10-simple.L3_ns": 8.16, "cpu10-simple.L3_cycles": 22.8, "cpu10-simple.SLC_ns": 30.79, "cpu10-simple.SLC_cycles": 86.2, "cpu10-simple.DRAM_ns": 136.76, "cpu10-simple.DRAM_cycles": 382.8, "cpu15-long.L1_ns": 1.0, "cpu15-long.L1_cycles": 4.0, "cpu15-long.L2_ns": 2.93, "cpu15-long.L2_cycles": 11.7, "cpu15-long.L3_ns": 14.09, "cpu15-long.L3_cycles": 56.3, "cpu15-long.SLC_ns": 45.39, "cpu15-long.SLC_cycles": 181.3, "cpu15-long.DRAM_ns": 115.84, "cpu15-long.DRAM_cycles": 462.7, "cpu15-simple.L1_ns": 1.0, "cpu15-simple.L1_cycles": 4.0, "cpu15-simple.L2_ns": 2.94, "cpu15-simple.L2_cycles": 11.8, "cpu15-simple.L3_ns": 4.26, "cpu15-simple.L3_cycles": 17.0, "cpu15-simple.SLC_ns": 3.92, "cpu15-simple.SLC_cycles": 15.7, "cpu15-simple.DRAM_ns": 115.77, "cpu15-simple.DRAM_cycles": 462.4, "cpu5-long.L1_ns": 1.0, "cpu5-long.L1_cycles": 4.0, "cpu5-long.L2_ns": 2.93, "cpu5-long.L2_cycles": 11.7, "cpu5-long.L3_ns": 14.2, "cpu5-long.L3_cycles": 56.7, "cpu5-long.SLC_ns": 49.36, "cpu5-long.SLC_cycles": 197.1, "cpu5-long.DRAM_ns": 119.87, "cpu5-long.DRAM_cycles": 478.8, "cpu5-simple.L1_ns": 1.0, "cpu5-simple.L1_cycles": 4.0, "cpu5-simple.L2_ns": 2.94, "cpu5-simple.L2_cycles": 11.7, "cpu5-simple.L3_ns": 4.7, "cpu5-simple.L3_cycles": 18.8, "cpu5-simple.SLC_ns": 4.23, "cpu5-simple.SLC_cycles": 16.9, "cpu5-simple.DRAM_ns": 119.74, "cpu5-simple.DRAM_cycles": 478.2}

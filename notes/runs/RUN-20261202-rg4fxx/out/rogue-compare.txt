@@ -1,0 +1,11 @@
+rows: python 96, rust 99, paired 96
+column                    n     python       rust   med |d|   max |d|  phase of max
+cpu_util_pct             96      49.45      49.65      0.25     53.20  idle
+soc_temp_c                0      empty      59.10         -         -
+ram_used_gb              96      25.30      25.11      0.18      0.73  idle
+ram_total_gb             96      36.00      36.00      0.00      0.00  idle
+ram_pct                  96      70.30      69.70      0.50      2.10  idle
+thermal_max_c             0      empty      59.10         -         -
+on_ac                    96       1.00       1.00      0.00      0.00  idle
+phases: cpu idle
+phase labels equal in 95/96 pairs

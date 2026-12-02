@@ -1,0 +1,248 @@
+idle anvesana_power_watts{rail="cpu"} 13.391847321838835
+idle anvesana_power_watts{rail="ane"} 0
+idle anvesana_power_watts{rail="dram"} 1.3366306608574046
+idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.06924008662849937
+idle anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+idle anvesana_cpu_frequency_hertz{cluster="PCPU"} 4046005860.4858527
+idle anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4054530040.5355988
+idle anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.03400960273918076
+idle anvesana_power_watts{rail="cpu"} 15.284792405721118
+idle anvesana_power_watts{rail="ane"} 0
+idle anvesana_power_watts{rail="dram"} 1.6478664527388394
+idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.03437612022566941
+idle anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+idle anvesana_cpu_frequency_hertz{cluster="PCPU"} 4056000000
+idle anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4044708425.726482
+idle anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.03563532816615923
+idle anvesana_power_watts{rail="cpu"} 16.71324160051217
+idle anvesana_power_watts{rail="ane"} 0
+idle anvesana_power_watts{rail="dram"} 1.8154989311128786
+idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.10532768736687674
+idle anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+idle anvesana_cpu_frequency_hertz{cluster="PCPU"} 4024369260.7499485
+idle anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4052337056.150951
+idle anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.055275699173554634
+idle anvesana_power_watts{rail="cpu"} 15.991391155106902
+idle anvesana_power_watts{rail="ane"} 0
+idle anvesana_power_watts{rail="dram"} 1.86325032689594
+idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.0762339236045944
+idle anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+idle anvesana_cpu_frequency_hertz{cluster="PCPU"} 4049712497.0104127
+idle anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4047199967.9416804
+idle anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.025844144743900406
+idle anvesana_power_watts{rail="cpu"} 16.09546376870993
+idle anvesana_power_watts{rail="ane"} 0
+idle anvesana_power_watts{rail="dram"} 1.8852429329991351
+idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.03401835127827498
+idle anvesana_cpu_frequency_hertz{cluster="ECPU"} 2567704606.5579224
+idle anvesana_cpu_frequency_hertz{cluster="PCPU"} 4033870849.500934
+idle anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4051929341.9913335
+idle anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.026635086068431634
+idle anvesana_power_watts{rail="cpu"} 15.395704359172324
+idle anvesana_power_watts{rail="ane"} 0
+idle anvesana_power_watts{rail="dram"} 1.7634975940650757
+idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.07037445027212183
+idle anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+idle anvesana_cpu_frequency_hertz{cluster="PCPU"} 4037229531.22951
+idle anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4053120463.002393
+idle anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.03589377175756167
+idle anvesana_power_watts{rail="cpu"} 15.84270846790601
+idle anvesana_power_watts{rail="ane"} 0
+idle anvesana_power_watts{rail="dram"} 2.0244312853471382
+idle anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.06310243952615893
+idle anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+idle anvesana_cpu_frequency_hertz{cluster="PCPU"} 4047874398.7377295
+idle anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4039643930.962406
+idle anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.058248223680041136
+p-clock anvesana_power_watts{rail="cpu"} 15.76277836789974
+p-clock anvesana_power_watts{rail="ane"} 0
+p-clock anvesana_power_watts{rail="dram"} 1.9850131185234106
+p-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.047157679079241455
+p-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4052620215.1171746
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4042373849.2831717
+p-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.03821061675136182
+p-clock anvesana_power_watts{rail="cpu"} 15.911853262059886
+p-clock anvesana_power_watts{rail="ane"} 0
+p-clock anvesana_power_watts{rail="dram"} 1.8936722753189617
+p-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.04700299743194164
+p-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2567744261.82483
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4051929093.121019
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4051927966.304338
+p-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.026687205405882153
+p-clock anvesana_power_watts{rail="cpu"} 18.551423609619835
+p-clock anvesana_power_watts{rail="ane"} 0
+p-clock anvesana_power_watts{rail="dram"} 2.190411361582095
+p-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.03647257695092617
+p-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2566492621.8572793
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4054576201.610304
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4054253103.3942766
+p-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.0279635574813756
+p-clock anvesana_power_watts{rail="cpu"} 16.76646392235846
+p-clock anvesana_power_watts{rail="ane"} 0
+p-clock anvesana_power_watts{rail="dram"} 1.7782034775904483
+p-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.041877738966076807
+p-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4050294403.77324
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4045817446.8441763
+p-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.024264045365360764
+p-clock anvesana_power_watts{rail="cpu"} 14.013177302161221
+p-clock anvesana_power_watts{rail="ane"} 0
+p-clock anvesana_power_watts{rail="dram"} 1.4752220585881088
+p-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.0331813963464324
+p-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4051938329.2570815
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4054819794.237486
+p-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.027715273502460593
+p-clock anvesana_power_watts{rail="cpu"} 16.18261458621032
+p-clock anvesana_power_watts{rail="ane"} 0
+p-clock anvesana_power_watts{rail="dram"} 1.714808712036055
+p-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.04379792836197034
+p-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4047127671.461124
+p-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4044315236.971965
+p-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.04589940527565189
+e-clock anvesana_power_watts{rail="cpu"} 17.25246887727826
+e-clock anvesana_power_watts{rail="ane"} 0
+e-clock anvesana_power_watts{rail="dram"} 1.9725794673806063
+e-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.07920650174582833
+e-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4051133150.150839
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4049740046.414769
+e-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.02746508906962992
+e-clock anvesana_power_watts{rail="cpu"} 17.211674250667436
+e-clock anvesana_power_watts{rail="ane"} 0
+e-clock anvesana_power_watts{rail="dram"} 2.136542624271658
+e-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.0709630780345902
+e-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4052041326.856345
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4050222881.5010195
+e-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.03377224646664846
+e-clock anvesana_power_watts{rail="cpu"} 18.7821205815215
+e-clock anvesana_power_watts{rail="ane"} 0
+e-clock anvesana_power_watts{rail="dram"} 2.4848801239846643
+e-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.15080508771281048
+e-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2563522468.2770286
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4047450155.616559
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4049439393.139043
+e-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.08445523888386482
+e-clock anvesana_power_watts{rail="cpu"} 16.68107653281643
+e-clock anvesana_power_watts{rail="ane"} 0
+e-clock anvesana_power_watts{rail="dram"} 2.01018304603452
+e-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.11168963452373361
+e-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2564953217.817906
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4049671692.655013
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4051411404.4459586
+e-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.049590474912082454
+e-clock anvesana_power_watts{rail="cpu"} 14.850224891587791
+e-clock anvesana_power_watts{rail="ane"} 0
+e-clock anvesana_power_watts{rail="dram"} 1.8233460556103962
+e-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.09592241491950067
+e-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2567930135.2257915
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4043739281.4282775
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4037256613.4819493
+e-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.056821970910939254
+e-clock anvesana_power_watts{rail="cpu"} 17.910405563240822
+e-clock anvesana_power_watts{rail="ane"} 0
+e-clock anvesana_power_watts{rail="dram"} 1.693981545809114
+e-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.08429106535523663
+e-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4055511374.2047763
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4054771035.169044
+e-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.05257050123091443
+e-clock anvesana_power_watts{rail="cpu"} 14.615304050086179
+e-clock anvesana_power_watts{rail="ane"} 0
+e-clock anvesana_power_watts{rail="dram"} 1.5283415849903734
+e-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.06571915267867005
+e-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2567817394.95674
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4055372370.6515484
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4031113295.0061855
+e-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.042082118637084824
+e-clock anvesana_power_watts{rail="cpu"} 15.206217102047935
+e-clock anvesana_power_watts{rail="ane"} 0
+e-clock anvesana_power_watts{rail="dram"} 1.6784301140466285
+e-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.07799083111400475
+e-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4045519146.126239
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4046754477.330641
+e-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.040874746829940876
+e-clock anvesana_power_watts{rail="cpu"} 15.66725269056765
+e-clock anvesana_power_watts{rail="ane"} 0
+e-clock anvesana_power_watts{rail="dram"} 1.3164070842441762
+e-clock anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.05948678834587986
+e-clock anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU"} 4056000000
+e-clock anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4056000000
+e-clock anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.03833690704651451
+all-cores anvesana_power_watts{rail="cpu"} 16.562822193114016
+all-cores anvesana_power_watts{rail="ane"} 0
+all-cores anvesana_power_watts{rail="dram"} 1.466395777272958
+all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.037680802987861174
+all-cores anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU"} 4056000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4056000000
+all-cores anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.024565268379035266
+all-cores anvesana_power_watts{rail="cpu"} 15.80583096989117
+all-cores anvesana_power_watts{rail="ane"} 0
+all-cores anvesana_power_watts{rail="dram"} 1.5072664547139543
+all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.12012745270490996
+all-cores anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU"} 4056000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4056000000
+all-cores anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.06226001805746201
+all-cores anvesana_power_watts{rail="cpu"} 14.702400864467373
+all-cores anvesana_power_watts{rail="ane"} 0
+all-cores anvesana_power_watts{rail="dram"} 1.7202008372451012
+all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.09965648434191222
+all-cores anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU"} 4056000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4056000000
+all-cores anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.045910714662143644
+all-cores anvesana_power_watts{rail="cpu"} 14.523077898556991
+all-cores anvesana_power_watts{rail="ane"} 0
+all-cores anvesana_power_watts{rail="dram"} 1.6700548185445019
+all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.13017575843473422
+all-cores anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU"} 4056000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4056000000
+all-cores anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.06454193328242505
+all-cores anvesana_power_watts{rail="cpu"} 14.84772727517129
+all-cores anvesana_power_watts{rail="ane"} 0
+all-cores anvesana_power_watts{rail="dram"} 1.6555889809178315
+all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.13847926170481456
+all-cores anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU"} 4056000000
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4056000000
+all-cores anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.07418709923413339
+all-cores anvesana_power_watts{rail="cpu"} 16.335730462361564
+all-cores anvesana_power_watts{rail="ane"} 0
+all-cores anvesana_power_watts{rail="dram"} 2.2654484417863734
+all-cores anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.10001944438130263
+all-cores anvesana_cpu_frequency_hertz{cluster="ECPU"} 2202526990.1906457
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU"} 4040978373.7286234
+all-cores anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4025734407.135819
+all-cores anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.05038501272742324
+idle-after anvesana_power_watts{rail="cpu"} 16.56833491692124
+idle-after anvesana_power_watts{rail="ane"} 0
+idle-after anvesana_power_watts{rail="dram"} 2.3206774435812485
+idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.10076256809780955
+idle-after anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+idle-after anvesana_cpu_frequency_hertz{cluster="PCPU"} 4052926323.823788
+idle-after anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4039487218.73911
+idle-after anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.05143135635468647
+idle-after anvesana_power_watts{rail="cpu"} 13.165115594050075
+idle-after anvesana_power_watts{rail="ane"} 0
+idle-after anvesana_power_watts{rail="dram"} 1.6728835528309345
+idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.1345573810180907
+idle-after anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+idle-after anvesana_cpu_frequency_hertz{cluster="PCPU"} 4052376606.8038273
+idle-after anvesana_cpu_frequency_hertz{cluster="PCPU1"} 4008918048.917202
+idle-after anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.06059251093953349
+idle-after anvesana_power_watts{rail="cpu"} 10.987229280666925
+idle-after anvesana_power_watts{rail="ane"} 0
+idle-after anvesana_power_watts{rail="dram"} 1.6170816234530963
+idle-after anvesana_gpu_power_watts{gpu="0",name="Apple GPU"} 0.11535348355037252
+idle-after anvesana_cpu_frequency_hertz{cluster="ECPU"} 2568000000
+idle-after anvesana_cpu_frequency_hertz{cluster="PCPU"} 4024168275.6301746
+idle-after anvesana_cpu_frequency_hertz{cluster="PCPU1"} 3930301974.835886
+idle-after anvesana_gpu_utilization_ratio{gpu="0",name="Apple GPU"} 0.0501032745155404

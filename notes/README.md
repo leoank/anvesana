@@ -34,6 +34,9 @@ in `docs/n1x-bringup-log.md`.
 - [ ] [[PHS-20261118-eazdzb]] Phase 5 Benchmarks on Linux
 - [ ] [[PHS-20261118-eazdzr]] Phase 6 Platform controls on Linux
 - [ ] [[PHS-20261118-eazdd9]] RTX Spark replication
+- [ ] [[PHS-20261126-j578z8]] Phase 7 Rust workspace and library API
+- [ ] [[PHS-20261126-j578f8]] Phase 8 CPU microarchitecture characterisation
+- [ ] [[PHS-20261126-j578qm]] Phase 9 Continuous monitoring for the Grafana stack
 
 ## Open questions
 - Does the Linux collector work on real sysfs? It has only been tested on a synthetic tree.
@@ -47,6 +50,9 @@ in `docs/n1x-bringup-log.md`.
 - Does Linux answer `_OSI("Windows 2022")` true, hiding SVP0, SSPM, HFRP, NH1X and NMAP? Is SSPM (NVDA8400) the non-Windows counterpart of NVPCF? (2026-11-07: yes, it hides them; SSPM is the SCMI endpoint for the SoC's USB/I2C/PCIe power, not a GPU power table.)
 - BitLocker on C: is TPM+PIN with an existing recovery password (preflight 2026-11-05): a Secure Boot change would trigger recovery, so the key must be stored off the machine and BitLocker suspended first (ADR-0016). Is it already in the Microsoft account?
 - Is the GPU memory reservation (96 GB) a firmware carve-out that Linux cannot reclaim? CUDA on Windows sees 110.5 GiB; the ProArt saw 116 GiB on Linux. (2026-11-07: on this MSI, yes: Linux sees 30.4 GB at 96 GB reserved, 120 GiB at 4 GB.)
+
+- Why does rogue's M3 Max P-core sustain 3.61 GHz under a single-threaded add chain on AC in high-power mode, when 10 ms slices reach 4.04 GHz?
+- Does the X925 really keep 960 NOPs in flight (Chips and Cheese: about 525 in practice, 768 quoted)? Is NOP filler counted the same as real instructions?
 
 ## Design
 - One process per benchmark and a methodology `VERSION` per benchmark; health refuses to compare across versions.
@@ -67,6 +73,8 @@ in `docs/n1x-bringup-log.md`.
 - Without SSPM (NVDA8400) the NV-Kernels USB and I2C controllers do not probe: they are powered over SCMI through `power_wrap`, and SSPM is hidden from `_OSI("Windows 2022")`. A Linux image for this machine needs `acpi_osi="!Windows 2022"` or the SSPM DSDT override.
 - Ventoy injects its own initramfs ahead of the ISO's, so an initrd ACPI override never reaches the kernel; boot override images from a stick written directly.
 - ISO copies out of WSL through `/mnt/c` came out corrupted twice (same size, a few bytes changed); copy through `\\wsl.localhost` and check sha256 after every copy.
+- A random pointer chase that repeats the same addresses every lap is learnt by the correlation prefetcher of Cortex-X925 and A725: L3 and SLC read 60-90 % low. Use a pattern that changes address and order every lap ([[EXP-20261126-j579v6]], ADR-0023).
+- macOS QoS classes do not pin: a background thread ran on P-cores. Label every macOS measurement by a clock measured in the same slice ([[EXP-20261126-j5790q]]).
 - On the live image, mount data drives with `x-systemd.automount`: N1X USB enumerates after power_wrap/SSPM, later than a 10 s device timeout.
 
 ## Experiments
@@ -83,3 +91,15 @@ rejects a bare link here. Newest last.
 - [[EXP-20261117-sm6c0e]] Where can Linux get the hinge angle and tablet mode on curiosity: the sensor hub's custom sensors or its two accelerometers? Not the custom sensors; the lid and base accelerometers give the hinge angle within ~5°
 - [[EXP-20261118-ejmvrd]] Does native Linux (curiosity, NixOS) match Windows on the compute suite: CPU, GPU, tensor cores, cuBLASLt and TensorRT for RTX?
 - [[EXP-20261121-h11gbm]] Can an EQ measured against Windows bring curiosity's speakers on Linux to MSI's tuning?
+- [[EXP-20261126-j579d9]] Which timer and clock-normalisation give cycle-accurate CPU microbenchmarks without perf counters on curiosity (N1X) and rogue (M3 Max)? The generic counter, and the add-chain clock (exactly one add per cycle by the root PMU count) measured around each repeat (ADR-0026) (draft)
+- [[EXP-20261126-j5790q]] Can macOS QoS classes place a benchmark thread on M3 Max P-cores or E-cores? No: a background thread ran on P-cores; results are labelled by measured clock, E-cores on macOS are degraded (draft)
+- [[EXP-20261126-j579v6]] Does a Rust pointer chase reproduce the cache plateaus, and do huge pages remove TLB cost? Yes with a long chain pattern: a correlation prefetcher learns the simple chain on X925/A725; L1-L3 within 0-11 % of Chips and Cheese (draft)
+- [[EXP-20261126-j57a97]] Build-time or run-time generated code for structure tests? Both work on Linux and macOS; run-time chosen for flexibility; A725 window edge at the published 224 (draft)
+- [[EXP-20261126-j57awm]] What are the latency and bandwidth curves of curiosity's X925 and A725 cores in each cluster, and does the 8 MB vs 16 MB L3 asymmetry show? Yes: latency to L3 within 0-11 % of GB10, L3 steps at 8 and 16 MiB, DRAM read asymmetric (cluster 1144 up to 107 GB/s, cluster 56 about 55), latency under load 117 to 212 ns (draft)
+- [[EXP-20261126-j57bkq]] How long does a cache line take between cores on curiosity, within a cluster and across its two clusters? 23-41 ns within, 84-101 ns across: GB10's block structure, at about half its published latencies; neither the definition nor the waiting loop explains the gap (draft, negative)
+- [[EXP-20261126-j57bhy]] Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity? Yes for the A725's ROB, both cores' FP schedulers, L1 and L2 TLBs, store forwarding and BTB levels; open: the X925's NOP count (954) and integer schedulers (+14 %), and the return stack, which the test cannot see on these cores (draft)
+- [[EXP-20261127-j6k89f]] What instruction fetch bandwidth and instruction latencies and throughputs do curiosity's X925 and A725 cores have? X925 10 per cycle to 64 KiB, A725 5; integer and FP rates as published (draft)
+- [[EXP-20261126-j57bak]] What do the M3 Max P-cores and E-cores look like on the same suite, and which tests does macOS prevent? A full P-core record and a partial E-core one (only a `taskpolicy -c background` process reaches the E-cores, and its clock wanders); core-to-core and huge pages impossible on macOS (draft)
+- [[EXP-20261127-j6k89f]] What instruction fetch bandwidth and instruction latencies and throughputs do curiosity's X925 and A725 cores have?
+- [[EXP-20261127-jtq8tp]] Which sensors can an unprivileged monitoring daemon read on curiosity (Linux) and rogue (macOS), from which interfaces, at what cost per sample?
+- [[EXP-20261202-rff1ca]] Does anvesana monitor --csv write the same telemetry.csv as hw/monitor.py, sampled side by side on curiosity and rogue?

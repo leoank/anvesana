@@ -1,0 +1,7 @@
+platform_profile: unknown
+hid-0018:04F3:4516.0002-battery online: 1
+PSR0 online: 1
+ucsi-source-psy-USBC000:001 online: 1
+ucsi-source-psy-USBC000:002 online: 0
+thp: always [madvise] never
+governors:      20 performance 

@@ -1,0 +1,83 @@
+== fetch
+  cpu0 A725 c56    nop  1K:19.7 1K:19.7 1K:19.8 1K:19.8 2K:19.8 2K:19.8 2K:19.8 3K:19.9 4K:19.9 4K:19.9 5K:19.9 6K:19.9 8K:19.9 9K:19.9 11K:19.9 13K:19.9 16K:19.9 19K:19.9 22K:19.9 26K:19.9 32K:19.9 38K:19.9 45K:19.9 53K:19.9 64K:19.8 76K:19.8 90K:19.8 107K:19.9 128K:19.9 152K:19.5 181K:19.4 215K:19.3 256K:19.5 304K:10.9 362K:9.0 430K:10.5 512K:9.2 608K:7.0 724K:7.5 861K:6.4 1024K:6.4 1217K:6.3 1448K:6.3 1722K:6.3 2048K:6.3 2435K:6.3 2896K:6.3 3444K:6.3 4096K:6.3 4870K:5.8 5792K:5.4 6888K:3.8 8192K:3.0 9741K:2.4 11585K:2.1 13777K:1.9 16384K:1.7
+  cpu0 A725 c56    add  1K:15.9 1K:15.9 1K:15.9 1K:15.9 2K:15.9 2K:15.9 2K:15.9 3K:15.9 4K:15.9 4K:16.0 5K:15.9 6K:15.9 8K:16.0 9K:15.9 11K:15.9 13K:15.9 16K:16.0 19K:15.9 22K:16.0 26K:16.0 32K:15.9 38K:16.0 45K:15.9 53K:16.0 64K:16.0 76K:15.9 90K:15.9 107K:15.9 128K:15.9 152K:15.9 181K:16.0 215K:15.9 256K:16.0 304K:15.9 362K:15.9 430K:15.8 512K:9.3 608K:7.6 724K:7.1 861K:6.3 1024K:6.3 1217K:6.3 1448K:6.3 1722K:6.4 2048K:6.3 2435K:6.3 2896K:6.4 3444K:6.4 4096K:6.3 4870K:6.2 5792K:6.1 6888K:4.5 8192K:3.4 9741K:2.5 11585K:2.3 13777K:2.0 16384K:1.9
+  cpu5 X925 c56    nop  1K:39.5 1K:39.6 1K:39.7 1K:39.7 2K:39.8 2K:39.8 2K:39.9 3K:39.8 4K:39.9 4K:39.9 5K:39.9 6K:40.0 8K:39.9 9K:40.0 11K:40.0 13K:40.0 16K:40.0 19K:40.0 22K:40.0 26K:40.0 32K:40.0 38K:40.0 45K:40.0 53K:40.0 64K:40.0 76K:22.2 90K:20.7 107K:20.5 128K:20.5 152K:20.9 181K:20.9 215K:20.9 256K:20.7 304K:20.9 362K:21.0 430K:20.6 512K:20.5 608K:20.5 724K:20.6 861K:20.5 1024K:18.2 1217K:15.9 1448K:13.4 1722K:10.6 2048K:7.5 2435K:6.1 2896K:5.6 3444K:5.2 4096K:5.1 4870K:5.0 5792K:5.0 6888K:4.5 8192K:3.3 9741K:2.3 11585K:1.7 13777K:1.5 16384K:1.3
+  cpu5 X925 c56    add  1K:31.9 1K:31.9 1K:31.9 1K:31.9 2K:31.9 2K:31.9 2K:31.9 3K:32.0 4K:32.0 4K:31.9 5K:32.0 6K:32.0 8K:32.0 9K:32.0 11K:32.0 13K:32.0 16K:32.0 19K:32.0 22K:32.0 26K:32.0 32K:32.0 38K:32.0 45K:32.0 53K:32.0 64K:32.0 76K:22.3 90K:20.6 107K:20.6 128K:20.8 152K:20.9 181K:20.9 215K:20.8 256K:20.9 304K:20.8 362K:20.9 430K:20.5 512K:20.5 608K:20.5 724K:18.8 861K:20.0 1024K:17.0 1217K:16.0 1448K:12.9 1722K:9.1 2048K:7.3 2435K:6.4 2896K:5.6 3444K:5.3 4096K:5.1 4870K:5.1 5792K:5.0 6888K:4.4 8192K:3.6 9741K:2.4 11585K:1.9 13777K:1.7 16384K:1.5
+  cpu10 A725 c1144 nop  1K:19.7 1K:19.8 1K:19.8 1K:19.8 2K:19.9 2K:19.9 2K:19.9 3K:19.9 4K:19.9 4K:19.9 5K:20.0 6K:19.9 8K:19.9 9K:20.0 11K:20.0 13K:20.0 16K:20.0 19K:20.0 22K:20.0 26K:20.0 32K:20.0 38K:20.0 45K:20.0 53K:20.0 64K:19.9 76K:19.9 90K:19.9 107K:19.8 128K:19.9 152K:19.6 181K:19.5 215K:19.4 256K:19.6 304K:15.7 362K:19.3 430K:11.5 512K:11.0 608K:8.0 724K:6.7 861K:6.4 1024K:6.3 1217K:6.2 1448K:6.2 1722K:6.2 2048K:6.2 2435K:6.2 2896K:6.2 3444K:6.2 4096K:6.2 4870K:6.2 5792K:6.2 6888K:6.3 8192K:6.3 9741K:6.0 11585K:5.4 13777K:4.2 16384K:3.5
+  cpu10 A725 c1144 add  1K:15.9 1K:16.0 1K:15.9 1K:16.0 2K:16.0 2K:16.0 2K:16.0 3K:16.0 4K:16.0 4K:16.0 5K:16.0 6K:16.0 8K:16.0 9K:16.0 11K:16.0 13K:16.0 16K:16.0 19K:16.0 22K:16.0 26K:16.0 32K:16.0 38K:16.0 45K:16.0 53K:16.0 64K:16.0 76K:16.0 90K:16.0 107K:16.0 128K:16.0 152K:16.0 181K:16.0 215K:16.0 256K:16.0 304K:15.9 362K:12.3 430K:9.9 512K:9.3 608K:8.5 724K:6.7 861K:6.3 1024K:6.2 1217K:6.2 1448K:6.2 1722K:6.2 2048K:6.2 2435K:6.2 2896K:6.2 3444K:6.2 4096K:6.3 4870K:6.3 5792K:6.2 6888K:6.3 8192K:6.3 9741K:5.9 11585K:5.4 13777K:3.7 16384K:3.4
+  cpu15 X925 c1144 nop  1K:39.3 1K:39.3 1K:39.4 1K:39.5 2K:39.5 2K:39.6 2K:39.6 3K:39.7 4K:39.7 4K:39.7 5K:39.7 6K:39.7 8K:39.7 9K:39.7 11K:39.7 13K:39.8 16K:39.7 19K:39.7 22K:39.7 26K:39.8 32K:39.7 38K:39.7 45K:39.8 53K:39.7 64K:39.7 76K:22.7 90K:20.7 107K:20.6 128K:20.8 152K:20.8 181K:20.8 215K:20.7 256K:20.7 304K:20.8 362K:20.7 430K:20.0 512K:19.7 608K:20.5 724K:20.0 861K:18.5 1024K:15.5 1217K:15.5 1448K:11.5 1722K:10.4 2048K:8.5 2435K:7.1 2896K:6.5 3444K:6.0 4096K:5.9 4870K:5.8 5792K:5.7 6888K:5.7 8192K:5.8 9741K:5.7 11585K:4.9 13777K:3.9 16384K:2.5
+  cpu15 X925 c1144 add  1K:31.7 1K:31.7 1K:31.7 1K:31.8 2K:31.7 2K:31.8 2K:31.8 3K:31.8 4K:31.7 4K:31.8 5K:31.8 6K:31.8 8K:31.8 9K:31.9 11K:31.8 13K:31.8 16K:31.7 19K:31.9 22K:31.8 26K:31.8 32K:31.8 38K:31.8 45K:31.8 53K:31.8 64K:31.8 76K:22.1 90K:20.7 107K:20.6 128K:20.8 152K:20.7 181K:20.7 215K:20.9 256K:20.8 304K:20.9 362K:20.9 430K:20.5 512K:20.5 608K:20.4 724K:20.3 861K:14.4 1024K:13.0 1217K:13.9 1448K:15.2 1722K:11.6 2048K:7.8 2435K:7.0 2896K:6.3 3444K:6.0 4096K:5.8 4870K:5.8 5792K:5.8 6888K:5.8 8192K:5.8 9741K:5.7 11585K:4.9 13777K:4.3 16384K:3.1
+  cpu0 A725 c56 add peak B/cycle: 15.98
+  cpu0 A725 c56 nop peak B/cycle: 19.95
+  cpu10 A725 c1144 add peak B/cycle: 16.04
+  cpu10 A725 c1144 nop peak B/cycle: 20.01
+  cpu15 X925 c1144 add peak B/cycle: 31.87
+  cpu15 X925 c1144 nop peak B/cycle: 39.82
+  cpu5 X925 c56 add peak B/cycle: 32.01
+  cpu5 X925 c56 nop peak B/cycle: 40.01
+== instructions
+  cpu0 A725 c56 add .4s latency cycles: 2.01
+  cpu0 A725 c56 add .4s per cycle: 1.99
+  cpu0 A725 c56 add latency cycles: 1.00
+  cpu0 A725 c56 add per cycle: 3.95
+  cpu0 A725 c56 fadd .4s latency cycles: 2.00
+  cpu0 A725 c56 fadd .4s per cycle: 1.99
+  cpu0 A725 c56 fadd latency cycles: 2.00
+  cpu0 A725 c56 fadd per cycle: 1.99
+  cpu0 A725 c56 fmadd latency cycles: 2.01
+  cpu0 A725 c56 fmadd per cycle: 1.99
+  cpu0 A725 c56 fmla .4s latency cycles: 2.01
+  cpu0 A725 c56 fmla .4s per cycle: 1.99
+  cpu0 A725 c56 fmul latency cycles: 3.00
+  cpu0 A725 c56 fmul per cycle: 1.99
+  cpu0 A725 c56 mul latency cycles: 2.01
+  cpu0 A725 c56 mul per cycle: 1.99
+  cpu10 A725 c1144 add .4s latency cycles: 2.00
+  cpu10 A725 c1144 add .4s per cycle: 2.00
+  cpu10 A725 c1144 add latency cycles: 1.00
+  cpu10 A725 c1144 add per cycle: 3.96
+  cpu10 A725 c1144 fadd .4s latency cycles: 2.00
+  cpu10 A725 c1144 fadd .4s per cycle: 2.00
+  cpu10 A725 c1144 fadd latency cycles: 2.00
+  cpu10 A725 c1144 fadd per cycle: 2.00
+  cpu10 A725 c1144 fmadd latency cycles: 2.00
+  cpu10 A725 c1144 fmadd per cycle: 2.00
+  cpu10 A725 c1144 fmla .4s latency cycles: 2.00
+  cpu10 A725 c1144 fmla .4s per cycle: 2.00
+  cpu10 A725 c1144 fmul latency cycles: 3.00
+  cpu10 A725 c1144 fmul per cycle: 2.00
+  cpu10 A725 c1144 mul latency cycles: 2.00
+  cpu10 A725 c1144 mul per cycle: 2.00
+  cpu15 X925 c1144 add .4s latency cycles: 2.01
+  cpu15 X925 c1144 add .4s per cycle: 5.13
+  cpu15 X925 c1144 add latency cycles: 1.00
+  cpu15 X925 c1144 add per cycle: 7.88
+  cpu15 X925 c1144 fadd .4s latency cycles: 2.01
+  cpu15 X925 c1144 fadd .4s per cycle: 5.13
+  cpu15 X925 c1144 fadd latency cycles: 2.01
+  cpu15 X925 c1144 fadd per cycle: 5.13
+  cpu15 X925 c1144 fmadd latency cycles: 2.00
+  cpu15 X925 c1144 fmadd per cycle: 5.14
+  cpu15 X925 c1144 fmla .4s latency cycles: 2.00
+  cpu15 X925 c1144 fmla .4s per cycle: 5.14
+  cpu15 X925 c1144 fmul latency cycles: 3.02
+  cpu15 X925 c1144 fmul per cycle: 5.13
+  cpu15 X925 c1144 mul latency cycles: 2.01
+  cpu15 X925 c1144 mul per cycle: 3.96
+  cpu5 X925 c56 add .4s latency cycles: 2.00
+  cpu5 X925 c56 add .4s per cycle: 5.16
+  cpu5 X925 c56 add latency cycles: 1.00
+  cpu5 X925 c56 add per cycle: 7.92
+  cpu5 X925 c56 fadd .4s latency cycles: 2.00
+  cpu5 X925 c56 fadd .4s per cycle: 5.15
+  cpu5 X925 c56 fadd latency cycles: 2.00
+  cpu5 X925 c56 fadd per cycle: 5.16
+  cpu5 X925 c56 fmadd latency cycles: 2.00
+  cpu5 X925 c56 fmadd per cycle: 5.16
+  cpu5 X925 c56 fmla .4s latency cycles: 2.00
+  cpu5 X925 c56 fmla .4s per cycle: 5.16
+  cpu5 X925 c56 fmul latency cycles: 3.00
+  cpu5 X925 c56 fmul per cycle: 5.16
+  cpu5 X925 c56 mul latency cycles: 2.00
+  cpu5 X925 c56 mul per cycle: 4.00
+===RESULT=== {"fetch.cpu0 A725 c56 add peak B/cycle": 15.98, "fetch.cpu0 A725 c56 nop peak B/cycle": 19.949, "fetch.cpu10 A725 c1144 add peak B/cycle": 16.037, "fetch.cpu10 A725 c1144 nop peak B/cycle": 20.006, "fetch.cpu15 X925 c1144 add peak B/cycle": 31.871, "fetch.cpu15 X925 c1144 nop peak B/cycle": 39.82, "fetch.cpu5 X925 c56 add peak B/cycle": 32.011, "fetch.cpu5 X925 c56 nop peak B/cycle": 40.014, "instructions.cpu0 A725 c56 add .4s latency cycles": 2.005, "instructions.cpu0 A725 c56 add .4s per cycle": 1.99, "instructions.cpu0 A725 c56 add latency cycles": 1.004, "instructions.cpu0 A725 c56 add per cycle": 3.946, "instructions.cpu0 A725 c56 fadd .4s latency cycles": 2.005, "instructions.cpu0 A725 c56 fadd .4s per cycle": 1.994, "instructions.cpu0 A725 c56 fadd latency cycles": 2.003, "instructions.cpu0 A725 c56 fadd per cycle": 1.993, "instructions.cpu0 A725 c56 fmadd latency cycles": 2.007, "instructions.cpu0 A725 c56 fmadd per cycle": 1.993, "instructions.cpu0 A725 c56 fmla .4s latency cycles": 2.006, "instructions.cpu0 A725 c56 fmla .4s per cycle": 1.993, "instructions.cpu0 A725 c56 fmul latency cycles": 3.004, "instructions.cpu0 A725 c56 fmul per cycle": 1.994, "instructions.cpu0 A725 c56 mul latency cycles": 2.007, "instructions.cpu0 A725 c56 mul per cycle": 1.994, "instructions.cpu10 A725 c1144 add .4s latency cycles": 2.0, "instructions.cpu10 A725 c1144 add .4s per cycle": 1.999, "instructions.cpu10 A725 c1144 add latency cycles": 1.0, "instructions.cpu10 A725 c1144 add per cycle": 3.959, "instructions.cpu10 A725 c1144 fadd .4s latency cycles": 2.0, "instructions.cpu10 A725 c1144 fadd .4s per cycle": 2.0, "instructions.cpu10 A725 c1144 fadd latency cycles": 1.999, "instructions.cpu10 A725 c1144 fadd per cycle": 2.0, "instructions.cpu10 A725 c1144 fmadd latency cycles": 1.999, "instructions.cpu10 A725 c1144 fmadd per cycle": 1.999, "instructions.cpu10 A725 c1144 fmla .4s latency cycles": 1.999, "instructions.cpu10 A725 c1144 fmla .4s per cycle": 2.001, "instructions.cpu10 A725 c1144 fmul latency cycles": 2.997, "instructions.cpu10 A725 c1144 fmul per cycle": 2.0, "instructions.cpu10 A725 c1144 mul latency cycles": 2.001, "instructions.cpu10 A725 c1144 mul per cycle": 2.001, "instructions.cpu15 X925 c1144 add .4s latency cycles": 2.008, "instructions.cpu15 X925 c1144 add .4s per cycle": 5.132, "instructions.cpu15 X925 c1144 add latency cycles": 1.004, "instructions.cpu15 X925 c1144 add per cycle": 7.884, "instructions.cpu15 X925 c1144 fadd .4s latency cycles": 2.014, "instructions.cpu15 X925 c1144 fadd .4s per cycle": 5.129, "instructions.cpu15 X925 c1144 fadd latency cycles": 2.012, "instructions.cpu15 X925 c1144 fadd per cycle": 5.129, "instructions.cpu15 X925 c1144 fmadd latency cycles": 2.005, "instructions.cpu15 X925 c1144 fmadd per cycle": 5.143, "instructions.cpu15 X925 c1144 fmla .4s latency cycles": 2.005, "instructions.cpu15 X925 c1144 fmla .4s per cycle": 5.137, "instructions.cpu15 X925 c1144 fmul latency cycles": 3.021, "instructions.cpu15 X925 c1144 fmul per cycle": 5.127, "instructions.cpu15 X925 c1144 mul latency cycles": 2.011, "instructions.cpu15 X925 c1144 mul per cycle": 3.963, "instructions.cpu5 X925 c56 add .4s latency cycles": 2.0, "instructions.cpu5 X925 c56 add .4s per cycle": 5.157, "instructions.cpu5 X925 c56 add latency cycles": 1.0, "instructions.cpu5 X925 c56 add per cycle": 7.916, "instructions.cpu5 X925 c56 fadd .4s latency cycles": 2.001, "instructions.cpu5 X925 c56 fadd .4s per cycle": 5.155, "instructions.cpu5 X925 c56 fadd latency cycles": 2.0, "instructions.cpu5 X925 c56 fadd per cycle": 5.155, "instructions.cpu5 X925 c56 fmadd latency cycles": 2.001, "instructions.cpu5 X925 c56 fmadd per cycle": 5.163, "instructions.cpu5 X925 c56 fmla .4s latency cycles": 2.0, "instructions.cpu5 X925 c56 fmla .4s per cycle": 5.157, "instructions.cpu5 X925 c56 fmul latency cycles": 2.999, "instructions.cpu5 X925 c56 fmul per cycle": 5.158, "instructions.cpu5 X925 c56 mul latency cycles": 2.0, "instructions.cpu5 X925 c56 mul per cycle": 3.998}

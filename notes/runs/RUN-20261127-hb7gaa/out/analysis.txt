@@ -1,0 +1,9 @@
+                  b-t1: 833 slices, median 1.02 GHz, 100.0 % below 3.1 GHz (E-core clock)
+                  b-t4: 2805 slices, median 0.71 GHz, 100.0 % below 3.1 GHz (E-core clock)
+   clamp-background-t1: 830 slices, median 2.31 GHz, 100.0 % below 3.1 GHz (E-core clock)
+   clamp-background-t4: 1219 slices, median 0.23 GHz, 100.0 % below 3.1 GHz (E-core clock)
+      clamp-utility-t1: 997 slices, median 3.52 GHz,  32.0 % below 3.1 GHz (E-core clock)
+      clamp-utility-t4: 3969 slices, median 3.58 GHz,  15.1 % below 3.1 GHz (E-core clock)
+               none-t1: 998 slices, median 3.57 GHz,   1.2 % below 3.1 GHz (E-core clock)
+               none-t4: 3986 slices, median 3.56 GHz,   8.4 % below 3.1 GHz (E-core clock)
+===RESULT=== {"b-t1.e_share": 1.0, "b-t1.median_ghz": 1.017, "b-t4.e_share": 1.0, "b-t4.median_ghz": 0.708, "clamp-background-t1.e_share": 1.0, "clamp-background-t1.median_ghz": 2.309, "clamp-background-t4.e_share": 1.0, "clamp-background-t4.median_ghz": 0.227, "clamp-utility-t1.e_share": 0.32, "clamp-utility-t1.median_ghz": 3.517, "clamp-utility-t4.e_share": 0.151, "clamp-utility-t4.median_ghz": 3.577, "none-t1.e_share": 0.012, "none-t1.median_ghz": 3.575, "none-t4.e_share": 0.084, "none-t4.median_ghz": 3.561}

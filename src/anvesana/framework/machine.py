@@ -54,6 +54,7 @@ class Machine:
     tolerance_pct: float = 10.0
     tolerance_overrides: dict[str, float] = field(default_factory=dict)
     install_extras: list[str] = field(default_factory=list)
+    ignore_zones: list[str] = field(default_factory=list)
     source: Path | None = None
 
     def runnable_here(self) -> list[BenchmarkSpec]:
@@ -101,6 +102,7 @@ def load(path: Path) -> Machine:
         expected=data.get("expected", {}),
         tolerance_pct=health.get("tolerance_pct", 10.0), tolerance_overrides=health.get("tolerance_overrides", {}),
         install_extras=data.get("install", {}).get("extras", []),
+        ignore_zones=data.get("telemetry", {}).get("ignore_zones", []),
         source=path,
     )
 

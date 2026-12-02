@@ -1,0 +1,1 @@
+{"counter_hz":24000000.0,"probe":"timers","timers":[{"granularity_ns":41.0,"name":"Instant","per_read_ns":29.505708},{"granularity_ns":41.666666666666664,"name":"counter","per_read_ns":8.871334}]}

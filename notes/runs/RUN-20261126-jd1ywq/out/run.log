@@ -1,0 +1,6 @@
+             where                        group     GHz  spread%  sysfs   err%
+  user-interactive             user-interactive   3.610     5.35  0.000    nan
+        background                   background   1.106    25.74  0.000    nan
+ramp background: first slice 0.653 GHz, final 1.017 GHz, 98 % after 1.1 ms
+ramp user-interactive: first slice 1.178 GHz, final 3.614 GHz, 98 % after 17.4 ms
+===RESULT=== {"counter_mhz": 24.0, "instant_read_ns": 29.51, "instant_granularity_ns": 41.0, "counter_read_ns": 8.87, "counter_granularity_ns": 41.67, "ghz_user-interactive": 3.61, "ghz_background": 1.106, "max_spread_pct": 25.74, "ramp_ms_background": 1.1, "ramp_first_ghz_background": 0.653, "ramp_final_ghz_background": 1.017, "ramp_ms_user-interactive": 17.4, "ramp_first_ghz_user-interactive": 1.178, "ramp_final_ghz_user-interactive": 3.614}

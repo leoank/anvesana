@@ -1,0 +1,12 @@
+[package]
+name = "anvesana-cpu"
+description = "CPU microarchitecture characterisation: clocks, memory latency and bandwidth, core-to-core latency, out-of-order structures, frontend and branch prediction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anvesana-core.workspace = true
+anvesana-sys.workspace = true
+serde.workspace = true
+serde_json.workspace = true

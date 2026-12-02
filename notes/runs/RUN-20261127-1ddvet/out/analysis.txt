@@ -1,0 +1,139 @@
+== latency
+cpu0 A725 c56: 4K:1.4 5K:1.4 8K:1.4 11K:1.4 16K:1.4 22K:1.4 32K:1.4 45K:1.4 64K:1.4 90K:2.5 128K:2.9 181K:3.1 256K:3.2 362K:3.2 512K:3.3 724K:11.4 1024K:15.6 1448K:18.6 2048K:20.2 2896K:21.4 4096K:22.1 5792K:22.4 8192K:23.8 11585K:52.9 16384K:64.7 23170K:90.1 32768K:107.5 46340K:117.3 65536K:121.5 92681K:126.0 131072K:126.3 185363K:127.1 262144K:127.7 370727K:128.4 524288K:129.5 741455K:134.8 1048576K:138.9
+      L1 at        32 KiB:    1.43 ns =    4.0 cycles (GB10 1.43, +0 %)
+      L2 at       384 KiB:    3.23 ns =    9.0 cycles (GB10 3.2, +1 %)
+      L3 at      6144 KiB:   22.43 ns =   62.7 cycles (GB10 21.0, +7 %)
+     SLC at     16384 KiB:   64.71 ns =  180.3 cycles (GB10 47.0, +38 %)
+    DRAM at   1048576 KiB:  138.91 ns =  387.7 cycles
+    repeats kept 324, dropped off-clock 41
+cpu5 X925 c56: 4K:1.0 5K:1.0 8K:1.0 11K:1.0 16K:1.0 22K:1.0 32K:1.0 45K:1.0 64K:1.0 90K:1.4 128K:1.9 181K:2.4 256K:2.6 362K:2.8 512K:2.8 724K:2.9 1024K:2.9 1448K:2.9 2048K:3.0 2896K:8.4 4096K:11.4 5792K:14.0 8192K:15.7 11585K:32.4 16384K:49.6 23170K:67.5 32768K:80.6 46340K:90.6 65536K:99.5 92681K:105.6 131072K:112.4 185363K:115.2 262144K:115.8 370727K:117.4 524288K:118.8 741455K:119.5 1048576K:120.1
+      L1 at        32 KiB:    1.00 ns =    4.0 cycles (GB10 1.0, +0 %)
+      L2 at      1536 KiB:    2.93 ns =   11.7 cycles (GB10 3.0, -2 %)
+      L3 at      6144 KiB:   14.32 ns =   57.1 cycles (GB10 14.0, +2 %)
+     SLC at     16384 KiB:   49.62 ns =  197.9 cycles (GB10 42.0, +18 %)
+    DRAM at   1048576 KiB:  120.12 ns =  478.9 cycles
+    repeats kept 362, dropped off-clock 3
+cpu10 A725 c1144: 4K:1.4 5K:1.4 8K:1.4 11K:1.4 16K:1.4 22K:1.4 32K:1.4 45K:1.4 64K:1.4 90K:2.5 128K:2.9 181K:3.1 256K:3.2 362K:3.2 512K:3.3 724K:11.5 1024K:15.9 1448K:18.9 2048K:20.8 2896K:21.9 4096K:22.6 5792K:22.9 8192K:23.1 11585K:23.3 16384K:24.3 23170K:60.1 32768K:87.7 46340K:108.0 65536K:122.4 92681K:124.4 131072K:125.6 185363K:126.4 262144K:126.7 370727K:127.0 524288K:127.7 741455K:133.2 1048576K:137.2
+      L1 at        32 KiB:    1.43 ns =    4.0 cycles (GB10 1.43, -0 %)
+      L2 at       384 KiB:    3.22 ns =    9.0 cycles (GB10 3.2, +0 %)
+      L3 at     12288 KiB:   23.25 ns =   64.8 cycles (GB10 21.0, +11 %)
+     SLC at     24576 KiB:   66.14 ns =  184.5 cycles (GB10 47.0, +41 %)
+    DRAM at   1048576 KiB:  137.16 ns =  382.4 cycles
+    repeats kept 352, dropped off-clock 13
+cpu15 X925 c1144: 4K:1.0 5K:1.0 8K:1.0 11K:1.0 16K:1.0 22K:1.0 32K:1.0 45K:1.0 64K:1.0 90K:1.4 128K:1.9 181K:2.4 256K:2.6 362K:2.8 512K:2.8 724K:2.9 1024K:2.9 1448K:2.9 2048K:3.0 2896K:7.4 4096K:9.9 5792K:12.0 8192K:13.2 11585K:13.9 16384K:14.9 23170K:41.0 32768K:57.9 46340K:74.1 65536K:86.8 92681K:99.2 131072K:104.9 185363K:108.2 262144K:110.4 370727K:112.6 524288K:114.0 741455K:115.3 1048576K:116.1
+      L1 at        32 KiB:    1.00 ns =    4.0 cycles (GB10 1.0, +0 %)
+      L2 at      1536 KiB:    2.93 ns =   11.7 cycles (GB10 3.0, -2 %)
+      L3 at     12288 KiB:   14.04 ns =   56.1 cycles (GB10 14.0, +0 %)
+     SLC at     24576 KiB:   43.46 ns =  173.4 cycles (GB10 42.0, +3 %)
+    DRAM at   1048576 KiB:  116.15 ns =  462.8 cycles
+    repeats kept 363, dropped off-clock 2
+== latency-base-pages
+cpu0 A725 c56: 4K:1.4 5K:1.4 8K:1.4 11K:1.4 16K:1.4 22K:1.4 32K:1.4 45K:1.4 64K:1.4 90K:2.5 128K:2.9 181K:3.1 256K:3.6 362K:4.8 512K:7.8 724K:12.9 1024K:17.1 1448K:20.0 2048K:21.8 2896K:23.0 4096K:26.5 5792K:30.9 8192K:40.4 11585K:56.1 16384K:79.7 23170K:102.4 32768K:117.6 46340K:125.8 65536K:130.7 92681K:135.9 131072K:141.5 185363K:145.4 262144K:148.6 370727K:151.2 524288K:154.2 741455K:159.6 1048576K:162.9
+      L1 at        32 KiB:    1.43 ns =    4.0 cycles (GB10 1.43, +0 %)
+      L2 at       384 KiB:    5.22 ns =   14.6 cycles (GB10 3.2, +63 %)
+      L3 at      6144 KiB:   32.07 ns =   89.6 cycles (GB10 21.0, +53 %)
+     SLC at     16384 KiB:   79.68 ns =  221.4 cycles (GB10 47.0, +70 %)
+    DRAM at   1048576 KiB:  162.87 ns =  454.8 cycles
+    repeats kept 309, dropped off-clock 56
+cpu5 X925 c56: 4K:1.0 5K:1.0 8K:1.0 11K:1.0 16K:1.0 22K:1.0 32K:1.0 45K:1.0 64K:1.0 90K:1.3 128K:1.9 181K:2.4 256K:2.6 362K:2.8 512K:3.2 724K:3.5 1024K:4.1 1448K:4.8 2048K:6.3 2896K:9.7 4096K:12.8 5792K:15.5 8192K:21.8 11585K:38.3 16384K:55.9 23170K:83.6 32768K:87.4 46340K:99.1 65536K:106.0 92681K:115.1 131072K:124.3 185363K:129.7 262144K:132.7 370727K:135.6 524288K:137.6 741455K:138.8 1048576K:139.8
+      L1 at        32 KiB:    1.00 ns =    4.0 cycles (GB10 1.0, +0 %)
+      L2 at      1536 KiB:    4.98 ns =   19.9 cycles (GB10 3.0, +66 %)
+      L3 at      6144 KiB:   16.10 ns =   64.2 cycles (GB10 14.0, +15 %)
+     SLC at     16384 KiB:   55.93 ns =  223.0 cycles (GB10 42.0, +33 %)
+    DRAM at   1048576 KiB:  139.79 ns =  556.9 cycles
+    repeats kept 362, dropped off-clock 3
+cpu10 A725 c1144: 4K:1.4 5K:1.4 8K:1.4 11K:1.4 16K:1.4 22K:1.4 32K:1.4 45K:1.4 64K:1.4 90K:2.5 128K:2.9 181K:3.1 256K:3.8 362K:5.4 512K:8.4 724K:13.5 1024K:17.4 1448K:20.5 2048K:22.3 2896K:23.5 4096K:24.2 5792K:24.5 8192K:24.7 11585K:27.0 16384K:40.0 23170K:74.0 32768K:96.8 46340K:122.6 65536K:133.8 92681K:141.2 131072K:146.2 185363K:149.3 262144K:149.8 370727K:151.2 524288K:153.5 741455K:156.5 1048576K:164.4
+      L1 at        32 KiB:    1.43 ns =    4.0 cycles (GB10 1.43, +0 %)
+      L2 at       384 KiB:    5.78 ns =   16.2 cycles (GB10 3.2, +81 %)
+      L3 at     12288 KiB:   28.22 ns =   78.8 cycles (GB10 21.0, +34 %)
+     SLC at     24576 KiB:   78.71 ns =  219.5 cycles (GB10 47.0, +67 %)
+    DRAM at   1048576 KiB:  164.45 ns =  459.5 cycles
+    repeats kept 360, dropped off-clock 5
+cpu15 X925 c1144: 4K:1.0 5K:1.0 8K:1.0 11K:1.0 16K:1.0 22K:1.0 32K:1.0 45K:1.0 64K:1.0 90K:1.3 128K:1.9 181K:2.4 256K:2.6 362K:2.8 512K:3.2 724K:3.5 1024K:4.0 1448K:4.5 2048K:6.3 2896K:8.7 4096K:11.2 5792K:13.3 8192K:14.8 11585K:17.4 16384K:25.3 23170K:44.3 32768K:65.7 46340K:89.4 65536K:95.7 92681K:107.9 131072K:117.1 185363K:114.6 262144K:122.8 370727K:125.9 524288K:128.7 741455K:132.1 1048576K:133.5
+      L1 at        32 KiB:    1.00 ns =    4.0 cycles (GB10 1.0, +0 %)
+      L2 at      1536 KiB:    4.74 ns =   18.9 cycles (GB10 3.0, +58 %)
+      L3 at     12288 KiB:   18.27 ns =   73.0 cycles (GB10 14.0, +30 %)
+     SLC at     24576 KiB:   50.09 ns =  199.8 cycles (GB10 42.0, +19 %)
+    DRAM at   1048576 KiB:  133.46 ns =  532.0 cycles
+    repeats kept 361, dropped off-clock 4
+== bandwidth, one thread
+read cpu0 A725 c56:
+      L1 at        32 KiB:    89.3 GB/s =  31.9 B/cycle (GB10 48, -34 %)
+      L2 at       384 KiB:    58.6 GB/s =  20.9 B/cycle
+      L3 at      6144 KiB:    54.3 GB/s =  19.4 B/cycle (GB10 55, -1 %)
+     SLC at     16384 KiB:    40.1 GB/s =  14.4 B/cycle
+    DRAM at   1048576 KiB:    30.4 GB/s =  10.9 B/cycle (GB10 26, +17 %)
+read cpu5 X925 c56:
+      L1 at        32 KiB:   255.5 GB/s =  63.9 B/cycle (GB10 64, -0 %)
+      L2 at      1536 KiB:   131.4 GB/s =  32.9 B/cycle
+      L3 at      6144 KiB:    89.4 GB/s =  22.4 B/cycle (GB10 90, -1 %)
+     SLC at     16384 KiB:    65.9 GB/s =  16.5 B/cycle
+    DRAM at   1048576 KiB:    34.5 GB/s =   8.7 B/cycle (GB10 38, -9 %)
+read cpu10 A725 c1144:
+      L1 at        32 KiB:    89.5 GB/s =  32.0 B/cycle (GB10 48, -33 %)
+      L2 at       384 KiB:    59.4 GB/s =  21.3 B/cycle
+      L3 at     12288 KiB:    53.9 GB/s =  19.3 B/cycle (GB10 55, -2 %)
+     SLC at     24576 KiB:    41.6 GB/s =  14.9 B/cycle
+    DRAM at   1048576 KiB:    30.3 GB/s =  10.9 B/cycle (GB10 26, +17 %)
+read cpu15 X925 c1144:
+      L1 at        32 KiB:   250.6 GB/s =  62.7 B/cycle (GB10 64, -2 %)
+      L2 at      1536 KiB:   131.4 GB/s =  32.9 B/cycle
+      L3 at     12288 KiB:    90.4 GB/s =  22.6 B/cycle (GB10 90, +0 %)
+     SLC at     24576 KiB:    70.2 GB/s =  17.6 B/cycle
+    DRAM at   1048576 KiB:    37.0 GB/s =   9.3 B/cycle (GB10 38, -3 %)
+write cpu0 A725 c56:
+      L1 at        32 KiB:    89.1 GB/s =  31.9 B/cycle
+      L2 at       384 KiB:    85.1 GB/s =  30.4 B/cycle
+      L3 at      6144 KiB:    61.9 GB/s =  22.2 B/cycle
+     SLC at     16384 KiB:    52.8 GB/s =  18.9 B/cycle
+    DRAM at   1048576 KiB:    47.8 GB/s =  17.1 B/cycle
+write cpu5 X925 c56:
+      L1 at        32 KiB:   127.8 GB/s =  32.0 B/cycle
+      L2 at      1536 KiB:   127.8 GB/s =  32.0 B/cycle
+      L3 at      6144 KiB:    93.6 GB/s =  23.5 B/cycle
+     SLC at     16384 KiB:    70.9 GB/s =  17.8 B/cycle
+    DRAM at   1048576 KiB:    42.1 GB/s =  10.5 B/cycle
+write cpu10 A725 c1144:
+      L1 at        32 KiB:    89.3 GB/s =  31.9 B/cycle
+      L2 at       384 KiB:    86.2 GB/s =  30.8 B/cycle
+      L3 at     12288 KiB:    66.1 GB/s =  23.6 B/cycle
+     SLC at     24576 KiB:    61.1 GB/s =  21.9 B/cycle
+    DRAM at   1048576 KiB:    56.5 GB/s =  20.2 B/cycle
+write cpu15 X925 c1144:
+      L1 at        32 KiB:   127.8 GB/s =  32.0 B/cycle
+      L2 at      1536 KiB:   127.9 GB/s =  32.0 B/cycle
+      L3 at     12288 KiB:   100.5 GB/s =  25.1 B/cycle
+     SLC at     24576 KiB:    88.8 GB/s =  22.2 B/cycle
+    DRAM at   1048576 KiB:    62.8 GB/s =  15.8 B/cycle
+copy cpu0 A725 c56:
+      L1 at        32 KiB:   171.7 GB/s =  61.3 B/cycle
+      L2 at       384 KiB:    98.6 GB/s =  35.2 B/cycle
+      L3 at      6144 KiB:    91.2 GB/s =  32.6 B/cycle
+     SLC at     16384 KiB:    81.2 GB/s =  29.4 B/cycle
+    DRAM at   1048576 KiB:    48.4 GB/s =  17.3 B/cycle
+copy cpu5 X925 c56:
+      L1 at        32 KiB:   255.8 GB/s =  64.0 B/cycle
+      L2 at      1536 KiB:   239.5 GB/s =  59.9 B/cycle
+      L3 at      6144 KiB:   132.5 GB/s =  33.1 B/cycle
+     SLC at     16384 KiB:    90.8 GB/s =  22.8 B/cycle
+    DRAM at   1048576 KiB:    48.7 GB/s =  12.2 B/cycle
+copy cpu10 A725 c1144:
+      L1 at        32 KiB:   172.2 GB/s =  61.5 B/cycle
+      L2 at       384 KiB:    99.5 GB/s =  35.6 B/cycle
+      L3 at     12288 KiB:    88.6 GB/s =  31.7 B/cycle
+     SLC at     24576 KiB:    83.3 GB/s =  29.8 B/cycle
+    DRAM at   1048576 KiB:    47.5 GB/s =  17.1 B/cycle
+copy cpu15 X925 c1144:
+      L1 at        32 KiB:   255.5 GB/s =  64.0 B/cycle
+      L2 at      1536 KiB:   240.3 GB/s =  60.2 B/cycle
+      L3 at     12288 KiB:   141.3 GB/s =  35.4 B/cycle
+     SLC at     24576 KiB:   114.7 GB/s =  28.8 B/cycle
+    DRAM at   1048576 KiB:    53.6 GB/s =  13.4 B/cycle
+== bandwidth, many threads (read)
+private cluster 56 (10 cores): peak  1717.7 GB/s, at 724 MiB   56.2 GB/s
+private cluster 1144 (10 cores): peak  1705.3 GB/s, at 724 MiB   85.4 GB/s
+private all 20 cores: peak  3391.1 GB/s, at 362 MiB  109.5 GB/s
+ shared cluster 56 (10 cores): peak  1721.3 GB/s, at 1023 MiB   57.0 GB/s
+ shared cluster 1144 (10 cores): peak  1707.6 GB/s, at 1023 MiB   86.7 GB/s
+ shared all 20 cores: peak  3410.7 GB/s, at 1023 MiB  106.6 GB/s
+===RESULT=== {"latency.cpu0.L1_ns": 1.43, "latency.cpu0.L1_cycles": 4.0, "latency.cpu0.L2_ns": 3.23, "latency.cpu0.L2_cycles": 9.0, "latency.cpu0.L3_ns": 22.43, "latency.cpu0.L3_cycles": 62.7, "latency.cpu0.SLC_ns": 64.71, "latency.cpu0.SLC_cycles": 180.3, "latency.cpu0.DRAM_ns": 138.91, "latency.cpu0.DRAM_cycles": 387.7, "latency.cpu5.L1_ns": 1.0, "latency.cpu5.L1_cycles": 4.0, "latency.cpu5.L2_ns": 2.93, "latency.cpu5.L2_cycles": 11.7, "latency.cpu5.L3_ns": 14.32, "latency.cpu5.L3_cycles": 57.1, "latency.cpu5.SLC_ns": 49.62, "latency.cpu5.SLC_cycles": 197.9, "latency.cpu5.DRAM_ns": 120.12, "latency.cpu5.DRAM_cycles": 478.9, "latency.cpu10.L1_ns": 1.43, "latency.cpu10.L1_cycles": 4.0, "latency.cpu10.L2_ns": 3.22, "latency.cpu10.L2_cycles": 9.0, "latency.cpu10.L3_ns": 23.25, "latency.cpu10.L3_cycles": 64.8, "latency.cpu10.SLC_ns": 66.14, "latency.cpu10.SLC_cycles": 184.5, "latency.cpu10.DRAM_ns": 137.16, "latency.cpu10.DRAM_cycles": 382.4, "latency.cpu15.L1_ns": 1.0, "latency.cpu15.L1_cycles": 4.0, "latency.cpu15.L2_ns": 2.93, "latency.cpu15.L2_cycles": 11.7, "latency.cpu15.L3_ns": 14.04, "latency.cpu15.L3_cycles": 56.1, "latency.cpu15.SLC_ns": 43.46, "latency.cpu15.SLC_cycles": 173.4, "latency.cpu15.DRAM_ns": 116.15, "latency.cpu15.DRAM_cycles": 462.8, "latency-base-pages.cpu0.L1_ns": 1.43, "latency-base-pages.cpu0.L1_cycles": 4.0, "latency-base-pages.cpu0.L2_ns": 5.22, "latency-base-pages.cpu0.L2_cycles": 14.6, "latency-base-pages.cpu0.L3_ns": 32.07, "latency-base-pages.cpu0.L3_cycles": 89.6, "latency-base-pages.cpu0.SLC_ns": 79.68, "latency-base-pages.cpu0.SLC_cycles": 221.4, "latency-base-pages.cpu0.DRAM_ns": 162.87, "latency-base-pages.cpu0.DRAM_cycles": 454.8, "latency-base-pages.cpu5.L1_ns": 1.0, "latency-base-pages.cpu5.L1_cycles": 4.0, "latency-base-pages.cpu5.L2_ns": 4.98, "latency-base-pages.cpu5.L2_cycles": 19.9, "latency-base-pages.cpu5.L3_ns": 16.1, "latency-base-pages.cpu5.L3_cycles": 64.2, "latency-base-pages.cpu5.SLC_ns": 55.93, "latency-base-pages.cpu5.SLC_cycles": 223.0, "latency-base-pages.cpu5.DRAM_ns": 139.79, "latency-base-pages.cpu5.DRAM_cycles": 556.9, "latency-base-pages.cpu10.L1_ns": 1.43, "latency-base-pages.cpu10.L1_cycles": 4.0, "latency-base-pages.cpu10.L2_ns": 5.78, "latency-base-pages.cpu10.L2_cycles": 16.2, "latency-base-pages.cpu10.L3_ns": 28.22, "latency-base-pages.cpu10.L3_cycles": 78.8, "latency-base-pages.cpu10.SLC_ns": 78.71, "latency-base-pages.cpu10.SLC_cycles": 219.5, "latency-base-pages.cpu10.DRAM_ns": 164.45, "latency-base-pages.cpu10.DRAM_cycles": 459.5, "latency-base-pages.cpu15.L1_ns": 1.0, "latency-base-pages.cpu15.L1_cycles": 4.0, "latency-base-pages.cpu15.L2_ns": 4.74, "latency-base-pages.cpu15.L2_cycles": 18.9, "latency-base-pages.cpu15.L3_ns": 18.27, "latency-base-pages.cpu15.L3_cycles": 73.0, "latency-base-pages.cpu15.SLC_ns": 50.09, "latency-base-pages.cpu15.SLC_cycles": 199.8, "latency-base-pages.cpu15.DRAM_ns": 133.46, "latency-base-pages.cpu15.DRAM_cycles": 532.0, "bandwidth.read.cpu0.L1_GBps": 89.3, "bandwidth.read.cpu0.L2_GBps": 58.6, "bandwidth.read.cpu0.L3_GBps": 54.3, "bandwidth.read.cpu0.SLC_GBps": 40.1, "bandwidth.read.cpu0.DRAM_GBps": 30.4, "bandwidth.read.cpu5.L1_GBps": 255.5, "bandwidth.read.cpu5.L2_GBps": 131.4, "bandwidth.read.cpu5.L3_GBps": 89.4, "bandwidth.read.cpu5.SLC_GBps": 65.9, "bandwidth.read.cpu5.DRAM_GBps": 34.5, "bandwidth.read.cpu10.L1_GBps": 89.5, "bandwidth.read.cpu10.L2_GBps": 59.4, "bandwidth.read.cpu10.L3_GBps": 53.9, "bandwidth.read.cpu10.SLC_GBps": 41.6, "bandwidth.read.cpu10.DRAM_GBps": 30.3, "bandwidth.read.cpu15.L1_GBps": 250.6, "bandwidth.read.cpu15.L2_GBps": 131.4, "bandwidth.read.cpu15.L3_GBps": 90.4, "bandwidth.read.cpu15.SLC_GBps": 70.2, "bandwidth.read.cpu15.DRAM_GBps": 37.0, "bandwidth.write.cpu0.L1_GBps": 89.1, "bandwidth.write.cpu0.L2_GBps": 85.1, "bandwidth.write.cpu0.L3_GBps": 61.9, "bandwidth.write.cpu0.SLC_GBps": 52.8, "bandwidth.write.cpu0.DRAM_GBps": 47.8, "bandwidth.write.cpu5.L1_GBps": 127.8, "bandwidth.write.cpu5.L2_GBps": 127.8, "bandwidth.write.cpu5.L3_GBps": 93.6, "bandwidth.write.cpu5.SLC_GBps": 70.9, "bandwidth.write.cpu5.DRAM_GBps": 42.1, "bandwidth.write.cpu10.L1_GBps": 89.3, "bandwidth.write.cpu10.L2_GBps": 86.2, "bandwidth.write.cpu10.L3_GBps": 66.1, "bandwidth.write.cpu10.SLC_GBps": 61.1, "bandwidth.write.cpu10.DRAM_GBps": 56.5, "bandwidth.write.cpu15.L1_GBps": 127.8, "bandwidth.write.cpu15.L2_GBps": 127.9, "bandwidth.write.cpu15.L3_GBps": 100.5, "bandwidth.write.cpu15.SLC_GBps": 88.8, "bandwidth.write.cpu15.DRAM_GBps": 62.8, "bandwidth.copy.cpu0.L1_GBps": 171.7, "bandwidth.copy.cpu0.L2_GBps": 98.6, "bandwidth.copy.cpu0.L3_GBps": 91.2, "bandwidth.copy.cpu0.SLC_GBps": 81.2, "bandwidth.copy.cpu0.DRAM_GBps": 48.4, "bandwidth.copy.cpu5.L1_GBps": 255.8, "bandwidth.copy.cpu5.L2_GBps": 239.5, "bandwidth.copy.cpu5.L3_GBps": 132.5, "bandwidth.copy.cpu5.SLC_GBps": 90.8, "bandwidth.copy.cpu5.DRAM_GBps": 48.7, "bandwidth.copy.cpu10.L1_GBps": 172.2, "bandwidth.copy.cpu10.L2_GBps": 99.5, "bandwidth.copy.cpu10.L3_GBps": 88.6, "bandwidth.copy.cpu10.SLC_GBps": 83.3, "bandwidth.copy.cpu10.DRAM_GBps": 47.5, "bandwidth.copy.cpu15.L1_GBps": 255.5, "bandwidth.copy.cpu15.L2_GBps": 240.3, "bandwidth.copy.cpu15.L3_GBps": 141.3, "bandwidth.copy.cpu15.SLC_GBps": 114.7, "bandwidth.copy.cpu15.DRAM_GBps": 53.6, "bandwidth-mt.private.cluster 56 (10 cores).peak_GBps": 1717.7, "bandwidth-mt.private.cluster 56 (10 cores).largest_GBps": 56.2, "bandwidth-mt.private.cluster 1144 (10 cores).peak_GBps": 1705.3, "bandwidth-mt.private.cluster 1144 (10 cores).largest_GBps": 85.4, "bandwidth-mt.private.all 20 cores.peak_GBps": 3391.1, "bandwidth-mt.private.all 20 cores.largest_GBps": 109.5, "bandwidth-mt.shared.cluster 56 (10 cores).peak_GBps": 1721.3, "bandwidth-mt.shared.cluster 56 (10 cores).largest_GBps": 57.0, "bandwidth-mt.shared.cluster 1144 (10 cores).peak_GBps": 1707.6, "bandwidth-mt.shared.cluster 1144 (10 cores).largest_GBps": 86.7, "bandwidth-mt.shared.all 20 cores.peak_GBps": 3410.7, "bandwidth-mt.shared.all 20 cores.largest_GBps": 106.6}

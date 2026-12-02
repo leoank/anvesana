@@ -24,6 +24,28 @@ from . import environment, machine as machines, registry, store
 from .console import RULE
 from .records import SCHEMA_VERSION, RunRecord, is_headline, summarize_telemetry
 
+# The run's phase for the run-overlay dashboard, scraped by ghost001's vmagent (ADR-0028).
+BENCH_LISTEN = "0.0.0.0:9479"
+
+
+def _monitor_command(profile, run_id, csv_path, phase_file, stop_file) -> tuple[list[str], str]:
+    """The telemetry logger and its name for run.json: the Rust `anvesana monitor --csv`
+    where it is built ($ANVESANA_MONITOR_BIN, else target/release/anvesana in this checkout),
+    else the Python hw/monitor.py (Windows has no Rust sampler). EXP-20261202-rff1ca checked
+    that both write the same columns. The Rust logger also serves the run's phase on
+    BENCH_LISTEN as `anvesana_bench_phase{run, phase}`."""
+    exe = os.environ.get("ANVESANA_MONITOR_BIN") or str(machines.REPO_ROOT / "target" / "release" / "anvesana")
+    if sys.platform != "win32" and os.access(exe, os.X_OK):
+        cmd = [exe, "monitor", "--csv", str(csv_path), "--interval", "1",
+               "--phase-file", str(phase_file), "--stop-file", str(stop_file),
+               "--listen", BENCH_LISTEN, "--run-id", run_id]
+        for zone in profile.ignore_zones:
+            cmd += ["--ignore-zone", zone]
+        return cmd, "anvesana monitor (Rust)"
+    return ([sys.executable, "-m", "anvesana", "monitor", "--output", str(csv_path),
+             "--phase-file", str(phase_file), "--stop-file", str(stop_file), "--quiet"], "hw/monitor.py")
+
+
 HEADLINE_UNITS = {"TFLOPS", "GB/s", "MB/s", "IOPS", "GFLOPS", "MOps/s", "ms", "tok/s"}
 
 
@@ -117,10 +139,9 @@ def main(args) -> int:
 
         child_env = dict(os.environ, PYTHONUNBUFFERED="1")
         phase_file.write_text("startup")
-        monitor = subprocess.Popen(
-            [sys.executable, "-m", "anvesana", "monitor", "--output", str(run_dir / "telemetry.csv"),
-             "--phase-file", str(phase_file), "--stop-file", str(stop_file), "--quiet"],
-            env=child_env, stdout=subprocess.DEVNULL)
+        monitor_cmd, telemetry_source = _monitor_command(profile, run_id, run_dir / "telemetry.csv", phase_file, stop_file)
+        log.write(f" Telemetry: {telemetry_source}\n")
+        monitor = subprocess.Popen(monitor_cmd, env=child_env, stdout=subprocess.DEVNULL)
 
         t0 = time.time()
         phases, metrics, bench_results, failures = [], {}, [], []
@@ -217,6 +238,7 @@ def main(args) -> int:
                 "only": args.only, "skip": args.skip,
                 "benchmarks": bench_results,
                 "framework_version": __version__,
+                "telemetry": telemetry_source,
                 **environment.source_revision(),
                 # argv[0] is a local path (and so a username); records may be published.
                 "command": " ".join(["anvesana", *sys.argv[1:]]),

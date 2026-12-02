@@ -1,0 +1,9 @@
+cpu0 N=32: static 133.02 ns, jit 132.21 ns (-0.61 %), emitted in 63.2 us
+cpu0 N=256: static 250.16 ns, jit 246.99 ns (-1.27 %), emitted in 59.8 us
+cpu0 N=512: static 274.69 ns, jit 280.44 ns (+2.09 %), emitted in 69.5 us
+cpu5 N=32: static 77.67 ns, jit 103.58 ns (+33.37 %), emitted in 30.2 us
+cpu5 N=256: static 103.32 ns, jit 103.91 ns (+0.57 %), emitted in 38.4 us
+cpu5 N=512: static 90.44 ns, jit 93.52 ns (+3.41 %), emitted in 83.1 us
+cpu0: low 131.3 ns, high 280.1 ns, edge at N = 224
+cpu5: low 104.9 ns, high 162.0 ns, edge at N = 960
+===RESULT=== {"cpu0.n32.static_ns": 133.02, "cpu0.n32.jit_vs_static_pct": -0.61, "cpu0.n32.emit_us": 63.2, "cpu0.n256.static_ns": 250.16, "cpu0.n256.jit_vs_static_pct": -1.27, "cpu0.n256.emit_us": 59.8, "cpu0.n512.static_ns": 274.69, "cpu0.n512.jit_vs_static_pct": 2.09, "cpu0.n512.emit_us": 69.5, "cpu5.n32.static_ns": 77.67, "cpu5.n32.jit_vs_static_pct": 33.37, "cpu5.n32.emit_us": 30.2, "cpu5.n256.static_ns": 103.32, "cpu5.n256.jit_vs_static_pct": 0.57, "cpu5.n256.emit_us": 38.4, "cpu5.n512.static_ns": 90.44, "cpu5.n512.jit_vs_static_pct": 3.41, "cpu5.n512.emit_us": 83.1, "cpu0.low_ns": 131.3, "cpu0.high_ns": 280.1, "cpu0.edge_n": 224, "cpu5.low_ns": 104.9, "cpu5.high_ns": 162.0, "cpu5.edge_n": 960}

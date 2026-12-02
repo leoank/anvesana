@@ -56,6 +56,12 @@ id = "disk"
 [install]
 extras = []                    # e.g. ["nvidia"] for GPU telemetry on a node running only cpu/disk
 
+# Telemetry. `bench run` logs with the Rust `anvesana monitor` where it is built
+# (cargo build --release), else hw/monitor.py. ignore_zones lists Linux thermal
+# zones whose readings are not temperatures, left out of soc_temp_c/thermal_max_c.
+[telemetry]
+ignore_zones = []              # e.g. ["thermal_zone1", "thermal_zone2"]
+
 # Vendor-advertised peaks, for "% of spec" in the run summary. Optional.
 [expected]
 # "tensor.fp16" = 125
