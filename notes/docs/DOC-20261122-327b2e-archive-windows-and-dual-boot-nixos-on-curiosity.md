@@ -34,6 +34,9 @@ and C now run in a single live-USB session.
 The Windows baselines and the speaker sweep no longer have to be finished before the shrink;
 they are done later from the dual boot.
 
+**Changed on 2026-12-02:** C: was shrunk to 318 GiB, not 250 GB. An MFT fragment that
+Windows can't move set the floor (part D).
+
 ## Body
 
 ### What the disk holds now
@@ -281,6 +284,43 @@ and C.
 ### Stage 1, part D: shrink Windows
 **Target size:** Windows about **250 GB**; NixOS gets the remaining ~1.5 TB. After the
 clean-up, C: uses only about 110–120 GB.
+
+**Done on 2026-12-02: C: is 318 GiB, not 250.** The steps below were written before the
+shrink; what actually happened:
+- **BitLocker** is resumed: `manage-bde -status C:` says "Protection On", and the protectors
+  are the recovery password and TPM+PIN only (the clear key is gone).
+- **Finding what blocks the shrink.** Each `shrink querymax` logs Application event 259,
+  which names the last unmovable file and its last cluster (× 4 KiB = how far into C: it
+  sits). It can be read without elevation:
+  `Get-WinEvent -FilterHashtable @{LogName='Application';Id=259} -MaxEvents 1 | fl Message`.
+- **The blockers, in the order they came up** (querymax in MB):
+
+  | Blocker | Where | Cleared by | querymax after |
+  |---|---|---|---|
+  | System Restore diff-area file `\System Volume Information\{27e04344-…}{3808876b-…}` | ~865 GB | deleting the 30/11 restore point and then the 20/11 one; the older point still needed the newer one's diff area, so deleting one alone changed nothing | 1,039,629 → 1,141,540 |
+  | NTFS change journal `\$Extend\$UsnJrnl:$J` | ~765 GB | `fsutil usn deletejournal /d C:` | 1,284,459 |
+  | `\pagefile.sys` (64 GB, not the intended 16 GB) | ~626 GB | removing the page-file setting and rebooting | — |
+  | `\$Extend\$Deleted\…`: the journal recreated at boot and deleted again, still held open | ~690 GB | shrinking 1,219,186 MB first, then a reboot (NTFS empties `$Deleted` at mount) | 384,576 after the reboot |
+  | `\$Mft` fragment | ~314 GiB | **not movable online**; this is the floor | 3,762 |
+
+  - The diff-area file's first GUID isn't a shadow copy ID. It is a time-based UUID, and its
+    timestamp (2026-11-30 15:38:57) matched the restore point made five minutes later.
+  - In PowerShell, quote the ID: `vssadmin delete shadows /shadow="{…}"`.
+  - Only today's (02/12 14:24) restore point is left, so [[ADR-0016]]'s check for a restore
+    point made today still passes. System Restore stays on.
+- **Shrunk in two goes:** 1,219,186 MB, then a reboot and 380,814 MB. The first target was
+  wrong: diskpart's "MB" are MiB and C: was 1,880 GiB ≈ 1,925,000 MB, so a 1,600,000 MB
+  shrink leaves 318 GiB. 250 GiB would have been about 1,669,000 MB.
+- **Why not 250 GiB:** the last 68 GB is behind an MFT fragment that Windows can't move
+  online. Moving it would need a third-party boot-time defragmenter, or deleting p3 and
+  restoring `windows-c.wim` into a 250 GB partition (the Stage 2 procedure). Ank chose to
+  keep 318 GiB.
+- **The result:** p3 is 341,160,493,056 bytes (318 GiB, about 96 GiB used). The free space
+  is 1,677,721,600,000 bytes (1.53 TiB), unallocated, between p3 and p4. The page file is
+  back to a fixed 16 GB (`InitialSize`/`MaximumSize` must be passed as `[uint32]` to
+  `New-CimInstance`).
+
+The original steps:
 1. In an elevated PowerShell, see how far C: can shrink:
    ```
    diskpart
@@ -362,6 +402,6 @@ should record them.
 - [ ] Later, from the dual boot: speaker sweep, any missing Windows baselines (A1), noting the 2026-11-30 driver set
 - [x] Run `cleanup-admin.ps1` elevated and reboot; `powercfg /h off`; shut down (A5–A7; done, reported 2026-12-01)
 - [x] From the live USB: capture `windows-c.wim` to `kumar/curiosity/`, `wimverify`, image the small partitions, `SHA256SUMS` (B, C; 2026-12-01)
-- [ ] Shrink C: to about 250 GB (D); while in Windows, check `manage-bde -status C:` says "Protection On" (suspended with a clear key on 2026-12-01)
+- [x] Shrink C: (D): 318 GiB, stopped by an MFT fragment; 1.53 TiB unallocated for NixOS. BitLocker "Protection On" again (2026-12-02)
 - [ ] Settle the install design in neusis (filesystem, LUKS, swap); new ADR superseding ADR-0014's no-install rule
 - [ ] Install NixOS with `canTouchEfiVariables = true`, check the boot entry, fix the clock (E)

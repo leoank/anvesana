@@ -6,10 +6,10 @@ title: "Shrink curiosity's C: (part D): clear the unmovable files that block dis
 model: "claude-opus-5-5"
 harness: "claude-code"
 started: 2026-12-02T14:30+00:00
-finished: null
+finished: 2026-12-02T15:29+00:00
 created_entities: []
-edited_entities: []
-outcome: pending          # done | failed | aborted | pending
+edited_entities: [DOC-20261122-327b2e]
+outcome: done             # done | failed | aborted | pending
 created: 2026-12-02
 author: agent:claude
 ---
@@ -43,25 +43,25 @@ commands and pastes the output; I read the shrink diagnostics and say what to cl
   real rollback; the 20/11 point predated the BIOS 111 driver set anyway.
 - **The page file is 64 GB** (`Win32_PageFileUsage` AllocatedBaseSize 65536), not the fixed
   16 GB `cleanup-admin.ps1` was meant to set.
+- **After the first handoff:** the page-file removal worked (no `pagefile.sys` after the 14:48
+  reboot), but `querymax` dropped to 1,219,186 MB. The blocker was `\$Extend\$Deleted\…` at
+  ~690 GB: the journal Windows recreated at boot, deleted again, still held open while Search or
+  Defender opened a new one. Shrank 1,219,186 MB at once (shrinks add up and the free space
+  stays at the end), rebooted without touching the journal, and `querymax` was 384,576 MB;
+  shrank 380,814 MB.
+- **The 250 GB target was wrong arithmetic in the doc:** diskpart's MB are MiB and C: was
+  1,880 GiB, so 1,600,000 MB leaves 318 GiB. Ank asked for 250 GiB. After another reboot with the
+  page file off, `querymax` was 3,762 MB, with a `$Mft` fragment at ~314 GiB as the last
+  unmovable file. Windows can't move the MFT online, `ntfsresize` can't go through BitLocker,
+  and the remaining route is restoring `windows-c.wim` into a new partition. I recommended
+  keeping 318 GiB and Ank agreed.
+- `New-CimInstance` for the page file failed with "Type mismatch for property InitialSize":
+  the sizes need `[uint32]` (as `cleanup-admin.ps1` has). Fixed; the page file is 16,384 MB.
+- **Final layout (checked 15:27):** p3 341,160,493,056 bytes (318 GiB, ~96 GiB used); the free
+  space is 1,677,721,600,000 bytes (1.53 TiB) between p3 and p4, unallocated. Recorded all this
+  in part D of [[DOC-20261122-327b2e]] with the blocker table and the event 259 method, and
+  ticked the shrink in *Next steps*.
 
-## Where to continue
-Ank was given these steps (elevated PowerShell), not yet reported back:
-1. Page file off and reboot:
-   ```
-   $cs = Get-CimInstance Win32_ComputerSystem
-   Set-CimInstance -InputObject $cs -Property @{ AutomaticManagedPagefile = $false }
-   Get-CimInstance Win32_PageFileSetting | Remove-CimInstance
-   Restart-Computer
-   ```
-2. After the reboot: check `C:\pagefile.sys` is gone, `fsutil usn deletejournal /d C:` again
-   (Windows may recreate the journal at boot), then `diskpart` → `select volume C` →
-   `shrink querymax`. If ≥ ~1,600,000 MB, `shrink desired=1600000` in the same session.
-3. If still short, read event 259 again. Likely next: today's restore point
-   ({99442624-720d-46b3-94c4-86a3551c5c5a}, 02/12 14:24). If it blocks, delete all restore
-   points, shrink, then make a new one with `rtx-spark-state.ps1 restore-point`. After that,
-   `defrag C: /X` per D3.
-4. After the shrink: page file back to a fixed 16 GB, then reboot:
-   `New-CimInstance -ClassName Win32_PageFileSetting -Property @{ Name = 'C:\pagefile.sys'; InitialSize = 16384; MaximumSize = 16384 }`
-5. Then update [[DOC-20261122-327b2e]]: tick the BitLocker check, record the blockers above in
-   part D3 (restore-point diff areas, USN journal, page file; event 259 as the way to find them),
-   the final C: size, and leave the freed space unallocated for part E.
+## Next
+Part E: settle the neusis install design (filesystem, LUKS, swap) and the ADR that supersedes
+ADR-0014's no-install rule, then install from the live USB into the free space.
