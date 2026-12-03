@@ -66,7 +66,8 @@ Done when either suspend draws under ~2 W or the remaining draw has a named caus
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261203-qethzp]] compute run, not yet described
+- [[RUN-20261203-qethzp]] baseline, 615.78.08 with S0ix off: 15.8 W in a 17.5-min s2idle against 12.2 W awake; H1 holds; the DC timer woke it 149 s late (or something else did)
+- [[RUN-20261203-r4y7tj]] S0ix arm: the baseline on a boot with `nvidia.NVreg_EnableS0ixPowerManagement=1`; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

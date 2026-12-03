@@ -1,0 +1,7 @@
+/sys/bus/i2c/devices/i2c-MKB0001:00/power/wakeup:enabled
+/sys/bus/i2c/devices/i2c-SYNA1513:00/power/wakeup:enabled
+/sys/bus/platform/devices/ACPI000E:00/power/wakeup:enabled
+/sys/bus/platform/devices/gpio-keys.33.auto/power/wakeup:enabled
+/sys/bus/platform/devices/PNP0C0A:00/power/wakeup:enabled
+/sys/bus/platform/devices/PNP0C0D:00/power/wakeup:enabled
+/sys/bus/platform/devices/rtc-efi.0/power/wakeup:enabled
