@@ -36,7 +36,9 @@ let
     apply() {
       local show conns conn scale res hz modes mode cur cm curcm vrr=on
       show=$(gdctl show --modes 2>&1) || { echo "gdctl show failed: $show"; return 1; }
-      conns=$(printf '%s\n' "$show" | grep -oE '\b(eDP|DP|HDMI|DVI|VGA)-[0-9]+' | sort -u)
+      # Every monitor gdctl lists, by any connector name: nvidia-drm gives the USB-C outputs no
+      # type, so mutter names them None-<n>, and matching known names missed a USB-C monitor.
+      conns=$(printf '%s\n' "$show" | sed -nE 's/.*Monitor ([^ ]+) \(.*/\1/p' | sort -u)
       if [ "$(printf '%s\n' "$conns" | grep -c .)" != 1 ]; then
         echo "monitors: $(echo $conns); leaving the configuration alone"; return 0
       fi
