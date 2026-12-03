@@ -9,7 +9,7 @@ session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-03T15:47+00:00
 finished: null
-created_entities: []
+created_entities: [EXP-20261203-hmds0e, EXP-20261203-hq07fn, RUN-20261203-hq07zd]
 edited_entities: []
 outcome: pending          # done | failed | aborted | pending
 created: 2026-12-03
@@ -24,4 +24,9 @@ The author asked to focus on the USB-C external display on curiosity (installed 
 - 15:47 the author plugged a Dell U3421WE (USB-C, with a Microchip USB5906 hub and RTL8153 Ethernet) into port1: it lit and went dark. DRM `card1-Unknown-3` connected, disabled; mutter lists it as `None-3` in no logical monitor. One second after the plug `n1x-display-power` logged `eDP-1: … -> 3840x2400@120.000+vrr`: its monitor count matched only `eDP|DP|HDMI|DVI|VGA-<n>`, so it saw eDP-1 alone and its `gdctl set` of eDP-1 alone turned the Dell off.
 - So the DisplayPort path over USB-C works: the firmware/EC enters DP alt mode, and the UCSI error and missing port alt modes do not stop it.
 - Fix (decided without asking, a mechanical bug): count every `Monitor <name> (` line of `gdctl show`; on the live output it gives eDP-1 and None-3 where the old match gave eDP-1. `rtx-spark-desktop` evaluates. Stopped the user unit `n1x-display-power` for this session so the Dell can be enabled before the rebuild.
+- Committed the fix as 0813808 at the author's word; the author confirmed the Dell works when enabled.
+- Mirror mode: GNOME Settings greys out Apply with "hardware limitation". eDP-1 offers only 3840x2400; the Dell 720x576 to 3440x1440; no shared resolution. drm_info: eDP-1 has no `scaling mode` property (the Dell's connector is type 0, Unknown, hence mutter's None-3). mutter 50.6 adds common modes only when that property exists (meta-output-kms.c:300, meta-kms-connector.c:404), so GNOME cannot mirror these two on nvidia-drm. Options put to the author rather than chosen.
+- Option 1 as asked (wl-mirror) cannot work on GNOME: wl-mirror 0.18.5 captures only through wlr-screencopy, wlr-export-dmabuf or ext-image-copy-capture, and mutter 50.6 advertises none of them (wayland-info: 43 globals, no capture protocol); GNOME captures only through the ScreenCast portal. Asked the author before building a portal-based viewer instead.
+- Option 2 planned as [[EXP-20261203-hmds0e]]: nvidia-drm 615.78.08 has no scaling or viewport code and attaches no `scaling mode`, but NVKMS's kapi passes the main layer's sizeIn/sizeOut and viewPortIn (`nvkms-kapi.c` ~3060-3085), so the scaler may be reachable. First run is modetest (nixpkgs libdrm.bin) from a VT with GNOME logged out. The connector type Unknown comes from `nvkms_connector_type_to_drm_connector_type` (`nvidia-drm-utils.c:83`) for NVKMS_CONNECTOR_TYPE_UNKNOWN.
+- The author chose a portal viewer for option 1. Planned [[EXP-20261203-hq07fn]] and [[RUN-20261203-hq07zd]] before testing; wrote `nix/n1x-mirror.py` (ScreenCast portal with persist_mode 2 and a saved restore token, pipewiresrc into gtk4paintablesink, GTK 4 window full-screen on the first non-eDP monitor, `--stats`/`--duration`) and `nix/n1x-mirror.nix`; it builds with the flake's nixpkgs and its wrapper finds pipewiresrc, gtk4paintablesink, videoconvert and queue. Not started against the portal yet: the run needs the author at the machine.
 
