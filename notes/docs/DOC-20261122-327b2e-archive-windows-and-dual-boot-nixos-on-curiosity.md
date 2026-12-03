@@ -403,5 +403,5 @@ should record them.
 - [x] Run `cleanup-admin.ps1` elevated and reboot; `powercfg /h off`; shut down (A5–A7; done, reported 2026-12-01)
 - [x] From the live USB: capture `windows-c.wim` to `kumar/curiosity/`, `wimverify`, image the small partitions, `SHA256SUMS` (B, C; 2026-12-01)
 - [x] Shrink C: (D): 318 GiB, stopped by an MFT fragment; 1.53 TiB unallocated for NixOS. BitLocker "Protection On" again (2026-12-02)
-- [ ] Settle the install design in neusis (filesystem, LUKS, swap); new ADR superseding ADR-0014's no-install rule
-- [ ] Install NixOS with `canTouchEfiVariables = true`, check the boot entry, fix the clock (E)
+- [x] Settle the install design in neusis (filesystem, LUKS, swap); new ADR superseding ADR-0014's no-install rule (neusis ADR-0024: btrfs subvolumes on LUKS2 with TPM2 + passphrase, zram with an empty `@swap` for later hibernation)
+- [ ] Install NixOS with `canTouchEfiVariables = true`, check the boot entry, fix the clock (E) (installed 2026-12-02 by neusis docs/curiosity-install.md, boots through systemd-boot; Windows' `RealTimeIsUniversal` not confirmed from here)

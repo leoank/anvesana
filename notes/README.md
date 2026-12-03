@@ -36,10 +36,10 @@ in `docs/n1x-bringup-log.md`.
 - [ ] [[PHS-20261118-eazdd9]] RTX Spark replication
 - [ ] [[PHS-20261126-j578z8]] Phase 7 Rust workspace and library API
 - [ ] [[PHS-20261126-j578f8]] Phase 8 CPU microarchitecture characterisation
-- [ ] [[PHS-20261126-j578qm]] Phase 9 Continuous monitoring for the Grafana stack
+- [x] [[PHS-20261126-j578qm]] Phase 9 Continuous monitoring for the Grafana stack
 
 ## Open questions
-- Does the Linux collector work on real sysfs? It has only been tested on a synthetic tree.
+- Does the Linux collector work on real sysfs? It has only been tested on a synthetic tree. (2026-11-07: yes, `bench inventory collect` ran on bbaum-pc-7's live NixOS, phase 3.)
 - Is writing the EC through `MSI_ACPI.Set_AP` safe with the `Get_AP` layout, and which bytes hold the battery charge limit?
 - What does the `5B3CC38A-…` WMI event (notify 0xC0) carry: hotkeys, tablet mode, AC?
 - Where does Linux get tablet mode? MSI Center sets `ConvertibleSlateMode` itself; the sensor hub's hinge angle is the likely source.
@@ -100,6 +100,5 @@ rejects a bare link here. Newest last.
 - [[EXP-20261126-j57bhy]] Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity? Yes for the A725's ROB, both cores' FP schedulers, L1 and L2 TLBs, store forwarding and BTB levels; open: the X925's NOP count (954) and integer schedulers (+14 %), and the return stack, which the test cannot see on these cores (draft)
 - [[EXP-20261127-j6k89f]] What instruction fetch bandwidth and instruction latencies and throughputs do curiosity's X925 and A725 cores have? X925 10 per cycle to 64 KiB, A725 5; integer and FP rates as published (draft)
 - [[EXP-20261126-j57bak]] What do the M3 Max P-cores and E-cores look like on the same suite, and which tests does macOS prevent? A full P-core record and a partial E-core one (only a `taskpolicy -c background` process reaches the E-cores, and its clock wanders); core-to-core and huge pages impossible on macOS (draft)
-- [[EXP-20261127-j6k89f]] What instruction fetch bandwidth and instruction latencies and throughputs do curiosity's X925 and A725 cores have?
 - [[EXP-20261127-jtq8tp]] Which sensors can an unprivileged monitoring daemon read on curiosity (Linux) and rogue (macOS), from which interfaces, at what cost per sample?
 - [[EXP-20261202-rff1ca]] Does anvesana monitor --csv write the same telemetry.csv as hw/monitor.py, sampled side by side on curiosity and rogue?

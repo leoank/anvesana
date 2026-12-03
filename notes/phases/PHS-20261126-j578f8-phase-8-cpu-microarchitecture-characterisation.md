@@ -4,7 +4,7 @@ type: phase
 schema_version: 1
 title: Phase 8 CPU microarchitecture characterisation
 project: PRJ-0001
-status: planned           # planned | active | done | abandoned
+status: active            # planned | active | done | abandoned
 since: null               # the commit it started at: yajna phase start
 until: null               # the commit it finished at: yajna phase done
 created: 2026-11-26
