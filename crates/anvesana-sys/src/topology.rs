@@ -286,7 +286,12 @@ mod tests {
     #[test]
     fn detects_this_machine() {
         let t = Topology::detect().unwrap();
-        assert!(!t.cpus.is_empty());
         assert!(t.page_bytes >= 4096);
+        // A Nix build sandbox can hide the CPU list in sysfs (ghost001's does): nothing to
+        // list then, which is not a failure of detection.
+        if cfg!(target_os = "linux") && !std::path::Path::new("/sys/devices/system/cpu/online").exists() {
+            return;
+        }
+        assert!(!t.cpus.is_empty());
     }
 }
