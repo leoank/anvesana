@@ -4,7 +4,7 @@ type: experiment
 schema_version: 1
 title: Can nvidia-drm scale the N1X panel so GNOME offers a mirror mode with an external monitor?
 project: PRJ-0001
-status: planned           # planned | active | paused | concluded | abandoned
+status: active            # planned | active | paused | concluded | abandoned
 outcome: null             # null | positive | negative | inconclusive | infra
 influenced_by: []
 created: 2026-12-03
@@ -68,6 +68,8 @@ the common modes and GNOME mirrors?
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
+- [[RUN-20261203-j6natm]] H1 with the stock driver: modetest on eDP-1, overlay scaled x2 and 3440 to width (legacy), primary scaled x2 (atomic), against two controls (planned)
+- [[RUN-20261203-j6natm]] compute run, not yet described
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
