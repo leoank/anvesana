@@ -46,6 +46,10 @@ fi
 DIR=/org/gnome/desktop/peripherals/stylus/
 GUESS=default-04f3:4516/
 CONF=/mnt/sparkdata/config/n1x-pen.conf
+# /mnt/sparkdata is an automount: touching it with the drive unplugged waits ~90 s for the
+# device, in uninterruptible sleep, and a suspend in that window fails to freeze (curiosity,
+# 2026-12-03). Look for the drive itself first.
+have_drive() { [ -e /dev/disk/by-label/SPARKDATA ]; }
 
 usage() {
   cat <<'EOF'
@@ -120,7 +124,9 @@ show() {
       "$(val "$DIR${e}pressure-range" "[0, 100]")" \
       "$(val "$DIR${e}pressure-curve" "[0, 0, 100, 100]")"
   done
-  if [ -r "$CONF" ]; then
+  if ! have_drive; then
+    echo "saved: unknown (SPARKDATA is not plugged in)"
+  elif [ -r "$CONF" ]; then
     echo "saved ($CONF): $(tr '\n' ' ' < "$CONF")"
   else
     echo "saved: nothing (the live image starts from GNOME's defaults)"
@@ -128,6 +134,7 @@ show() {
 }
 
 load_conf() {    # sets R and C from the saved file
+  have_drive || return 1
   R=$(sed -n 's/^range=//p' "$CONF" 2>/dev/null); C=$(sed -n 's/^curve=//p' "$CONF" 2>/dev/null)
   [ -n "$R" ] && [ -n "$C" ]
 }
@@ -142,6 +149,8 @@ case ${1:-show} in
   curve)
     if ! { [ $# = 5 ] && num "$2" && num "$3" && num "$4" && num "$5"; }; then usage; exit 2; fi
     set_values "$(current | cut -d'|' -f1)" "[$2, $3, $4, $5]" ;;
+  save|forget)
+    have_drive || { echo "SPARKDATA is not plugged in; nothing to $1 to" >&2; exit 1; } ;;&
   save)
     cur=$(current)
     sudo mkdir -p "${CONF%/*}" &&
@@ -150,7 +159,7 @@ case ${1:-show} in
   forget) sudo rm -f "$CONF" && echo "removed $CONF" ;;
   # For the user service: apply the saved choice now, then to each stylus GNOME adds later.
   apply)
-    load_conf || { echo "nothing saved in $CONF"; exit 0; }
+    load_conf || { echo "nothing saved in $CONF (or SPARKDATA not plugged in)"; exit 0; }
     set_values "$R" "$C"
     seen=" $(entries | tr '\n' ' ') "
     dconf watch "$DIR" | while read -r _; do
