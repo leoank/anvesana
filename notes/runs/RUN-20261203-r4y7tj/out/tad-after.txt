@@ -1,0 +1,2 @@
+dc_alarm=0
+dc_status=0x00

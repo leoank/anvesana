@@ -68,9 +68,13 @@ since=$(date '+%Y-%m-%d %H:%M:%S')
 s0=$(cat /sys/power/suspend_stats/success)
 systemctl suspend
 # User space freezes inside the sleep below and continues after the resume.
-while [ "$(cat /sys/power/suspend_stats/success)" = "$s0" ] && [ "$(cat /sys/power/suspend_stats/fail)" = 0 ]; do
+# Wait for the next successful suspend; a failed attempt (a task refusing to freeze) is
+# retried by the kernel, so failures are counted, not waited on. Give up after SECS + 10 min.
+f0=$(cat /sys/power/suspend_stats/fail)
+while [ "$(cat /sys/power/suspend_stats/success)" = "$s0" ] && [ $(( $(date +%s) - t_arm )) -lt $((secs + 600)) ]; do
   sleep 1
 done
+echo "suspend failures during the run: $(( $(cat /sys/power/suspend_stats/fail) - f0 ))" > "$out/suspend-failures.txt"
 snap after > "$out/after.json"
 t_wake=$(date +%s)
 cp /proc/interrupts "$out/interrupts-after.txt"

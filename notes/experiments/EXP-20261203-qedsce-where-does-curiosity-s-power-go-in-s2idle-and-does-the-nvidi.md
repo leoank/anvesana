@@ -57,6 +57,31 @@ each re-suspended by the closed lid: not a wake storm.
    install, under another driver) with a recovery plan, or read what the PEP asks of the
    SoC on Windows.
 
+Revised after RUN 2 (2026-12-03, 22:50). Correction to *What is known going in*: the
+cpuidle list shows only the CPU-local states, but NVIDIA's kernel (Ubuntu delta,
+`drivers/acpi/processor_idle.c`) builds the firmware's hierarchical `_LPI` (cluster and
+system levels) into generic power domains with PSCI OS-initiated mode, and this boot logs
+`ACPI: hierarchical LPI coordination enabled`. In s2idle each CPU's
+`acpi_idle_lpi_enter_s2idle` asks its domain for its deepest state. So the question is
+whether the cluster and system states are entered, rejected by the firmware, or entered
+and still shallow; their counters are in debugfs (`/sys/kernel/debug/pm_genpd/*/idle_states`,
+root only). The same delta has the PEP's role in `mtk_pwrap` (NVDA6210): I2C, SPI, PCIe and
+the audio front end power their SSPM domains down through it in suspend; the six xHCI
+controllers do not call it. The USB4 resource release it makes once xHCI has bound (which
+NVIDIA's comment says otherwise blocks the deepest suspend state) does fire on every boot.
+
+4. Probe: before and after a 2-min s2idle woken by the DC timer, as root, the power-domain
+   idle-state counters (usage, rejected) and summary, per-CPU s2idle entries and wakeup
+   sources; also 2 min awake with the screen blanked, as the idle reference the screen-on
+   one is not. Decides between 5 and 6.
+5. If the system state is never entered or is rejected: find what holds it (the DPMT's
+   76 device constraints against Linux's device states at suspend; the USB domains are the
+   first suspects), powering candidates down through `mtk_pwrap`'s sysfs before a suspend.
+6. If it is entered and the draw stays high: `deep`, staged with `pm_test` (devices,
+   platform, processors, core; each resumes by itself after 5 s) before one real `deep`
+   with the DC timer, the charge counter saved to disk first so that a forced restart
+   still tells slept (low drain) from hung (high drain).
+
 ## Success criteria
 
 A sleep power in watts for each arm from the charge counter (not from upower's percentage),
@@ -67,7 +92,8 @@ Done when either suspend draws under ~2 W or the remaining draw has a named caus
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261203-qethzp]] baseline, 615.78.08 with S0ix off: 15.8 W in a 17.5-min s2idle against 12.2 W awake; H1 holds; the DC timer woke it 149 s late (or something else did)
-- [[RUN-20261203-r4y7tj]] S0ix arm: the baseline on a boot with `nvidia.NVreg_EnableS0ixPowerManagement=1`; planned
+- [[RUN-20261203-r4y7tj]] S0ix arm: 18.7 W asleep with `nvidia.NVreg_EnableS0ixPowerManagement=1`, no drop (H2 fails); the DC timer woke it 25 s late
+- [[RUN-20261203-s98261]] probe: power-domain idle states across a 2-min s2idle, awake draw with the screen off; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

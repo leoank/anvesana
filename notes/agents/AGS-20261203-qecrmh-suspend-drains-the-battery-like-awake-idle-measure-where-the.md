@@ -9,7 +9,7 @@ session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-03T21:20+00:00
 finished: null
-created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp]
+created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp, RUN-20261203-r4y7tj, RUN-20261203-s98261]
 edited_entities: []
 outcome: pending          # done | failed | aborted | pending
 created: 2026-12-03
@@ -31,3 +31,12 @@ re-suspended by the lid. Suspects: the GPU (`EnableS0ixPowerManagement: 0`), and
 which ACPI gives only core-level idle states. The ACPI time-and-alarm device (rtc1,
 `ACPI000E`) can wake on battery, so I planned timed suspends measured by the charge counter:
 [[EXP-20261203-qedsce]], baseline [[RUN-20261203-qethzp]] for Ank to run.
+
+Baseline [[RUN-20261203-qethzp]]: 15.8 W asleep against 12.2 W awake. S0ix arm
+[[RUN-20261203-r4y7tj]] (a one-off `nvidia-s0ix` boot entry in neusis, since removed): 18.7 W,
+no gain. Reading NVIDIA's Ubuntu kernel delta corrected my first account: the firmware's
+cluster and system idle states exist as power domains under PSCI OS-initiated mode; whether
+s2idle reaches them is what [[RUN-20261203-s98261]] reads. Housekeeping on Ank's request:
+the neusis entry removed (it was never committed); `n1x-pen` no longer touches the
+SPARKDATA automount when the drive is absent (its 90-s hang had made a suspend fail to
+freeze).
