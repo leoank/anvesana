@@ -27,6 +27,14 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    # launchd opens StandardErrorPath as the job's user, and `nobody` cannot create a file in
+    # /var/log: the job then exits 78 (EX_CONFIG) before the program runs. Make the file and
+    # give it to `nobody` before the daemons are loaded.
+    system.activationScripts.extraActivation.text = ''
+      touch /var/log/anvesana-monitor.log
+      chown nobody /var/log/anvesana-monitor.log
+      chmod 0644 /var/log/anvesana-monitor.log
+    '';
     launchd.daemons.anvesana-monitor.serviceConfig = {
       ProgramArguments = [ (lib.getExe cfg.package) "monitor" "--listen" cfg.listen "--interval" (toString cfg.interval) ];
       UserName = "nobody";
