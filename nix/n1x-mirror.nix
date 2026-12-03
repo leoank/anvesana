@@ -15,6 +15,15 @@ stdenvNoCC.mkDerivation {
     mkdir -p $out/bin
     { echo "#!${python}/bin/python3"; tail -n +2 ${./n1x-mirror.py}; } > $out/bin/n1x-mirror
     chmod +x $out/bin/n1x-mirror
+    install -Dm644 /dev/stdin $out/share/applications/n1x-mirror.desktop <<EOF
+    [Desktop Entry]
+    Type=Application
+    Name=Mirror Display
+    Comment=Show the built-in screen full-screen on the external monitor (Esc to close)
+    Exec=n1x-mirror
+    Icon=video-display
+    Categories=Utility;
+    EOF
   '';
   meta.mainProgram = "n1x-mirror";
 }

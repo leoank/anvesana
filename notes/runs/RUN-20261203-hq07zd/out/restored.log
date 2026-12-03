@@ -1,0 +1,34 @@
+n1x-mirror: pipewiresrc fd=11 path=104 do-timestamp=true keepalive-time=1000 ! queue max-size-buffers=2 leaky=downstream ! gtk4paintablesink name=sink sync=false
+n1x-mirror: full screen on None-2
+
+(python3:171183): GStreamer-CRITICAL **: 16:15:44.843: gst_mini_object_unref: assertion 'mini_object != NULL' failed
+
+(python3:171183): Gdk-WARNING **: 16:15:45.004: vkAcquireNextImageKHR(): A surface has changed in such a way that it is no longer compatible with the swapchain. (VK_ERROR_OUT_OF_DATE_KHR) (-1000001004)
+
+(python3:171183): Gdk-WARNING **: 16:15:46.821: vkAcquireNextImageKHR(): A swapchain no longer matches the surface properties exactly, but can still be used to present to the surface successfully. (VK_SUBOPTIMAL_KHR) (1000001003)
+
+(python3:171183): Gdk-WARNING **: 16:15:46.855: vkAcquireNextImageKHR(): A surface has changed in such a way that it is no longer compatible with the swapchain. (VK_ERROR_OUT_OF_DATE_KHR) (-1000001004)
+
+(python3:171183): Gdk-WARNING **: 16:15:47.737: vkAcquireNextImageKHR(): A swapchain no longer matches the surface properties exactly, but can still be used to present to the surface successfully. (VK_SUBOPTIMAL_KHR) (1000001003)
+
+(python3:171183): Gdk-WARNING **: 16:15:48.167: vkAcquireNextImageKHR(): A surface has changed in such a way that it is no longer compatible with the swapchain. (VK_ERROR_OUT_OF_DATE_KHR) (-1000001004)
+n1x-mirror: 36.6 fps, cpu 118% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 53.6 fps, cpu 145% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 25.0 fps, cpu 82% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+
+(python3:171183): Gdk-WARNING **: 16:16:03.511: vkAcquireNextImageKHR(): A swapchain no longer matches the surface properties exactly, but can still be used to present to the surface successfully. (VK_SUBOPTIMAL_KHR) (1000001003)
+n1x-mirror: 53.3 fps, cpu 122% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+
+(python3:171183): Gdk-WARNING **: 16:16:05.084: vkAcquireNextImageKHR(): A surface has changed in such a way that it is no longer compatible with the swapchain. (VK_ERROR_OUT_OF_DATE_KHR) (-1000001004)
+n1x-mirror: 56.2 fps, cpu 166% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 51.2 fps, cpu 160% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 55.3 fps, cpu 144% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 62.9 fps, cpu 157% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 60.6 fps, cpu 164% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 64.8 fps, cpu 166% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 66.1 fps, cpu 146% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+
+(python3:171183): Gdk-WARNING **: 16:16:42.894: vkAcquireNextImageKHR(): A swapchain no longer matches the surface properties exactly, but can still be used to present to the surface successfully. (VK_SUBOPTIMAL_KHR) (1000001003)
+
+(python3:171183): Gdk-WARNING **: 16:16:43.132: vkAcquireNextImageKHR(): A surface has changed in such a way that it is no longer compatible with the swapchain. (VK_ERROR_OUT_OF_DATE_KHR) (-1000001004)
+n1x-mirror: 57.9 fps, cpu 152% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1

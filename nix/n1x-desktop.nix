@@ -219,7 +219,10 @@ in
   hardware.bluetooth.enable = lib.mkDefault true;
   hardware.sensor.iio.enable = lib.mkDefault true;
   services.fprintd.enable = lib.mkDefault false;
-  environment.systemPackages = [ sensorsTool penTool ];
+  # n1x-mirror: GNOME cannot mirror the panel (it offers only 3840x2400 on nvidia-drm, so no mode
+  # is shared with an external monitor); this shows it full-screen on the other monitor through
+  # the ScreenCast portal instead (EXP-20261203-hq07fn).
+  environment.systemPackages = [ sensorsTool penTool (pkgs.callPackage ./n1x-mirror.nix { }) ];
 
   # n1x.nix ignores the lid (the benchmark image must not sleep mid-run); a laptop desktop should
   # suspend on lid close, on battery and on AC.

@@ -102,5 +102,5 @@ rejects a bare link here. Newest last.
 - [[EXP-20261126-j57bak]] What do the M3 Max P-cores and E-cores look like on the same suite, and which tests does macOS prevent? A full P-core record and a partial E-core one (only a `taskpolicy -c background` process reaches the E-cores, and its clock wanders); core-to-core and huge pages impossible on macOS (draft)
 - [[EXP-20261127-jtq8tp]] Which sensors can an unprivileged monitoring daemon read on curiosity (Linux) and rogue (macOS), from which interfaces, at what cost per sample?
 - [[EXP-20261202-rff1ca]] Does anvesana monitor --csv write the same telemetry.csv as hw/monitor.py, sampled side by side on curiosity and rogue?
-- [[EXP-20261203-hmds0e]] Can nvidia-drm scale the N1X panel so GNOME offers a mirror mode with an external monitor?
-- [[EXP-20261203-hq07fn]] Can a ScreenCast-portal viewer mirror curiosity's panel onto an external monitor under GNOME, smoothly and cheaply?
+- [[EXP-20261203-hmds0e]] Can nvidia-drm scale the N1X panel so GNOME offers a mirror mode with an external monitor? (planned: modetest on eDP-1 first, then a scaling patch)
+- [[EXP-20261203-hq07fn]] Can a ScreenCast-portal viewer mirror the panel onto an external monitor under GNOME? Yes as a stopgap: no dialog after the first start, DMA-BUF straight to the sink, ~56 fps; CPU 143 % of a core measured during an unrelated build; ships as n1x-mirror (draft)

@@ -4,8 +4,8 @@ type: experiment
 schema_version: 1
 title: Can a ScreenCast-portal viewer mirror curiosity's panel onto an external monitor under GNOME, smoothly and cheaply?
 project: PRJ-0001
-status: planned           # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded         # planned | active | paused | concluded | abandoned
+outcome: positive         # null | positive | negative | inconclusive | infra
 influenced_by: []
 created: 2026-12-03
 author: agent:claude
@@ -53,8 +53,17 @@ driver: a steady frame rate, little CPU, and no dialog after the first start?
 ## Runs
 One line per run after its link, what was tried and what it showed; `yajna validate`
 rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261203-hq07zd]] first start with the picker, a restored start for 60 s under a window drag and a video, then with videoconvert (planned)
+- [[RUN-20261203-hq07zd]] picker once, then restored without it (0.05 s); DMA-BUF straight to the sink; median 55.8 fps under a drag and video, but 143 % of a CPU core
 - [[RUN-20261203-hq07zd]] compute run, not yet described
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+Positive, as a stopgap ([[RUN-20261203-hq07zd]]). H1 and H2 hold: after the first start's picker
+the portal's restore token gives the panel's stream in 0.05 s with no dialog, and PipeWire hands
+DMA-BUF frames (AR24, NVIDIA block-linear) straight to `gtk4paintablesink`, no conversion needed.
+The frame rate meets the criterion (median 55.8 per second under a window drag and a video) and
+the author found the picture on the Dell fine. The CPU criterion was not met as measured, 143 %
+of one core, but the author was building in another session at the time, so the number is not
+the viewer's alone; it was not measured again, by the author's call that the viewer only has to
+be good enough because the real fix belongs in nvidia-drm ([[EXP-20261203-hmds0e]]). The viewer
+ships in `nixosModules.n1x-desktop` as `n1x-mirror` ("Mirror Display"). If it is ever kept
+running for long, measure its CPU on an idle machine first.

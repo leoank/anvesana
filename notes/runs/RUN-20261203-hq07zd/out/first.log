@@ -1,0 +1,10 @@
+n1x-mirror: pipewiresrc fd=11 path=104 do-timestamp=true keepalive-time=1000 ! queue max-size-buffers=2 leaky=downstream ! gtk4paintablesink name=sink sync=false
+n1x-mirror: full screen on None-2
+
+(python3:171012): GStreamer-CRITICAL **: 16:15:11.263: gst_mini_object_unref: assertion 'mini_object != NULL' failed
+
+(python3:171012): Gdk-WARNING **: 16:15:11.580: vkAcquireNextImageKHR(): A surface has changed in such a way that it is no longer compatible with the swapchain. (VK_ERROR_OUT_OF_DATE_KHR) (-1000001004)
+n1x-mirror: 30.6 fps, cpu 91% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 45.6 fps, cpu 118% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 21.2 fps, cpu 58% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
+n1x-mirror: 1.0 fps, cpu 1% of a core, caps video/x-raw(memory:DMABuf), drm-format=(string)AR24:0x0300000000e08014, format=(string)DMA_DRM, interlace-mode=(string)progressive, width=(int)3840, height=(int)2400, framerate=(fraction)0/1, max-framerate=(fraction)15728665/131072, colorimetry=(string)0:0:4:1
