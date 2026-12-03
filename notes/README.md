@@ -104,3 +104,4 @@ rejects a bare link here. Newest last.
 - [[EXP-20261202-rff1ca]] Does anvesana monitor --csv write the same telemetry.csv as hw/monitor.py, sampled side by side on curiosity and rogue?
 - [[EXP-20261203-hmds0e]] Can nvidia-drm scale the N1X panel so GNOME offers a mirror mode with an external monitor? (planned: modetest on eDP-1 first, then a scaling patch)
 - [[EXP-20261203-hq07fn]] Can a ScreenCast-portal viewer mirror the panel onto an external monitor under GNOME? Yes as a stopgap: no dialog after the first start, DMA-BUF straight to the sink, ~56 fps; CPU 143 % of a core measured during an unrelated build; ships as n1x-mirror (draft)
+- [[EXP-20261203-qedsce]] Where does curiosity's power go in s2idle, and does the NVIDIA driver's S0ix mode cut it?
