@@ -82,6 +82,14 @@ NVIDIA's comment says otherwise blocks the deepest suspend state) does fire on e
    with the DC timer, the charge counter saved to disk first so that a forced restart
    still tells slept (low drain) from hung (high drain).
 
+Revised after the probe (2026-12-03, 23:45): the system state is entered in s2idle and the
+draw is still 9-11 W above awake idle with the screen off, so suspend adds power rather than
+failing to save it. Before `deep`:
+
+7. Find the stage that adds it with the kernel's suspend test (`pm_test` freezer, devices,
+   platform, held 180 s each) against awake and a real s2idle, all in one run
+   ([[RUN-20261203-t2x1yw]]).
+
 ## Success criteria
 
 A sleep power in watts for each arm from the charge counter (not from upower's percentage),
@@ -93,7 +101,8 @@ One line per run after its link, what was tried and what it showed; `yajna valid
 rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261203-qethzp]] baseline, 615.78.08 with S0ix off: 15.8 W in a 17.5-min s2idle against 12.2 W awake; H1 holds; the DC timer woke it 149 s late (or something else did)
 - [[RUN-20261203-r4y7tj]] S0ix arm: 18.7 W asleep with `nvidia.NVreg_EnableS0ixPowerManagement=1`, no drop (H2 fails); the DC timer woke it 25 s late
-- [[RUN-20261203-s98261]] probe: power-domain idle states across a 2-min s2idle, awake draw with the screen off; planned
+- [[RUN-20261203-s98261]] probe: awake 11.5 W screen on, 7.2 W screen off, so s2idle adds 9-11 W; s2idle does reach the system power domain's state (1845 entries, 16 rejected), which awake idle never uses (sleep-phase snapshot lost to an expired sudo timestamp)
+- [[RUN-20261203-t2x1yw]] the suspend stages held 180 s each (`pm_test` freezer, devices, platform) against awake and a real s2idle; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

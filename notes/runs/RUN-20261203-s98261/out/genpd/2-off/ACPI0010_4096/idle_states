@@ -1,0 +1,3 @@
+State  Time(ms)       Usage      Rejected   Above      Below      S2idle
+S0     0              0          0          0          0          0
+S1     1029278        273906     13562      62125      0          1845

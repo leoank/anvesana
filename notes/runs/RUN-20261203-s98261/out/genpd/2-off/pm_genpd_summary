@@ -1,0 +1,51 @@
+domain                          status          children        performance
+    /device                         runtime status                  managed by
+------------------------------------------------------------------------------
+ACPI0007:19                     off-0                           0
+    acpi_lpi:CPU19                  suspended                   0           SW
+ACPI0007:18                     off-0                           0
+    acpi_lpi:CPU18                  suspended                   0           SW
+ACPI0007:17                     off-0                           0
+    acpi_lpi:CPU17                  suspended                   0           SW
+ACPI0007:16                     on                              0
+    acpi_lpi:CPU16                  active                      0           SW
+ACPI0007:15                     off-0                           0
+    acpi_lpi:CPU15                  suspended                   0           SW
+ACPI0007:14                     off-0                           0
+    acpi_lpi:CPU14                  suspended                   0           SW
+ACPI0007:13                     off-0                           0
+    acpi_lpi:CPU13                  suspended                   0           SW
+ACPI0007:12                     off-0                           0
+    acpi_lpi:CPU12                  suspended                   0           SW
+ACPI0007:11                     off-0                           0
+    acpi_lpi:CPU11                  suspended                   0           SW
+ACPI0007:10                     off-0                           0
+    acpi_lpi:CPU10                  suspended                   0           SW
+ACPI0007:9                      off-0                           0
+    acpi_lpi:CPU9                   suspended                   0           SW
+ACPI0007:8                      on                              0
+    acpi_lpi:CPU8                   active                      0           SW
+ACPI0007:7                      off-0                           0
+    acpi_lpi:CPU7                   suspended                   0           SW
+ACPI0007:6                      off-0                           0
+    acpi_lpi:CPU6                   suspended                   0           SW
+ACPI0007:5                      off-0                           0
+    acpi_lpi:CPU5                   suspended                   0           SW
+ACPI0007:4                      on                              0
+    acpi_lpi:CPU4                   active                      0           SW
+ACPI0007:3                      on                              0
+    acpi_lpi:CPU3                   active                      0           SW
+ACPI0007:2                      off-0                           0
+    acpi_lpi:CPU2                   suspended                   0           SW
+ACPI0007:1                      off-0                           0
+    acpi_lpi:CPU1                   suspended                   0           SW
+ACPI0007:0                      on                              0
+    acpi_lpi:CPU0                   active                      0           SW
+ACPI0010:257                    on                              0
+                                                ACPI0007:10, ACPI0007:11, ACPI0007:12, ACPI0007:13, ACPI0007:14, ACPI0007:15, ACPI0007:16, ACPI0007:17, ACPI0007:18, ACPI0007:19
+ACPI0010:65536                  on                              0
+                                                ACPI0010:4096
+ACPI0010:4096                   on                              0
+                                                ACPI0010:256, ACPI0010:257
+ACPI0010:256                    on                              0
+                                                ACPI0007:0, ACPI0007:1, ACPI0007:2, ACPI0007:3, ACPI0007:4, ACPI0007:5, ACPI0007:6, ACPI0007:7, ACPI0007:8, ACPI0007:9

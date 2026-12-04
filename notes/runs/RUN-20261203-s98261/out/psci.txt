@@ -1,0 +1,9 @@
+PSCIv1.1
+SMC Calling Convention v1.5
+OSI is supported
+Original StateID format is used
+SYSTEM_SUSPEND is supported
+SET_SUSPEND_MODE is supported
+SYSTEM_RESET2 is supported
+MEM_PROTECT is supported
+MEM_PROTECT_CHECK_RANGE is supported
