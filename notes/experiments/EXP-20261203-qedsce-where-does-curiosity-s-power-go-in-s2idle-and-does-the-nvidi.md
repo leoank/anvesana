@@ -103,6 +103,15 @@ and the LPS0 calls; the draw comes in the s2idle loop, with the firmware's deep 
    never entered ([[RUN-20261207-jbm6zx]]). If that drops toward awake idle, the deep
    states are the cost; then look for a way to keep s2idle out of the system state alone.
 
+Revised after the core-off test (2026-12-07, 19:00): [[RUN-20261207-jbm6zx]] puts ~6 W on the
+deep idle hierarchy in s2idle. The system state's _LPI latency and residency are
+0xFFFFFFFF us (never chosen awake), and NVIDIA's kernel lets a domain state be disabled at
+runtime (debugfs `state_disable`, honoured by s2idle).
+
+9. s2idle with the system state alone disabled, and with system and package disabled
+   ([[RUN-20261207-mp9ez2]]). If the first drops to awake idle or below, keeping s2idle out
+   of the system state is the fix to carry, until the firmware's system state works.
+
 ## Success criteria
 
 A sleep power in watts for each arm from the charge counter (not from upower's percentage),
@@ -117,7 +126,8 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261203-s98261]] probe: awake 11.5 W screen on, 7.2 W screen off, so s2idle adds 9-11 W; s2idle does reach the system power domain's state (1845 entries, 16 rejected), which awake idle never uses (sleep-phase snapshot lost to an expired sudo timestamp)
 - [[RUN-20261203-t2x1yw]] the suspend stages held 180 s each (`pm_test` freezer, devices, platform) against awake and a real s2idle: no figures (counter stalled near full; the holds tripped systemd's service watchdogs; platform and s2idle failed to freeze on a hung n1x-pen); freezer and devices hold and resume cleanly
 - [[RUN-20261204-3fm6df]] the stage test again: freezer 6.8 W, devices 9.9 W, platform 6.2 W against 7.4 W awake, real s2idle 15.5 W; the 9 W is in the s2idle loop, which sits in the system domain's state ~0.51 s at a time
-- [[RUN-20261207-jbm6zx]] s2idle with and without the core-off state LPI-1 (which gates the cluster, package and system states), against awake WFI-only; planned
+- [[RUN-20261207-jbm6zx]] s2idle 13.2 W with the deep idle states, 7.2 W with LPI-1 disabled (no cluster/package/system states, 48 C instead of 60); the DC timer then never wakes it (keyboard did)
+- [[RUN-20261207-mp9ez2]] s2idle with only the system state disabled (genpd `state_disable`), and with system and package disabled, against s2idle as usual; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

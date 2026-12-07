@@ -9,7 +9,7 @@ session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-03T21:20+00:00
 finished: null
-created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp, RUN-20261203-r4y7tj, RUN-20261203-s98261, RUN-20261203-t2x1yw, RUN-20261204-3fm6df, RUN-20261207-jbm6zx]
+created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp, RUN-20261203-r4y7tj, RUN-20261203-s98261, RUN-20261203-t2x1yw, RUN-20261204-3fm6df, RUN-20261207-jbm6zx, RUN-20261207-mp9ez2]
 edited_entities: []
 outcome: pending          # done | failed | aborted | pending
 created: 2026-12-03
@@ -45,7 +45,7 @@ Probe [[RUN-20261203-s98261]]: 7.2 W awake with the screen blanked, so s2idle ad
 although it does reach the system power domain's state. The stage test
 [[RUN-20261203-t2x1yw]] measured nothing. The counter was stalled near full, and the 180-s
 holds tripped systemd's 3-min service watchdogs. logind's restart brought up a greeter
-session, whose old `n1x-pen` hung on the automount. Rerun written as [[RUN-20261204-3fm6df, RUN-20261207-jbm6zx]]:
+session, whose old `n1x-pen` hung on the automount. Rerun written as [[RUN-20261204-3fm6df, RUN-20261207-jbm6zx, RUN-20261207-mp9ez2]]:
 service watchdogs off for the run (my call: the alternative was holds under ~45 s), 90-s
 holds in two rounds, and a busy-CPU control.
 
@@ -53,5 +53,14 @@ Rerun [[RUN-20261204-3fm6df]] (2026-12-07, after comin deployed the n1x-pen fix)
 6.8 W, devices 9.9 W, platform 6.2 W, awake 7.4 W, real s2idle 15.5 W. The drivers and the
 LPS0 calls are cleared; in s2idle the machine sits in the system domain's state ~0.51 s at
 a time. The busy-CPU control was a mistake (arm64's mdelay does not burn a core). Next,
-[[RUN-20261207-jbm6zx]]: s2idle with the core-off state LPI-1 disabled, which keeps the
+[[RUN-20261207-jbm6zx, RUN-20261207-mp9ez2]]: s2idle with the core-off state LPI-1 disabled, which keeps the
 firmware's cluster, package and system states out.
+
+[[RUN-20261207-jbm6zx, RUN-20261207-mp9ez2]]: s2idle 13.2 W with the deep idle states, 7.2 W with LPI-1 disabled
+on every CPU. The firmware's hierarchy, most likely its system state, costs ~6 W in s2idle;
+without it, the DC timer does not wake the machine.
+
+Reading NVIDIA's delta for what the firmware expects (Ank chose this over a stopgap or a
+kernel rebuild): the system state's _LPI latency and residency are 0xFFFFFFFF us, and the
+delta's genpd has a writable debugfs `state_disable` that s2idle honours, so the system
+state can be kept out at runtime. Test written as [[RUN-20261207-mp9ez2]].
