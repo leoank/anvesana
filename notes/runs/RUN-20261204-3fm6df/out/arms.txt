@@ -1,0 +1,12 @@
+awake 1 rc=0 suspend_success+=0 fail+=0
+busy 1 rc=0 suspend_success+=0 fail+=0
+freezer 1 rc=0 suspend_success+=1 fail+=0
+devices 1 rc=0 suspend_success+=1 fail+=0
+platform 1 rc=0 suspend_success+=1 fail+=0
+s2idle 1 rc=0 suspend_success+=1 fail+=0
+awake 2 rc=0 suspend_success+=0 fail+=0
+busy 2 rc=0 suspend_success+=0 fail+=0
+freezer 2 rc=0 suspend_success+=1 fail+=0
+devices 2 rc=0 suspend_success+=1 fail+=0
+platform 2 rc=0 suspend_success+=1 fail+=0
+s2idle 2 rc=0 suspend_success+=1 fail+=0

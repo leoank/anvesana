@@ -96,6 +96,13 @@ service watchdogs. The rerun ([[RUN-20261204-3fm6df]]) has service watchdogs off
 in two rounds, a busy-CPU awake control for the holds' own spin, and a start only at 95 % or
 less with the counter seen moving.
 
+Revised after the stage rerun (2026-12-07, 16:55): [[RUN-20261204-3fm6df]] clears the drivers
+and the LPS0 calls; the draw comes in the s2idle loop, with the firmware's deep idle states.
+
+8. s2idle with LPI-1 disabled on every CPU, so the cluster, package and system states are
+   never entered ([[RUN-20261207-jbm6zx]]). If that drops toward awake idle, the deep
+   states are the cost; then look for a way to keep s2idle out of the system state alone.
+
 ## Success criteria
 
 A sleep power in watts for each arm from the charge counter (not from upower's percentage),
@@ -109,7 +116,8 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261203-r4y7tj]] S0ix arm: 18.7 W asleep with `nvidia.NVreg_EnableS0ixPowerManagement=1`, no drop (H2 fails); the DC timer woke it 25 s late
 - [[RUN-20261203-s98261]] probe: awake 11.5 W screen on, 7.2 W screen off, so s2idle adds 9-11 W; s2idle does reach the system power domain's state (1845 entries, 16 rejected), which awake idle never uses (sleep-phase snapshot lost to an expired sudo timestamp)
 - [[RUN-20261203-t2x1yw]] the suspend stages held 180 s each (`pm_test` freezer, devices, platform) against awake and a real s2idle: no figures (counter stalled near full; the holds tripped systemd's service watchdogs; platform and s2idle failed to freeze on a hung n1x-pen); freezer and devices hold and resume cleanly
-- [[RUN-20261204-3fm6df]] the stage test again: 90-s holds in two rounds, service watchdogs off, a busy-CPU control, started at 95 % or less; planned
+- [[RUN-20261204-3fm6df]] the stage test again: freezer 6.8 W, devices 9.9 W, platform 6.2 W against 7.4 W awake, real s2idle 15.5 W; the 9 W is in the s2idle loop, which sits in the system domain's state ~0.51 s at a time
+- [[RUN-20261207-jbm6zx]] s2idle with and without the core-off state LPI-1 (which gates the cluster, package and system states), against awake WFI-only; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

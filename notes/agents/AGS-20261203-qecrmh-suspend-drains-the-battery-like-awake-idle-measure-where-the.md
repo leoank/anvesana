@@ -9,7 +9,7 @@ session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-03T21:20+00:00
 finished: null
-created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp, RUN-20261203-r4y7tj, RUN-20261203-s98261, RUN-20261203-t2x1yw, RUN-20261204-3fm6df]
+created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp, RUN-20261203-r4y7tj, RUN-20261203-s98261, RUN-20261203-t2x1yw, RUN-20261204-3fm6df, RUN-20261207-jbm6zx]
 edited_entities: []
 outcome: pending          # done | failed | aborted | pending
 created: 2026-12-03
@@ -45,6 +45,13 @@ Probe [[RUN-20261203-s98261]]: 7.2 W awake with the screen blanked, so s2idle ad
 although it does reach the system power domain's state. The stage test
 [[RUN-20261203-t2x1yw]] measured nothing. The counter was stalled near full, and the 180-s
 holds tripped systemd's 3-min service watchdogs. logind's restart brought up a greeter
-session, whose old `n1x-pen` hung on the automount. Rerun written as [[RUN-20261204-3fm6df]]:
+session, whose old `n1x-pen` hung on the automount. Rerun written as [[RUN-20261204-3fm6df, RUN-20261207-jbm6zx]]:
 service watchdogs off for the run (my call: the alternative was holds under ~45 s), 90-s
 holds in two rounds, and a busy-CPU control.
+
+Rerun [[RUN-20261204-3fm6df]] (2026-12-07, after comin deployed the n1x-pen fix): freezer
+6.8 W, devices 9.9 W, platform 6.2 W, awake 7.4 W, real s2idle 15.5 W. The drivers and the
+LPS0 calls are cleared; in s2idle the machine sits in the system domain's state ~0.51 s at
+a time. The busy-CPU control was a mistake (arm64's mdelay does not burn a core). Next,
+[[RUN-20261207-jbm6zx]]: s2idle with the core-off state LPI-1 disabled, which keeps the
+firmware's cluster, package and system states out.
