@@ -9,7 +9,7 @@ session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-03T21:20+00:00
 finished: null
-created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp, RUN-20261203-r4y7tj, RUN-20261203-s98261, RUN-20261203-t2x1yw]
+created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp, RUN-20261203-r4y7tj, RUN-20261203-s98261, RUN-20261203-t2x1yw, RUN-20261204-3fm6df]
 edited_entities: []
 outcome: pending          # done | failed | aborted | pending
 created: 2026-12-03
@@ -40,3 +40,11 @@ s2idle reaches them is what [[RUN-20261203-s98261]] reads. Housekeeping on Ank's
 the neusis entry removed (it was never committed); `n1x-pen` no longer touches the
 SPARKDATA automount when the drive is absent (its 90-s hang had made a suspend fail to
 freeze).
+
+Probe [[RUN-20261203-s98261]]: 7.2 W awake with the screen blanked, so s2idle adds 9-11 W,
+although it does reach the system power domain's state. The stage test
+[[RUN-20261203-t2x1yw]] measured nothing. The counter was stalled near full, and the 180-s
+holds tripped systemd's 3-min service watchdogs. logind's restart brought up a greeter
+session, whose old `n1x-pen` hung on the automount. Rerun written as [[RUN-20261204-3fm6df]]:
+service watchdogs off for the run (my call: the alternative was holds under ~45 s), 90-s
+holds in two rounds, and a busy-CPU control.

@@ -1,0 +1,214 @@
+[14954.967263] curiosity kernel: PM: suspend entry (s2idle)
+[14955.000176] curiosity kernel: Filesystems sync: 0.033 seconds
+[15140.146203] curiosity kernel: Freezing user space processes
+[15140.146220] curiosity kernel: Freezing user space processes completed (elapsed 0.003 seconds)
+[15140.146226] curiosity kernel: OOM killer disabled.
+[15140.146234] curiosity kernel: Freezing remaining freezable tasks
+[15140.146238] curiosity kernel: Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[15140.146242] curiosity kernel: PM: suspend debug: Waiting for 180 second(s).
+[15140.146247] curiosity kernel: OOM killer enabled.
+[15140.146250] curiosity kernel: Restarting tasks: Starting
+[15140.146254] curiosity kernel: coredump: 779(systemd-timesyn): |/nix/store/7fi9362lrjgnj1y6mvjma8i9vkphkm1x-systemd/lib/systemd/systemd-coredump pipe failed
+[15140.146258] curiosity kernel: Restarting tasks: Done
+[15140.146262] curiosity kernel: efivarfs: resyncing variable state
+[15140.146269] curiosity systemd[1]: systemd-timesyncd.service: Main process exited, code=killed, status=6/ABRT
+[15140.146274] curiosity systemd[1]: systemd-timesyncd.service: Failed with result 'watchdog'.
+[15140.146279] curiosity systemd[1]: systemd-timesyncd.service: Consumed 257ms CPU time over 4h 12min 12.080s wall clock time, 12.4M memory peak, 11.1M read from disk, 34.4K incoming IP traffic, 37.9K outgoing IP traffic.
+[15140.146284] curiosity systemd[1]: systemd-timesyncd.service: Scheduled restart job, restart counter is at 1.
+[15140.146288] curiosity systemd[1]: Starting Network Time Synchronization...
+[15140.146294] curiosity systemd-coredump[24784]: Process 761 (systemd-journal) of user 0 terminated abnormally with signal 6/ABRT, processing...
+[15140.146299] curiosity kernel: efivarfs: finished resyncing variable state
+[15140.146302] curiosity kernel: random: crng reseeded on system resumption
+[15140.146306] curiosity systemd[1]: Started Network Time Synchronization.
+[15140.146311] curiosity systemd-coredump[24784]: Process 761 (systemd-journal) of user 0 dumped core.
+[15140.146315] curiosity systemd-coredump[24784]: Coredump diverted to /var/lib/systemd/coredump/core.systemd-journal.0.cc88b1219828402b93ea445710a60e22.761.1796352841000000.zst
+[15140.146319] curiosity systemd-coredump[24784]: Module libzstd.so.1 without build-id.
+[15140.146325] curiosity systemd-coredump[24784]: Module libacl.so.1 without build-id.
+[15140.146329] curiosity systemd-coredump[24784]: Stack trace of thread 761:
+[15140.146333] curiosity systemd-coredump[24784]: #0  0x0000ea5c8bbdb66c pthread_sigmask@GLIBC_2.17 (libc.so.6 + 0x9b66c)
+[15140.146337] curiosity systemd-coredump[24784]: #1  0x0000ea5c8beb64cc journal_file_set_offline (libsystemd-shared-260.so + 0x1964cc)
+[15140.146341] curiosity systemd-coredump[24784]: #2  0x0000ca2050dd3690 manager_sync (systemd-journald + 0x13690)
+[15140.146345] curiosity systemd-coredump[24784]: #3  0x0000ca2050dd4680 manager_dispatch_sync (systemd-journald + 0x14680)
+[15140.146350] curiosity systemd-coredump[24784]: #4  0x0000ea5c8c04630c source_dispatch (libsystemd-shared-260.so + 0x32630c)
+[15140.146354] curiosity systemd-coredump[24784]: #5  0x0000ea5c8c0467b0 sd_event_dispatch (libsystemd-shared-260.so + 0x3267b0)
+[15140.146359] curiosity systemd-coredump[24784]: #6  0x0000ea5c8c047208 sd_event_run (libsystemd-shared-260.so + 0x327208)
+[15140.146363] curiosity systemd-coredump[24784]: #7  0x0000ca2050dc9e4c main (systemd-journald + 0x9e4c)
+[15140.146367] curiosity systemd-coredump[24784]: #8  0x0000ea5c8bb66574 __libc_start_call_main (libc.so.6 + 0x26574)
+[15140.146372] curiosity systemd-coredump[24784]: #9  0x0000ea5c8bb66658 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x26658)
+[15140.146376] curiosity systemd-coredump[24784]: #10 0x0000ca2050dca330 _start (systemd-journald + 0xa330)
+[15140.146380] curiosity systemd-coredump[24784]: Stack trace of thread 24779:
+[15140.146384] curiosity systemd-coredump[24784]: #0  0x0000ea5c8bc41f84 __clone (libc.so.6 + 0x101f84)
+[15140.146388] curiosity systemd-coredump[24784]: #1  0x0000ea5c8bbd286c create_thread (libc.so.6 + 0x9286c)
+[15140.146393] curiosity systemd-coredump[24784]: ELF object binary architecture: AARCH64
+[15140.146398] curiosity systemd[1]: systemd-journald.service: Main process exited, code=dumped, status=6/ABRT
+[15140.146402] curiosity systemd[1]: systemd-journald.service: Failed with result 'watchdog'.
+[15140.146406] curiosity systemd[1]: systemd-journald.service: Consumed 6.843s CPU time over 4h 12min 12.254s wall clock time, 85.5M memory peak, 129.4M read from disk, 392.5M written to disk.
+[15140.146412] curiosity systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 2.
+[15140.146416] curiosity systemd[1]: Starting Journal Service...
+[15140.146431] curiosity systemd-journald[24799]: Collecting audit messages is enabled.
+[15140.146443] curiosity systemd-journald[24799]: File /var/log/journal/cf0e3e1eb16b4b74a5be660600aa7e62/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[15140.167953] curiosity systemd-journald[24799]: File /var/log/journal/cf0e3e1eb16b4b74a5be660600aa7e62/user-1000.journal corrupted or uncleanly shut down, renaming and replacing.
+[15140.168078] curiosity systemd[1]: Started Journal Service.
+[15140.541256] curiosity kernel: PM: suspend exit
+[15140.580178] curiosity kernel: rfkill: input handler disabled
+[15141.441157] curiosity kernel: [drm] [nvidia-drm] Infoframe changed on CRTC 0 (hdr=1 colorspace=1 vsif=0), adding planes on CRTC to atomic commit
+[15166.262269] curiosity kernel: PM: suspend entry (s2idle)
+[15166.309270] curiosity kernel: Filesystems sync: 0.047 seconds
+[15166.498210] curiosity kernel: rfkill: input handler enabled
+[15352.061266] curiosity kernel: Freezing user space processes completed (elapsed 0.002 seconds)
+[15352.061283] curiosity kernel: OOM killer disabled.
+[15352.061289] curiosity kernel: Freezing remaining freezable tasks
+[15352.061297] curiosity kernel: Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[15352.061301] curiosity kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+[15352.061305] curiosity kernel: GFP mask restricted
+[15352.061309] curiosity kernel: wlP6s6: deauthenticating from ec:fc:c6:5c:b5:b3 by local choice (Reason: 3=DEAUTH_LEAVING)
+[15352.061439] curiosity kernel: xhci-hcd NVDA8000:04:  ip-sleep 1
+[15352.061513] curiosity kernel: xhci-hcd NVDA8000:01:  ip-sleep 1
+[15352.061583] curiosity kernel: xhci-hcd NVDA8000:00:  ip-sleep 1
+[15352.061639] curiosity kernel: xhci-hcd NVDA8000:02:  ip-sleep 1
+[15352.061694] curiosity kernel: xhci-hcd NVDA8001:00:  ip-sleep 1
+[15352.061748] curiosity kernel: xhci-hcd NVDA8000:03:  ip-sleep 1
+[15352.061751] curiosity kernel: PM: suspend of devices complete after 364.744 msecs
+[15352.061756] curiosity kernel: PM: start suspend of devices complete after 365.687 msecs
+[15352.061759] curiosity kernel: PM: suspend debug: Waiting for 180 second(s).
+[15352.061807] curiosity kernel: xhci-hcd NVDA8000:00:  ip-sleep 0
+[15352.061856] curiosity kernel: xhci-hcd NVDA8000:01:  ip-sleep 0
+[15352.061904] curiosity kernel: xhci-hcd NVDA8000:02:  ip-sleep 0
+[15352.061952] curiosity kernel: xhci-hcd NVDA8001:00:  ip-sleep 0
+[15352.062004] curiosity kernel: xhci-hcd NVDA8000:03:  ip-sleep 0
+[15352.062055] curiosity kernel: xhci-hcd NVDA8000:04:  ip-sleep 0
+[15352.062107] curiosity kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[15352.062150] curiosity kernel: nvme nvme0: 20/0/0 default/read/poll queues
+[15352.062202] curiosity kernel: ucsi_acpi USBC000:00: NVIDIA USB4 disable _DSM: returned 0x01 (success)
+[15352.062256] curiosity kernel: mtk-soundwire NVDA9100:00: [0]slave attached int IntStatus:0x80002000
+[15352.062305] curiosity kernel: mtk-soundwire NVDA9100:00: [0]ClearStatus 0x80000000, IntStatus 0x80002000
+[15352.062354] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave attached int IntStatus:0x80003000
+[15352.062402] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave not attached int IntStatus:0x80003000
+[15352.062450] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80003000
+[15352.062497] curiosity kernel: mtk-soundwire NVDA9100:00: [0]slave attached int IntStatus:0x80003000
+[15352.062544] curiosity kernel: mtk-soundwire NVDA9100:00: [0]slave not attached int IntStatus:0x80003000
+[15352.062592] curiosity kernel: mtk-soundwire NVDA9100:00: [0]ClearStatus 0x80000000, IntStatus 0x80003000
+[15352.062640] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave attached int IntStatus:0x80003000
+[15352.062687] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave not attached int IntStatus:0x80003000
+[15352.062736] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80003000
+[15352.062783] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave alert int IntStatus:0x80004000
+[15352.062831] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80004000
+[15352.062879] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave attached int IntStatus:0x80002000
+[15352.062928] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80002000
+[15352.062933] curiosity kernel: ACPI: \_SB_.SENH: anvesana: _RST evaluated
+[15352.062936] curiosity kernel: PM: resume of devices complete after 380.851 msecs
+[15352.062939] curiosity kernel: GFP mask restored
+[15352.062941] curiosity kernel: OOM killer enabled.
+[15352.062944] curiosity kernel: Restarting tasks: Starting
+[15352.062947] curiosity kernel: coredump: 1226(systemd-logind): |/nix/store/7fi9362lrjgnj1y6mvjma8i9vkphkm1x-systemd/lib/systemd/systemd-coredump pipe failed
+[15352.062951] curiosity kernel: coredump: 24799(systemd-journal): |/nix/store/7fi9362lrjgnj1y6mvjma8i9vkphkm1x-systemd/lib/systemd/systemd-coredump pipe failed
+[15352.062955] curiosity systemd[1]: systemd-logind.service: Main process exited, code=killed, status=6/ABRT
+[15352.062959] curiosity systemd[1]: systemd-logind.service: Failed with result 'watchdog'.
+[15352.062962] curiosity systemd[1]: systemd-logind.service: Consumed 1.542s CPU time over 4h 15min 41.115s wall clock time, 5.1M memory peak, 779.5K read from disk.
+[15352.062965] curiosity kernel: Restarting tasks: Done
+[15352.062968] curiosity kernel: efivarfs: resyncing variable state
+[15352.062971] curiosity systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+[15352.062975] curiosity systemd[1]: systemd-journald.service: Main process exited, code=killed, status=6/ABRT
+[15352.062978] curiosity systemd[1]: systemd-journald.service: Failed with result 'watchdog'.
+[15352.062982] curiosity systemd[1]: systemd-journald.service: Consumed 136ms CPU time over 3min 31.931s wall clock time, 18.8M memory peak, 23.2M written to disk.
+[15352.062985] curiosity systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 3.
+[15352.062988] curiosity systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[15352.062991] curiosity systemd[1]: Starting Journal Service...
+[15352.062994] curiosity systemd[1]: Starting User Login Management...
+[15352.062997] curiosity kernel: efivarfs: finished resyncing variable state
+[15352.063007] curiosity kernel: random: crng reseeded on system resumption
+[15352.063021] curiosity systemd-journald[25148]: Collecting audit messages is enabled.
+[15352.063029] curiosity systemd-journald[25148]: File /var/log/journal/cf0e3e1eb16b4b74a5be660600aa7e62/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[15352.080419] curiosity systemd[1]: Started Journal Service.
+[15352.080488] curiosity systemd-journald[25148]: File /var/log/journal/cf0e3e1eb16b4b74a5be660600aa7e62/user-1000.journal corrupted or uncleanly shut down, renaming and replacing.
+[15352.385389] curiosity kernel: PM: suspend exit
+[15352.617027] curiosity kernel: rfkill: input handler disabled
+[15352.841027] curiosity kernel: rfkill: input handler enabled
+[15355.330172] curiosity kernel: wlP6s6: authenticate with ec:fc:c6:5a:ad:95 (local address=3c:35:58:01:5a:07)
+[15355.474093] curiosity kernel: wlP6s6: send auth to ec:fc:c6:5a:ad:95 (try 1/3)
+[15355.478017] curiosity kernel: wlP6s6: authenticated
+[15355.490041] curiosity kernel: wlP6s6: associate with ec:fc:c6:5a:ad:95 (try 1/3)
+[15355.525078] curiosity kernel: wlP6s6: RX AssocResp from ec:fc:c6:5a:ad:95 (capab=0x1111 status=0 aid=1)
+[15355.549055] curiosity kernel: usb 7-1.2: reset full-speed USB device number 4 using xhci-hcd
+[15355.564040] curiosity kernel: wlP6s6: associated
+[15355.676018] curiosity kernel: rfkill: input handler disabled
+[15355.718023] curiosity kernel: wlP6s6: Limiting TX power to 23 (23 - 0) dBm as advertised by ec:fc:c6:5a:ad:95
+[15357.043174] curiosity kernel: [drm] [nvidia-drm] Infoframe changed on CRTC 0 (hdr=1 colorspace=1 vsif=0), adding planes on CRTC to atomic commit
+[15377.644136] curiosity kernel: PM: suspend entry (s2idle)
+[15377.680244] curiosity kernel: Filesystems sync: 0.035 seconds
+[15378.449192] curiosity kernel: rfkill: input handler enabled
+[15378.886110] curiosity kernel: Freezing user space processes
+[15398.895508] curiosity kernel: Freezing user space processes failed after 20.003 seconds (1 tasks refusing to freeze, wq_busy=0):
+[15398.895732] curiosity kernel: task:sed             state:D stack:0     pid:25683 tgid:25683 ppid:25680  task_flags:0x400000 flags:0x00800001
+[15398.895751] curiosity kernel: Call trace:
+[15398.895767] curiosity kernel:  __switch_to+0x174/0x328 (T)
+[15398.895784] curiosity kernel:  __schedule+0x478/0x1d40
+[15398.895805] curiosity kernel:  schedule+0x40/0x118
+[15398.895820] curiosity kernel:  autofs_wait+0x1ec/0x720 [autofs4]
+[15398.895839] curiosity kernel:  autofs_mount_wait+0x54/0x170 [autofs4]
+[15398.895858] curiosity kernel:  autofs_d_automount+0x110/0x280 [autofs4]
+[15398.895868] curiosity kernel:  __traverse_mounts+0xbc/0x2e0
+[15398.895881] curiosity kernel:  step_into_slowpath+0x29c/0x3a8
+[15398.895897] curiosity kernel:  link_path_walk+0x474/0x6c8
+[15398.895910] curiosity kernel:  path_openat+0x94/0x1098
+[15398.895932] curiosity kernel:  do_file_open+0xbc/0x190
+[15398.895951] curiosity kernel:  do_sys_openat2+0x8c/0x120
+[15398.895960] curiosity kernel:  __arm64_sys_openat+0x74/0xe8
+[15398.895977] curiosity kernel:  invoke_syscall.constprop.0+0xb0/0x130
+[15398.895990] curiosity kernel:  el0_svc_common.constprop.0+0x44/0x140
+[15398.896057] curiosity kernel:  do_el0_svc+0x28/0x58
+[15398.896070] curiosity kernel:  el0_svc+0x44/0x230
+[15398.896083] curiosity kernel:  el0t_64_sync_handler+0xc0/0x108
+[15398.896094] curiosity kernel:  el0t_64_sync+0x1b8/0x1c0
+[15398.896106] curiosity kernel: OOM killer enabled.
+[15398.896120] curiosity kernel: Restarting tasks: Starting
+[15398.896128] curiosity kernel: Restarting tasks: Done
+[15398.896135] curiosity kernel: efivarfs: resyncing variable state
+[15398.914011] curiosity kernel: efivarfs: finished resyncing variable state
+[15398.914044] curiosity kernel: random: crng reseeded on system resumption
+[15399.501388] curiosity kernel: PM: suspend exit
+[15399.531061] curiosity kernel: rfkill: input handler disabled
+[15400.288082] curiosity kernel: [drm] [nvidia-drm] Infoframe changed on CRTC 0 (hdr=1 colorspace=1 vsif=0), adding planes on CRTC to atomic commit
+[15409.397224] curiosity kernel: wlP6s6: disconnect from AP ec:fc:c6:5a:ad:95 for new auth to ec:fc:c6:5c:b5:b3
+[15409.636443] curiosity kernel: wlP6s6: authenticate with ec:fc:c6:5c:b5:b3 (local address=3c:35:58:01:5a:07)
+[15409.653159] curiosity kernel: wlP6s6: send auth to ec:fc:c6:5c:b5:b3 (try 1/3)
+[15409.659196] curiosity kernel: wlP6s6: authenticated
+[15409.671013] curiosity kernel: wlP6s6: associate with ec:fc:c6:5c:b5:b3 (try 1/3)
+[15409.688180] curiosity kernel: wlP6s6: RX ReassocResp from ec:fc:c6:5c:b5:b3 (capab=0x1111 status=0 aid=1)
+[15409.737216] curiosity kernel: wlP6s6: associated
+[15409.741047] curiosity kernel: wlP6s6: Limiting TX power to 23 (23 - 0) dBm as advertised by ec:fc:c6:5c:b5:b3
+[15424.821183] curiosity kernel: PM: suspend entry (s2idle)
+[15424.861249] curiosity kernel: Filesystems sync: 0.039 seconds
+[15425.603027] curiosity kernel: rfkill: input handler enabled
+[15426.042403] curiosity kernel: Freezing user space processes
+[15446.053160] curiosity kernel: Freezing user space processes failed after 20.006 seconds (1 tasks refusing to freeze, wq_busy=0):
+[15446.058639] curiosity kernel: task:sed             state:D stack:0     pid:25683 tgid:25683 ppid:25680  task_flags:0x400000 flags:0x00800001
+[15446.059980] curiosity kernel: Call trace:
+[15446.060136] curiosity kernel:  __switch_to+0x174/0x328 (T)
+[15446.060263] curiosity kernel:  __schedule+0x478/0x1d40
+[15446.060525] curiosity kernel:  schedule+0x40/0x118
+[15446.060616] curiosity kernel:  autofs_wait+0x1ec/0x720 [autofs4]
+[15446.060674] curiosity kernel:  autofs_mount_wait+0x54/0x170 [autofs4]
+[15446.060743] curiosity kernel:  autofs_d_automount+0x110/0x280 [autofs4]
+[15446.061117] curiosity kernel:  __traverse_mounts+0xbc/0x2e0
+[15446.061273] curiosity kernel:  step_into_slowpath+0x29c/0x3a8
+[15446.061359] curiosity kernel:  link_path_walk+0x474/0x6c8
+[15446.061446] curiosity kernel:  path_openat+0x94/0x1098
+[15446.061541] curiosity kernel:  do_file_open+0xbc/0x190
+[15446.061645] curiosity kernel:  do_sys_openat2+0x8c/0x120
+[15446.061714] curiosity kernel:  __arm64_sys_openat+0x74/0xe8
+[15446.061770] curiosity kernel:  invoke_syscall.constprop.0+0xb0/0x130
+[15446.061788] curiosity kernel:  el0_svc_common.constprop.0+0x44/0x140
+[15446.061810] curiosity kernel:  do_el0_svc+0x28/0x58
+[15446.061827] curiosity kernel:  el0_svc+0x44/0x230
+[15446.061849] curiosity kernel:  el0t_64_sync_handler+0xc0/0x108
+[15446.061870] curiosity kernel:  el0t_64_sync+0x1b8/0x1c0
+[15446.061887] curiosity kernel: OOM killer enabled.
+[15446.061905] curiosity kernel: Restarting tasks: Starting
+[15446.061921] curiosity kernel: Restarting tasks: Done
+[15446.061946] curiosity kernel: efivarfs: resyncing variable state
+[15446.074226] curiosity kernel: efivarfs: finished resyncing variable state
+[15446.074401] curiosity kernel: random: crng reseeded on system resumption
+[15446.664404] curiosity kernel: PM: suspend exit
+[15446.699051] curiosity kernel: rfkill: input handler disabled
+[15447.437130] curiosity kernel: [drm] [nvidia-drm] Infoframe changed on CRTC 0 (hdr=1 colorspace=1 vsif=0), adding planes on CRTC to atomic commit

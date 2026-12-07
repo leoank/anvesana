@@ -90,6 +90,12 @@ failing to save it. Before `deep`:
    platform, held 180 s each) against awake and a real s2idle, all in one run
    ([[RUN-20261203-t2x1yw]]).
 
+Revised after the stage test (2026-12-04, 03:11): [[RUN-20261203-t2x1yw]] measured nothing.
+Its battery counter was stalled near full, and its 180-s holds tripped systemd's 3-min
+service watchdogs. The rerun ([[RUN-20261204-3fm6df]]) has service watchdogs off, 90-s holds
+in two rounds, a busy-CPU awake control for the holds' own spin, and a start only at 95 % or
+less with the counter seen moving.
+
 ## Success criteria
 
 A sleep power in watts for each arm from the charge counter (not from upower's percentage),
@@ -102,7 +108,8 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261203-qethzp]] baseline, 615.78.08 with S0ix off: 15.8 W in a 17.5-min s2idle against 12.2 W awake; H1 holds; the DC timer woke it 149 s late (or something else did)
 - [[RUN-20261203-r4y7tj]] S0ix arm: 18.7 W asleep with `nvidia.NVreg_EnableS0ixPowerManagement=1`, no drop (H2 fails); the DC timer woke it 25 s late
 - [[RUN-20261203-s98261]] probe: awake 11.5 W screen on, 7.2 W screen off, so s2idle adds 9-11 W; s2idle does reach the system power domain's state (1845 entries, 16 rejected), which awake idle never uses (sleep-phase snapshot lost to an expired sudo timestamp)
-- [[RUN-20261203-t2x1yw]] the suspend stages held 180 s each (`pm_test` freezer, devices, platform) against awake and a real s2idle; planned
+- [[RUN-20261203-t2x1yw]] the suspend stages held 180 s each (`pm_test` freezer, devices, platform) against awake and a real s2idle: no figures (counter stalled near full; the holds tripped systemd's service watchdogs; platform and s2idle failed to freeze on a hung n1x-pen); freezer and devices hold and resume cleanly
+- [[RUN-20261204-3fm6df]] the stage test again: 90-s holds in two rounds, service watchdogs off, a busy-CPU control, started at 95 % or less; planned
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
