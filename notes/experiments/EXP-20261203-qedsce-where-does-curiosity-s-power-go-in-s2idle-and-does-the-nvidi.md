@@ -127,7 +127,7 @@ rejects a bare link here. Metric runs also land in results.tsv.
 - [[RUN-20261203-t2x1yw]] the suspend stages held 180 s each (`pm_test` freezer, devices, platform) against awake and a real s2idle: no figures (counter stalled near full; the holds tripped systemd's service watchdogs; platform and s2idle failed to freeze on a hung n1x-pen); freezer and devices hold and resume cleanly
 - [[RUN-20261204-3fm6df]] the stage test again: freezer 6.8 W, devices 9.9 W, platform 6.2 W against 7.4 W awake, real s2idle 15.5 W; the 9 W is in the s2idle loop, which sits in the system domain's state ~0.51 s at a time
 - [[RUN-20261207-jbm6zx]] s2idle 13.2 W with the deep idle states, 7.2 W with LPI-1 disabled (no cluster/package/system states, 48 C instead of 60); the DC timer then never wakes it (keyboard did)
-- [[RUN-20261207-mp9ez2]] s2idle with only the system state disabled (genpd `state_disable`), and with system and package disabled, against s2idle as usual; planned
+- [[RUN-20261207-mp9ez2]] s2idle 15.4 W as usual, 6.6 W with only the system state disabled (genpd `state_disable`), 6.1 W with system and package disabled: the firmware's system state costs ~9 W
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

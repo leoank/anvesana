@@ -1,0 +1,6 @@
+s2idle 1 rc=0 suspend_success+=1 fail+=0 wakeup_irq=70
+s2idle-nosys 1 rc=0 suspend_success+=1 fail+=0 wakeup_irq=82
+s2idle-nopkg 1 rc=0 suspend_success+=1 fail+=0 wakeup_irq=82
+s2idle 2 rc=0 suspend_success+=1 fail+=0 wakeup_irq=82
+s2idle-nosys 2 rc=0 suspend_success+=1 fail+=0 wakeup_irq=82
+s2idle-nopkg 2 rc=0 suspend_success+=1 fail+=0 wakeup_irq=82
