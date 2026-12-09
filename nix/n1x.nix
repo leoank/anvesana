@@ -181,6 +181,21 @@ in
         firmware, so opt-in (ADR-0008; the author agreed to try it on 2026-11-09).
       '';
     };
+    s2idleSystemState = lib.mkOption {
+      type = lib.types.bool;
+      # Off: in s2idle the firmware's system idle state (ACPI0010:65536, the one state of the
+      # top LPI container, latency and residency 0xFFFFFFFF us, so never chosen awake) draws
+      # ~9 W more than it saves: 15.4 W suspended with it, 6.6 W without, 65 C against 50 C
+      # (EXP-20261203-qedsce, RUN-20261207-mp9ez2).
+      default = false;
+      description = ''
+        Let suspend-to-idle enter the firmware's system idle state. False disables that state
+        through the `state_disable` debugfs file that NVIDIA's kernel gives each power domain,
+        at boot and before every sleep. The cost: the ACPI time-and-alarm device (rtc1) has
+        only ever woken the machine out of that state, so timed wakes stop working; the power
+        button, lid and keyboard still wake it.
+      '';
+    };
     alsaUcm2 = lib.mkOption {
       type = lib.types.str;
       readOnly = true;
@@ -358,6 +373,34 @@ in
         ExecStartPre = "-${pkgs.kmod}/bin/modprobe cppc_cpufreq";
         ExecStart = "${pkgs.python3}/bin/python3 ${cppcInit}";
       };
+    };
+    # Keep s2idle out of the system idle state (n1x.s2idleSystemState). Before every sleep too:
+    # NVIDIA's processor_idle rebuilds the LPI domains on CPU hotplug and _LPI change
+    # notifications; it reuses existing domains, but a reset would otherwise go unnoticed.
+    # Fails (systemctl --failed) when the domain or its debugfs file is missing, e.g. after a
+    # kernel without NVIDIA's genpd changes.
+    systemd.services.n1x-s2idle-no-system-state = lib.mkIf (!cfg.s2idleSystemState) {
+      description = "Keep suspend-to-idle out of the N1X firmware's system idle state";
+      wantedBy = [ "multi-user.target" "sleep.target" ];
+      before = [ "sleep.target" ];
+      unitConfig = {
+        ConditionPathExistsGlob = "/sys/bus/acpi/devices/NVDA0200:*";
+        RequiresMountsFor = "/sys/kernel/debug";
+      };
+      serviceConfig.Type = "oneshot";
+      script = ''
+        f=/sys/kernel/debug/pm_genpd/ACPI0010:65536/state_disable
+        if [ ! -w "$f" ]; then
+          echo "$f missing: the system idle state cannot be disabled" >&2
+          exit 1
+        fi
+        echo "0 1" > "$f"
+        if [ "$(cat "$f")" != "0 1" ]; then
+          echo "$f reads '$(cat "$f")' after writing '0 1'" >&2
+          exit 1
+        fi
+        echo "system idle state disabled for suspend-to-idle"
+      '';
     };
     services.logind.settings.Login = {
       IdleAction = "ignore";

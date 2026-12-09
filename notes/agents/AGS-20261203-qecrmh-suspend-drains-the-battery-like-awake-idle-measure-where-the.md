@@ -10,7 +10,7 @@ host: curiosity
 started: 2026-12-03T21:20+00:00
 finished: null
 created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp, RUN-20261203-r4y7tj, RUN-20261203-s98261, RUN-20261203-t2x1yw, RUN-20261204-3fm6df, RUN-20261207-jbm6zx, RUN-20261207-mp9ez2]
-edited_entities: []
+edited_entities: [EXP-20261203-qedsce]
 outcome: pending          # done | failed | aborted | pending
 created: 2026-12-03
 author: agent:claude
@@ -64,3 +64,15 @@ Reading NVIDIA's delta for what the firmware expects (Ank chose this over a stop
 kernel rebuild): the system state's _LPI latency and residency are 0xFFFFFFFF us, and the
 delta's genpd has a writable debugfs `state_disable` that s2idle honours, so the system
 state can be kept out at runtime. Test written as [[RUN-20261207-mp9ez2]].
+
+[[RUN-20261207-mp9ez2]] (2026-12-09): s2idle 15.4 W as usual, 6.6 W with the system state
+disabled, 6.1 W with system and package disabled. The firmware's system state is the ~9-W
+cost; disabling it at boot is a mitigation that needs Ank's decision (it loses the
+time-and-alarm wake).
+
+Ank asked for the boot service: `n1x.s2idleSystemState` (default false) in nix/n1x.nix, a
+oneshot `n1x-s2idle-no-system-state` at boot and before every sleep that writes "0 1" to the
+system domain's `state_disable` and reads it back, failing when the file is missing (a kernel
+without NVIDIA's genpd changes). Before sleep too, because NVIDIA's processor_idle can
+rebuild its LPI domains after boot (it reuses existing ones, but a reset would go unseen).
+docs/n1x-linux.md updated.

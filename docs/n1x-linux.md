@@ -27,6 +27,11 @@ SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
 - Suspend: s2idle, ~1 s user space + 2.2-3.1 s kernel per cycle (slowest: RT1320 amps 0.5 s each
   on resume, GPU 0.4 s, NVMe 0.3 s). logind `HoldoffTimeoutSec=5s`. Nothing slow in the
   pre-suspend path.
+- Suspend power: 6-7 W, about awake idle with the screen off. In s2idle the firmware's system
+  idle state (ACPI0010:65536, latency/residency 0xFFFFFFFF us) drew ~9 W more than it saved
+  (15.4 W, 65 C); `n1x.s2idleSystemState = false` (the default) disables it through NVIDIA's
+  genpd `state_disable`, at boot and before each sleep. Cost: the ACPI time-and-alarm timer no
+  longer wakes the machine. The remaining 6-7 W has no named cause ([[EXP-20261203-qedsce]]).
 - Keyboard light off in standby: the firmware's LPS0 `_DSM` calls (`n1x-lps0`, Linux makes them
   only on x86) reach MSI's EC over FF-A service 78b04d80, which NVIDIA's `nvidia_ffa_ec` does not
   list: patch 0003 + `nvidia_ffa_ec.oem_msi_ec=1`.
