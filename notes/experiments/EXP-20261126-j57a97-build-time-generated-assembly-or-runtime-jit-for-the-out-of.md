@@ -13,6 +13,8 @@ protocols: []
 materials: []
 tags: [phase-8, cpu, ooo, codegen, methodology]
 review: pending
+asks: Build-time or run-time generated code for structure tests? Both work on Linux and macOS
+found: run-time chosen for flexibility; A725 window edge at the published 224 (draft)
 ---
 
 ## Question
@@ -42,10 +44,8 @@ Run-time emitted tests run on both OSes with the same timings as the static ones
 2 %, or the build-time costs are acceptable; the choice recorded as an ADR.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261126-jd20va]] Run-time code matches built-in within 2-3 % (one outlier from the prefetcher); A725 window edge at N = 224 as published
-- [[RUN-20261126-jd20dh]] MAP_JIT code runs on macOS; 1024 built-in functions cost only 1.4 s and 4.4 MiB; M3 P-core NOP window edge at N = 1392
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Draft by agent:claude-anvesana-cpu-microarchitecture, for the author to approve.

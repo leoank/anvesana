@@ -14,6 +14,8 @@ materials: []
 tags: [llm, nvpcf, windows, rtx-spark-replication]
 review: approved
 approval: {by: ank, on: 2026-11-18}
+asks: 'Windows baseline: GPT-OSS decode speed and GPU clock on AC and battery, with NVPCF on and off. 120B 63.5 tok/s on AC'
+found: disabling NPCF changes nothing.
 ---
 
 ## Question

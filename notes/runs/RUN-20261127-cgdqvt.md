@@ -27,6 +27,8 @@ outputs:
     sha256: 1c6af66b5e0d040f23ff8873f6fb9eb51192453af7e52714a4b6eb1e9b64e7c5
   - path: notes/runs/RUN-20261127-cgdqvt/out/mixed-load-cpu5.json
     sha256: 114371e1a1fa0714948da74bf952a01c3e1e500903b69ff259e08ff7e13d734a
+asks: 'Load queues: X925 edge at N = 383 (FP loads in steps of 1'
+found: mixed loads agree), A725 between 209 and 216 (mixed loads, above both register files)
 ---
 
 ## Notes

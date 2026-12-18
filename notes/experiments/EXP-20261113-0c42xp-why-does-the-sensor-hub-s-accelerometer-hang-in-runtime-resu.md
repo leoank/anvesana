@@ -14,6 +14,8 @@ approval: {by: ank, on: 2026-11-18}
 protocols: []
 materials: []
 tags: [sensors, spi-hid, iio, accelerometer, runtime-pm]
+asks: Why does the sensor hub's accelerometer hang in runtime resume, and why does iio-sensor-proxy get no first sample? The hub reports a powered-off sensor's interval as 0xffffffff and the kernel sleeps ~49.7 days on the -EINVAL (patch 0004)
+found: 'on a desk it sends nothing at hysteresis 0.02 (udev: 0); GET_INPUT_REPORT is never answered. Concluded positive: the three fixes give an orientation at boot'
 ---
 
 ## Question
@@ -51,11 +53,8 @@ After a boot with the fixes: no `resuming` hang, iio-sensor-proxy reports an ori
 the laptop on a desk, no "Response timed out" in the kernel log.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261113-0c42vk]] kprobes + spi_hid trace, hang reproduced: the hub's feature report carries interval 0xffffffff while the sensor is off, poll read -> -22, msleep_interruptible(4294967252); H1 holds
-- [[RUN-20261113-0c43e2]] buffered capture: streams ~46/s when tilted, ~10/s held, ~0 on a desk; hysteresis 0 (accepted while off) gives ~50/s on a desk; H2 holds. GET_INPUT_REPORT never answered
-- [[RUN-20261117-smx27c]] boots of the rebuilt ISO with all three fixes: no timeouts or resets, hysteresis 0 applied, no resuming, iio-sensor-proxy has an orientation on the desk at once; the success criteria hold
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Positive (Ank, 2026-11-17; written by agent:claude at Ank's word). H1 held: with a sensor off

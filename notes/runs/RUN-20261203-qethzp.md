@@ -29,6 +29,8 @@ outputs:
     sha256: 77413c47a825a2bb7bbfeb1e165724ab80c06d35a99a8f85c42883dcb9c26587
   - path: notes/runs/RUN-20261203-qethzp/out/tad-after.txt
     sha256: 45f368a13f88d50c7aaa4db3d2a7dcaa7b9b8279014bd1f1a47526dc7deb1553
+asks: 'baseline, 615.78.08 with S0ix off: 15.8 W in a 17.5-min s2idle against 12.2 W awake'
+found: H1 holds; the DC timer woke it 149 s late (or something else did)
 ---
 
 ## Notes

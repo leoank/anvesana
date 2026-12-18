@@ -13,6 +13,7 @@ protocols: []
 materials: []
 tags: [phase-8, cpu, memory, n1x, curiosity]
 review: pending
+found: 'What are the latency and bandwidth curves of curiosity''s X925 and A725 cores in each cluster, and does the 8 MB vs 16 MB L3 asymmetry show? Yes: latency to L3 within 0-11 % of GB10, L3 steps at 8 and 16 MiB, DRAM read asymmetric (cluster 1144 up to 107 GB/s, cluster 56 about 55), latency under load 117 to 212 ns (draft)'
 ---
 
 ## Question
@@ -44,11 +45,8 @@ Complete curves per core type and cluster with every plateau and step explained,
 GB10 figure confirmed or a difference explained.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261127-1ddvet]] Latency L1-L3 within 0-11 % of GB10 and DRAM 116-139 ns; one-thread read matches GB10 except A725 L1 (32 vs 48 B/cycle); DRAM read cluster 0 56, cluster 1 86, all 108 GB/s: asymmetric as on GB10, cluster 1 below the predicted 100+
-- [[RUN-20261127-210epq]] A725 L1 read: 47.4 B/cycle with single ldr q (GB10 48) against 32 with ldp q pairs; X925 64 either way. The gap was our kernel; characterise reads with single loads from bandwidth method version 2
-- [[RUN-20261127-j70s6y]] Copy raises DRAM bandwidth (69 / 99 / 142 GB/s against 54 / 82 / 108 read); latency under load climbs from 117-120 ns idle to 188-212 ns with 9 readers; cluster 1144 passes 100 GB/s with 5 readers (107)
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Draft by agent:claude-anvesana-cpu-microarchitecture, for the author to approve.

@@ -13,6 +13,8 @@ protocols: []
 materials: []
 tags: [phase-8, cpu, macos, heterogeneous]
 review: pending
+asks: 'Can macOS QoS classes place a benchmark thread on M3 Max P-cores or E-cores? No: a background thread ran on P-cores'
+found: results are labelled by measured clock, E-cores on macOS are degraded (draft)
 ---
 
 ## Question
@@ -39,9 +41,8 @@ A placement rule per core type with at least 95 % of slices on the intended type
 per-slice classification that the suite uses instead, recorded as an ADR.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261126-jd1zj3]] A single spawned background thread ran on P-cores 99.5 % of the time; user-interactive holds P-cores up to 4 threads, 79 % at 10
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Draft by agent:claude-anvesana-cpu-microarchitecture, for the author to approve.

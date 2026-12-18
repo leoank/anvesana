@@ -14,6 +14,8 @@ approval: {by: ank, on: 2026-11-18}
 protocols: []
 materials: []
 tags: [sensors, hinge, tablet-mode, accelerometer, iio]
+asks: 'Where can Linux get the hinge angle and tablet mode on curiosity: the sensor hub''s custom sensors or its two accelerometers? Not the custom sensors'
+found: the lid and base accelerometers give the hinge angle within ~5°
 ---
 
 ## Question
@@ -45,11 +47,8 @@ A value that tracks the hinge angle within ~10° in all four postures, and GNOME
 leaving tablet mode as the screen folds back and returns.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261117-sm7bfn]] posture walk: the custom sensors do not change (.40 stays 0,113,0,0,0,0; .41 sends nothing), H1 false; the lid and base accelerometers give 114/178/309/361° for laptop/flat/tent/tablet, H2 holds; the base one reads 4 g
-- [[RUN-20261117-t6mxjd]] first try of n1x-tablet-mode: tablet mode on at 314, off at 101, screen rotates, touchpad off; keyboard stayed on (I2C keyboard not tagged internal); lid switch stayed open
-- [[RUN-20261118-020fpn]] with the libinput quirk tagging the I2C keyboard internal: tablet mode on at 284, off at 103, keyboard and touchpad off in tablet mode, screen rotates
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Positive. H1 is false: the custom sensors are not the hinge angle. 2000e1.40 sends [0, 113, 0, 0, 0, 0] in every posture and 2000e1.41

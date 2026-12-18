@@ -13,6 +13,7 @@ protocols: []
 materials: []
 tags: [phase-9, monitoring, sensors]
 review: pending
+found: Which sensors can an unprivileged monitoring daemon read on curiosity (Linux) and rogue (macOS), from which interfaces, at what cost per sample?
 ---
 
 ## Question
@@ -49,16 +50,9 @@ For each column of `telemetry.csv`, per node: the interface, whether it needs ro
 time per sample, so the samplers can be written.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261127-jtz7v9]] curiosity: ACPI thermal zones (two bogus), hwmon (NVMe, Wi-Fi, fan, battery, USB-C), per-CPU cpufreq and power_supply all readable without root; no CPU/SoC power source; NVML fails until reboot after today's driver switch
-- [[RUN-20261127-jtz9z0]] rogue: memory, load, AC and battery readable without root; SMC and PMU temperature/power sensors present but need a code probe; powermetrics needs root
-- [[RUN-20261127-jxeh9n]] The Rust samplers without root: curiosity 67 metrics in about 30 ms (ACPI-backed hwmon and battery reads 13-17 ms each), NVML down until reboot; rogue 22 metrics in 0.3 ms, still without temperatures and power
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 - (no run) rogue temperatures from the HID event system: 44 sensors without root, about 37 ms a sample, sensor order stable across three processes (checked by hand while writing the sampler, e3220cb); to be recorded with the IOReport run
-- [[RUN-20261202-rg5knd]] curiosity installed, driver matching: NVML up without root in 0.3 ms; GPU utilisation, temperature, power, clocks and event bits, but no memory figures or memory clock (not supported on the N1X's unified memory)
-- [[RUN-20261202-rjxknh]] rogue: IOReport without root (612 channels, 5-10 ms): energy per rail in each channel's own unit, cluster performance-state residency that maps one to one onto pmgr's frequency tables; GPU states do not match their table; HID sensor names stable in 3 processes
-- [[RUN-20261202-rr3pxd]] rogue, the IOReport sampler against references: P clusters report their top state (4.05 GHz) while a P core measures 3.61, so the cluster figure is nominal, not effective; power not judged (four cores busy throughout), needs powermetrics side by side
-- [[RUN-20261202-s9q8yw]] rogue, IOReport power against powermetrics paired by second: CPU within 2-6 % (sampler slightly low), GPU within tens of mW; the load only reached about 15 W
 
 ## Conclusion
 Draft, for the author to approve. Positive, with two limits. An unprivileged daemon reads every

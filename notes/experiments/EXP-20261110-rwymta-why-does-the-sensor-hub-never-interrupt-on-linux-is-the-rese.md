@@ -14,6 +14,7 @@ approval: {by: ank, on: 2026-11-18}
 protocols: []
 materials: []
 tags: [sensors, spi-hid, eint, accelerometer]
+found: 'Why does the sensor hub never interrupt on Linux: is the reset response''s edge lost before spi-hid enables its IRQ?'
 ---
 
 ## Question
@@ -67,11 +68,8 @@ IRQ 232 counts up after a probe, spi-hid reads the hub's report descriptor, and
 `hid-sensor-accel-3d` creates an IIO accelerometer.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261110-sd3esk]] re-probe in both IRQ orders with a 1.5 s poll: no interrupt, EINT 190 status never set, polled headers invalid (00s, d8s); then found that `_RST` was never evaluated (device_reset on the acpi_device finds no handle)
-- [[RUN-20261110-t3crtm]] with `_RST` evaluated the hub answers (IRQ 232 counts, valid headers), but its 2972-byte report descriptor fails the core's 2048-byte max_input_length check and the probe times out
-- [[RUN-20261111-0sdjbf]] with `_RST` and the descriptor-size fix the hub works at boot: als, gyro, two accelerometers, two custom sensors; iio-sensor-proxy sees the accelerometer. GNOME does not auto-rotate yet (no tablet-mode switch)
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Negative for H1: the order of IRQ enable and reset made no difference. In both orders EINT 190

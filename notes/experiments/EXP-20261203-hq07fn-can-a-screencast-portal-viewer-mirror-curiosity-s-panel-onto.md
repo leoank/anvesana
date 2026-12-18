@@ -13,6 +13,8 @@ protocols: []
 materials: []
 tags: [display, gnome, mirror, pipewire]
 review: pending
+asks: 'Can a ScreenCast-portal viewer mirror the panel onto an external monitor under GNOME? Yes as a stopgap: no dialog after the first start, DMA-BUF straight to the sink, ~56 fps'
+found: CPU 143 % of a core measured during an unrelated build; ships as n1x-mirror (draft)
 ---
 
 ## Question
@@ -51,10 +53,8 @@ driver: a steady frame rate, little CPU, and no dialog after the first start?
   on [[EXP-20261203-hmds0e]].
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261203-hq07zd]] picker once, then restored without it (0.05 s); DMA-BUF straight to the sink; median 55.8 fps under a drag and video, but 143 % of a CPU core
-- [[RUN-20261203-hq07zd]] compute run, not yet described
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Positive, as a stopgap ([[RUN-20261203-hq07zd]]). H1 and H2 hold: after the first start's picker

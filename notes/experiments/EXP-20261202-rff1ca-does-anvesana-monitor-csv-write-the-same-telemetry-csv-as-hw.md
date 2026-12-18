@@ -13,6 +13,7 @@ protocols: []
 materials: []
 tags: [phase-9, monitoring, telemetry]
 review: pending
+found: Does anvesana monitor --csv write the same telemetry.csv as hw/monitor.py, sampled side by side on curiosity and rogue?
 ---
 
 ## Question
@@ -57,10 +58,8 @@ switches to the Rust logger where it is built, keeping the Python one as the fal
 (Windows has no Rust sampler).
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261202-rg4fxx]] both hosts: CPU, RAM, clock, NVML and AC columns agree (median |d| 0 on curiosity); curiosity temperatures wrong in both (Python sees only zone 9, Rust lets bogus zone 2 through), rogue RAM 0.18 GB apart (different page sets); fixed in b332eb4
-- [[RUN-20261202-rt3nm5]] curiosity end to end: `bench run` picks the Rust logger, records it in run.json, and soc_temp_c equals the hottest real zone (45.8-98.3 °C) with zones 1 and 2 ignored
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Draft, for the author to approve. Positive, with two corrections. Side by side at 1 s, the

@@ -13,6 +13,8 @@ protocols: []
 materials: []
 tags: [phase-8, cpu, coherency, n1x, curiosity]
 review: pending
+asks: 'How long does a cache line take between cores on curiosity, within a cluster and across its two clusters? 23-41 ns within, 84-101 ns across: GB10''s block structure, at about half its published latencies'
+found: neither the definition nor the waiting loop explains the gap (draft, negative)
 ---
 
 ## Question
@@ -34,11 +36,8 @@ different block structure), the CPU numbering or the interconnect differs from G
 A full matrix with under 5 % repeat-to-repeat spread per cell and its block structure explained.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261127-1ddv2v]] Four blocks: 28-44 ns within a cluster, 82-97 across; about half GB10's figures with the same definition; repeats spread up to 200 % (2 ms repeats, no warm-up), so not usable as is
-- [[RUN-20261127-1zjsyw]] Method version 2: 360 of 380 cells within 5 % (worst 12 %). Within a cluster 23-41 ns (X925 pairs 23-30, A725 39-41), across 84-101; still about half GB10's 50-60 and about 200 ns, with the same one-way definition
-- [[RUN-20261127-2f6vsn]] The waiting loop is not the gap: an immediate retry moves pairs by -17 to +32 % with no consistent direction; both forms stay about half GB10's figures
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Draft by agent:claude-anvesana-cpu-microarchitecture, for the author to approve.

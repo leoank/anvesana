@@ -14,6 +14,8 @@ materials: []
 tags: [llm, wsl, vllm, rtx-spark-replication]
 review: approved
 approval: {by: ank, on: 2026-11-18}
+asks: Does WSL2 match native Windows for llama.cpp and for vLLM with 8 concurrent clients? Yes (within 3 % for 120B)
+found: vLLM 302 tok/s with 8 clients.
 ---
 
 ## Question

@@ -14,6 +14,8 @@ materials: []
 tags: [llm, nixos, linux, rtx-spark-replication]
 review: approved
 approval: {by: ank, on: 2026-11-18}
+asks: 'Native NixOS with stock ACPI: is the GPU clock locked on AC only, and how much memory does Linux get? Stock ACPI does not boot'
+found: with SSPM exposed Linux decodes 7–12 % faster than Windows at 2.5 GHz, and gets only the non-reserved RAM.
 ---
 
 ## Question

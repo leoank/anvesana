@@ -78,30 +78,4 @@ in `docs/n1x-bringup-log.md`.
 - On the live image, mount data drives with `x-systemd.automount`: N1X USB enumerates after power_wrap/SSPM, later than a 10 s device timeout.
 
 ## Experiments
-One line per experiment after its link, what it asks and what came of it; `yajna validate`
-rejects a bare link here. Newest last.
-- [[EXP-20261104-ssfn9a]] Is NVPCF's power data really opaque, and which ACPI devices does the firmware hide from Linux? Five such devices found in the tables (SVP0, SSPM, HFRP, NH1X, NMAP); all hidden from Linux by default, confirmed on hardware. NPCF tables not disassembled yet.
-- [[EXP-20261104-ssfqvw]] Windows baseline: GPT-OSS decode speed and GPU clock on AC and battery, with NVPCF on and off. 120B 63.5 tok/s on AC; disabling NPCF changes nothing.
-- [[EXP-20261104-ssfs86]] Does WSL2 match native Windows for llama.cpp and for vLLM with 8 concurrent clients? Yes (within 3 % for 120B); vLLM 302 tok/s with 8 clients.
-- [[EXP-20261104-ssfv1c]] Native NixOS with stock ACPI: is the GPU clock locked on AC only, and how much memory does Linux get? Stock ACPI does not boot; with SSPM exposed Linux decodes 7–12 % faster than Windows at 2.5 GHz, and gets only the non-reserved RAM.
-- [[EXP-20261104-ssfy1p]] Does exposing the hidden SSPM (NVDA8400) device give Linux working GPU power management? SSPM is what powers USB/I2C on Linux; with it alone Linux runs at full speed.
-- [[EXP-20261110-q6a1yn]] What does the host have to send SCP0 (NVDA8200) for the MSFW1111 sensor hub to start answering on SPI?
-- [[EXP-20261110-rwymta]] Why does the sensor hub never interrupt on Linux: is the reset response's edge lost before spi-hid enables its IRQ?
-- [[EXP-20261113-0c42xp]] Why does the sensor hub's accelerometer hang in runtime resume, and why does iio-sensor-proxy get no first sample? The hub reports a powered-off sensor's interval as 0xffffffff and the kernel sleeps ~49.7 days on the -EINVAL (patch 0004); on a desk it sends nothing at hysteresis 0.02 (udev: 0); GET_INPUT_REPORT is never answered. Concluded positive: the three fixes give an orientation at boot
-- [[EXP-20261117-sm6c0e]] Where can Linux get the hinge angle and tablet mode on curiosity: the sensor hub's custom sensors or its two accelerometers? Not the custom sensors; the lid and base accelerometers give the hinge angle within ~5°
-- [[EXP-20261118-ejmvrd]] Does native Linux (curiosity, NixOS) match Windows on the compute suite: CPU, GPU, tensor cores, cuBLASLt and TensorRT for RTX?
-- [[EXP-20261121-h11gbm]] Can an EQ measured against Windows bring curiosity's speakers on Linux to MSI's tuning?
-- [[EXP-20261126-j579d9]] Which timer and clock-normalisation give cycle-accurate CPU microbenchmarks without perf counters on curiosity (N1X) and rogue (M3 Max)? The generic counter, and the add-chain clock (exactly one add per cycle by the root PMU count) measured around each repeat (ADR-0026) (draft)
-- [[EXP-20261126-j5790q]] Can macOS QoS classes place a benchmark thread on M3 Max P-cores or E-cores? No: a background thread ran on P-cores; results are labelled by measured clock, E-cores on macOS are degraded (draft)
-- [[EXP-20261126-j579v6]] Does a Rust pointer chase reproduce the cache plateaus, and do huge pages remove TLB cost? Yes with a long chain pattern: a correlation prefetcher learns the simple chain on X925/A725; L1-L3 within 0-11 % of Chips and Cheese (draft)
-- [[EXP-20261126-j57a97]] Build-time or run-time generated code for structure tests? Both work on Linux and macOS; run-time chosen for flexibility; A725 window edge at the published 224 (draft)
-- [[EXP-20261126-j57awm]] What are the latency and bandwidth curves of curiosity's X925 and A725 cores in each cluster, and does the 8 MB vs 16 MB L3 asymmetry show? Yes: latency to L3 within 0-11 % of GB10, L3 steps at 8 and 16 MiB, DRAM read asymmetric (cluster 1144 up to 107 GB/s, cluster 56 about 55), latency under load 117 to 212 ns (draft)
-- [[EXP-20261126-j57bkq]] How long does a cache line take between cores on curiosity, within a cluster and across its two clusters? 23-41 ns within, 84-101 ns across: GB10's block structure, at about half its published latencies; neither the definition nor the waiting loop explains the gap (draft, negative)
-- [[EXP-20261126-j57bhy]] Do our out-of-order structure tests reproduce Chips and Cheese's published Cortex-X925 and A725 sizes on curiosity? Yes for the A725's ROB, both cores' FP schedulers, L1 and L2 TLBs, store forwarding and BTB levels; open: the X925's NOP count (954) and integer schedulers (+14 %), and the return stack, which the test cannot see on these cores (draft)
-- [[EXP-20261127-j6k89f]] What instruction fetch bandwidth and instruction latencies and throughputs do curiosity's X925 and A725 cores have? X925 10 per cycle to 64 KiB, A725 5; integer and FP rates as published (draft)
-- [[EXP-20261126-j57bak]] What do the M3 Max P-cores and E-cores look like on the same suite, and which tests does macOS prevent? A full P-core record and a partial E-core one (only a `taskpolicy -c background` process reaches the E-cores, and its clock wanders); core-to-core and huge pages impossible on macOS (draft)
-- [[EXP-20261127-jtq8tp]] Which sensors can an unprivileged monitoring daemon read on curiosity (Linux) and rogue (macOS), from which interfaces, at what cost per sample?
-- [[EXP-20261202-rff1ca]] Does anvesana monitor --csv write the same telemetry.csv as hw/monitor.py, sampled side by side on curiosity and rogue?
-- [[EXP-20261203-hmds0e]] Can nvidia-drm scale the N1X panel so GNOME offers a mirror mode with an external monitor? (planned: modetest on eDP-1 first, then a scaling patch)
-- [[EXP-20261203-hq07fn]] Can a ScreenCast-portal viewer mirror the panel onto an external monitor under GNOME? Yes as a stopgap: no dialog after the first start, DMA-BUF straight to the sink, ~56 fps; CPU 143 % of a core measured during an unrelated build; ships as n1x-mirror (draft)
-- [[EXP-20261203-qedsce]] Where does curiosity's power go in s2idle, and does the NVIDIA driver's S0ix mode cut it?
+Listed from each experiment's `asks:` and `found:` (ADR-0056).

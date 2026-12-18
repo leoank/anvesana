@@ -14,6 +14,7 @@ approval: {by: ank, on: 2026-11-18}
 protocols: []
 materials: []
 tags: [sensors, scp, accelerometer]
+found: What does the host have to send SCP0 (NVDA8200) for the MSFW1111 sensor hub to start answering on SPI?
 ---
 
 ## Question
@@ -106,10 +107,8 @@ and `hid-sensor-accel-3d` creates an IIO accelerometer whose readings follow the
 orientation.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261110-rgc7bg]] read-only probe from Linux: the UEFI variables nvSCP sends are absent; SCP0 firmware (FreeRTOS, spis-hid, hid_sensorhub, lsm6dsv/lis2dw12/bmm350/tcs3430) is running at a 1 kHz tick; mailboxes idle
-- [[RUN-20261110-rs3p36]] Windows with nvSCP.sys kept from loading (service Start=4, device disabled after reboot): the SPI HID hub, both sensor collections and the orientation sensor still work and the screen still rotates, so H1 is false
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Negative: the host has to send SCP0 nothing. On Linux the coprocessor's firmware, which

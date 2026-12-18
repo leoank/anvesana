@@ -14,6 +14,8 @@ materials: []
 tags: [llm, nixos, acpi, sspm, rtx-spark-replication]
 review: approved
 approval: {by: ank, on: 2026-11-18}
+asks: Does exposing the hidden SSPM (NVDA8400) device give Linux working GPU power management? SSPM is what powers USB/I2C on Linux
+found: with it alone Linux runs at full speed.
 ---
 
 ## Question

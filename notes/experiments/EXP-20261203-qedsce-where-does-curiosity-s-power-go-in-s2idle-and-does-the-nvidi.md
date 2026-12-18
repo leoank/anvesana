@@ -13,6 +13,8 @@ protocols: []
 materials: []
 tags: [suspend, power]
 review: pending
+asks: Where does curiosity's power go in s2idle, and does the NVIDIA driver's S0ix mode cut it?
+found: null
 ---
 
 ## Question
@@ -119,15 +121,8 @@ with the timer wake confirmed, and a decision on which arm to keep or what to tr
 Done when either suspend draws under ~2 W or the remaining draw has a named cause.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261203-qethzp]] baseline, 615.78.08 with S0ix off: 15.8 W in a 17.5-min s2idle against 12.2 W awake; H1 holds; the DC timer woke it 149 s late (or something else did)
-- [[RUN-20261203-r4y7tj]] S0ix arm: 18.7 W asleep with `nvidia.NVreg_EnableS0ixPowerManagement=1`, no drop (H2 fails); the DC timer woke it 25 s late
-- [[RUN-20261203-s98261]] probe: awake 11.5 W screen on, 7.2 W screen off, so s2idle adds 9-11 W; s2idle does reach the system power domain's state (1845 entries, 16 rejected), which awake idle never uses (sleep-phase snapshot lost to an expired sudo timestamp)
-- [[RUN-20261203-t2x1yw]] the suspend stages held 180 s each (`pm_test` freezer, devices, platform) against awake and a real s2idle: no figures (counter stalled near full; the holds tripped systemd's service watchdogs; platform and s2idle failed to freeze on a hung n1x-pen); freezer and devices hold and resume cleanly
-- [[RUN-20261204-3fm6df]] the stage test again: freezer 6.8 W, devices 9.9 W, platform 6.2 W against 7.4 W awake, real s2idle 15.5 W; the 9 W is in the s2idle loop, which sits in the system domain's state ~0.51 s at a time
-- [[RUN-20261207-jbm6zx]] s2idle 13.2 W with the deep idle states, 7.2 W with LPI-1 disabled (no cluster/package/system states, 48 C instead of 60); the DC timer then never wakes it (keyboard did)
-- [[RUN-20261207-mp9ez2]] s2idle 15.4 W as usual, 6.6 W with only the system state disabled (genpd `state_disable`), 6.1 W with system and package disabled: the firmware's system state costs ~9 W
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Written when status becomes `concluded`; an agent's draft waits for a human to approve it.

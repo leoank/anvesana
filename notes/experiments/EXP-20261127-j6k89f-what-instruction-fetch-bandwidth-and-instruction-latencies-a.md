@@ -13,6 +13,8 @@ protocols: []
 materials: []
 tags: [phase-8, cpu, frontend, instructions]
 review: pending
+asks: What instruction fetch bandwidth and instruction latencies and throughputs do curiosity's X925 and A725 cores have? X925 10 per cycle to 64 KiB, A725 5
+found: integer and FP rates as published (draft)
 ---
 
 ## Question
@@ -42,9 +44,8 @@ H1: the tests reproduce the published figures.
 Each published figure reproduced within 10 %, or the difference explained.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261127-j70twm]] X925 10 instructions per cycle to 64 KiB, A725 5; X925 8 adds and 4 muls per cycle, A725 4 and 2; FP 5.1 per cycle on the X925, 2 on the A725; latencies add 1, mul 2, fadd 2, fmul 3
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Draft by agent:claude-anvesana-cpu-microarchitecture, for the author to approve.

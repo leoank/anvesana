@@ -13,6 +13,7 @@ protocols: []
 materials: []
 tags: [phase-8, cpu, methodology, timer, clock]
 review: pending
+found: Which timer and clock-normalisation give cycle-accurate CPU microbenchmarks without perf counters on curiosity (N1X) and rogue (M3 Max)? The generic counter, and the add-chain clock (exactly one add per cycle by the root PMU count) measured around each repeat (ADR-0026) (draft)
 ---
 
 ## Question
@@ -50,11 +51,8 @@ within 2 % on curiosity (and agrees with the root PMU count), a warm-up length, 
 choice recorded as an ADR.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261126-jd1xjn]] Every CPU's add-chain clock within 2 % of sysfs, spread at most 1.3 %; counter 1 GHz; ramp 7-13 ms
-- [[RUN-20261126-jd1ywq]] P-core add chain 3.61 GHz sustained (spread 5 %), not 4.05; background thread unsteady at 1.1 GHz
-- [[RUN-20261126-jd1ygf]] Root PMU count: exactly 1.000 adds per cycle on A725 and X925 of both clusters; PMU clock equals the add-chain clock to 4 digits
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Draft by agent:claude-anvesana-cpu-microarchitecture, for the author to approve.

@@ -23,6 +23,8 @@ outputs:
     sha256: 27da04013758dcaff4410f5d22a54ef6d556e7b5cd58fec44f9e97e29ba9ddc7
   - path: notes/runs/RUN-20261202-rjxknh/out/hid-sensors-3.txt
     sha256: 27da04013758dcaff4410f5d22a54ef6d556e7b5cd58fec44f9e97e29ba9ddc7
+asks: 'rogue: IOReport without root (612 channels, 5-10 ms): energy per rail in each channel''s own unit, cluster performance-state residency that maps one to one onto pmgr''s frequency tables'
+found: GPU states do not match their table; HID sensor names stable in 3 processes
 ---
 
 ## Notes

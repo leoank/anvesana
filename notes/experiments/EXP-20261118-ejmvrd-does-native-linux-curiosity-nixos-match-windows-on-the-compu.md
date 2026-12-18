@@ -13,6 +13,8 @@ review: pending
 protocols: []
 materials: []
 tags: [phase-5, benchmarks, linux, windows, gpu, cpu]
+asks: 'Does native Linux (curiosity, NixOS) match Windows on the compute suite: CPU, GPU, tensor cores, cuBLASLt and TensorRT for RTX?'
+found: null
 ---
 
 ## Question
@@ -49,19 +51,13 @@ the Windows baseline that says, metric by metric, which way and by how much, wit
 power behind each difference.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261118-ejmvy1]] first Linux run against the Windows baseline: tensor and gpu within 3 %, cuBLASLt 7-13 % slower at a ~51 W power cap (Windows ~61 W), TensorRT for RTX 14-27 % faster, CPU math 9-12 % slower; full TensorRT and CUTLASS failed (API, cmake on NixOS)
-- [[RUN-20261118-g2tm8p]] complete second run after the fixes: same picture as the first (GPU kernels within 3 %, cuBLASLt -6 to -13 %, TensorRT RTX +18 to +27 %, CPU math -8 to -12 %); full TensorRT and CUTLASS numbers on Linux
-- [[RUN-20261118-g2z7h4]] CPU probes: big cores hold 4.0 GHz; cpu.math is mostly glibc sin/cos (~75 % of the loop); fp64_gemm on 20 threads is paced by the A725s (397 vs 533 GFLOPS on the X925s alone); H2 false for the CPU, but for the C library and the benchmark, not the CPU
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 Note 2026-11-18: the ~51 W cap. Linux runs without Dynamic Boost: NPCF answers only `_DSM`
 revision 0x0300 and the open driver 615.78 sends 0x100/0x200, so `nvidia-powerd` quits
 ([[RUN-20261118-hb8wfr]]). Whether Windows' extra 10 W comes through NPCF or from the MSI mode
 through the EC is not separated yet (Windows NPCF-off runs measured llama.cpp only).
-- [[RUN-20261120-g7hznd]] Dynamic Boost with 620.70.06: a driver bug (NVPCF 3.x reads quartered) fixed, then every NVPCF exchange succeeds, yet nvidia-powerd quits without a logged reason; GPU cap unchanged
-- [[RUN-20261120-stydn9]] MSI Center's top mode set on Windows, then cuBLASLt on Linux: still ~52 W under the SW power cap; the mode does not carry over a reboot, or is not what sets the cap
-- [[RUN-20261121-e9w72k]] SoC power-budget page (0x1C238000, as on the HP) read under cuBLASLt: PL1 stays 80 W and the SoC runs on it; the GPU gets what the CPU leaves, ~50 W at balanced (EPP 127), ~58 W at power-saver (EPP 255), 3-5 % faster; n1x-gpu-boost (EPP 255 while the GPU is busy) gives the same 58 W under balanced
 
 ## Conclusion
 Written once, by a human, when status becomes `concluded`.

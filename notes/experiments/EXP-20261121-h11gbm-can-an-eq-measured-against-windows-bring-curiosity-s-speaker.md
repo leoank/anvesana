@@ -13,6 +13,8 @@ review: pending
 protocols: []
 materials: []
 tags: [phase-4, audio, speakers, linux, windows]
+asks: Can an EQ measured against Windows bring curiosity's speakers on Linux to MSI's tuning?
+found: null
 ---
 
 ## Question
@@ -45,9 +47,8 @@ Repeatable measurements (sweep-to-sweep spread under 1 dB, 150 Hz-16 kHz) on bot
 fitted EQ in the image, and a Linux re-measurement within ~2 dB rms of Windows over that band.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261121-h15hwf]] compute run, not yet described
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Written once, by a human, when status becomes `concluded`.

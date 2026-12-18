@@ -13,6 +13,8 @@ protocols: []
 materials: []
 tags: [phase-8, cpu, memory, latency, methodology]
 review: pending
+asks: 'Does a Rust pointer chase reproduce the cache plateaus, and do huge pages remove TLB cost? Yes with a long chain pattern: a correlation prefetcher learns the simple chain on X925/A725'
+found: L1-L3 within 0-11 % of Chips and Cheese (draft)
 ---
 
 ## Question
@@ -49,12 +51,8 @@ Cheese's figures for the same cores, and a decision on kernel form and page hand
 as an ADR.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261126-jd1z33]] Simple chain: L1 and L2 match, but a correlation prefetcher hides L3 and SLC on X925 and A725; Rust = asm; THP removes TLB cost
-- [[RUN-20261126-jd20ad]] rogue P-core: L1 4 cycles, L2 to 16 MiB, DRAM ~116 ns; background sweeps unusable; huge pages refused
-- [[RUN-20261126-jm8p7b]] Long pattern reproduces published L1/L2/L3 within 0-11 % on both core types and clusters; simple chain 60-90 % low past L2
-- [[RUN-20261126-jm8qfp]] M3 Max P-core: long = simple, no correlation prefetcher; background placement still unusable
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Conclusion
 Draft by agent:claude-anvesana-cpu-microarchitecture, for the author to approve.

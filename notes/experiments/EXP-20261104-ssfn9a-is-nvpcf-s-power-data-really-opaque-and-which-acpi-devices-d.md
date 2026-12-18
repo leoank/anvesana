@@ -13,6 +13,8 @@ protocols: []
 materials: []
 tags: [nvpcf, acpi, rtx-spark-replication]
 review: pending
+asks: Is NVPCF's power data really opaque, and which ACPI devices does the firmware hide from Linux? Five such devices found in the tables (SVP0, SSPM, HFRP, NH1X, NMAP)
+found: all hidden from Linux by default, confirmed on hardware. NPCF tables not disassembled yet.
 ---
 
 ## Question
@@ -44,9 +46,8 @@ both boot entries; enough to say whether "encrypted" applies to the firmware dat
 the driver.
 
 ## Runs
-One line per run after its link, what was tried and what it showed; `yajna validate`
-rejects a bare link here. Metric runs also land in results.tsv.
-- [[RUN-20261118-hb8wfr]] NPCF _DSM disassembled: revision 0x0300 only, function 1 a 2,176-byte opaque blob, function 3 power limits read live from EC 0x260-0x267, function 4 writes EC 0x26A; Linux driver 615.78 speaks NVPCF 1.x/2.x only, so nvidia-powerd quits; H1 false (the table is opaque)
+Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
+results.tsv.
 
 ## Results
 Added 2026-11-07 (agent:claude); partial, H1 not worked on yet.

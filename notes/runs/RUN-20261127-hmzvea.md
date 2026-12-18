@@ -25,6 +25,8 @@ outputs:
     sha256: 882bb6c5c3af4fc3ff330f46942c36c197dd43b7141c46fae3f0b58930d34da0
   - path: notes/runs/RUN-20261127-hmzvea/out/power.txt
     sha256: 14726fc52ddf54b166819a66551cc819147724eae55b3e45b20676b0545c7234
+asks: 'The E-core pass after idle: the clamped clock still wanders (1.35-2.28 GHz at the start, near 1.0 for later tests)'
+found: '`analyse_m3.py` combines both E-core records, using only clock-checked points'
 ---
 
 ## Notes
