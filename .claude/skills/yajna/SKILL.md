@@ -25,9 +25,28 @@ tree). The `yajna` binary creates and checks pages; never write a page by hand.
    author hands you (a new request in the same conversation is a new page). Fill `model`
    and `harness` at once, keep `created_entities` and `edited_entities` current, write
    *Task* in a few lines and *What happened* as you go, including what you decided
-   without asking. When you finish, set `outcome` and `finished` (the time of your
-   closing log line, not a guess). `yajna validate` fails a day you logged without a
-   session page running that day.
+   without asking. Log at least once a day while it runs: `yajna log` keeps your session's
+   `active:` current (it finds your page by the harness's session ID), and a session with
+   nothing for 3 days is shown as **stale**. When you finish, close it with
+   `yajna agent finish "<closing line>"` (`--outcome failed|aborted` when it did not end
+   well): it sets `outcome` and `finished` and logs the line naming the session. Never
+   leave a finished session `pending`. `yajna validate` fails a day you logged without a
+   session page running that day, and a pending session runs only until 3 days after it
+   was last active.
+5. Close the stale sessions you find. `yajna new agent` lists them, and so does
+   `yajna agent stale`: sessions still `pending` with nothing for 3 days, usually work
+   finished without being closed. For each one, read its page (*Task*, *What happened*,
+   `created_entities`) and the log lines around its last activity (`yajna show AGS-…`), then
+   close it with `yajna agent finish --session AGS-… --outcome …`. `finished` defaults to
+   its last activity.
+   - Use `done` when its page or log shows the task finished (a closing line, its work
+     committed, its experiments concluded).
+   - Use `aborted` when it was left partway: say in the closing line what was left.
+   - Ask the author when you cannot tell, and when it may still be running in another
+     worktree or on another machine. Never close a session whose `session_id` is your own
+     harness session unless it is a task you finished.
+   - Close stale sessions in their own commit (`docs(notes): stale sessions closed`), apart
+     from your task's work.
 
 ## Commands
 
@@ -40,7 +59,9 @@ yajna run record RUN-… --host oppy --env VAR=<value there>  # a run that ran o
 yajna run shell RUN-… [-c <cmd>] | run reproduce RUN-… | run diff RUN-a RUN-b   # at the run's commit; again and compared
 yajna run shell|reproduce|clean … --on <host>                # on the machine with the data, driven from here over ssh
 yajna log "<what you did and learned, with [[IDs]]>"       # your own file for the day
-yajna new agent "<task>"                                   # the AGS page for this session (records the harness's session id)
+yajna new agent "<task>"                                   # the AGS page for this session (records the harness's session id); lists stale sessions
+yajna agent finish ["<closing line>"] [--outcome done|failed|aborted] [--session AGS-…]   # close your session (or a stale one)
+yajna agent stale                                          # pending sessions with nothing for 3 days, to close
 yajna show <ID> | timeline <ID> | tree PRJ-xxxx | runs EXP-xxxx --by <metric>
 yajna phase start PHS-… [--at <sha>]                       # when you take the phase up: status active, since = HEAD, opens its review
 yajna phase claim PHS-… [<sha>…]                           # a commit of the phase's work that did not change its page (default HEAD)
@@ -346,8 +367,10 @@ questions that pin the project down, and only then creates the pages.
 ## Finishing
 
 Run `yajna validate` (and `nix flake check` if the repo's AGENTS.md asks for it), update
-the `AGS` page, log a closing line, and follow the repo's AGENTS.md for commits: by
-default, commit only when asked and stage files by path.
+the `AGS` page, close it with `yajna agent finish "<closing line>"`, and follow the repo's
+AGENTS.md for commits: by default, commit only when asked and stage files by path. A
+session that waits on the author (a question, an approval) is not finished: leave it
+`pending` and keep logging when you resume, so it does not turn stale.
 
 - Nix sees only files git knows: before `nix flake check` or `nix build`, mark new pages
   and files with `git add -N <paths>`, or the notebook's check never reads them.
