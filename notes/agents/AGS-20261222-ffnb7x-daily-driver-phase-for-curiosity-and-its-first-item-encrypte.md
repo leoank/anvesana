@@ -8,9 +8,9 @@ harness: claude-code
 session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-22T14:05+00:00
-active: 2026-12-22T14:05+00:00
+active: 2026-12-22T15:39+00:00
 finished: null
-created_entities: [PHS-20261222-ffbyee]
+created_entities: [PHS-20261222-ffbyee, EXP-20261222-fj9379, RUN-20261222-fj94x6, RUN-20261222-fj95yj]
 edited_entities: []
 outcome: pending          # done | failed | aborted | pending
 created: 2026-12-22
@@ -28,3 +28,9 @@ encrypted, on the lab's teraraid as rogue mounts it.
 server (nfs1, port 445) without rogue's detour through bbaum-pc-5; about 1.3 GB outside
 ~/.cache is worth keeping; the lab's rules keep personal data off its network storage, so
 where the backup goes and what it holds is Ank's to decide before the module is written.
+
+Ank chose work only, to teraraid3. neusis branch neusis/curiosity-backup (a393ec9, pushed): NixOS's
+restic service every three hours, skipped when the lab is unreachable, with an alert after 7
+days without a success. My calls: that threshold, keeping 14 daily, 8 weekly and 12 monthly
+snapshots, and leaving out ~/Documents and the nixpkgs clone. The rehearsal
+[[RUN-20261222-fj94x6]] restores every file.
