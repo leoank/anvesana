@@ -1,0 +1,107 @@
+these 22 paths will be fetched (64.5 MiB download, 212.7 MiB unpacked):
+  /nix/store/22dx5ymilxjb30vmbd4qz6b7ikrhx3ms-atomicparsley-20240608.083822.1ed9031
+  /nix/store/pqdlpiyyk4ljrlmy5075gpqy2mf8j27n-curl-impersonate-1.5.6
+  /nix/store/1n7ar8afb7f988sa2pskm48j177lrvgw-deno-2.8.3
+  /nix/store/mnmn1id2y3v3vnq0awab22415wgqnhwx-ffmpeg-headless-8.1.3-bin
+  /nix/store/aq0nk440vp4cmllm2k49l0ghlbpxcjr2-nss-cacert-3.131.1
+  /nix/store/qv9paqgbnslv8dzghrsghqbpgvii1ai1-python3.13-brotli-1.2.1
+  /nix/store/pxj18pf2galknn4z7hk1inc7r8wg4qs3-python3.13-certifi-2026.01.04
+  /nix/store/yxvys9m7zrf5c4r9j98mzl2f8yzmxlnk-python3.13-cffi-2.0.0
+  /nix/store/ab6dwbhz0bbyhd3b6cidn36svgfrryb0-python3.13-charset-normalizer-3.4.7
+  /nix/store/r36fbzsjaqp8fkr965mgw4f63p4h3inl-python3.13-cryptography-48.0.0
+  /nix/store/2hyqbyqgs43b9ziydpk1342q96i4dw95-python3.13-curl-cffi-0.14.0
+  /nix/store/rcsf7r3npzvzxwmig095xk2wprq4y5pi-python3.13-idna-3.15
+  /nix/store/x5y0nkmg4pl3gi325g45483fxz36lhj8-python3.13-jeepney-0.9
+  /nix/store/cc1z11bqs81f24mphrfgvnd7ryqmmz8y-python3.13-mutagen-1.47.0
+  /nix/store/flprgpzxad9yzs0yqz4dwmlfxp3inpzy-python3.13-pycparser-3.00
+  /nix/store/yrv44dlqd5blya0npwnfxcsraynlnvq0-python3.13-pycryptodomex-3.23.0
+  /nix/store/haijr5f9q53gxy5pqd82ys2163i9lcyd-python3.13-requests-2.33.1
+  /nix/store/y1kdlnrqxh1bvvsdc2a5kqivrhqangxs-python3.13-secretstorage-3.5.0
+  /nix/store/fh5081nmw2z1zvvhdz7dpivc38sa3v5h-python3.13-urllib3-2.7.0
+  /nix/store/5r65y0v7c2kykxzyf57xf2qbkizgr72s-python3.13-websockets-16.0
+  /nix/store/6fk3djzc2kyjgvs91gclfm2rs1qir2bj-python3.13-yt-dlp-ejs-0.8.0
+  /nix/store/8khrh67rdw4rvgxdfhjlc8p4al05x51y-yt-dlp-2026.10.21
+copying path '/nix/store/aq0nk440vp4cmllm2k49l0ghlbpxcjr2-nss-cacert-3.131.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/22dx5ymilxjb30vmbd4qz6b7ikrhx3ms-atomicparsley-20240608.083822.1ed9031' from 'https://cache.nixos.org'...
+copying path '/nix/store/1n7ar8afb7f988sa2pskm48j177lrvgw-deno-2.8.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/mnmn1id2y3v3vnq0awab22415wgqnhwx-ffmpeg-headless-8.1.3-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/rcsf7r3npzvzxwmig095xk2wprq4y5pi-python3.13-idna-3.15' from 'https://cache.nixos.org'...
+copying path '/nix/store/x5y0nkmg4pl3gi325g45483fxz36lhj8-python3.13-jeepney-0.9' from 'https://cache.nixos.org'...
+copying path '/nix/store/cc1z11bqs81f24mphrfgvnd7ryqmmz8y-python3.13-mutagen-1.47.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/ab6dwbhz0bbyhd3b6cidn36svgfrryb0-python3.13-charset-normalizer-3.4.7' from 'https://cache.nixos.org'...
+copying path '/nix/store/qv9paqgbnslv8dzghrsghqbpgvii1ai1-python3.13-brotli-1.2.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/yrv44dlqd5blya0npwnfxcsraynlnvq0-python3.13-pycryptodomex-3.23.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/flprgpzxad9yzs0yqz4dwmlfxp3inpzy-python3.13-pycparser-3.00' from 'https://cache.nixos.org'...
+copying path '/nix/store/5r65y0v7c2kykxzyf57xf2qbkizgr72s-python3.13-websockets-16.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/fh5081nmw2z1zvvhdz7dpivc38sa3v5h-python3.13-urllib3-2.7.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/6fk3djzc2kyjgvs91gclfm2rs1qir2bj-python3.13-yt-dlp-ejs-0.8.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/yxvys9m7zrf5c4r9j98mzl2f8yzmxlnk-python3.13-cffi-2.0.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/pqdlpiyyk4ljrlmy5075gpqy2mf8j27n-curl-impersonate-1.5.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/pxj18pf2galknn4z7hk1inc7r8wg4qs3-python3.13-certifi-2026.01.04' from 'https://cache.nixos.org'...
+copying path '/nix/store/r36fbzsjaqp8fkr965mgw4f63p4h3inl-python3.13-cryptography-48.0.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/haijr5f9q53gxy5pqd82ys2163i9lcyd-python3.13-requests-2.33.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/y1kdlnrqxh1bvvsdc2a5kqivrhqangxs-python3.13-secretstorage-3.5.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/2hyqbyqgs43b9ziydpk1342q96i4dw95-python3.13-curl-cffi-0.14.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/8khrh67rdw4rvgxdfhjlc8p4al05x51y-yt-dlp-2026.10.21' from 'https://cache.nixos.org'...
+this path will be fetched (0.0 KiB download, 369.4 KiB unpacked):
+  /nix/store/rjafg106f6sngkysyri204fsh4zvjjzk-curl-8.23.0-bin
+copying path '/nix/store/rjafg106f6sngkysyri204fsh4zvjjzk-curl-8.23.0-bin' from 'https://cache.numtide.com'...
+this path will be fetched (0.0 KiB download, 1.3 MiB unpacked):
+  /nix/store/mmwskl1vm81llbw5bz864s843kl94xly-openssl-3.6.5-bin
+copying path '/nix/store/mmwskl1vm81llbw5bz864s843kl94xly-openssl-3.6.5-bin' from 'https://cache.numtide.com'...
+these 6 paths will be fetched (1.7 MiB download, 6.5 MiB unpacked):
+  /nix/store/dpp4clcqa4jyh3d0vcrb1wknnxhcsrn0-bind-9.20.30-dnsutils
+  /nix/store/x22qsh7m06cmmf48qagicq2di0yi4m8m-bind-9.20.30-lib
+  /nix/store/2pwnwzrm7j5pp50pf4fg3711f4ricipq-fstrm-0.6.1
+  /nix/store/7x5rzdxygwanzaz5imiiypvgzqy0r6mh-jemalloc-5.3.1
+  /nix/store/wgd8w76q9121s0v7csfh0lgxiif2z100-liburcu-0.15.6
+  /nix/store/y8nc6k6f1bla74lnzqylrr6s89iaxazv-protobuf-c-1.5.2-lib
+copying path '/nix/store/2pwnwzrm7j5pp50pf4fg3711f4ricipq-fstrm-0.6.1' from 'https://cache.numtide.com'...
+copying path '/nix/store/wgd8w76q9121s0v7csfh0lgxiif2z100-liburcu-0.15.6' from 'https://cache.numtide.com'...
+copying path '/nix/store/y8nc6k6f1bla74lnzqylrr6s89iaxazv-protobuf-c-1.5.2-lib' from 'https://cache.numtide.com'...
+copying path '/nix/store/7x5rzdxygwanzaz5imiiypvgzqy0r6mh-jemalloc-5.3.1' from 'https://cache.numtide.com'...
+copying path '/nix/store/x22qsh7m06cmmf48qagicq2di0yi4m8m-bind-9.20.30-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/dpp4clcqa4jyh3d0vcrb1wknnxhcsrn0-bind-9.20.30-dnsutils' from 'https://cache.nixos.org'...
+vp9-2160p 1468852876
+av01-2160p 701544095
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 0, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.234692", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 10, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.230186", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 20, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.641273", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 30, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.477507", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 40, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.983590", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 50, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.313010", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 60, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.292145", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 70, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.535243", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 80, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.301028", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http2", "offset_pct": 90, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.717155", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 0, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.457087", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 10, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.447803", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 20, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.409993", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 30, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.234687", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 40, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.448839", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 50, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.172061", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 60, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.448898", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 70, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.217544", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 80, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.464321", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "vp9-2160p", "proto": "http1.1", "offset_pct": 90, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.215609", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 0, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.483641", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 10, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.522245", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 20, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.986151", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 30, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.785323", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 40, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.601366", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 50, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.302899", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 60, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.977232", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 70, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.272353", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 80, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.227294", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http2", "offset_pct": 90, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.494963", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 0, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.447822", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 10, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.440857", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 20, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.440046", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 30, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.459651", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 40, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.454527", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 50, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.456516", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 60, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.454258", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 70, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.230600", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 80, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.449772", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+{"stream": "av01-2160p", "proto": "http1.1", "offset_pct": 90, "curl_exit": 0, "status": "206", "bytes": "1048576", "secs": "0.548517", "ip": "173.194.139.7", "http": "1.1", "error": ""}
+===RESULT=== {"vp9-2160p http2": {"ok": 10, "failed": 0, "errors": []}, "vp9-2160p http1.1": {"ok": 10, "failed": 0, "errors": []}, "av01-2160p http2": {"ok": 10, "failed": 0, "errors": []}, "av01-2160p http1.1": {"ok": 10, "failed": 0, "errors": []}}

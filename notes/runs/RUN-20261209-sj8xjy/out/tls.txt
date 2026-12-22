@@ -1,0 +1,8 @@
+issuer=C=US, O=Google Trust Services, CN=WR2
+subject=CN=*.c.docs.google.com
+notBefore=Dec  1 12:30:40 2026 GMT
+notAfter=Feb  9 12:30:39 2027 GMT
+issuer=C=US, O=Google Trust Services, CN=WR2
+subject=CN=*.c.docs.google.com
+notBefore=Dec  1 12:30:40 2026 GMT
+notAfter=Feb  9 12:30:39 2027 GMT

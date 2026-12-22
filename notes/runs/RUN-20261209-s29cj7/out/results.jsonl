@@ -1,0 +1,5 @@
+{"case": "vp9-1080p", "hw_exit": 0, "frames_sw": 1800, "frames_hw": 1800, "frames_differing": 1785, "first_differing": 1, "hw_secs": 9.6, "hw_log": []}
+{"case": "vp9-2160p", "hw_exit": 0, "frames_sw": 600, "frames_hw": 600, "frames_differing": 595, "first_differing": 1, "hw_secs": 12.8, "hw_log": []}
+{"case": "av1-1080p", "hw_exit": 0, "frames_sw": 1800, "frames_hw": 1800, "frames_differing": 0, "first_differing": null, "hw_secs": 9.5, "hw_log": []}
+{"case": "av1-2160p", "hw_exit": 0, "frames_sw": 600, "frames_hw": 600, "frames_differing": 0, "first_differing": null, "hw_secs": 12.5, "hw_log": []}
+{"case": "h264-1080p", "hw_exit": 0, "frames_sw": 1800, "frames_hw": 1800, "frames_differing": 0, "first_differing": null, "hw_secs": 9.5, "hw_log": []}
