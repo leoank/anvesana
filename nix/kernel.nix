@@ -9,7 +9,7 @@
 #
 # NixOS's kernel module re-applies `boot.kernelPatches`, `features` and `randstructSeed`
 # through `.override`, so this function has to accept them.
-{ lib, fetchurl, linuxManualConfig
+{ lib, fetchurl, linuxManualConfig, removeReferencesTo
 , kernelPatches ? [ ], randstructSeed ? "", features ? { }, ... }:
 
 let
@@ -28,7 +28,7 @@ let
     sha256 = "6dbf6661592f7b6053253eea6b5411e21974627d9b76d4d3e105653c243d7718";
   };
 in
-linuxManualConfig {
+(linuxManualConfig {
   version = "7.0.14-1022-nvidia";
   modDirVersion = "7.0.14";
   src = orig;
@@ -57,5 +57,15 @@ linuxManualConfig {
     # The sensor hub reports a powered-off sensor's interval as 0xffffffff until one is set;
     # the resulting -EINVAL became a ~49.7-day msleep in the accelerometer's runtime resume.
     { name = "iio-hid-sensor-trigger-poll-value"; patch = ./patches/0004-iio-hid-sensor-trigger-do-not-sleep-on-a-failed-poll-read.patch; }
+    # NixOS 26.11's kernel headers (7.3) use __u128, which this tree's tools/ do not define
+    # (upstream 10a47fb67340, in 7.3).
+    { name = "tools-types-add-128-bit-integers"; patch = ./patches/0005-tools-linux-types.h-add-128-bit-integer-types.patch; }
   ];
-}
+}).overrideAttrs (old: {
+  # NixOS 26.11 builds the kernel inside its `dev` output, and the image keeps the path of
+  # init/main.c there: a reference cycle, which Nix refuses. Blank that store hash.
+  nativeBuildInputs = old.nativeBuildInputs ++ [ removeReferencesTo ];
+  postFixup = (old.postFixup or "") + ''
+    remove-references-to -t $dev $out/Image
+  '';
+})

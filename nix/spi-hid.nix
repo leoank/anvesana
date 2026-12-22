@@ -16,11 +16,9 @@ stdenv.mkDerivation {
     "CONFIG_SPI_HID_ACPI=m"
   ];
   buildFlags = [ "modules" ];
-  installPhase = ''
-    runHook preInstall
-    install -Dm444 -t $out/lib/modules/${kernel.modDirVersion}/extra spi-hid.ko spi-hid-acpi.ko
-    runHook postInstall
-  '';
+  # Kbuild's own install: it signs, which from NixOS 26.11 writes the .ko.cer each module needs.
+  installTargets = [ "modules_install" ];
+  installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" "INSTALL_MOD_DIR=extra" ];
 
   meta = {
     description = "HID over SPI transport driver (spi-hid v4 series)";

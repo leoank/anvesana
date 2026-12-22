@@ -9,7 +9,7 @@ SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
 ## Boot and kernel
 - Kernel: NVIDIA's Ubuntu `linux-nvidia-7.0` 7.0.0-1022 with its config (`nix/kernel.nix`), plus
   patches 0001 (ACPI override in one EFI descriptor), 0002 (EINTs without a GPIO), 0003 (MSI EC
-  FF-A service), 0004 (hid-sensor power-on sleep).
+  FF-A service), 0004 (hid-sensor power-on sleep), 0005 (`__u128` for NixOS 26.11's headers).
 - The firmware hides SSPM (NVDA8400) and four other devices from `_OSI("Windows 2022")`; without
   SSPM the USB and I2C controllers do not probe. Boot with `acpi_osi="!Windows 2022"` or the SSPM
   DSDT override (vendor tables, not in git; never through Ventoy). Same results either way
