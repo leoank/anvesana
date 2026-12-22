@@ -1,0 +1,44 @@
+---
+id: PHS-20261222-ffbyee
+type: phase
+schema_version: 1
+title: Phase 10 Daily-driver hardening on curiosity
+project: PRJ-0001
+status: active
+since: 43570e009eb72f7fe6311d4cbf11bbafc2843628
+until: null               # the commit it finished at: yajna phase done
+commits: []               # its work besides commits that change this page: yajna phase claim
+created: 2026-12-22
+author: agent:claude
+tags: []
+---
+
+## Goal
+
+Make curiosity on NixOS a laptop Ank can rely on every day: losing or breaking it costs no
+work, it can be carried asleep, it can be updated without breaking, and every built-in part
+is known to work or known not to. Phase 4 ([[PHS-20261118-eazdx1]]) got the hardware running;
+this phase is about trusting it. In order of importance, from the status review of
+2026-12-22.
+
+Done when a restore from backup has been tested, suspend's remaining draw has a named cause,
+an update has a tested way back, and the hardware checklist has a result on every line.
+
+## Progress
+One item per piece of work, ticked when it lands; add items as the plan grows and keep the
+done ones. The project page's *Progress* lists this phase on one line.
+- [ ] Backups 1: encrypted, scheduled backups of what cannot be recreated, off the machine (none existed on 2026-12-22)
+- [ ] Backups 2: a restore tested from another machine, and an alert when a backup is missed or fails
+- [ ] Suspend 1: one real overnight suspend on battery with the system state off, its drain read from the monitor's history; conclude [[EXP-20261203-qedsce]]
+- [ ] Suspend 2: Windows' `powercfg /sleepstudy` on this machine: does the firmware's deepest state save power there, and what keeps it out? Decides whether the last 6-7 W is Linux's to fix
+- [ ] Updates 1: a way to try a new kernel or NVIDIA driver on curiosity and get back (CI does not build this machine; comin deploys straight to it)
+- [ ] Updates 2: decide on driver 620 once its flip-timeout regression (open-gpu-kernel-modules #1361) is fixed; 615.78.08 until then
+- [ ] Security: confirm the TPM + PIN enrolment and an off-machine recovery key; decide on Secure Boot (off today)
+- [ ] Hardware check: camera, microphone, headphones, Fn + F8, tablet mode after a resume, HDMI (all detected, no recorded test; also closes phase 4's daily-driver item)
+- [ ] The login screen's session: pipewire crashes at most boots, gnome-shell once (2026-12-21)
+- [ ] docs/n1x-linux.md brought up to date (still lists external displays and tablet mode as open)
+
+## Notes
+Kept in their own phases: the cuBLASLt power budget and keyboard RGB
+([[PHS-20261118-eazdzr]]), GNOME's mirror mode (phase 4, [[EXP-20261203-hmds0e]], parked).
+Speaker tuning and the VP9 decoder report are in notes/tasks.md.

@@ -37,6 +37,7 @@ in `docs/n1x-bringup-log.md`.
 - [ ] [[PHS-20261126-j578z8]] Phase 7 Rust workspace and library API
 - [ ] [[PHS-20261126-j578f8]] Phase 8 CPU microarchitecture characterisation
 - [x] [[PHS-20261126-j578qm]] Phase 9 Continuous monitoring for the Grafana stack
+- [ ] [[PHS-20261222-ffbyee]] Phase 10 Daily-driver hardening on curiosity
 
 ## Open questions
 - Does the Linux collector work on real sysfs? It has only been tested on a synthetic tree. (2026-11-07: yes, `bench inventory collect` ran on bbaum-pc-7's live NixOS, phase 3.)

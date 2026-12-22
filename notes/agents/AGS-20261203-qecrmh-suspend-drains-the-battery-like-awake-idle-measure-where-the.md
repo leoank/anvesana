@@ -8,10 +8,10 @@ harness: claude-code
 session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-03T21:20+00:00
-finished: null
+finished: 2026-12-09T21:36+00:00
 created_entities: [EXP-20261203-qedsce, RUN-20261203-qethzp, RUN-20261203-r4y7tj, RUN-20261203-s98261, RUN-20261203-t2x1yw, RUN-20261204-3fm6df, RUN-20261207-jbm6zx, RUN-20261207-mp9ez2]
 edited_entities: [EXP-20261203-qedsce]
-outcome: pending          # done | failed | aborted | pending
+outcome: done             # done | failed | aborted | pending
 created: 2026-12-03
 author: agent:claude
 ---
