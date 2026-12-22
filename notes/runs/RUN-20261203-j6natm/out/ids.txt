@@ -1,0 +1,1 @@
+eDP connector 1220, CRTC 204, primary plane 58, overlay plane 205

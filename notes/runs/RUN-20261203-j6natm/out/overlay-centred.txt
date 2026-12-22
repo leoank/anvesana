@@ -1,0 +1,6 @@
+testing 1920x1200@XR24 overlay plane 205
+opened device `NVIDIA DRM driver` on driver `nvidia-drm` (version 0.0.0 at 0)
+setting mode 3840x2400-120.00Hz on connectors 1220, crtc 204
+modetest -s 1220@204:3840x2400 -P 205@204:1920x1200+960+600
+exit 0
+answer: 

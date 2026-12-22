@@ -1,0 +1,2 @@
+2026-12-09T21:59:05+00:00 curiosity kernel: usb 7-1.2: reset full-speed USB device number 4 using xhci-hcd
+2026-12-09T21:59:06+00:00 curiosity kernel: usb 7-1.2: reset full-speed USB device number 4 using xhci-hcd

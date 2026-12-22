@@ -1,0 +1,5 @@
+{"case": "native", "exit": 0, "answer": ""}
+{"case": "overlay-centred", "exit": 0, "answer": ""}
+{"case": "overlay-scaled-2x", "exit": 0, "answer": ""}
+{"case": "overlay-scaled-3440", "exit": 0, "answer": ""}
+{"case": "primary-atomic-scaled-2x", "exit": 1, "answer": ""}

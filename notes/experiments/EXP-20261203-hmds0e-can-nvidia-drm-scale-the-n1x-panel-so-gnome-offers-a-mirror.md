@@ -60,6 +60,12 @@ the common modes and GNOME mirrors?
    USB-C DP connectors reported as `NVKMS_CONNECTOR_TYPE_UNKNOWN` (DRM type Unknown, which
    mutter shows as None-<n>).
 
+Revised after RUN 1 (2026-12-09; written here 2026-12-22): [[RUN-20261203-j6natm]] shows NVKMS
+refusing every scaled plane. That rules out the windows' scalers, not H2: the patch would use
+the head's viewport scaler, which nvidia-drm does not expose and modetest cannot reach. So
+H1's "no driver patch can give GNOME a mirror mode" was too strong, and step 2 stands. Parked
+by Ank on 2026-12-09.
+
 ## Success criteria
 - H1 decided by RUN 1, with modetest's output and a photo of each case.
 - Positive: with the patched module, GNOME Settings applies Mirror between the panel and the
