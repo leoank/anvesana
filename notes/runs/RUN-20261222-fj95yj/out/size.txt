@@ -1,0 +1,10 @@
+scanning...
+[0:00] 100.00%  1 / 1 snapshots, 8658 blobs, 63.806 MiB
+Stats in raw-data mode:
+     Snapshots processed:  1
+        Total Blob Count:  8658
+ Total Uncompressed Size:  120.283 MiB
+              Total Size:  63.806 MiB
+    Compression Progress:  100.00%
+       Compression Ratio:  1.89x
+Compression Space Saving:  46.95%

@@ -1,0 +1,32 @@
+Starting restic-backups-lab.service...
+using parent snapshot dca0fffa
+Files:           4 new,    30 changed,  9592 unmodified
+Dirs:            1 new,    44 changed,  2339 unmodified
+Added to the repository: 1.413 MiB (847.121 KiB stored)
+processed 9626 files, 131.145 MiB in 0:03
+snapshot 5427813e saved
+Applying Policy: keep 14 daily, 8 weekly, 12 monthly snapshots
+keep 2 snapshots:
+ID        Time                 Host        Tags        Reasons                  Paths                Size
+----------------------------------------------------------------------------------------------------------------
+dca0fffa  2026-12-22 21:23:09  curiosity               daily snapshot           /home/ank/.claude    131.098 MiB
+                                                       oldest weekly snapshot   /home/ank/Projects
+                                                       oldest monthly snapshot  /home/ank/workspace
+5427813e  2026-12-23 01:25:34  curiosity               daily snapshot           /home/ank/.claude    131.145 MiB
+                                                       weekly snapshot          /home/ank/Projects
+                                                       monthly snapshot         /home/ank/workspace
+----------------------------------------------------------------------------------------------------------------
+Timestamps shown in UTC
+2 snapshots
+using temporary cache in /var/cache/restic-backups-lab/restic-check-cache-1705512049
+create exclusive lock for repository
+load indexes
+check all packs
+check snapshots, trees and blobs
+[0:00] 100.00%  2 / 2 snapshots
+read 5.0% of packfiles
+[0:00] 100.00%  1 / 1 packs
+no errors were found
+restic-backups-lab.service: Deactivated successfully.
+Finished restic-backups-lab.service.
+restic-backups-lab.service: Consumed 5.143s CPU time over 19.103s wall clock time, 165.3M memory peak, 112B incoming IP traffic, 164B outgoing IP traffic.

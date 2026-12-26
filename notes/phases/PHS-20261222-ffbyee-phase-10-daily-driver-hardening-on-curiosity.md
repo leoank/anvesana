@@ -27,7 +27,7 @@ an update has a tested way back, and the hardware checklist has a result on ever
 ## Progress
 One item per piece of work, ticked when it lands; add items as the plan grows and keep the
 done ones. The project page's *Progress* lists this phase on one line.
-- [ ] Backups 1: encrypted, scheduled backups of what cannot be recreated, off the machine (none existed on 2026-12-22)
+- [x] Backups 1: encrypted, scheduled backups of what cannot be recreated, off the machine (none existed on 2026-12-22)
 - [ ] Backups 2: a restore tested from another machine, and an alert when a backup is missed or fails
 - [ ] Suspend 1: one real overnight suspend on battery with the system state off, its drain read from the monitor's history; conclude [[EXP-20261203-qedsce]]
 - [ ] Suspend 2: Windows' `powercfg /sleepstudy` on this machine: does the firmware's deepest state save power there, and what keeps it out? Decides whether the last 6-7 W is Linux's to fix
