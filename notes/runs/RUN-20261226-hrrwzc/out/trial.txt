@@ -1,0 +1,9 @@
+CHECK ok: the first boot
+CHECK ok: a good boot loses its counter
+CHECK ok: a new driver is not switched to live
+CHECK ok: after the refused switch
+CHECK ok: the trial, once
+CHECK ok: after a power cut in the trial, the default
+CHECK ok: after one hang of a trial, the default
+CHECK ok: after dropping the trial
+trial: passed

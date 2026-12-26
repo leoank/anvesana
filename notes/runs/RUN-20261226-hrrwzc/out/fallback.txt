@@ -1,0 +1,9 @@
+CHECK ok: the first boot
+CHECK ok: a good boot loses its counter
+CHECK ok: after two boots that hang, the last good system by itself
+CHECK ok: deploying the same system again does not bring it back
+CHECK ok: the system without a desktop, first boot
+CHECK ok: a boot without a desktop is not called good
+CHECK ok: the system without a desktop, second boot
+CHECK ok: after two boots without a desktop, the last good system
+fallback: passed

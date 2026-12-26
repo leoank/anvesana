@@ -32,7 +32,7 @@ done ones. The project page's *Progress* lists this phase on one line.
 - [x] Suspend 1: one real overnight suspend on battery with the system state off, its drain read from the monitor's history; conclude [[EXP-20261203-qedsce]] (5.75 W over 7.1 h, [[RUN-20261226-7h3qqg]])
 - [ ] Backups 3: the backup and its alert wait for the network after a wake (on 2026-12-26 both ran before it was up: one skipped, the other failed)
 - [ ] Suspend 2: Windows' `powercfg /sleepstudy` on this machine: does the firmware's deepest state save power there, and what keeps it out? Decides whether the last 6-7 W is Linux's to fix
-- [ ] Updates 1: a way to try a new kernel or NVIDIA driver on curiosity and get back (CI does not build this machine; comin deploys straight to it)
+- [ ] Updates 1: a way to try a new kernel or NVIDIA driver on curiosity and get back (CI does not build this machine; comin deploys straight to it); works in virtual machines ([[RUN-20261226-hrrwzc]]), to be deployed and tried here ([[EXP-20261226-hrrvc1]])
 - [ ] Updates 2: decide on driver 620 once its flip-timeout regression (open-gpu-kernel-modules #1361) is fixed; 615.78.08 until then
 - [ ] Security: confirm the TPM + PIN enrolment and an off-machine recovery key; decide on Secure Boot (off today)
 - [ ] Hardware check: camera, microphone, headphones, Fn + F8, tablet mode after a resume, HDMI (all detected, no recorded test; also closes phase 4's daily-driver item)
