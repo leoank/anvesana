@@ -4,10 +4,11 @@ type: experiment
 schema_version: 1
 title: Does curiosity come back by itself from an update that does not boot, and can a new kernel or driver be tried for one boot?
 asks: Does curiosity come back by itself from an update that does not boot, and can a new kernel or driver be tried for one boot?                # what it asks; with found:, its line in lists
-found: null               # what came of it, written when it is concluded
+found: 'Yes: a system that fails twice is left by itself (virtual machines), and a one-boot trial gave way to the normal system after a power cut (also on the laptop)'               # what came of it, written when it is concluded
 project: PRJ-0001
-status: active            # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded            # planned | active | paused | concluded | abandoned
+outcome: positive             # null | positive | negative | inconclusive | infra
+review: pending
 influenced_by: []
 created: 2026-12-26
 author: agent:claude
@@ -53,4 +54,16 @@ Listed from each run's `asks:` and `found:`; metric runs also land in
 results.tsv. Notes on the runs as a whole go here.
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+Draft, for Ank to approve. Yes, and it is in curiosity's configuration (rebelfleet #7).
+
+- In virtual machines all four predictions hold ([[RUN-20261226-hrrwzc]]): a system that hangs or
+  shows no desktop is left after two boots, a trial starts once, and a live switch to another NVIDIA
+  driver is refused.
+- On curiosity a good boot is recognised in 7 s and marked good, and a trial gave way to the normal
+  system after a forced power-off ([[RUN-20261226-mnpkbb]]).
+
+Not seen on the laptop: a boot that really fails, a black screen, and comin turning a refused switch
+into a boot deployment (read from its source). An entry once marked good is not counted again.
+
+For the project: a new kernel or driver is tried with `try-system` first, and one that arrives by
+the daily update has two boots to show the login screen.
