@@ -4,11 +4,12 @@ type: experiment
 schema_version: 1
 title: Does curiosity's encrypted restic backup to teraraid restore to the same files?
 asks: Does curiosity's encrypted restic backup to teraraid restore to the same files?                # what it asks; with found:, its line in lists
-found: null               # what came of it, written when it is concluded
+found: 'Yes: identical files on curiosity, and on rogue from the share and the password alone, all 7 git repositories sound'
 project: PRJ-0001
-status: active            # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded            # planned | active | paused | concluded | abandoned
+outcome: positive             # null | positive | negative | inconclusive | infra
 influenced_by: []
+review: pending
 created: 2026-12-22
 author: agent:claude
 protocols: []
@@ -44,4 +45,15 @@ Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
 results.tsv. Notes on the runs as a whole go here.
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+Yes. H1 and H2 hold, and the backup counts as one.
+
+- The paths and excludes hold the work: no restored file differed from the live one, in the
+  rehearsal (9557 of 9558, the other its own log; [[RUN-20261222-fj94x6]]) and from teraraid (9626
+  of 9626; [[RUN-20261222-fj95yj]]). Every missing file was excluded or written later.
+- restic's init, backup, prune, check and restore work over teraraid's SMB, on eduroam.
+- rogue restored all 10,353 files with nothing from curiosity but the share and the password, and
+  all 7 git repositories are sound ([[RUN-20261226-5fd24p]]).
+
+What it does not show: that the alert for a missed backup arrives, that the share can be reached
+from outside the lab's network, or that teraraid itself is backed up. `~/Documents`, browser
+profiles and mail are not in it. Opening it needs the password, and so rogue's master identity.

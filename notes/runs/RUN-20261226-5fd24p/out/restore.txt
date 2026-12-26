@@ -1,0 +1,5 @@
+restoring snapshot 1f4bad8f of [/home/ank/workspace /home/ank/Projects /home/ank/.claude] at 2026-12-25 21:22:41.321437649 +0000 UTC by root@curiosity to /var/folders/h3/f66lrt2j2nv1bhjhy6n5yx1m0000gn/T/tmp.f7U4FiOLv2/r
+Summary: Restored 13015 files/dirs (146.907 MiB) in 0:09
+verifying files in /var/folders/h3/f66lrt2j2nv1bhjhy6n5yx1m0000gn/T/tmp.f7U4FiOLv2/r
+finished verifying 10353 files in /var/folders/h3/f66lrt2j2nv1bhjhy6n5yx1m0000gn/T/tmp.f7U4FiOLv2/r (took 237ms)
+restore and verify: exit 0, 11s

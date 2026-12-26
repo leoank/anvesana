@@ -1,0 +1,1 @@
+===RESULT=== {"restic_exit": 0, "files": 10353, "git_ok": 7, "git_bad": 0}
