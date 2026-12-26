@@ -1,0 +1,22 @@
+== ACPI0010:256
+State  Time(ms)       Usage      Rejected   Above      Below      S2idle
+S0     865870         229776     37522      148613     0          0
+-- state_disable
+0 0
+== ACPI0010:257
+State  Time(ms)       Usage      Rejected   Above      Below      S2idle
+S0     614080         158549     12885      63542      0          0
+-- state_disable
+0 0
+== ACPI0010:4096
+State  Time(ms)       Usage      Rejected   Above      Below      S2idle
+S0     0              0          0          0          0          0
+S1     410769         116850     6413       29205      0          0
+-- state_disable
+0 0
+1 0
+== ACPI0010:65536
+State  Time(ms)       Usage      Rejected   Above      Below      S2idle
+S0     0              0          0          0          0          0
+-- state_disable
+0 0

@@ -1,0 +1,1897 @@
+[ 1625.039033] curiosity systemd[1]: fprintd.service: Deactivated successfully.
+[ 1625.040567] curiosity systemd[1]: fprintd.service: Consumed 99ms CPU time over 37.532s wall clock time, 17.2M memory peak, 1M read from disk.
+[ 1635.011710] curiosity sudo[11110]:     root : TTY=pts/5 ; PWD=/home/ank/workspace/repos/leoank/anvesana/main ; USER=ank ; COMMAND=/nix/store/ywi10s7z3fa20vwhfcf0a5sp5z9a18vv-coreutils-9.12/bin/env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gdbus call --session --dest org.gnome.Mutter.DisplayConfig --object-path /org/gnome/Mutter/DisplayConfig --method org.freedesktop.DBus.Properties.Set org.gnome.Mutter.DisplayConfig PowerSaveMode '<int32 3>'
+[ 1635.026372] curiosity sudo[11110]: pam_unix(sudo:session): session opened for user ank(uid=1000) by ank(uid=0)
+[ 1635.450846] curiosity sudo[11110]: pam_unix(sudo:session): session closed for user ank
+[ 1640.585129] curiosity kernel: PM: suspend entry (s2idle)
+[ 1640.612270] curiosity kernel: Filesystems sync: 0.026 seconds
+[ 1640.804026] curiosity kernel: rfkill: input handler enabled
+[ 1640.805402] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSink/ldac
+[ 1640.805493] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/ldac
+[ 1640.805891] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSink/aptx_hd
+[ 1640.806245] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/aptx_hd
+[ 1640.806439] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSink/aptx
+[ 1640.806659] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/aptx
+[ 1640.806804] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSink/aac
+[ 1640.807326] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/aac
+[ 1640.807556] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSink/opus_g
+[ 1640.807752] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/opus_g
+[ 1640.807952] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSink/sbc
+[ 1640.808090] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/sbc
+[ 1640.808176] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[ 1640.808605] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[ 1640.809273] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[ 1640.809731] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[ 1640.810071] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/faststream
+[ 1640.810514] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[ 1640.810714] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSink/opus_05
+[ 1640.810850] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/opus_05
+[ 1640.810924] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[ 1640.810981] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.140 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[ 1640.818822] curiosity pipewire[4055]: pw.stream: stream 0xb3a272eb5c70: set input/output latency 0.000000-0.000000 0-0 0-0
+[ 1640.818870] curiosity pipewire[4055]: pw.stream: stream 0xb3a272eb4570: set output/input latency 0.000000-0.000000 0-0 0-0
+[ 1640.819049] curiosity gsd-media-keys[3438]: Unable to get default source
+[ 1640.820308] curiosity gsd-power[3439]: Release of light sensors failed: GDBus.Error:org.freedesktop.DBus.Error.AccessDenied: Not Authorized: Sensor claim not allowed
+[ 1640.821122] curiosity pw-cli[11181]: pw.context: version 1.6.12
+[ 1640.821394] curiosity pw-cli[11181]: pw.conf: 0xc294a0576d10: loaded config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' with 8 items
+[ 1640.821430] curiosity pw-cli[11181]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.properties'
+[ 1640.821435] curiosity pw-cli[11181]: pw.context: 0xc294a0575820: parsed 1 context.properties items
+[ 1640.821456] curiosity pw-cli[11181]: pw.context: created data loop 'data-loop.0'
+[ 1640.821459] curiosity pw-cli[11181]: pw.context: created 1 data-loops
+[ 1640.821806] curiosity pw-cli[11181]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.spa-libs'
+[ 1640.822607] curiosity pw-cli[11181]: pw.context: 0xc294a0575820: parsed 3 context.spa-libs items
+[ 1640.822614] curiosity pw-cli[11181]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.modules'
+[ 1640.822626] curiosity pw-cli[11181]: pw.module: 0xc294a0575820: name:libpipewire-module-rt args:{
+                                                    #rt.prio      = 83
+                                                    #rt.time.soft = -1
+                                                    #rt.time.hard = -1
+                                                    #rlimits.enabled = true
+                                                    #rtportal.enabled = true
+                                                    #rtkit.enabled = true
+                                                    #uclamp.min = 0
+                                                    #uclamp.max = 1024
+                                                }
+[ 1640.822779] curiosity pw-cli[11181]: mod.rt: invalid nice level 20 (not between -20 and 19). nice level will not be adjusted
+[ 1640.822821] curiosity pw-cli[11181]: mod.rt: failed to set realtime policy: Operation not permitted
+[ 1640.822826] curiosity pw-cli[11181]: mod.rt: Clamp rtprio 83 to 0
+[ 1640.822830] curiosity pw-cli[11181]: mod.rt: Priority max (0) must be at least 11
+[ 1640.822833] curiosity pw-cli[11181]: mod.rt: can't set rt prio to 83 (try increasing rlimits)
+[ 1640.823292] curiosity pw-cli[11181]: spa.loop: 0xc294a05ad338 created queue 0xc294a05ad910 idx:0 0xfbc486332b20
+[ 1640.823305] curiosity pw-cli[11181]: pw.conf: 0xc294a0575820: loaded module libpipewire-module-rt
+[ 1640.823313] curiosity pw-cli[11181]: pw.module: 0xc294a0575820: name:libpipewire-module-protocol-native args:(null)
+[ 1640.823896] curiosity pw-cli[11181]: pw.conf: 0xc294a0575820: loaded module libpipewire-module-protocol-native
+[ 1640.823905] curiosity pw-cli[11181]: pw.module: 0xc294a0575820: name:libpipewire-module-client-node args:(null)
+[ 1640.823989] curiosity pw-cli[11181]: pw.conf: 0xc294a0575820: loaded module libpipewire-module-client-node
+[ 1640.823996] curiosity pw-cli[11181]: pw.module: 0xc294a0575820: name:libpipewire-module-client-device args:(null)
+[ 1640.824077] curiosity pw-cli[11181]: pw.conf: 0xc294a0575820: loaded module libpipewire-module-client-device
+[ 1640.824083] curiosity pw-cli[11181]: pw.module: 0xc294a0575820: name:libpipewire-module-adapter args:(null)
+[ 1640.824145] curiosity pw-cli[11181]: pw.conf: 0xc294a0575820: loaded module libpipewire-module-adapter
+[ 1640.824151] curiosity pw-cli[11181]: pw.module: 0xc294a0575820: name:libpipewire-module-metadata args:(null)
+[ 1640.824221] curiosity pw-cli[11181]: pw.conf: 0xc294a0575820: loaded module libpipewire-module-metadata
+[ 1640.824228] curiosity pw-cli[11181]: pw.module: 0xc294a0575820: name:libpipewire-module-session-manager args:(null)
+[ 1640.824327] curiosity pw-cli[11181]: pw.conf: 0xc294a0575820: loaded module libpipewire-module-session-manager
+[ 1640.824335] curiosity pw-cli[11181]: pw.context: 0xc294a0575820: parsed 7 context.modules items
+[ 1640.824340] curiosity pw-cli[11181]: pw.context: 0xc294a0575820: parsed 0 context.objects items
+[ 1640.824346] curiosity pw-cli[11181]: pw.context: 0xc294a0575820: parsed 0 context.exec items
+[ 1640.824356] curiosity pw-cli[11181]: pw.metadata: 0xc294a0581610: add id:0 key:log.level type: value:0
+[ 1640.824362] curiosity pw-cli[11181]: pw.metadata: 0xc294a0581610: add id:0 key:clock.rate type: value:48000
+[ 1640.824368] curiosity pw-cli[11181]: pw.metadata: 0xc294a0581610: add id:0 key:clock.allowed-rates type: value:[ 48000 ]
+[ 1640.824374] curiosity pw-cli[11181]: pw.metadata: 0xc294a0581610: add id:0 key:clock.quantum type: value:1024
+[ 1640.824380] curiosity pw-cli[11181]: pw.metadata: 0xc294a0581610: add id:0 key:clock.min-quantum type: value:32
+[ 1640.824385] curiosity pw-cli[11181]: pw.metadata: 0xc294a0581610: add id:0 key:clock.max-quantum type: value:2048
+[ 1640.824391] curiosity pw-cli[11181]: pw.metadata: 0xc294a0581610: add id:0 key:clock.force-quantum type: value:0
+[ 1640.824397] curiosity pw-cli[11181]: pw.metadata: 0xc294a0581610: add id:0 key:clock.force-rate type: value:0
+[ 1640.824405] curiosity pw-cli[11181]: pw.module: 0xc294a0575820: name:libpipewire-module-link-factory args:(null)
+[ 1640.824532] curiosity pw-cli[11181]: mod.protocol-native: connecting to 'pipewire-0' runtime_dir:/run/user/1000
+[ 1640.827218] curiosity pw-cli[11181]: spa.loop: 0xc294a0574e08 created queue 0xc294a0609600 idx:0 0xfbc486332b20
+[ 1640.827887] curiosity pipewire[4055]: mod.filter-chain: module 0xb3a272d9c8d0: error: defined target not found
+[ 1640.827902] curiosity pipewire[4055]: mod.filter-chain: message id:3 seq:158 res:-2 (No such file or directory): defined target not found
+[ 1640.827918] curiosity pipewire[4055]: mod.filter-chain: module 0xb3a272d9c8d0: filter deactivate
+[ 1640.827927] curiosity pipewire[4055]: spa.filter-graph: cleanup  bassex[0]
+[ 1640.828092] curiosity pipewire[4055]: spa.filter-graph: cleanup  ell[0]
+[ 1640.828158] curiosity pipewire[4055]: spa.filter-graph: cleanup  elr[0]
+[ 1640.828207] curiosity pipewire[4055]: spa.filter-graph: cleanup  lim[0]
+[ 1640.829137] curiosity pw-cli[11181]: spa.loop: 0xc294a05ad338 destroyed queue 0xc294a05ad910 idx:0
+[ 1640.829488] curiosity pw-cli[11181]: spa.loop: 0xc294a0574e08 destroyed queue 0xc294a0609600 idx:0
+[ 1640.830484] curiosity pipewire[4055]: pw.node: (effect_output.n1x-speakers-78) idle -> suspended
+[ 1640.830549] curiosity pipewire[4055]: mod.filter-chain: module 0xb3a272d9c8d0: unconnected
+[ 1640.830589] curiosity pipewire[4055]: mod.filter-chain: module 0xb3a272d9c8d0: unconnected
+[ 1640.830594] curiosity pipewire[4055]: pw.node: (audio_effect.n1x-speakers-77) destroy
+[ 1640.830692] curiosity pipewire[4055]: pw.context: release name:'data-loop.0' class:'data.rt' last_used:811662197646
+[ 1640.831109] curiosity pipewire[4055]: pw.node: (effect_output.n1x-speakers-78) destroy
+[ 1640.831210] curiosity pipewire[4055]: pw.context: release name:'data-loop.0' class:'data.rt' last_used:811662197646
+[ 1640.832171] curiosity gsd-media-keys[3438]: Unable to get default sink
+[ 1640.854848] curiosity pw-cli[11197]: pw.context: version 1.6.12
+[ 1640.856545] curiosity pw-cli[11197]: pw.conf: 0xaf5b570b4d10: loaded config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' with 8 items
+[ 1640.856875] curiosity pw-cli[11197]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.properties'
+[ 1640.856936] curiosity pw-cli[11197]: pw.context: 0xaf5b570b3820: parsed 1 context.properties items
+[ 1640.857219] curiosity pw-cli[11197]: pw.context: created data loop 'data-loop.0'
+[ 1640.857257] curiosity pw-cli[11197]: pw.context: created 1 data-loops
+[ 1640.859063] curiosity pw-cli[11197]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.spa-libs'
+[ 1640.863218] curiosity pw-cli[11197]: pw.context: 0xaf5b570b3820: parsed 3 context.spa-libs items
+[ 1640.863240] curiosity pw-cli[11197]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.modules'
+[ 1640.863272] curiosity pw-cli[11197]: pw.module: 0xaf5b570b3820: name:libpipewire-module-rt args:{
+                                                    #rt.prio      = 83
+                                                    #rt.time.soft = -1
+                                                    #rt.time.hard = -1
+                                                    #rlimits.enabled = true
+                                                    #rtportal.enabled = true
+                                                    #rtkit.enabled = true
+                                                    #uclamp.min = 0
+                                                    #uclamp.max = 1024
+                                                }
+[ 1640.863549] curiosity pw-cli[11197]: mod.rt: invalid nice level 20 (not between -20 and 19). nice level will not be adjusted
+[ 1640.863685] curiosity pw-cli[11197]: mod.rt: failed to set realtime policy: Operation not permitted
+[ 1640.863703] curiosity pw-cli[11197]: mod.rt: Clamp rtprio 83 to 0
+[ 1640.863717] curiosity pw-cli[11197]: mod.rt: Priority max (0) must be at least 11
+[ 1640.863729] curiosity pw-cli[11197]: mod.rt: can't set rt prio to 83 (try increasing rlimits)
+[ 1640.864687] curiosity pw-cli[11197]: spa.loop: 0xaf5b570eb338 created queue 0xaf5b570eb910 idx:0 0xebff4f7d1b20
+[ 1640.864722] curiosity pw-cli[11197]: pw.conf: 0xaf5b570b3820: loaded module libpipewire-module-rt
+[ 1640.864742] curiosity pw-cli[11197]: pw.module: 0xaf5b570b3820: name:libpipewire-module-protocol-native args:(null)
+[ 1640.865837] curiosity pw-cli[11197]: pw.conf: 0xaf5b570b3820: loaded module libpipewire-module-protocol-native
+[ 1640.865860] curiosity pw-cli[11197]: pw.module: 0xaf5b570b3820: name:libpipewire-module-client-node args:(null)
+[ 1640.866132] curiosity pw-cli[11197]: pw.conf: 0xaf5b570b3820: loaded module libpipewire-module-client-node
+[ 1640.866152] curiosity pw-cli[11197]: pw.module: 0xaf5b570b3820: name:libpipewire-module-client-device args:(null)
+[ 1640.866339] curiosity pw-cli[11197]: pw.conf: 0xaf5b570b3820: loaded module libpipewire-module-client-device
+[ 1640.866360] curiosity pw-cli[11197]: pw.module: 0xaf5b570b3820: name:libpipewire-module-adapter args:(null)
+[ 1640.866516] curiosity pw-cli[11197]: pw.conf: 0xaf5b570b3820: loaded module libpipewire-module-adapter
+[ 1640.866533] curiosity pw-cli[11197]: pw.module: 0xaf5b570b3820: name:libpipewire-module-metadata args:(null)
+[ 1640.866702] curiosity pw-cli[11197]: pw.conf: 0xaf5b570b3820: loaded module libpipewire-module-metadata
+[ 1640.866720] curiosity pw-cli[11197]: pw.module: 0xaf5b570b3820: name:libpipewire-module-session-manager args:(null)
+[ 1640.866954] curiosity pw-cli[11197]: pw.conf: 0xaf5b570b3820: loaded module libpipewire-module-session-manager
+[ 1640.866970] curiosity pw-cli[11197]: pw.context: 0xaf5b570b3820: parsed 7 context.modules items
+[ 1640.866979] curiosity pw-cli[11197]: pw.context: 0xaf5b570b3820: parsed 0 context.objects items
+[ 1640.866988] curiosity pw-cli[11197]: pw.context: 0xaf5b570b3820: parsed 0 context.exec items
+[ 1640.867016] curiosity pw-cli[11197]: pw.metadata: 0xaf5b570bf610: add id:0 key:log.level type: value:0
+[ 1640.867025] curiosity pw-cli[11197]: pw.metadata: 0xaf5b570bf610: add id:0 key:clock.rate type: value:48000
+[ 1640.867035] curiosity pw-cli[11197]: pw.metadata: 0xaf5b570bf610: add id:0 key:clock.allowed-rates type: value:[ 48000 ]
+[ 1640.867044] curiosity pw-cli[11197]: pw.metadata: 0xaf5b570bf610: add id:0 key:clock.quantum type: value:1024
+[ 1640.867052] curiosity pw-cli[11197]: pw.metadata: 0xaf5b570bf610: add id:0 key:clock.min-quantum type: value:32
+[ 1640.867060] curiosity pw-cli[11197]: pw.metadata: 0xaf5b570bf610: add id:0 key:clock.max-quantum type: value:2048
+[ 1640.867067] curiosity pw-cli[11197]: pw.metadata: 0xaf5b570bf610: add id:0 key:clock.force-quantum type: value:0
+[ 1640.867075] curiosity pw-cli[11197]: pw.metadata: 0xaf5b570bf610: add id:0 key:clock.force-rate type: value:0
+[ 1640.867086] curiosity pw-cli[11197]: pw.module: 0xaf5b570b3820: name:libpipewire-module-link-factory args:(null)
+[ 1640.867263] curiosity pw-cli[11197]: mod.protocol-native: connecting to 'pipewire-0' runtime_dir:/run/user/1000
+[ 1640.869772] curiosity pw-cli[11197]: spa.loop: 0xaf5b570b2e08 created queue 0xaf5b57143ba0 idx:0 0xebff4f7d1b20
+[ 1640.871145] curiosity pw-cli[11197]: spa.loop: 0xaf5b570eb338 destroyed queue 0xaf5b570eb910 idx:0
+[ 1640.871449] curiosity pw-cli[11197]: spa.loop: 0xaf5b570b2e08 destroyed queue 0xaf5b57143ba0 idx:0
+[ 1640.873495] curiosity jah5xhga6wyd7v0cgjm80snjms0czjkp-n1x-speaker-dsp[4054]: filter node gone (speaker sink re-created?); restarting
+[ 1640.873726] curiosity pipewire[4055]: default: leave main loop
+[ 1640.874610] curiosity pipewire[4055]: spa.loop: 0xb3a272d65d48 destroyed queue 0xb3a272d8cc90 idx:0
+[ 1640.874734] curiosity pipewire[4055]: spa.loop: 0xb3a272d58a68 destroyed queue 0xb3a272d9f720 idx:0
+[ 1640.874875] curiosity pipewire[4055]: spa.loop: 0xb3a272d55138 destroyed queue 0xb3a272feb7b0 idx:0
+[ 1640.877518] curiosity systemd[2698]: n1x-speaker-dsp.service: Main process exited, code=exited, status=1/FAILURE
+[ 1640.880308] curiosity systemd[2698]: n1x-speaker-dsp.service: Failed with result 'exit-code'.
+[ 1640.880834] curiosity systemd[2698]: n1x-speaker-dsp.service: Consumed 1.432s CPU time over 22min 55.455s wall clock time, 48.5M memory peak.
+[ 1642.493732] curiosity kernel: Freezing user space processes
+[ 1642.493916] curiosity kernel: Freezing user space processes completed (elapsed 0.002 seconds)
+[ 1642.493947] curiosity kernel: OOM killer disabled.
+[ 1642.493983] curiosity kernel: Freezing remaining freezable tasks
+[ 1642.494018] curiosity kernel: Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1642.494042] curiosity kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1642.494060] curiosity kernel: GFP mask restricted
+[ 1642.494082] curiosity kernel: xhci-hcd NVDA8000:01:  ip-sleep 1
+[ 1642.494862] curiosity kernel: xhci-hcd NVDA8000:00:  ip-sleep 1
+[ 1642.494465] curiosity systemd-resolved[1092]: Clock change detected. Flushing caches.
+[ 1642.495677] curiosity kanata[1311]: 23:32:42.5934 [ERROR] failed poll: Os { code: 4, kind: Interrupted, message: "Interrupted system call" }
+[ 1642.496013] curiosity kernel: xhci-hcd NVDA8000:04:  ip-sleep 1
+[ 1642.494640] curiosity systemd-networkd[1299]: wlP6s6: Lost carrier
+[ 1642.495566] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-DISCONNECTED bssid=ec:fc:c6:5c:b5:b5 reason=3 locally_generated=1
+[ 1642.496915] curiosity kernel: xhci-hcd NVDA8000:02:  ip-sleep 1
+[ 1642.496742] curiosity wpa_supplicant[1818]: wlP6s6: Added BSSID ec:fc:c6:5c:b5:b5 into ignore list, ignoring for 10 seconds
+[ 1642.497068] curiosity kernel: wlP6s6: deauthenticating from ec:fc:c6:5c:b5:b5 by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 1642.497082] curiosity kernel: spi_hid_acpi spi-MSFW1111:00: HID not ready
+[ 1642.497238] curiosity kernel: xhci-hcd NVDA8001:00:  ip-sleep 1
+[ 1642.497344] curiosity kernel: xhci-hcd NVDA8000:03:  ip-sleep 1
+[ 1642.497244] curiosity systemd-resolved[1092]: Switching to fallback DNS server 1.1.1.1#one.one.one.one.
+[ 1642.497557] curiosity kernel: PM: suspend of devices complete after 526.044 msecs
+[ 1642.497570] curiosity kernel: PM: start suspend of devices complete after 527.037 msecs
+[ 1642.497583] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 3 (display off): ok
+[ 1642.497692] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 7 (modern standby entry): ok
+[ 1642.497797] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 5 (sleep entry): ok
+[ 1642.497881] curiosity kernel: PM: late suspend of devices complete after 87.629 msecs
+[ 1642.497893] curiosity kernel: PM: noirq suspend of devices complete after 33.489 msecs
+[ 1642.497903] curiosity kernel: PM: suspend-to-idle
+[ 1642.497917] curiosity kernel: Timekeeping suspended for 0.519 seconds
+[ 1642.497928] curiosity kernel: Timekeeping suspended for 0.000 seconds
+[ 1642.497941] curiosity kernel: Timekeeping suspended for 0.000 seconds
+[ 1642.497950] curiosity kernel: Timekeeping suspended for 0.000 seconds
+[ 1642.497960] curiosity kernel: Timekeeping suspended for 0.000 seconds
+[ 1642.497970] curiosity kernel: Timekeeping suspended for 0.000 seconds
+[ 1642.497982] curiosity kernel: Timekeeping suspended for 0.000 seconds
+[ 1642.497991] curiosity kernel: Timekeeping suspended for 0.000 seconds
+[ 1642.498007] curiosity kernel: Timekeeping suspended for 0.517 seconds
+[ 1642.498015] curiosity kernel: Timekeeping suspended for 0.514 seconds
+[ 1642.498027] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.498039] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498051] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498063] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498073] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498087] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.498094] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498104] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498115] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498121] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498131] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498141] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498151] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498160] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498168] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498178] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498189] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.498197] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498207] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498216] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.498228] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498238] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.498250] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498258] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498272] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.498281] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498294] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498303] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498312] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498322] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498331] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498339] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.498348] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498360] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498372] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.498382] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498392] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498404] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498413] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498422] curiosity kernel: Timekeeping suspended for 0.515 seconds
+[ 1642.498433] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498443] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498450] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.498458] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.498467] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498477] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498486] curiosity kernel: Timekeeping suspended for 0.513 seconds
+[ 1642.498500] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.498510] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498520] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498532] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.498537] curiosity kernel: Timekeeping suspended for 0.514 seconds
+[ 1642.498545] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498550] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498559] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498572] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498579] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498587] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.498597] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498608] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.498617] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498625] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.498633] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498643] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498651] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498660] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498668] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498676] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498681] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498689] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498698] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.498710] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.498719] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498729] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498737] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498744] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498752] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498761] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498768] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498778] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.498787] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498795] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498800] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498810] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.498819] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498830] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498840] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498847] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498856] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498863] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.498869] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498877] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498885] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498893] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498899] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498905] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.498913] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.498919] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498924] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.498934] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.498942] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498950] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498957] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.498962] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.498968] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.498976] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.498986] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.498994] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499004] curiosity kernel: Timekeeping suspended for 0.504 seconds
+[ 1642.499013] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499019] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499027] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499034] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499043] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499050] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499057] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499065] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499072] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499080] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499087] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499094] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.499102] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499108] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499116] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499123] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499133] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499139] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499147] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499156] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499164] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499169] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499175] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499183] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499189] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499194] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499198] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499206] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499214] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499221] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499230] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499238] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499242] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.499248] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499254] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499259] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499268] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499275] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499279] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499285] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499290] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499296] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.499304] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499310] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499316] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499322] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499330] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499337] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499344] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499348] curiosity kernel: Timekeeping suspended for 0.000 seconds
+[ 1642.499354] curiosity kernel: Timekeeping suspended for 0.517 seconds
+[ 1642.499362] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499367] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499375] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499381] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499387] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499393] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499398] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499404] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499410] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499415] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499421] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.499427] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499433] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499441] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499449] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499456] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.499462] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499468] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499476] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499484] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.499491] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499496] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499504] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499510] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499518] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499522] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499530] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499536] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499542] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499550] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499557] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499561] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.499567] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499573] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499581] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499587] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499594] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499598] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499605] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499613] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499619] curiosity kernel: Timekeeping suspended for 0.516 seconds
+[ 1642.499629] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499634] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499640] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499649] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499656] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499666] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499673] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499677] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499682] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499690] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499698] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499706] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499711] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499716] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499721] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499734] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499746] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499752] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499757] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.499762] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499780] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499786] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499796] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.499803] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499811] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499822] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499826] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499832] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499841] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499847] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499853] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499860] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499866] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499880] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499887] curiosity kernel: Timekeeping suspended for 0.513 seconds
+[ 1642.499895] curiosity kernel: Timekeeping suspended for 0.516 seconds
+[ 1642.499899] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499905] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499909] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499915] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.499923] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499928] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499934] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.499940] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.499947] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499954] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499960] curiosity kernel: Timekeeping suspended for 0.515 seconds
+[ 1642.499965] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.499976] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499982] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.499986] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.499991] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.499999] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500008] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500014] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500020] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500027] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.500034] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.500040] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.500045] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500051] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.500056] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.500061] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500065] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.500069] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500853] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.500874] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500883] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500890] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500893] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.500905] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500911] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500917] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500921] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500926] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500929] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.500936] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500940] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500946] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500950] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500955] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.500961] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.500969] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500976] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.500980] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.500989] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.500996] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501007] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501011] curiosity kernel: Timekeeping suspended for 0.513 seconds
+[ 1642.501019] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501026] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501031] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501036] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501040] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501045] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501049] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501056] curiosity kernel: Timekeeping suspended for 0.516 seconds
+[ 1642.501066] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501071] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501075] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.501080] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501087] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501093] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501098] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501101] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501105] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501110] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501114] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501119] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501123] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501126] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501133] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501138] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501142] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.501149] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501154] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501158] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501164] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501169] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501174] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.501179] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501182] curiosity kernel: Timekeeping suspended for 0.513 seconds
+[ 1642.501187] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501191] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501196] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501199] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501204] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501209] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501219] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501222] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501226] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501232] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501236] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501241] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501249] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501254] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501259] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501265] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501271] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501275] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501280] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501287] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501291] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501295] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501300] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501305] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501312] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501317] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501320] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501324] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501328] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501333] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501338] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501343] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501347] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.501352] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501356] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501361] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501366] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501370] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501374] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501379] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501382] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501387] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501393] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501397] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501403] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501407] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501410] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501415] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501419] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501424] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501429] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501434] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501438] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501443] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501449] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501452] curiosity kernel: Timekeeping suspended for 0.515 seconds
+[ 1642.501459] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501464] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501470] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501474] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501478] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501483] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501487] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501492] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501497] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501501] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501506] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501509] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501513] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501516] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501522] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501528] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501534] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501540] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501544] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.501547] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501552] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.501557] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501563] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501566] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501570] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501576] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501585] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501590] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501595] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501600] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501603] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501607] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501610] curiosity kernel: Timekeeping suspended for 0.513 seconds
+[ 1642.501615] curiosity kernel: Timekeeping suspended for 0.513 seconds
+[ 1642.501620] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501624] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501630] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501636] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501642] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501646] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501652] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501655] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501659] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501664] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501668] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501672] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501677] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501682] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501685] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501692] curiosity kernel: Timekeeping suspended for 0.513 seconds
+[ 1642.501697] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501702] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501706] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501712] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501715] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501721] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501726] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501734] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501740] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501745] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501748] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501753] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501757] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.501760] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501764] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501767] curiosity kernel: Timekeeping suspended for 0.514 seconds
+[ 1642.501772] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501777] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501781] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501784] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501788] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501793] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501797] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501801] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501805] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501811] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501816] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501819] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501823] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501827] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501832] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501839] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.501844] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501850] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501854] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.501858] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501862] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501868] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501873] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501880] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501884] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.501887] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501892] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501895] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501899] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501906] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501911] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501916] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.501929] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501936] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501941] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501945] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.501949] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501955] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501963] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501969] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.501975] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501979] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501984] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.501987] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.501991] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501994] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.501999] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502007] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502013] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502019] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502031] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502034] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502038] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502042] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502047] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502052] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502056] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502060] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502073] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502078] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502084] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502088] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502091] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502096] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502099] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502110] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502116] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502122] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502126] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.502129] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502134] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502147] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502152] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502157] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502161] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502165] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502168] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.502172] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502175] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502178] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502182] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.502185] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502190] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502193] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502199] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502204] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502208] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.502212] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502215] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502220] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502224] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502229] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502233] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502237] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502240] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502243] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502248] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502252] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502256] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502260] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502264] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502268] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502272] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502277] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502282] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502287] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502293] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.502297] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502303] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502306] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502311] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502314] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502321] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502326] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502331] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502335] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502339] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502343] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502347] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502351] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502355] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502358] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502363] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502366] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502370] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502373] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502376] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502379] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502383] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502386] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502391] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502394] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502399] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502403] curiosity kernel: Timekeeping suspended for 0.515 seconds
+[ 1642.502407] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502413] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502416] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502419] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502424] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502428] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502432] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502436] curiosity kernel: Timekeeping suspended for 0.512 seconds
+[ 1642.502441] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502445] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502448] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.502453] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502457] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502461] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502464] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502470] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502473] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502477] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502481] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502486] curiosity kernel: Timekeeping suspended for 0.505 seconds
+[ 1642.502493] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502496] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502502] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502507] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502510] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502513] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502516] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502521] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502524] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502528] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502531] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502534] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502539] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.502542] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502545] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502550] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502555] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502559] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502563] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502567] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502570] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502575] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502578] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502581] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502585] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502588] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502593] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502598] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502602] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502605] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502608] curiosity kernel: Timekeeping suspended for 0.511 seconds
+[ 1642.502611] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502617] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502620] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502623] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502626] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502631] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502634] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502639] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502643] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502647] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502650] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502653] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502657] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502661] curiosity kernel: Timekeeping suspended for 0.514 seconds
+[ 1642.502667] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502670] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502674] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502678] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502684] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502687] curiosity kernel: Timekeeping suspended for 0.510 seconds
+[ 1642.502690] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502695] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502698] curiosity kernel: Timekeeping suspended for 0.506 seconds
+[ 1642.502701] curiosity kernel: Timekeeping suspended for 0.509 seconds
+[ 1642.502705] curiosity kernel: Timekeeping suspended for 0.507 seconds
+[ 1642.502708] curiosity kernel: Timekeeping suspended for 0.508 seconds
+[ 1642.502713] curiosity kernel: PM: Triggering wakeup from IRQ 70
+[ 1642.502720] curiosity kernel: PM: resume from suspend-to-idle
+[ 1642.502727] curiosity kernel: nvidia 000f:01:00.0: Enabling HDA controller
+[ 1642.502836] curiosity kernel: PM: noirq resume of devices complete after 167.496 msecs
+[ 1642.502844] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 6 (sleep exit): ok
+[ 1642.502897] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 8 (modern standby exit): ok
+[ 1642.502938] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 4 (display on): ok
+[ 1642.502981] curiosity kernel: PM: early resume of devices complete after 3.573 msecs
+[ 1642.502986] curiosity kernel: xhci-hcd NVDA8000:00:  ip-sleep 0
+[ 1642.503040] curiosity kernel: xhci-hcd NVDA8000:01:  ip-sleep 0
+[ 1642.503090] curiosity kernel: xhci-hcd NVDA8000:02:  ip-sleep 0
+[ 1642.503137] curiosity kernel: xhci-hcd NVDA8000:03:  ip-sleep 0
+[ 1642.503186] curiosity kernel: xhci-hcd NVDA8000:04:  ip-sleep 0
+[ 1642.503233] curiosity kernel: xhci-hcd NVDA8001:00:  ip-sleep 0
+[ 1642.503281] curiosity kernel: ucsi_acpi USBC000:00: NVIDIA USB4 disable _DSM: returned 0x01 (success)
+[ 1642.503332] curiosity kernel: mtk-soundwire NVDA9100:00: [0]slave attached int IntStatus:0x80002000
+[ 1642.503386] curiosity kernel: mtk-soundwire NVDA9100:00: [0]ClearStatus 0x80000000, IntStatus 0x80002000
+[ 1642.503431] curiosity kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[ 1642.503490] curiosity kernel: nvme nvme0: 20/0/0 default/read/poll queues
+[ 1642.503533] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave alert int IntStatus:0x80005000
+[ 1642.503578] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave not attached int IntStatus:0x80005000
+[ 1642.503621] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80005000
+[ 1642.503663] curiosity kernel: mtk-soundwire NVDA9100:00: [0]slave attached int IntStatus:0x80003000
+[ 1642.503708] curiosity kernel: mtk-soundwire NVDA9100:00: [0]slave not attached int IntStatus:0x80003000
+[ 1642.503752] curiosity kernel: mtk-soundwire NVDA9100:00: [0]ClearStatus 0x80000000, IntStatus 0x80003000
+[ 1642.503796] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave attached int IntStatus:0x80003000
+[ 1642.503841] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave not attached int IntStatus:0x80003000
+[ 1642.503882] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80003000
+[ 1642.503926] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave alert int IntStatus:0x80004000
+[ 1642.503969] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80004000
+[ 1642.504014] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave attached int IntStatus:0x80002000
+[ 1642.504058] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80002000
+[ 1642.504102] curiosity kernel: ACPI: \_SB_.SENH: anvesana: _RST evaluated
+[ 1642.504109] curiosity kernel: PM: resume of devices complete after 380.983 msecs
+[ 1642.504114] curiosity kernel: GFP mask restored
+[ 1642.504122] curiosity kernel: OOM killer enabled.
+[ 1642.504125] curiosity kernel: Restarting tasks: Starting
+[ 1642.504129] curiosity kernel: Restarting tasks: Done
+[ 1642.504134] curiosity kernel: efivarfs: resyncing variable state
+[ 1642.526026] curiosity kernel: efivarfs: finished resyncing variable state
+[ 1642.526058] curiosity kernel: random: crng reseeded on system resumption
+[ 1643.104335] curiosity bluetoothd[1308]: Controller resume with wake event 0x0
+[ 1643.105024] curiosity kernel: PM: suspend exit
+[ 1643.132044] curiosity kernel: rfkill: input handler disabled
+[ 1643.208857] curiosity wireplumber[3654]: [0:27:23.208728966] [3952]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0
+[ 1643.210531] curiosity wireplumber[3654]: [0:27:23.209563026] [11260]  INFO IPAManager ipa_manager.cpp:147 libcamera is not installed. Adding '/nix/store/src/ipa' to the IPA search path
+[ 1643.224242] curiosity wireplumber[3654]: [0:27:23.224173507] [11260]  INFO Camera camera_manager.cpp:223 Adding camera '\_SB_.USB4.RHUB.PRT2-1:1.0-5986:11cc' for pipeline handler uvcvideo
+[ 1643.225155] curiosity wireplumber[3654]: [0:27:23.225129850] [11260]  INFO Camera camera_manager.cpp:223 Adding camera '\_SB_.USB4.RHUB.PRT2-1:1.2-5986:11cc' for pipeline handler uvcvideo
+[ 1643.238823] curiosity wireplumber[3654]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+[ 1643.335290] curiosity gnome-shell[3189]: elan-4516.tablet: Width is 14, expected a value in mm. This .tablet file needs to be updated.
+[ 1643.335297] curiosity gnome-shell[3189]: elan-4516.tablet: Height is 8, expected a value in mm. This .tablet file needs to be updated.
+[ 1643.406054] curiosity kernel: [drm] [nvidia-drm] Infoframe changed on CRTC 0 (hdr=1 colorspace=1 vsif=0), adding planes on CRTC to atomic commit
+[ 1643.900888] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSink/ldac
+[ 1643.901879] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/ldac
+[ 1643.902987] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSink/aptx_hd
+[ 1643.904091] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_hd
+[ 1643.905318] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSink/aptx
+[ 1643.906473] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx
+[ 1643.907524] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSink/aac
+[ 1643.908602] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aac
+[ 1643.908996] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSink/opus_g
+[ 1643.909921] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/opus_g
+[ 1643.910923] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSink/sbc
+[ 1643.911983] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/sbc
+[ 1643.913090] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[ 1643.913826] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[ 1643.914444] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[ 1643.914779] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[ 1643.915132] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/faststream
+[ 1643.916297] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[ 1643.917590] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSink/opus_05
+[ 1643.918947] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/opus_05
+[ 1643.920362] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[ 1643.921406] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.168 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[ 1644.254037] curiosity gsd-media-keys[3438]: Unable to get default sink
+[ 1645.719875] curiosity wpa_supplicant[1818]: wlP6s6: SME: Trying to authenticate with ec:fc:c6:5b:24:94 (SSID='eduroam' freq=5220 MHz)
+[ 1645.757169] curiosity kernel: wlP6s6: authenticate with ec:fc:c6:5b:24:94 (local address=3c:35:58:01:5a:07)
+[ 1645.906024] curiosity systemd[2698]: n1x-speaker-dsp.service: Scheduled restart job, restart counter is at 1.
+[ 1645.908274] curiosity systemd[2698]: Starting Speakers (DSP) filter-chain for the N1X laptop speakers...
+[ 1645.951891] curiosity pw-cli[11367]: pw.context: version 1.6.12
+[ 1645.953071] curiosity pw-cli[11367]: pw.conf: 0xb067b3ba7d10: loaded config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' with 8 items
+[ 1645.953205] curiosity pw-cli[11367]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.properties'
+[ 1645.953225] curiosity pw-cli[11367]: pw.context: 0xb067b3ba6820: parsed 1 context.properties items
+[ 1645.953312] curiosity pw-cli[11367]: pw.context: created data loop 'data-loop.0'
+[ 1645.953325] curiosity pw-cli[11367]: pw.context: created 1 data-loops
+[ 1645.955491] curiosity pw-cli[11367]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.spa-libs'
+[ 1645.960040] curiosity pw-cli[11367]: pw.context: 0xb067b3ba6820: parsed 3 context.spa-libs items
+[ 1645.960080] curiosity pw-cli[11367]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.modules'
+[ 1645.960125] curiosity pw-cli[11367]: pw.module: 0xb067b3ba6820: name:libpipewire-module-rt args:{
+                                                    #rt.prio      = 83
+                                                    #rt.time.soft = -1
+                                                    #rt.time.hard = -1
+                                                    #rlimits.enabled = true
+                                                    #rtportal.enabled = true
+                                                    #rtkit.enabled = true
+                                                    #uclamp.min = 0
+                                                    #uclamp.max = 1024
+                                                }
+[ 1645.960557] curiosity pw-cli[11367]: mod.rt: invalid nice level 20 (not between -20 and 19). nice level will not be adjusted
+[ 1645.960747] curiosity pw-cli[11367]: mod.rt: failed to set realtime policy: Operation not permitted
+[ 1645.960771] curiosity pw-cli[11367]: mod.rt: Clamp rtprio 83 to 0
+[ 1645.960786] curiosity pw-cli[11367]: mod.rt: Priority max (0) must be at least 11
+[ 1645.960801] curiosity pw-cli[11367]: mod.rt: can't set rt prio to 83 (try increasing rlimits)
+[ 1645.962234] curiosity pw-cli[11367]: spa.loop: 0xb067b3bde338 created queue 0xb067b3bde910 idx:0 0xe42662fa5b20
+[ 1645.962275] curiosity pw-cli[11367]: pw.conf: 0xb067b3ba6820: loaded module libpipewire-module-rt
+[ 1645.962296] curiosity pw-cli[11367]: pw.module: 0xb067b3ba6820: name:libpipewire-module-protocol-native args:(null)
+[ 1645.964055] curiosity pw-cli[11367]: pw.conf: 0xb067b3ba6820: loaded module libpipewire-module-protocol-native
+[ 1645.964088] curiosity pw-cli[11367]: pw.module: 0xb067b3ba6820: name:libpipewire-module-client-node args:(null)
+[ 1645.964437] curiosity pw-cli[11367]: pw.conf: 0xb067b3ba6820: loaded module libpipewire-module-client-node
+[ 1645.964468] curiosity pw-cli[11367]: pw.module: 0xb067b3ba6820: name:libpipewire-module-client-device args:(null)
+[ 1645.964717] curiosity pw-cli[11367]: pw.conf: 0xb067b3ba6820: loaded module libpipewire-module-client-device
+[ 1645.964746] curiosity pw-cli[11367]: pw.module: 0xb067b3ba6820: name:libpipewire-module-adapter args:(null)
+[ 1645.964969] curiosity pw-cli[11367]: pw.conf: 0xb067b3ba6820: loaded module libpipewire-module-adapter
+[ 1645.964995] curiosity pw-cli[11367]: pw.module: 0xb067b3ba6820: name:libpipewire-module-metadata args:(null)
+[ 1645.965279] curiosity pw-cli[11367]: pw.conf: 0xb067b3ba6820: loaded module libpipewire-module-metadata
+[ 1645.965307] curiosity pw-cli[11367]: pw.module: 0xb067b3ba6820: name:libpipewire-module-session-manager args:(null)
+[ 1645.965593] curiosity pw-cli[11367]: pw.conf: 0xb067b3ba6820: loaded module libpipewire-module-session-manager
+[ 1645.965617] curiosity pw-cli[11367]: pw.context: 0xb067b3ba6820: parsed 7 context.modules items
+[ 1645.965630] curiosity pw-cli[11367]: pw.context: 0xb067b3ba6820: parsed 0 context.objects items
+[ 1645.965643] curiosity pw-cli[11367]: pw.context: 0xb067b3ba6820: parsed 0 context.exec items
+[ 1645.965663] curiosity pw-cli[11367]: pw.metadata: 0xb067b3bb2610: add id:0 key:log.level type: value:0
+[ 1645.965676] curiosity pw-cli[11367]: pw.metadata: 0xb067b3bb2610: add id:0 key:clock.rate type: value:48000
+[ 1645.965689] curiosity pw-cli[11367]: pw.metadata: 0xb067b3bb2610: add id:0 key:clock.allowed-rates type: value:[ 48000 ]
+[ 1645.965698] curiosity pw-cli[11367]: pw.metadata: 0xb067b3bb2610: add id:0 key:clock.quantum type: value:1024
+[ 1645.965710] curiosity pw-cli[11367]: pw.metadata: 0xb067b3bb2610: add id:0 key:clock.min-quantum type: value:32
+[ 1645.965719] curiosity pw-cli[11367]: pw.metadata: 0xb067b3bb2610: add id:0 key:clock.max-quantum type: value:2048
+[ 1645.965731] curiosity pw-cli[11367]: pw.metadata: 0xb067b3bb2610: add id:0 key:clock.force-quantum type: value:0
+[ 1645.965740] curiosity pw-cli[11367]: pw.metadata: 0xb067b3bb2610: add id:0 key:clock.force-rate type: value:0
+[ 1645.965755] curiosity pw-cli[11367]: pw.module: 0xb067b3ba6820: name:libpipewire-module-link-factory args:(null)
+[ 1645.966159] curiosity pw-cli[11367]: mod.protocol-native: connecting to 'pipewire-0' runtime_dir:/run/user/1000
+[ 1645.979177] curiosity pw-cli[11367]: spa.loop: 0xb067b3ba5e08 created queue 0xb067b3c1f3d0 idx:0 0xe42662fa5b20
+[ 1645.982530] curiosity pw-cli[11367]: spa.loop: 0xb067b3bde338 destroyed queue 0xb067b3bde910 idx:0
+[ 1645.983053] curiosity pw-cli[11367]: spa.loop: 0xb067b3ba5e08 destroyed queue 0xb067b3c1f3d0 idx:0
+[ 1645.988977] curiosity systemd[2698]: Started Speakers (DSP) filter-chain for the N1X laptop speakers.
+[ 1646.034884] curiosity pipewire[11394]: pw.context: version 1.6.12
+[ 1646.036066] curiosity pipewire[11394]: pw.conf: 0xbe6e1f4c8d00: loaded config '/nix/store/h5861yxk657dfy12z6a1anzml1j9gi3g-n1x-speaker-dsp.conf' with 3 items
+[ 1646.036128] curiosity pipewire[11394]: pw.conf: handle config '/nix/store/h5861yxk657dfy12z6a1anzml1j9gi3g-n1x-speaker-dsp.conf' section 'context.properties'
+[ 1646.036136] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: parsed 1 context.properties items
+[ 1646.036171] curiosity pipewire[11394]: pw.context: created data loop 'data-loop.0'
+[ 1646.036174] curiosity pipewire[11394]: pw.context: created 1 data-loops
+[ 1646.037373] curiosity pipewire[11394]: pw.conf: handle config '/nix/store/h5861yxk657dfy12z6a1anzml1j9gi3g-n1x-speaker-dsp.conf' section 'context.spa-libs'
+[ 1646.040581] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: parsed 2 context.spa-libs items
+[ 1646.040607] curiosity pipewire[11394]: pw.conf: handle config '/nix/store/h5861yxk657dfy12z6a1anzml1j9gi3g-n1x-speaker-dsp.conf' section 'context.modules'
+[ 1646.040632] curiosity pipewire[11394]: pw.module: 0xbe6e1f4c7810: name:libpipewire-module-rt args:{}
+[ 1646.040977] curiosity pipewire[11394]: mod.rt: invalid nice level 20 (not between -20 and 19). nice level will not be adjusted
+[ 1646.041153] curiosity pipewire[11394]: mod.rt: failed to set realtime policy: Operation not permitted
+[ 1646.041169] curiosity pipewire[11394]: mod.rt: Clamp rtprio 83 to 0
+[ 1646.041180] curiosity pipewire[11394]: mod.rt: Priority max (0) must be at least 11
+[ 1646.041190] curiosity pipewire[11394]: mod.rt: can't set rt prio to 83 (try increasing rlimits)
+[ 1646.042321] curiosity pipewire[11394]: spa.loop: 0xbe6e1f4d7d48 created queue 0xbe6e1f4fec90 idx:0 0xf123b73a9020
+[ 1646.042352] curiosity pipewire[11394]: pw.conf: 0xbe6e1f4c7810: loaded module libpipewire-module-rt
+[ 1646.042363] curiosity pipewire[11394]: pw.module: 0xbe6e1f4c7810: name:libpipewire-module-protocol-native args:(null)
+[ 1646.043788] curiosity pipewire[11394]: pw.conf: 0xbe6e1f4c7810: loaded module libpipewire-module-protocol-native
+[ 1646.043808] curiosity pipewire[11394]: pw.module: 0xbe6e1f4c7810: name:libpipewire-module-client-node args:(null)
+[ 1646.044081] curiosity pipewire[11394]: pw.conf: 0xbe6e1f4c7810: loaded module libpipewire-module-client-node
+[ 1646.044092] curiosity pipewire[11394]: pw.module: 0xbe6e1f4c7810: name:libpipewire-module-adapter args:(null)
+[ 1646.044264] curiosity pipewire[11394]: pw.conf: 0xbe6e1f4c7810: loaded module libpipewire-module-adapter
+[ 1646.044301] curiosity pipewire[11394]: pw.module: 0xbe6e1f4c7810: name:libpipewire-module-filter-chain args:{"capture.props":{"audio.channels":2,"audio.position":["FL","FR"],"device.icon-name":"audio-speakers","media.class":"Audio/Sink","node.name":"audio_effect.n1x-speakers","priority.session":500,"state.default-volume":0.343},"filter.graph":{"capture.volumes":[{"control":"ell:volume","max":0.0,"min":-47.5,"scale":"cubic"},{"control":"elr:volume","max":0.0,"min":-47.5,"scale":"cubic"}],"inputs":["bassex:in_l","bassex:in_r"],"links":[{"input":"ell:in","output":"bassex:out_l"},{"input":"elr:in","output":"bassex:out_r"},{"input":"lim:in_l","output":"ell:out"},{"input":"lim:in_r","output":"elr:out"}],"nodes":[{"control":{"amt":1.2,"blend":1.0,"bypass":0,"ceil":200.0,"final_hp":120.0,"floor":20.0,"sat_second":1.3,"sat_third":1.5},"name":"bassex","plugin":"https://chadmed.au/bankstown","type":"lv2"},{"control":{"enabled":1,"fft":2,"input":1.0},"name":"ell","plugin":"http://lsp-plug.in/plugins/lv2/loud_comp_mono","type":"lv2"},{"control":{"enabled":1,"fft":2,"input":1.0},"name":"elr","plugin":"http://lsp-plug.in/plugins/lv2/loud_comp_mono","type":"lv2"},{"control":{"al":1.0,"at":1.0,"cr":15.0,"kn":0.5,"rt":100.0,"sla":5.0},"name":"lim","plugin":"http://lsp-plug.in/plugins/lv2/compressor_stereo","type":"lv2"}],"outputs":["lim:out_l","lim:out_r"]},"media.name":"Speakers (DSP)","node.description":"Speakers (DSP)","playback.props":{"audio.channels":2,"audio.position":["FL","FR"],"node.dont-fallback":true,"node.name":"effect_output.n1x-speakers","node.passive":true,"target.object":"alsa_output.platform-mtk_sdw_mc.HiFi__Speaker__sink"}}
+[ 1646.044635] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'(null)' class:'(null)'
+[ 1646.044654] curiosity pipewire[11394]: pw.context: starting data loop data-loop.0
+[ 1646.045029] curiosity pipewire[11394]: spa.loop: 0xbe6e1f4caa68 created queue 0xbe6e1f511690 idx:0 0xf123b73a9020
+[ 1646.045050] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646044643222
+[ 1646.045670] curiosity pipewire[11394]: spa.filter-graph: loading type:lv2 plugin:https://chadmed.au/bankstown label:(null)
+[ 1646.045685] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'(null)' class:'(null)'
+[ 1646.045695] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646045687667
+[ 1646.049415] curiosity pipewire[11394]: mod.rt: clamping requested priority 83 for thread 11397 between 1  and 20
+[ 1646.049566] curiosity pipewire[11394]: mod.rt: acquired realtime priority 20 for thread 11397 using RTKit
+[ 1646.049913] curiosity pipewire[11394]: spa.filter-graph: successfully opened 'lv2':'https://chadmed.au/bankstown'
+[ 1646.050278] curiosity pipewire[11394]: spa.filter-graph: using port 0 ('in_l') as input 0
+[ 1646.050284] curiosity pipewire[11394]: spa.filter-graph: using port 1 ('in_r') as input 1
+[ 1646.050290] curiosity pipewire[11394]: spa.filter-graph: using port 2 ('out_l') as output 0
+[ 1646.050294] curiosity pipewire[11394]: spa.filter-graph: using port 3 ('out_r') as output 1
+[ 1646.050305] curiosity pipewire[11394]: spa.filter-graph: using port 4 ('bypass') as control 0 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.050308] curiosity pipewire[11394]: spa.filter-graph: using port 5 ('amt') as control 1 1.000000/0.000000/15.000000
+[ 1646.050313] curiosity pipewire[11394]: spa.filter-graph: using port 6 ('floor') as control 2 20.000000/10.000000/250.000000
+[ 1646.050318] curiosity pipewire[11394]: spa.filter-graph: using port 7 ('ceil') as control 3 200.000000/10.000000/250.000000
+[ 1646.050321] curiosity pipewire[11394]: spa.filter-graph: using port 8 ('final_hp') as control 4 200.000000/10.000000/250.000000
+[ 1646.050326] curiosity pipewire[11394]: spa.filter-graph: using port 9 ('sat_second') as control 5 1.000000/0.000000/15.000000
+[ 1646.050330] curiosity pipewire[11394]: spa.filter-graph: using port 10 ('sat_third') as control 6 1.000000/0.000000/15.000000
+[ 1646.050334] curiosity pipewire[11394]: spa.filter-graph: using port 11 ('blend') as control 7 0.500000/0.000000/1.000000
+[ 1646.050344] curiosity pipewire[11394]: spa.filter-graph: loaded n_input:2 n_output:2 n_control:8 n_notify:0
+[ 1646.050360] curiosity pipewire[11394]: spa.filter-graph: loading type:lv2 plugin:http://lsp-plug.in/plugins/lv2/loud_comp_mono label:(null)
+[ 1646.050369] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'(null)' class:'(null)'
+[ 1646.050374] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646050371126
+[ 1646.050384] curiosity pipewire[11394]: spa.filter-graph: successfully opened 'lv2':'http://lsp-plug.in/plugins/lv2/loud_comp_mono'
+[ 1646.051397] curiosity pipewire[11394]: spa.filter-graph: using port 0 ('in') as input 0
+[ 1646.051402] curiosity pipewire[11394]: spa.filter-graph: using port 1 ('out') as output 0
+[ 1646.051407] curiosity pipewire[11394]: spa.filter-graph: using port 2 ('enabled') as control 0 1.000000/0.000000/1.000000
+[ 1646.051412] curiosity pipewire[11394]: spa.filter-graph: using port 3 ('input') as control 1 1.000000/0.000000/3981.072998
+[ 1646.051418] curiosity pipewire[11394]: spa.filter-graph: using port 4 ('mode') as control 2 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.051422] curiosity pipewire[11394]: spa.filter-graph: using port 5 ('std') as control 3 4.000000/0.000000/4.000000
+[ 1646.051424] curiosity pipewire[11394]: spa.filter-graph: using port 6 ('fft') as control 4 4.000000/0.000000/6.000000
+[ 1646.051429] curiosity pipewire[11394]: spa.filter-graph: using port 7 ('approx') as control 5 2.000000/0.000000/4.000000
+[ 1646.051434] curiosity pipewire[11394]: spa.filter-graph: using port 8 ('volume') as control 6 0.000000/-83.000000/7.000000
+[ 1646.051439] curiosity pipewire[11394]: spa.filter-graph: using port 9 ('refer') as control 7 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.051443] curiosity pipewire[11394]: spa.filter-graph: using port 10 ('reftype') as control 8 2.000000/0.000000/6.000000
+[ 1646.051447] curiosity pipewire[11394]: spa.filter-graph: using port 11 ('hclip') as control 9 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.051450] curiosity pipewire[11394]: spa.filter-graph: using port 12 ('hcrange') as control 10 6.000000/0.000000/24.000000
+[ 1646.051454] curiosity pipewire[11394]: spa.filter-graph: using port 13 ('hcclean') as control 11 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.051457] curiosity pipewire[11394]: spa.filter-graph: using port 14 ('relspec') as control 12 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.051461] curiosity pipewire[11394]: spa.filter-graph: using port 15 ('lufs_il') as notify 0
+[ 1646.051465] curiosity pipewire[11394]: spa.filter-graph: using port 16 ('lufs_ol') as notify 1
+[ 1646.051468] curiosity pipewire[11394]: spa.filter-graph: using port 17 ('comp') as control 13 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.051472] curiosity pipewire[11394]: spa.filter-graph: using port 18 ('ilm') as notify 2
+[ 1646.051475] curiosity pipewire[11394]: spa.filter-graph: using port 19 ('olc') as notify 3
+[ 1646.051478] curiosity pipewire[11394]: spa.filter-graph: using port 20 ('olm') as notify 4
+[ 1646.051481] curiosity pipewire[11394]: spa.filter-graph: using port 21 ('gain') as notify 5
+[ 1646.051485] curiosity pipewire[11394]: spa.filter-graph: using port 24 ('out_latency') as notify 6
+[ 1646.051498] curiosity pipewire[11394]: spa.filter-graph: loaded n_input:1 n_output:1 n_control:14 n_notify:7
+[ 1646.051505] curiosity pipewire[11394]: spa.filter-graph: loading type:lv2 plugin:http://lsp-plug.in/plugins/lv2/loud_comp_mono label:(null)
+[ 1646.051516] curiosity pipewire[11394]: spa.filter-graph: loaded n_input:1 n_output:1 n_control:14 n_notify:7
+[ 1646.051520] curiosity pipewire[11394]: spa.filter-graph: loading type:lv2 plugin:http://lsp-plug.in/plugins/lv2/compressor_stereo label:(null)
+[ 1646.051526] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'(null)' class:'(null)'
+[ 1646.051532] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646051528750
+[ 1646.051542] curiosity pipewire[11394]: spa.filter-graph: successfully opened 'lv2':'http://lsp-plug.in/plugins/lv2/compressor_stereo'
+[ 1646.053842] curiosity pipewire[11394]: spa.filter-graph: using port 0 ('in_l') as input 0
+[ 1646.053849] curiosity pipewire[11394]: spa.filter-graph: using port 1 ('in_r') as input 1
+[ 1646.053853] curiosity pipewire[11394]: spa.filter-graph: using port 2 ('out_l') as output 0
+[ 1646.053857] curiosity pipewire[11394]: spa.filter-graph: using port 3 ('out_r') as output 1
+[ 1646.053864] curiosity pipewire[11394]: spa.filter-graph: using port 4 ('showpmx') as control 0 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.053868] curiosity pipewire[11394]: spa.filter-graph: using port 5 ('in2lk') as control 1 0.000000/-340282346638528859811704183484516925440.000000/10.000000
+[ 1646.053874] curiosity pipewire[11394]: spa.filter-graph: using port 6 ('lk2in') as control 2 0.000000/-340282346638528859811704183484516925440.000000/10.000000
+[ 1646.053877] curiosity pipewire[11394]: spa.filter-graph: using port 7 ('lk2sc') as control 3 0.000000/-340282346638528859811704183484516925440.000000/10.000000
+[ 1646.053881] curiosity pipewire[11394]: spa.filter-graph: using port 8 ('enabled') as control 4 1.000000/0.000000/1.000000
+[ 1646.053885] curiosity pipewire[11394]: spa.filter-graph: using port 9 ('g_in') as control 5 1.000000/0.000000/1000.000000
+[ 1646.053889] curiosity pipewire[11394]: spa.filter-graph: using port 10 ('g_out') as control 6 1.000000/0.000000/1000.000000
+[ 1646.053893] curiosity pipewire[11394]: spa.filter-graph: using port 11 ('showmx') as control 7 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.053898] curiosity pipewire[11394]: spa.filter-graph: using port 12 ('showsc') as control 8 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.053902] curiosity pipewire[11394]: spa.filter-graph: using port 13 ('pause') as control 9 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.053906] curiosity pipewire[11394]: spa.filter-graph: using port 14 ('clear') as control 10 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.053910] curiosity pipewire[11394]: spa.filter-graph: using port 15 ('ssplit') as control 11 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.053913] curiosity pipewire[11394]: spa.filter-graph: using port 16 ('sscs') as control 12 0.000000/-340282346638528859811704183484516925440.000000/5.000000
+[ 1646.053917] curiosity pipewire[11394]: spa.filter-graph: using port 17 ('sct') as control 13 0.000000/-340282346638528859811704183484516925440.000000/2.000000
+[ 1646.053922] curiosity pipewire[11394]: spa.filter-graph: using port 18 ('scm') as control 14 1.000000/0.000000/3.000000
+[ 1646.053926] curiosity pipewire[11394]: spa.filter-graph: using port 19 ('sla') as control 15 0.000000/-340282346638528859811704183484516925440.000000/20.000000
+[ 1646.053930] curiosity pipewire[11394]: spa.filter-graph: using port 20 ('scl') as control 16 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.053934] curiosity pipewire[11394]: spa.filter-graph: using port 21 ('scs') as control 17 0.000000/-340282346638528859811704183484516925440.000000/5.000000
+[ 1646.053938] curiosity pipewire[11394]: spa.filter-graph: using port 22 ('scr') as control 18 10.000000/0.000000/250.000000
+[ 1646.053941] curiosity pipewire[11394]: spa.filter-graph: using port 23 ('scp') as control 19 1.000000/0.000000/100.000000
+[ 1646.053947] curiosity pipewire[11394]: spa.filter-graph: using port 24 ('shpm') as control 20 0.000000/-340282346638528859811704183484516925440.000000/3.000000
+[ 1646.053951] curiosity pipewire[11394]: spa.filter-graph: using port 25 ('shpf') as control 21 10.000000/-340282346638528859811704183484516925440.000000/20000.000000
+[ 1646.053955] curiosity pipewire[11394]: spa.filter-graph: using port 26 ('slpm') as control 22 0.000000/-340282346638528859811704183484516925440.000000/3.000000
+[ 1646.053958] curiosity pipewire[11394]: spa.filter-graph: using port 27 ('slpf') as control 23 20000.000000/10.000000/20000.000000
+[ 1646.053963] curiosity pipewire[11394]: spa.filter-graph: using port 28 ('cm') as control 24 0.000000/-340282346638528859811704183484516925440.000000/2.000000
+[ 1646.053967] curiosity pipewire[11394]: spa.filter-graph: using port 29 ('al') as control 25 0.251190/0.001000/1.000000
+[ 1646.053970] curiosity pipewire[11394]: spa.filter-graph: using port 30 ('at') as control 26 20.000000/0.000000/2000.000000
+[ 1646.053975] curiosity pipewire[11394]: spa.filter-graph: using port 31 ('rrl') as control 27 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1646.053978] curiosity pipewire[11394]: spa.filter-graph: using port 32 ('rt') as control 28 100.000000/0.000000/5000.000000
+[ 1646.053984] curiosity pipewire[11394]: spa.filter-graph: using port 33 ('hold') as control 29 0.000000/-340282346638528859811704183484516925440.000000/1000.000000
+[ 1646.053987] curiosity pipewire[11394]: spa.filter-graph: using port 34 ('cr') as control 30 4.000000/1.000000/100.000000
+[ 1646.053990] curiosity pipewire[11394]: spa.filter-graph: using port 35 ('kn') as control 31 0.501180/0.063100/1.000000
+[ 1646.053994] curiosity pipewire[11394]: spa.filter-graph: using port 36 ('bth') as control 32 0.000251/0.000001/0.001000
+[ 1646.053998] curiosity pipewire[11394]: spa.filter-graph: using port 37 ('bsa') as control 33 1.995260/0.000251/3981.072998
+[ 1646.054015] curiosity pipewire[11394]: spa.filter-graph: using port 38 ('mk') as control 34 1.000000/0.001000/1000.000000
+[ 1646.054021] curiosity pipewire[11394]: spa.filter-graph: using port 39 ('cdr') as control 35 0.000000/-340282346638528859811704183484516925440.000000/10.000000
+[ 1646.054024] curiosity pipewire[11394]: spa.filter-graph: using port 40 ('cwt') as control 36 1.000000/0.000000/10.000000
+[ 1646.054028] curiosity pipewire[11394]: spa.filter-graph: using port 41 ('cdw') as control 37 100.000000/0.000000/100.000000
+[ 1646.054032] curiosity pipewire[11394]: spa.filter-graph: using port 42 ('rl') as notify 0
+[ 1646.054034] curiosity pipewire[11394]: spa.filter-graph: using port 43 ('slv_l') as control 38 1.000000/0.000000/1.000000
+[ 1646.054038] curiosity pipewire[11394]: spa.filter-graph: using port 44 ('elv_l') as control 39 1.000000/0.000000/1.000000
+[ 1646.054042] curiosity pipewire[11394]: spa.filter-graph: using port 45 ('grv_l') as control 40 1.000000/0.000000/1.000000
+[ 1646.054046] curiosity pipewire[11394]: spa.filter-graph: using port 46 ('ilv_l') as control 41 1.000000/0.000000/1.000000
+[ 1646.054048] curiosity pipewire[11394]: spa.filter-graph: using port 47 ('olv_l') as control 42 1.000000/0.000000/1.000000
+[ 1646.054052] curiosity pipewire[11394]: spa.filter-graph: using port 48 ('slm_l') as notify 1
+[ 1646.054055] curiosity pipewire[11394]: spa.filter-graph: using port 49 ('clm_l') as notify 2
+[ 1646.054059] curiosity pipewire[11394]: spa.filter-graph: using port 50 ('elm_l') as notify 3
+[ 1646.054062] curiosity pipewire[11394]: spa.filter-graph: using port 51 ('rlm_l') as notify 4
+[ 1646.054065] curiosity pipewire[11394]: spa.filter-graph: using port 52 ('ilm_l') as notify 5
+[ 1646.054067] curiosity pipewire[11394]: spa.filter-graph: using port 53 ('olm_l') as notify 6
+[ 1646.054070] curiosity pipewire[11394]: spa.filter-graph: using port 54 ('slv_r') as control 43 1.000000/0.000000/1.000000
+[ 1646.054073] curiosity pipewire[11394]: spa.filter-graph: using port 55 ('elv_r') as control 44 1.000000/0.000000/1.000000
+[ 1646.054076] curiosity pipewire[11394]: spa.filter-graph: using port 56 ('grv_r') as control 45 1.000000/0.000000/1.000000
+[ 1646.054081] curiosity pipewire[11394]: spa.filter-graph: using port 57 ('ilv_r') as control 46 1.000000/0.000000/1.000000
+[ 1646.054084] curiosity pipewire[11394]: spa.filter-graph: using port 58 ('olv_r') as control 47 1.000000/0.000000/1.000000
+[ 1646.054087] curiosity pipewire[11394]: spa.filter-graph: using port 59 ('slm_r') as notify 7
+[ 1646.054090] curiosity pipewire[11394]: spa.filter-graph: using port 60 ('clm_r') as notify 8
+[ 1646.054093] curiosity pipewire[11394]: spa.filter-graph: using port 61 ('elm_r') as notify 9
+[ 1646.054096] curiosity pipewire[11394]: spa.filter-graph: using port 62 ('rlm_r') as notify 10
+[ 1646.054101] curiosity pipewire[11394]: spa.filter-graph: using port 63 ('ilm_r') as notify 11
+[ 1646.054105] curiosity pipewire[11394]: spa.filter-graph: using port 64 ('olm_r') as notify 12
+[ 1646.054108] curiosity pipewire[11394]: spa.filter-graph: using port 67 ('out_latency') as notify 13
+[ 1646.054184] curiosity pipewire[11394]: spa.filter-graph: loaded n_input:2 n_output:2 n_control:48 n_notify:14
+[ 1646.054194] curiosity pipewire[11394]: spa.filter-graph: linking bassex:out_l -> ell:in
+[ 1646.054198] curiosity pipewire[11394]: spa.filter-graph: linking bassex:out_r -> elr:in
+[ 1646.054204] curiosity pipewire[11394]: spa.filter-graph: linking ell:out -> lim:in_l
+[ 1646.054208] curiosity pipewire[11394]: spa.filter-graph: linking elr:out -> lim:in_r
+[ 1646.054214] curiosity pipewire[11394]: spa.filter-graph: volume 0: "ell:volume" min:-47.500000 max:0.000000 scale:cubic
+[ 1646.054218] curiosity pipewire[11394]: spa.filter-graph: volume 1: "elr:volume" min:-47.500000 max:0.000000 scale:cubic
+[ 1646.054226] curiosity pipewire[11394]: mod.filter-chain: n_inputs 0
+[ 1646.054230] curiosity pipewire[11394]: mod.filter-chain: n_outputs 0
+[ 1646.054232] curiosity pipewire[11394]: mod.filter-chain: n_default_inputs 2
+[ 1646.054236] curiosity pipewire[11394]: mod.filter-chain: n_default_outputs 2
+[ 1646.054239] curiosity pipewire[11394]: mod.filter-chain: latency 0.000000
+[ 1646.054268] curiosity pipewire[11394]: mod.protocol-native: connecting to 'pipewire-0' runtime_dir:/run/user/1000
+[ 1646.054384] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'(null)' class:'(null)'
+[ 1646.054389] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646054385693
+[ 1646.054393] curiosity pipewire[11394]: pw.context: release name:'data-loop.0' class:'data.rt' last_used:1646054385693
+[ 1646.054406] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'data-loop.0' class:'(null)'
+[ 1646.054410] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646054407375
+[ 1646.054661] curiosity pipewire[11394]: spa.audioadapter: 0xbe6e1f636148: loaded converter audio.convert, hnd 0xbe6e1f6368d0, convert 0xbe6e1f6368e8
+[ 1646.054679] curiosity pipewire[11394]: spa.audioadapter: new EnumFormat from converter
+[ 1646.054693] curiosity pipewire[11394]: pw.stream: stream 0xbe6e1f626590: set output/input latency 0.000000-0.000000 0-0 0-0
+[ 1646.054708] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'data-loop.0' class:'(null)'
+[ 1646.054713] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646054710570
+[ 1646.054782] curiosity pipewire[11394]: pw.node: 0xbe6e1f67faf0: group '(null)'->'filter-chain-11394-8'
+[ 1646.054788] curiosity pipewire[11394]: pw.node: 0xbe6e1f67faf0: link group '(null)'->'filter-chain-11394-8'
+[ 1646.054793] curiosity pipewire[11394]: pw.node: 0xbe6e1f67faf0: sync group '(null)'->'group.sync.0'
+[ 1646.054809] curiosity pipewire[11394]: pw.node: (audio_effect.n1x-speakers-0) creating -> suspended
+[ 1646.054927] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'(null)' class:'(null)'
+[ 1646.054934] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646054929758
+[ 1646.054939] curiosity pipewire[11394]: pw.context: release name:'data-loop.0' class:'data.rt' last_used:1646054929758
+[ 1646.054943] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'data-loop.0' class:'(null)'
+[ 1646.054948] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646054945039
+[ 1646.054968] curiosity pipewire[11394]: spa.audioadapter: 0xbe6e1f6827e8: loaded converter audio.convert, hnd 0xbe6e1f686cf0, convert 0xbe6e1f686d08
+[ 1646.054976] curiosity pipewire[11394]: spa.audioadapter: new EnumFormat from converter
+[ 1646.054985] curiosity pipewire[11394]: pw.stream: stream 0xbe6e1f627c90: set input/output latency 0.000000-0.000000 0-0 0-0
+[ 1646.055125] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: looking for name:'data-loop.0' class:'(null)'
+[ 1646.055134] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: using name:'data-loop.0' class:'data.rt' last_used:1646055128815
+[ 1646.055190] curiosity pipewire[11394]: pw.node: 0xbe6e1f617bb0: group '(null)'->'filter-chain-11394-8'
+[ 1646.055195] curiosity pipewire[11394]: pw.node: 0xbe6e1f617bb0: link group '(null)'->'filter-chain-11394-8'
+[ 1646.055199] curiosity pipewire[11394]: pw.node: 0xbe6e1f617bb0: sync group '(null)'->'group.sync.0'
+[ 1646.055216] curiosity pipewire[11394]: pw.node: (effect_output.n1x-speakers-0) creating -> suspended
+[ 1646.055259] curiosity pipewire[11394]: pw.conf: 0xbe6e1f4c7810: loaded module libpipewire-module-filter-chain
+[ 1646.055265] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: parsed 5 context.modules items
+[ 1646.055269] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: parsed 0 context.objects items
+[ 1646.055273] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: parsed 0 context.exec items
+[ 1646.055279] curiosity pipewire[11394]: pw.metadata: 0xbe6e1f52d520: add id:0 key:log.level type: value:3
+[ 1646.055284] curiosity pipewire[11394]: pw.metadata: 0xbe6e1f52d520: add id:0 key:clock.rate type: value:48000
+[ 1646.055287] curiosity pipewire[11394]: pw.metadata: 0xbe6e1f52d520: add id:0 key:clock.allowed-rates type: value:[ 48000 ]
+[ 1646.055290] curiosity pipewire[11394]: pw.metadata: 0xbe6e1f52d520: add id:0 key:clock.quantum type: value:1024
+[ 1646.055295] curiosity pipewire[11394]: pw.metadata: 0xbe6e1f52d520: add id:0 key:clock.min-quantum type: value:32
+[ 1646.055297] curiosity pipewire[11394]: pw.metadata: 0xbe6e1f52d520: add id:0 key:clock.max-quantum type: value:2048
+[ 1646.055301] curiosity pipewire[11394]: pw.metadata: 0xbe6e1f52d520: add id:0 key:clock.force-quantum type: value:0
+[ 1646.055304] curiosity pipewire[11394]: pw.metadata: 0xbe6e1f52d520: add id:0 key:clock.force-rate type: value:0
+[ 1646.055311] curiosity pipewire[11394]: default: start main loop
+[ 1646.068756] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: busy:0 reason:node flags changed
+[ 1646.076568] curiosity rtkit-daemon[1954]: Successfully made thread 11397 of process 11394 owned by '1000' RT at priority 20.
+[ 1646.080921] curiosity pipewire[11394]: spa.filter-graph: control 6 0 ('volume') from 0.000000 to -28.498812
+[ 1646.080939] curiosity pipewire[11394]: spa.filter-graph: control 6 0 ('volume') from 0.000000 to -28.498812
+[ 1646.093389] curiosity pipewire[11394]: pw.context: 0xbe6e1f4c7810: busy:0 reason:node flags changed
+[ 1646.096863] curiosity pipewire[11394]: pw.stream: stream 0xbe6e1f627c90: set input/output latency 1.000000-1.000000 0-0 0-0
+[ 1646.096920] curiosity pipewire[11394]: pw.stream: stream 0xbe6e1f626590: set output/input latency 0.000000-0.000000 0-0 0-0
+[ 1646.121320] curiosity kernel: wlP6s6: send auth to ec:fc:c6:5b:24:94 (try 1/3)
+[ 1646.124477] curiosity wpa_supplicant[1818]: wlP6s6: Trying to associate with ec:fc:c6:5b:24:94 (SSID='eduroam' freq=5220 MHz)
+[ 1646.125189] curiosity kernel: wlP6s6: authenticated
+[ 1646.127190] curiosity kernel: wlP6s6: associate with ec:fc:c6:5b:24:94 (try 1/3)
+[ 1646.146135] curiosity kernel: wlP6s6: RX AssocResp from ec:fc:c6:5b:24:94 (capab=0x1111 status=0 aid=8)
+[ 1646.192287] curiosity kernel: wlP6s6: associated
+[ 1646.194882] curiosity systemd-networkd[1299]: wlP6s6: Connected WiFi access point: eduroam (ec:fc:c6:5b:24:94)
+[ 1646.195173] curiosity wpa_supplicant[1818]: wlP6s6: Associated with ec:fc:c6:5b:24:94
+[ 1646.195256] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-STARTED EAP authentication started
+[ 1646.195345] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+[ 1646.339502] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=25
+[ 1646.339650] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-METHOD EAP vendor 0 method 25 (PEAP) selected
+[ 1646.340046] curiosity kernel: wlP6s6: Limiting TX power to 23 (23 - 0) dBm as advertised by ec:fc:c6:5b:24:94
+[ 1646.395649] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PEER-CERT depth=2 subject='/C=US/O=DigiCert Inc/OU=www.digicert.com/CN=DigiCert Global Root G2' hash=cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f
+[ 1646.395928] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PEER-CERT depth=1 subject='/C=US/O=DigiCert Inc/CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1' hash=c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9
+[ 1646.396172] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/C=GB/L=Cambridge/O=University of Cambridge/CN=token-public.wireless.cam.ac.uk' hash=53779f827682fc6a92509ef4bc6f94f174c7edd92c36d320f08976bc1cacd4f3
+[ 1646.396298] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PEER-ALT depth=0 DNS:token-public.wireless.cam.ac.uk
+[ 1646.446786] curiosity wpa_supplicant[1818]: EAP-MSCHAPV2: Authentication succeeded
+[ 1646.461630] curiosity wpa_supplicant[1818]: EAP-TLV: TLV Result - Success - EAP-TLV/Phase2 Completed
+[ 1646.479273] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+[ 1646.486979] curiosity wpa_supplicant[1818]: wlP6s6: PMKSA-CACHE-REMOVED ec:fc:c6:5b:24:94 0
+[ 1646.487073] curiosity wpa_supplicant[1818]: wlP6s6: PMKSA-CACHE-ADDED ec:fc:c6:5b:24:94 0
+[ 1646.546850] curiosity wpa_supplicant[1818]: wlP6s6: WPA: Key negotiation completed with ec:fc:c6:5b:24:94 [PTK=CCMP GTK=CCMP]
+[ 1646.546878] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-CONNECTED - Connection to ec:fc:c6:5b:24:94 completed [id=0 id_str=]
+[ 1646.548437] curiosity systemd-networkd[1299]: wlP6s6: Gained carrier
+[ 1646.650780] curiosity tailscaled[1478]: monitor: time jump detected (slept 5m50s), probably wake from sleep
+[ 1646.650780] curiosity tailscaled[1478]: logtail: internet back up
+[ 1646.903756] curiosity tailscaled[1478]: magicsock: [0x1d8dbc5ae000] derp.Recv(derp-8): derp.Recv: read tcp4 10.254.139.84:37214->176.58.88.183:443: read: connection reset by peer
+[ 1646.909635] curiosity tailscaled[1478]: derphttp.Client.Recv: connecting to derp-8 (lhr)
+[ 1646.950318] curiosity tailscaled[1478]: magicsock: derp-8 connected; connGen=2
+[ 1646.984039] curiosity tailscaled[1478]: magicsock: disco: node [bhRIS] d:6b68c92eeaf73541 now using 129.80.54.71:41641 mtu=1360 tx=49e6ee61789a
+[ 1648.047819] curiosity pw-cli[11402]: pw.context: version 1.6.12
+[ 1648.049728] curiosity pw-cli[11402]: pw.conf: 0xbbdea18e0d10: loaded config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' with 8 items
+[ 1648.050137] curiosity pw-cli[11402]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.properties'
+[ 1648.050204] curiosity pw-cli[11402]: pw.context: 0xbbdea18df820: parsed 1 context.properties items
+[ 1648.050478] curiosity pw-cli[11402]: pw.context: created data loop 'data-loop.0'
+[ 1648.050516] curiosity pw-cli[11402]: pw.context: created 1 data-loops
+[ 1648.053078] curiosity pw-cli[11402]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.spa-libs'
+[ 1648.058178] curiosity pw-cli[11402]: pw.context: 0xbbdea18df820: parsed 3 context.spa-libs items
+[ 1648.058205] curiosity pw-cli[11402]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.modules'
+[ 1648.058246] curiosity pw-cli[11402]: pw.module: 0xbbdea18df820: name:libpipewire-module-rt args:{
+                                                    #rt.prio      = 83
+                                                    #rt.time.soft = -1
+                                                    #rt.time.hard = -1
+                                                    #rlimits.enabled = true
+                                                    #rtportal.enabled = true
+                                                    #rtkit.enabled = true
+                                                    #uclamp.min = 0
+                                                    #uclamp.max = 1024
+                                                }
+[ 1648.058683] curiosity pw-cli[11402]: mod.rt: invalid nice level 20 (not between -20 and 19). nice level will not be adjusted
+[ 1648.058856] curiosity pw-cli[11402]: mod.rt: failed to set realtime policy: Operation not permitted
+[ 1648.058878] curiosity pw-cli[11402]: mod.rt: Clamp rtprio 83 to 0
+[ 1648.058893] curiosity pw-cli[11402]: mod.rt: Priority max (0) must be at least 11
+[ 1648.058907] curiosity pw-cli[11402]: mod.rt: can't set rt prio to 83 (try increasing rlimits)
+[ 1648.061778] curiosity pw-cli[11402]: spa.loop: 0xbbdea1917338 created queue 0xbbdea1917910 idx:0 0xee8b9df7bb20
+[ 1648.061856] curiosity pw-cli[11402]: pw.conf: 0xbbdea18df820: loaded module libpipewire-module-rt
+[ 1648.061897] curiosity pw-cli[11402]: pw.module: 0xbbdea18df820: name:libpipewire-module-protocol-native args:(null)
+[ 1648.064851] curiosity pw-cli[11402]: pw.conf: 0xbbdea18df820: loaded module libpipewire-module-protocol-native
+[ 1648.064906] curiosity pw-cli[11402]: pw.module: 0xbbdea18df820: name:libpipewire-module-client-node args:(null)
+[ 1648.065397] curiosity pw-cli[11402]: pw.conf: 0xbbdea18df820: loaded module libpipewire-module-client-node
+[ 1648.065432] curiosity pw-cli[11402]: pw.module: 0xbbdea18df820: name:libpipewire-module-client-device args:(null)
+[ 1648.065694] curiosity pw-cli[11402]: pw.conf: 0xbbdea18df820: loaded module libpipewire-module-client-device
+[ 1648.065724] curiosity pw-cli[11402]: pw.module: 0xbbdea18df820: name:libpipewire-module-adapter args:(null)
+[ 1648.065955] curiosity pw-cli[11402]: pw.conf: 0xbbdea18df820: loaded module libpipewire-module-adapter
+[ 1648.065986] curiosity pw-cli[11402]: pw.module: 0xbbdea18df820: name:libpipewire-module-metadata args:(null)
+[ 1648.066291] curiosity pw-cli[11402]: pw.conf: 0xbbdea18df820: loaded module libpipewire-module-metadata
+[ 1648.066322] curiosity pw-cli[11402]: pw.module: 0xbbdea18df820: name:libpipewire-module-session-manager args:(null)
+[ 1648.066775] curiosity pw-cli[11402]: pw.conf: 0xbbdea18df820: loaded module libpipewire-module-session-manager
+[ 1648.066800] curiosity pw-cli[11402]: pw.context: 0xbbdea18df820: parsed 7 context.modules items
+[ 1648.066814] curiosity pw-cli[11402]: pw.context: 0xbbdea18df820: parsed 0 context.objects items
+[ 1648.066828] curiosity pw-cli[11402]: pw.context: 0xbbdea18df820: parsed 0 context.exec items
+[ 1648.066854] curiosity pw-cli[11402]: pw.metadata: 0xbbdea18eb610: add id:0 key:log.level type: value:0
+[ 1648.066868] curiosity pw-cli[11402]: pw.metadata: 0xbbdea18eb610: add id:0 key:clock.rate type: value:48000
+[ 1648.066883] curiosity pw-cli[11402]: pw.metadata: 0xbbdea18eb610: add id:0 key:clock.allowed-rates type: value:[ 48000 ]
+[ 1648.066896] curiosity pw-cli[11402]: pw.metadata: 0xbbdea18eb610: add id:0 key:clock.quantum type: value:1024
+[ 1648.066909] curiosity pw-cli[11402]: pw.metadata: 0xbbdea18eb610: add id:0 key:clock.min-quantum type: value:32
+[ 1648.066922] curiosity pw-cli[11402]: pw.metadata: 0xbbdea18eb610: add id:0 key:clock.max-quantum type: value:2048
+[ 1648.066934] curiosity pw-cli[11402]: pw.metadata: 0xbbdea18eb610: add id:0 key:clock.force-quantum type: value:0
+[ 1648.066946] curiosity pw-cli[11402]: pw.metadata: 0xbbdea18eb610: add id:0 key:clock.force-rate type: value:0
+[ 1648.066966] curiosity pw-cli[11402]: pw.module: 0xbbdea18df820: name:libpipewire-module-link-factory args:(null)
+[ 1648.067287] curiosity pw-cli[11402]: mod.protocol-native: connecting to 'pipewire-0' runtime_dir:/run/user/1000
+[ 1648.078312] curiosity pw-cli[11402]: spa.loop: 0xbbdea18dee08 created queue 0xbbdea195cba0 idx:0 0xee8b9df7bb20
+[ 1648.081593] curiosity pw-cli[11402]: spa.loop: 0xbbdea1917338 destroyed queue 0xbbdea1917910 idx:0
+[ 1648.082032] curiosity pw-cli[11402]: spa.loop: 0xbbdea18dee08 destroyed queue 0xbbdea195cba0 idx:0
+[ 1648.640179] curiosity systemd[1]: Starting Network Manager Script Dispatcher Service...
+[ 1648.696786] curiosity systemd[1]: Started Network Manager Script Dispatcher Service.
+[ 1648.961446] curiosity deskflow-core[3678]: [2026-12-26T23:32:49.060] INFO: server is dead
+[ 1648.963363] curiosity deskflow-core[3678]: [2026-12-26T23:32:49.062] WARNING: failed to connect to server: server is not responding
+[ 1650.017817] curiosity tailscaled[1478]: magicsock: adding connection to derp-1 for [bhRIS]
+[ 1650.017817] curiosity tailscaled[1478]: magicsock: 2 active derp conns: derp-1=cr0s,wr0s derp-8=cr27m0s,wr46ms
+[ 1650.018443] curiosity tailscaled[1478]: derphttp.Client.Recv: connecting to derp-1 (nyc)
+[ 1650.261810] curiosity tailscaled[1478]: magicsock: derp-1 connected; connGen=1
+[ 1650.693884] curiosity tailscaled[1478]: magicsock: disco: node [cv41e] d:496aeaaf43dbe5fe now using 10.255.134.93:49832 mtu=1360 tx=9df3dc8b35af
+[ 1651.973832] curiosity deskflow-core[3678]: [2026-12-26T23:32:52.073] WARNING: failed to connect to server: Timed out
+[ 1654.172613] curiosity bash[3202]: 2026-12-26T23:32:54.271680Z  WARN saarthi_node::link: hub link down error=code: 'Unknown error', message: "h2 protocol error: error reading a body from connection", source: hyper::Error(Body, Error { kind: Io(Custom { kind: BrokenPipe, error: "stream closed because of a broken pipe" }) }): error reading a body from connection: stream closed because of a broken pipe buffered=0
+[ 1654.972426] curiosity tailscaled[1478]: open-conn-track: timeout opening (TCP 100.116.245.106:52738 => 100.67.98.24:24800) to node [cv41e]; online=yes, lastRecv=24s
+[ 1654.984242] curiosity deskflow-core[3678]: [2026-12-26T23:32:55.083] WARNING: failed to connect to server: Timed out
+[ 1655.354817] curiosity bash[3202]: 2026-12-26T23:32:55.453764Z  INFO saarthi_node::link: registered with the hub node_id=ea0afded24ef4f0aadbf5323a4fe0320 resending=0
+[ 1656.326773] curiosity tailscaled[1478]: Received error: PollNetMap: read tcp 10.254.139.84:36404->192.200.0.111:443: read: connection reset by peer
+[ 1656.627766] curiosity tailscaled[1478]: control: controlhttp: forcing port 443 dial due to recent noise dial
+[ 1656.795783] curiosity tailscaled[1478]: control: netmap: got new dial plan from control
+[ 1657.983499] curiosity tailscaled[1478]: open-conn-track: timeout opening (TCP 100.116.245.106:58942 => 100.67.98.24:24800) to node [cv41e]; online=yes, lastRecv=27s
+[ 1657.989402] curiosity deskflow-core[3678]: [2026-12-26T23:32:58.089] WARNING: failed to connect to server: Timed out
+[ 1658.734092] curiosity systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[ 1660.989126] curiosity tailscaled[1478]: open-conn-track: timeout opening (TCP 100.116.245.106:58948 => 100.67.98.24:24800) to node [cv41e]; online=yes, lastRecv=30s
+[ 1660.995494] curiosity deskflow-core[3678]: [2026-12-26T23:33:01.095] WARNING: failed to connect to server: Timed out
+[ 1663.994640] curiosity tailscaled[1478]: open-conn-track: timeout opening (TCP 100.116.245.106:58960 => 100.67.98.24:24800) to node [cv41e]; online=yes, lastRecv=33s
+[ 1664.005713] curiosity deskflow-core[3678]: [2026-12-26T23:33:04.105] WARNING: failed to connect to server: Timed out
+[ 1665.053614] curiosity deskflow-core[3678]: [2026-12-26T23:33:05.153] INFO: connected to secure socket
+[ 1665.053614] curiosity deskflow-core[3678]: [2026-12-26T23:33:05.153] INFO: server tls certificate info: /CN=Deskflow
+[ 1665.067972] curiosity deskflow-core[3678]: [2026-12-26T23:33:05.167] INFO: local layouts: en
+[ 1665.075637] curiosity deskflow-core[3678]: [2026-12-26T23:33:05.175] INFO: remote layouts: en, hi, ja
+[ 1665.075637] curiosity deskflow-core[3678]: [2026-12-26T23:33:05.175] WARNING: server layouts missing on this computer: hi, ja
+[ 1667.004348] curiosity tailscaled[1478]: open-conn-track: timeout opening (TCP 100.116.245.106:58970 => 100.67.98.24:24800) to node [cv41e]; online=yes, lastRecv=3s
+[ 1673.240385] curiosity sudo[11466]:     root : TTY=pts/5 ; PWD=/home/ank/workspace/repos/leoank/anvesana/main ; USER=ank ; COMMAND=/nix/store/ywi10s7z3fa20vwhfcf0a5sp5z9a18vv-coreutils-9.12/bin/env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gdbus call --session --dest org.gnome.Mutter.DisplayConfig --object-path /org/gnome/Mutter/DisplayConfig --method org.freedesktop.DBus.Properties.Set org.gnome.Mutter.DisplayConfig PowerSaveMode '<int32 3>'
+[ 1673.252134] curiosity sudo[11466]: pam_unix(sudo:session): session opened for user ank(uid=1000) by ank(uid=0)
+[ 1673.662406] curiosity sudo[11466]: pam_unix(sudo:session): session closed for user ank
+[ 1678.821203] curiosity kernel: PM: suspend entry (s2idle)
+[ 1678.850283] curiosity kernel: Filesystems sync: 0.028 seconds
+[ 1679.048909] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSink/ldac
+[ 1679.050267] curiosity kernel: rfkill: input handler enabled
+[ 1679.049069] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/ldac
+[ 1679.049174] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSink/aptx_hd
+[ 1679.049303] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_hd
+[ 1679.049384] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSink/aptx
+[ 1679.049458] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx
+[ 1679.049722] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSink/aac
+[ 1679.049986] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aac
+[ 1679.050212] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSink/opus_g
+[ 1679.050288] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/opus_g
+[ 1679.050543] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSink/sbc
+[ 1679.050600] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/sbc
+[ 1679.050659] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[ 1679.050885] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[ 1679.050937] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[ 1679.051063] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[ 1679.051119] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/faststream
+[ 1679.051178] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[ 1679.051225] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSink/opus_05
+[ 1679.051281] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/opus_05
+[ 1679.051341] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[ 1679.051395] curiosity bluetoothd[1308]: Endpoint unregistered: sender=:1.168 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[ 1679.067827] curiosity gsd-power[3439]: Release of light sensors failed: GDBus.Error:org.freedesktop.DBus.Error.AccessDenied: Not Authorized: Sensor claim not allowed
+[ 1679.116490] curiosity gsd-media-keys[3438]: Unable to get default source
+[ 1679.116516] curiosity pipewire[11394]: pw.stream: stream 0xbe6e1f627c90: set input/output latency 0.000000-0.000000 0-0 0-0
+[ 1679.116582] curiosity pipewire[11394]: pw.stream: stream 0xbe6e1f626590: set output/input latency 0.000000-0.000000 0-0 0-0
+[ 1679.119659] curiosity pipewire[11394]: mod.filter-chain: module 0xbe6e1f50e8c0: error: defined target not found
+[ 1679.119682] curiosity pipewire[11394]: mod.filter-chain: message id:3 seq:60 res:-2 (No such file or directory): defined target not found
+[ 1679.119761] curiosity pipewire[11394]: mod.filter-chain: module 0xbe6e1f50e8c0: unconnected
+[ 1679.119817] curiosity pipewire[11394]: mod.filter-chain: module 0xbe6e1f50e8c0: unconnected
+[ 1679.119830] curiosity pipewire[11394]: pw.node: (audio_effect.n1x-speakers-87) destroy
+[ 1679.119867] curiosity pw-cli[11535]: pw.context: version 1.6.12
+[ 1679.119904] curiosity pipewire[11394]: pw.context: release name:'data-loop.0' class:'data.rt' last_used:1646055128815
+[ 1679.120049] curiosity pipewire[11394]: pw.node: (effect_output.n1x-speakers-88) destroy
+[ 1679.120242] curiosity pipewire[11394]: pw.context: release name:'data-loop.0' class:'data.rt' last_used:1646055128815
+[ 1679.120360] curiosity pipewire[11394]: spa.loop: 0xbe6e1f4c7138 created queue 0xbe6e1f6d78a0 idx:0 0xf123b73a9020
+[ 1679.120637] curiosity pw-cli[11535]: pw.conf: 0xb554bd099d10: loaded config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' with 8 items
+[ 1679.120815] curiosity pw-cli[11535]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.properties'
+[ 1679.120850] curiosity pw-cli[11535]: pw.context: 0xb554bd098820: parsed 1 context.properties items
+[ 1679.120979] curiosity pw-cli[11535]: pw.context: created data loop 'data-loop.0'
+[ 1679.121000] curiosity pw-cli[11535]: pw.context: created 1 data-loops
+[ 1679.121197] curiosity gsd-media-keys[3438]: Unable to get default sink
+[ 1679.122163] curiosity pw-cli[11535]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.spa-libs'
+[ 1679.124774] curiosity pw-cli[11535]: pw.context: 0xb554bd098820: parsed 3 context.spa-libs items
+[ 1679.124794] curiosity pw-cli[11535]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.modules'
+[ 1679.124816] curiosity pw-cli[11535]: pw.module: 0xb554bd098820: name:libpipewire-module-rt args:{
+                                                    #rt.prio      = 83
+                                                    #rt.time.soft = -1
+                                                    #rt.time.hard = -1
+                                                    #rlimits.enabled = true
+                                                    #rtportal.enabled = true
+                                                    #rtkit.enabled = true
+                                                    #uclamp.min = 0
+                                                    #uclamp.max = 1024
+                                                }
+[ 1679.125044] curiosity pw-cli[11535]: mod.rt: invalid nice level 20 (not between -20 and 19). nice level will not be adjusted
+[ 1679.125147] curiosity pw-cli[11535]: mod.rt: failed to set realtime policy: Operation not permitted
+[ 1679.125161] curiosity pw-cli[11535]: mod.rt: Clamp rtprio 83 to 0
+[ 1679.125171] curiosity pw-cli[11535]: mod.rt: Priority max (0) must be at least 11
+[ 1679.125178] curiosity pw-cli[11535]: mod.rt: can't set rt prio to 83 (try increasing rlimits)
+[ 1679.126715] curiosity pw-cli[11535]: spa.loop: 0xb554bd0d0338 created queue 0xb554bd0d0910 idx:0 0xf588a5276b20
+[ 1679.126815] curiosity pw-cli[11535]: pw.conf: 0xb554bd098820: loaded module libpipewire-module-rt
+[ 1679.126871] curiosity pw-cli[11535]: pw.module: 0xb554bd098820: name:libpipewire-module-protocol-native args:(null)
+[ 1679.128981] curiosity pw-cli[11535]: pw.conf: 0xb554bd098820: loaded module libpipewire-module-protocol-native
+[ 1679.129048] curiosity pw-cli[11535]: pw.module: 0xb554bd098820: name:libpipewire-module-client-node args:(null)
+[ 1679.129410] curiosity pw-cli[11535]: pw.conf: 0xb554bd098820: loaded module libpipewire-module-client-node
+[ 1679.129438] curiosity pw-cli[11535]: pw.module: 0xb554bd098820: name:libpipewire-module-client-device args:(null)
+[ 1679.129641] curiosity pw-cli[11535]: pw.conf: 0xb554bd098820: loaded module libpipewire-module-client-device
+[ 1679.129664] curiosity pw-cli[11535]: pw.module: 0xb554bd098820: name:libpipewire-module-adapter args:(null)
+[ 1679.129851] curiosity pw-cli[11535]: pw.conf: 0xb554bd098820: loaded module libpipewire-module-adapter
+[ 1679.129875] curiosity pw-cli[11535]: pw.module: 0xb554bd098820: name:libpipewire-module-metadata args:(null)
+[ 1679.130091] curiosity pw-cli[11535]: pw.conf: 0xb554bd098820: loaded module libpipewire-module-metadata
+[ 1679.130113] curiosity pw-cli[11535]: pw.module: 0xb554bd098820: name:libpipewire-module-session-manager args:(null)
+[ 1679.130396] curiosity pw-cli[11535]: pw.conf: 0xb554bd098820: loaded module libpipewire-module-session-manager
+[ 1679.130419] curiosity pw-cli[11535]: pw.context: 0xb554bd098820: parsed 7 context.modules items
+[ 1679.130434] curiosity pw-cli[11535]: pw.context: 0xb554bd098820: parsed 0 context.objects items
+[ 1679.130449] curiosity pw-cli[11535]: pw.context: 0xb554bd098820: parsed 0 context.exec items
+[ 1679.130474] curiosity pw-cli[11535]: pw.metadata: 0xb554bd0a4610: add id:0 key:log.level type: value:0
+[ 1679.130489] curiosity pw-cli[11535]: pw.metadata: 0xb554bd0a4610: add id:0 key:clock.rate type: value:48000
+[ 1679.130503] curiosity pw-cli[11535]: pw.metadata: 0xb554bd0a4610: add id:0 key:clock.allowed-rates type: value:[ 48000 ]
+[ 1679.130515] curiosity pw-cli[11535]: pw.metadata: 0xb554bd0a4610: add id:0 key:clock.quantum type: value:1024
+[ 1679.130530] curiosity pw-cli[11535]: pw.metadata: 0xb554bd0a4610: add id:0 key:clock.min-quantum type: value:32
+[ 1679.130544] curiosity pw-cli[11535]: pw.metadata: 0xb554bd0a4610: add id:0 key:clock.max-quantum type: value:2048
+[ 1679.130559] curiosity pw-cli[11535]: pw.metadata: 0xb554bd0a4610: add id:0 key:clock.force-quantum type: value:0
+[ 1679.130571] curiosity pw-cli[11535]: pw.metadata: 0xb554bd0a4610: add id:0 key:clock.force-rate type: value:0
+[ 1679.130589] curiosity pw-cli[11535]: pw.module: 0xb554bd098820: name:libpipewire-module-link-factory args:(null)
+[ 1679.130860] curiosity pw-cli[11535]: mod.protocol-native: connecting to 'pipewire-0' runtime_dir:/run/user/1000
+[ 1679.134899] curiosity pw-cli[11535]: spa.loop: 0xb554bd097e08 created queue 0xb554bd128ba0 idx:0 0xf588a5276b20
+[ 1679.136589] curiosity pw-cli[11535]: spa.loop: 0xb554bd0d0338 destroyed queue 0xb554bd0d0910 idx:0
+[ 1679.136974] curiosity pw-cli[11535]: spa.loop: 0xb554bd097e08 destroyed queue 0xb554bd128ba0 idx:0
+[ 1679.138768] curiosity jah5xhga6wyd7v0cgjm80snjms0czjkp-n1x-speaker-dsp[11387]: filter node gone (speaker sink re-created?); restarting
+[ 1679.138916] curiosity pipewire[11394]: default: leave main loop
+[ 1679.139978] curiosity pipewire[11394]: spa.loop: 0xbe6e1f4d7d48 destroyed queue 0xbe6e1f4fec90 idx:0
+[ 1679.140137] curiosity pipewire[11394]: spa.loop: 0xbe6e1f4caa68 destroyed queue 0xbe6e1f511690 idx:0
+[ 1679.140278] curiosity pipewire[11394]: spa.loop: 0xbe6e1f4c7138 destroyed queue 0xbe6e1f6d78a0 idx:0
+[ 1679.141902] curiosity systemd[2698]: n1x-speaker-dsp.service: Main process exited, code=exited, status=1/FAILURE
+[ 1679.145663] curiosity systemd[2698]: n1x-speaker-dsp.service: Failed with result 'exit-code'.
+[ 1680.555153] curiosity kernel: Freezing user space processes
+[ 1680.555760] curiosity kernel: Freezing user space processes completed (elapsed 0.002 seconds)
+[ 1680.555417] curiosity systemd-networkd[1299]: wlP6s6: Lost carrier
+[ 1680.557361] curiosity kanata[1311]: 23:35:27.4346 [ERROR] failed poll: Os { code: 4, kind: Interrupted, message: "Interrupted system call" }
+[ 1680.558330] curiosity kernel: OOM killer disabled.
+[ 1680.555623] curiosity systemd-resolved[1092]: Clock change detected. Flushing caches.
+[ 1680.556577] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-DISCONNECTED bssid=ec:fc:c6:5b:24:94 reason=3 locally_generated=1
+[ 1680.559379] curiosity kernel: Freezing remaining freezable tasks
+[ 1680.556620] curiosity wpa_supplicant[1818]: wlP6s6: Added BSSID ec:fc:c6:5b:24:94 into ignore list, ignoring for 10 seconds
+[ 1680.559480] curiosity kernel: Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1680.559510] curiosity kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1680.559543] curiosity kernel: GFP mask restricted
+[ 1680.559571] curiosity kernel: wlP6s6: deauthenticating from ec:fc:c6:5b:24:94 by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 1680.559605] curiosity kernel: xhci-hcd NVDA8000:04:  ip-sleep 1
+[ 1680.559984] curiosity kernel: xhci-hcd NVDA8000:01:  ip-sleep 1
+[ 1680.560307] curiosity kernel: xhci-hcd NVDA8000:02:  ip-sleep 1
+[ 1680.560558] curiosity kernel: xhci-hcd NVDA8000:00:  ip-sleep 1
+[ 1680.560776] curiosity kernel: xhci-hcd NVDA8001:00:  ip-sleep 1
+[ 1680.560993] curiosity kernel: xhci-hcd NVDA8000:03:  ip-sleep 1
+[ 1680.561246] curiosity kernel: PM: suspend of devices complete after 357.380 msecs
+[ 1680.561288] curiosity kernel: PM: start suspend of devices complete after 358.424 msecs
+[ 1680.561317] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 3 (display off): ok
+[ 1680.561541] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 7 (modern standby entry): ok
+[ 1680.561704] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 5 (sleep entry): ok
+[ 1680.561874] curiosity kernel: PM: late suspend of devices complete after 88.555 msecs
+[ 1680.561901] curiosity kernel: PM: noirq suspend of devices complete after 32.203 msecs
+[ 1680.561925] curiosity kernel: PM: suspend-to-idle
+[ 1680.561940] curiosity kernel: Timekeeping suspended for 126.780 seconds
+[ 1680.561966] curiosity kernel: PM: Triggering wakeup from IRQ 82
+[ 1680.561989] curiosity kernel: PM: resume from suspend-to-idle
+[ 1680.562029] curiosity kernel: nvidia 000f:01:00.0: Enabling HDA controller
+[ 1680.562294] curiosity kernel: PM: noirq resume of devices complete after 183.671 msecs
+[ 1680.562328] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 6 (sleep exit): ok
+[ 1680.562495] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 8 (modern standby exit): ok
+[ 1680.562631] curiosity kernel: n1x-lps0 n1x-lps0: LPS0 _DSM 4 (display on): ok
+[ 1680.562759] curiosity kernel: PM: early resume of devices complete after 3.745 msecs
+[ 1680.562785] curiosity kernel: xhci-hcd NVDA8000:00:  ip-sleep 0
+[ 1680.562927] curiosity kernel: xhci-hcd NVDA8000:01:  ip-sleep 0
+[ 1680.563088] curiosity kernel: xhci-hcd NVDA8000:02:  ip-sleep 0
+[ 1680.563239] curiosity kernel: xhci-hcd NVDA8000:03:  ip-sleep 0
+[ 1680.563379] curiosity kernel: xhci-hcd NVDA8001:00:  ip-sleep 0
+[ 1680.563522] curiosity kernel: xhci-hcd NVDA8000:04:  ip-sleep 0
+[ 1680.563646] curiosity kernel: ucsi_acpi USBC000:00: NVIDIA USB4 disable _DSM: returned 0x01 (success)
+[ 1680.563773] curiosity kernel: mtk-soundwire NVDA9100:00: [0]slave attached int IntStatus:0x80002000
+[ 1680.563913] curiosity kernel: mtk-soundwire NVDA9100:00: [0]ClearStatus 0x80000000, IntStatus 0x80002000
+[ 1680.564052] curiosity kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[ 1680.564207] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave attached int IntStatus:0x80002000
+[ 1680.564331] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80002000
+[ 1680.564441] curiosity kernel: nvme nvme0: 20/0/0 default/read/poll queues
+[ 1680.564553] curiosity kernel: mtk-soundwire NVDA9100:00: [0]slave attached int IntStatus:0x80003000
+[ 1680.564665] curiosity kernel: mtk-soundwire NVDA9100:00: [0]slave not attached int IntStatus:0x80003000
+[ 1680.564760] curiosity kernel: mtk-soundwire NVDA9100:00: [0]ClearStatus 0x80000000, IntStatus 0x80003000
+[ 1680.564870] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave attached int IntStatus:0x80003000
+[ 1680.564973] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave not attached int IntStatus:0x80003000
+[ 1680.565088] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80003000
+[ 1680.565193] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave alert int IntStatus:0x80004000
+[ 1680.565304] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80004000
+[ 1680.565406] curiosity kernel: mtk-soundwire NVDA9100:00: [1]slave attached int IntStatus:0x80002000
+[ 1680.565506] curiosity kernel: mtk-soundwire NVDA9100:00: [1]ClearStatus 0x80000000, IntStatus 0x80002000
+[ 1680.565603] curiosity kernel: ACPI: \_SB_.SENH: anvesana: _RST evaluated
+[ 1680.565624] curiosity kernel: PM: resume of devices complete after 380.487 msecs
+[ 1680.565639] curiosity kernel: GFP mask restored
+[ 1680.565652] curiosity kernel: OOM killer enabled.
+[ 1680.565666] curiosity kernel: Restarting tasks: Starting
+[ 1680.565677] curiosity kernel: Restarting tasks: Done
+[ 1680.565692] curiosity kernel: efivarfs: resyncing variable state
+[ 1680.578040] curiosity kernel: efivarfs: finished resyncing variable state
+[ 1680.578244] curiosity kernel: random: crng reseeded on system resumption
+[ 1680.958221] curiosity bluetoothd[1308]: Controller resume with wake event 0x0
+[ 1680.959886] curiosity kernel: PM: suspend exit
+[ 1680.984050] curiosity kernel: rfkill: input handler disabled
+[ 1681.059768] curiosity wireplumber[3654]: [0:28:01.059674550] [3952]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0
+[ 1681.061462] curiosity wireplumber[3654]: [0:28:01.059964373] [11643]  INFO IPAManager ipa_manager.cpp:147 libcamera is not installed. Adding '/nix/store/src/ipa' to the IPA search path
+[ 1681.065606] curiosity wireplumber[3654]: [0:28:01.065335765] [11643]  INFO Camera camera_manager.cpp:223 Adding camera '\_SB_.USB4.RHUB.PRT2-1:1.0-5986:11cc' for pipeline handler uvcvideo
+[ 1681.065606] curiosity wireplumber[3654]: [0:28:01.065647333] [11643]  INFO Camera camera_manager.cpp:223 Adding camera '\_SB_.USB4.RHUB.PRT2-1:1.2-5986:11cc' for pipeline handler uvcvideo
+[ 1681.080898] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSink/ldac
+[ 1681.081046] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/ldac
+[ 1681.081601] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSink/aptx_hd
+[ 1681.082056] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/aptx_hd
+[ 1681.082239] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSink/aptx
+[ 1681.082519] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/aptx
+[ 1681.082807] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSink/aac
+[ 1681.083362] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/aac
+[ 1681.083495] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSink/opus_g
+[ 1681.083825] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/opus_g
+[ 1681.083930] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSink/sbc
+[ 1681.083994] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/sbc
+[ 1681.084227] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[ 1681.084281] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[ 1681.084346] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[ 1681.084403] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[ 1681.084458] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/faststream
+[ 1681.084508] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[ 1681.084564] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSink/opus_05
+[ 1681.084616] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/opus_05
+[ 1681.084683] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[ 1681.084738] curiosity bluetoothd[1308]: Endpoint registered: sender=:1.174 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[ 1681.126535] curiosity gnome-shell[3189]: elan-4516.tablet: Width is 14, expected a value in mm. This .tablet file needs to be updated.
+[ 1681.126541] curiosity gnome-shell[3189]: elan-4516.tablet: Height is 8, expected a value in mm. This .tablet file needs to be updated.
+[ 1681.561279] curiosity kernel: [drm] [nvidia-drm] Infoframe changed on CRTC 0 (hdr=1 colorspace=1 vsif=0), adding planes on CRTC to atomic commit
+[ 1681.739455] curiosity wireplumber[3654]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+[ 1682.141301] curiosity gsd-media-keys[3438]: Unable to get default sink
+[ 1683.836729] curiosity wpa_supplicant[1818]: wlP6s6: PMKSA-CACHE-ADDED ec:fc:c6:5c:a8:82 0
+[ 1683.836836] curiosity wpa_supplicant[1818]: wlP6s6: SME: Trying to authenticate with ec:fc:c6:5c:b5:a5 (SSID='eduroam' freq=2412 MHz)
+[ 1683.876143] curiosity kernel: wlP6s6: authenticate with ec:fc:c6:5c:b5:a5 (local address=3c:35:58:01:5a:07)
+[ 1684.000105] curiosity kernel: wlP6s6: send auth to ec:fc:c6:5c:b5:a5 (try 1/3)
+[ 1684.004086] curiosity kernel: wlP6s6: authenticated
+[ 1684.004287] curiosity wpa_supplicant[1818]: wlP6s6: Trying to associate with ec:fc:c6:5c:b5:a5 (SSID='eduroam' freq=2412 MHz)
+[ 1684.006080] curiosity kernel: wlP6s6: associate with ec:fc:c6:5c:b5:a5 (try 1/3)
+[ 1684.018051] curiosity kernel: wlP6s6: RX AssocResp from ec:fc:c6:5c:b5:a5 (capab=0x1531 status=0 aid=1)
+[ 1684.062038] curiosity kernel: wlP6s6: associated
+[ 1684.065514] curiosity systemd-networkd[1299]: wlP6s6: Connected WiFi access point: eduroam (ec:fc:c6:5c:b5:a5)
+[ 1684.065632] curiosity wpa_supplicant[1818]: wlP6s6: Associated with ec:fc:c6:5c:b5:a5
+[ 1684.065718] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-STARTED EAP authentication started
+[ 1684.065814] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+[ 1684.083117] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=25
+[ 1684.083258] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-METHOD EAP vendor 0 method 25 (PEAP) selected
+[ 1684.099320] curiosity kernel: wlP6s6: Limiting TX power to 20 (20 - 0) dBm as advertised by ec:fc:c6:5c:b5:a5
+[ 1684.144163] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PEER-CERT depth=2 subject='/C=US/O=DigiCert Inc/OU=www.digicert.com/CN=DigiCert Global Root G2' hash=cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f
+[ 1684.144448] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PEER-CERT depth=1 subject='/C=US/O=DigiCert Inc/CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1' hash=c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9
+[ 1684.144682] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/C=GB/L=Cambridge/O=University of Cambridge/CN=token-public.wireless.cam.ac.uk' hash=53779f827682fc6a92509ef4bc6f94f174c7edd92c36d320f08976bc1cacd4f3
+[ 1684.144812] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-PEER-ALT depth=0 DNS:token-public.wireless.cam.ac.uk
+[ 1684.156077] curiosity systemd[2698]: n1x-speaker-dsp.service: Scheduled restart job, restart counter is at 2.
+[ 1684.158273] curiosity systemd[2698]: Starting Speakers (DSP) filter-chain for the N1X laptop speakers...
+[ 1684.182862] curiosity pw-cli[11766]: pw.context: version 1.6.12
+[ 1684.184153] curiosity pw-cli[11766]: pw.conf: 0xba9ad1913d10: loaded config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' with 8 items
+[ 1684.184246] curiosity pw-cli[11766]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.properties'
+[ 1684.184258] curiosity pw-cli[11766]: pw.context: 0xba9ad1912820: parsed 1 context.properties items
+[ 1684.184322] curiosity pw-cli[11766]: pw.context: created data loop 'data-loop.0'
+[ 1684.184328] curiosity pw-cli[11766]: pw.context: created 1 data-loops
+[ 1684.186399] curiosity pw-cli[11766]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.spa-libs'
+[ 1684.191169] curiosity pw-cli[11766]: pw.context: 0xba9ad1912820: parsed 3 context.spa-libs items
+[ 1684.191202] curiosity pw-cli[11766]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.modules'
+[ 1684.191251] curiosity pw-cli[11766]: pw.module: 0xba9ad1912820: name:libpipewire-module-rt args:{
+                                                    #rt.prio      = 83
+                                                    #rt.time.soft = -1
+                                                    #rt.time.hard = -1
+                                                    #rlimits.enabled = true
+                                                    #rtportal.enabled = true
+                                                    #rtkit.enabled = true
+                                                    #uclamp.min = 0
+                                                    #uclamp.max = 1024
+                                                }
+[ 1684.191697] curiosity pw-cli[11766]: mod.rt: invalid nice level 20 (not between -20 and 19). nice level will not be adjusted
+[ 1684.191877] curiosity pw-cli[11766]: mod.rt: failed to set realtime policy: Operation not permitted
+[ 1684.191900] curiosity pw-cli[11766]: mod.rt: Clamp rtprio 83 to 0
+[ 1684.191916] curiosity pw-cli[11766]: mod.rt: Priority max (0) must be at least 11
+[ 1684.191928] curiosity pw-cli[11766]: mod.rt: can't set rt prio to 83 (try increasing rlimits)
+[ 1684.193692] curiosity pw-cli[11766]: spa.loop: 0xba9ad194a338 created queue 0xba9ad194a910 idx:0 0xfe7d7e2fdb20
+[ 1684.193718] curiosity pw-cli[11766]: pw.conf: 0xba9ad1912820: loaded module libpipewire-module-rt
+[ 1684.193731] curiosity pw-cli[11766]: pw.module: 0xba9ad1912820: name:libpipewire-module-protocol-native args:(null)
+[ 1684.195039] curiosity pw-cli[11766]: pw.conf: 0xba9ad1912820: loaded module libpipewire-module-protocol-native
+[ 1684.195060] curiosity pw-cli[11766]: pw.module: 0xba9ad1912820: name:libpipewire-module-client-node args:(null)
+[ 1684.195179] curiosity pw-cli[11766]: pw.conf: 0xba9ad1912820: loaded module libpipewire-module-client-node
+[ 1684.195190] curiosity pw-cli[11766]: pw.module: 0xba9ad1912820: name:libpipewire-module-client-device args:(null)
+[ 1684.195270] curiosity pw-cli[11766]: pw.conf: 0xba9ad1912820: loaded module libpipewire-module-client-device
+[ 1684.195278] curiosity pw-cli[11766]: pw.module: 0xba9ad1912820: name:libpipewire-module-adapter args:(null)
+[ 1684.195356] curiosity pw-cli[11766]: pw.conf: 0xba9ad1912820: loaded module libpipewire-module-adapter
+[ 1684.195363] curiosity pw-cli[11766]: pw.module: 0xba9ad1912820: name:libpipewire-module-metadata args:(null)
+[ 1684.195445] curiosity pw-cli[11766]: pw.conf: 0xba9ad1912820: loaded module libpipewire-module-metadata
+[ 1684.195452] curiosity pw-cli[11766]: pw.module: 0xba9ad1912820: name:libpipewire-module-session-manager args:(null)
+[ 1684.195553] curiosity pw-cli[11766]: pw.conf: 0xba9ad1912820: loaded module libpipewire-module-session-manager
+[ 1684.195561] curiosity pw-cli[11766]: pw.context: 0xba9ad1912820: parsed 7 context.modules items
+[ 1684.195567] curiosity pw-cli[11766]: pw.context: 0xba9ad1912820: parsed 0 context.objects items
+[ 1684.195572] curiosity pw-cli[11766]: pw.context: 0xba9ad1912820: parsed 0 context.exec items
+[ 1684.195583] curiosity pw-cli[11766]: pw.metadata: 0xba9ad191e610: add id:0 key:log.level type: value:0
+[ 1684.195590] curiosity pw-cli[11766]: pw.metadata: 0xba9ad191e610: add id:0 key:clock.rate type: value:48000
+[ 1684.195596] curiosity pw-cli[11766]: pw.metadata: 0xba9ad191e610: add id:0 key:clock.allowed-rates type: value:[ 48000 ]
+[ 1684.195602] curiosity pw-cli[11766]: pw.metadata: 0xba9ad191e610: add id:0 key:clock.quantum type: value:1024
+[ 1684.195607] curiosity pw-cli[11766]: pw.metadata: 0xba9ad191e610: add id:0 key:clock.min-quantum type: value:32
+[ 1684.195613] curiosity pw-cli[11766]: pw.metadata: 0xba9ad191e610: add id:0 key:clock.max-quantum type: value:2048
+[ 1684.195618] curiosity pw-cli[11766]: pw.metadata: 0xba9ad191e610: add id:0 key:clock.force-quantum type: value:0
+[ 1684.195623] curiosity pw-cli[11766]: pw.metadata: 0xba9ad191e610: add id:0 key:clock.force-rate type: value:0
+[ 1684.195631] curiosity pw-cli[11766]: pw.module: 0xba9ad1912820: name:libpipewire-module-link-factory args:(null)
+[ 1684.195750] curiosity pw-cli[11766]: mod.protocol-native: connecting to 'pipewire-0' runtime_dir:/run/user/1000
+[ 1684.196115] curiosity wpa_supplicant[1818]: EAP-MSCHAPV2: Authentication succeeded
+[ 1684.204969] curiosity pw-cli[11766]: spa.loop: 0xba9ad1911e08 created queue 0xba9ad198b380 idx:0 0xfe7d7e2fdb20
+[ 1684.206181] curiosity pw-cli[11766]: spa.loop: 0xba9ad194a338 destroyed queue 0xba9ad194a910 idx:0
+[ 1684.206457] curiosity pw-cli[11766]: spa.loop: 0xba9ad1911e08 destroyed queue 0xba9ad198b380 idx:0
+[ 1684.209482] curiosity systemd[2698]: Started Speakers (DSP) filter-chain for the N1X laptop speakers.
+[ 1684.211563] curiosity wpa_supplicant[1818]: EAP-TLV: TLV Result - Success - EAP-TLV/Phase2 Completed
+[ 1684.227837] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+[ 1684.232954] curiosity wpa_supplicant[1818]: wlP6s6: PMKSA-CACHE-REMOVED ec:fc:c6:5c:b5:a5 0
+[ 1684.232979] curiosity wpa_supplicant[1818]: wlP6s6: PMKSA-CACHE-ADDED ec:fc:c6:5c:b5:a5 0
+[ 1684.248680] curiosity pipewire[11771]: pw.context: version 1.6.12
+[ 1684.250968] curiosity pipewire[11771]: pw.conf: 0xc41605d50d00: loaded config '/nix/store/h5861yxk657dfy12z6a1anzml1j9gi3g-n1x-speaker-dsp.conf' with 3 items
+[ 1684.251358] curiosity pipewire[11771]: pw.conf: handle config '/nix/store/h5861yxk657dfy12z6a1anzml1j9gi3g-n1x-speaker-dsp.conf' section 'context.properties'
+[ 1684.251412] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: parsed 1 context.properties items
+[ 1684.251649] curiosity pipewire[11771]: pw.context: created data loop 'data-loop.0'
+[ 1684.251678] curiosity pipewire[11771]: pw.context: created 1 data-loops
+[ 1684.253886] curiosity pipewire[11771]: pw.conf: handle config '/nix/store/h5861yxk657dfy12z6a1anzml1j9gi3g-n1x-speaker-dsp.conf' section 'context.spa-libs'
+[ 1684.258773] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: parsed 2 context.spa-libs items
+[ 1684.258795] curiosity pipewire[11771]: pw.conf: handle config '/nix/store/h5861yxk657dfy12z6a1anzml1j9gi3g-n1x-speaker-dsp.conf' section 'context.modules'
+[ 1684.258820] curiosity pipewire[11771]: pw.module: 0xc41605d4f810: name:libpipewire-module-rt args:{}
+[ 1684.259173] curiosity pipewire[11771]: mod.rt: invalid nice level 20 (not between -20 and 19). nice level will not be adjusted
+[ 1684.259342] curiosity pipewire[11771]: mod.rt: failed to set realtime policy: Operation not permitted
+[ 1684.259361] curiosity pipewire[11771]: mod.rt: Clamp rtprio 83 to 0
+[ 1684.259374] curiosity pipewire[11771]: mod.rt: Priority max (0) must be at least 11
+[ 1684.259387] curiosity pipewire[11771]: mod.rt: can't set rt prio to 83 (try increasing rlimits)
+[ 1684.260909] curiosity pipewire[11771]: spa.loop: 0xc41605d5fd48 created queue 0xc41605d86c90 idx:0 0xefc9df90a020
+[ 1684.260946] curiosity pipewire[11771]: pw.conf: 0xc41605d4f810: loaded module libpipewire-module-rt
+[ 1684.260963] curiosity pipewire[11771]: pw.module: 0xc41605d4f810: name:libpipewire-module-protocol-native args:(null)
+[ 1684.262584] curiosity pipewire[11771]: pw.conf: 0xc41605d4f810: loaded module libpipewire-module-protocol-native
+[ 1684.262613] curiosity pipewire[11771]: pw.module: 0xc41605d4f810: name:libpipewire-module-client-node args:(null)
+[ 1684.262906] curiosity pipewire[11771]: pw.conf: 0xc41605d4f810: loaded module libpipewire-module-client-node
+[ 1684.262919] curiosity pipewire[11771]: pw.module: 0xc41605d4f810: name:libpipewire-module-adapter args:(null)
+[ 1684.263128] curiosity pipewire[11771]: pw.conf: 0xc41605d4f810: loaded module libpipewire-module-adapter
+[ 1684.263175] curiosity pipewire[11771]: pw.module: 0xc41605d4f810: name:libpipewire-module-filter-chain args:{"capture.props":{"audio.channels":2,"audio.position":["FL","FR"],"device.icon-name":"audio-speakers","media.class":"Audio/Sink","node.name":"audio_effect.n1x-speakers","priority.session":500,"state.default-volume":0.343},"filter.graph":{"capture.volumes":[{"control":"ell:volume","max":0.0,"min":-47.5,"scale":"cubic"},{"control":"elr:volume","max":0.0,"min":-47.5,"scale":"cubic"}],"inputs":["bassex:in_l","bassex:in_r"],"links":[{"input":"ell:in","output":"bassex:out_l"},{"input":"elr:in","output":"bassex:out_r"},{"input":"lim:in_l","output":"ell:out"},{"input":"lim:in_r","output":"elr:out"}],"nodes":[{"control":{"amt":1.2,"blend":1.0,"bypass":0,"ceil":200.0,"final_hp":120.0,"floor":20.0,"sat_second":1.3,"sat_third":1.5},"name":"bassex","plugin":"https://chadmed.au/bankstown","type":"lv2"},{"control":{"enabled":1,"fft":2,"input":1.0},"name":"ell","plugin":"http://lsp-plug.in/plugins/lv2/loud_comp_mono","type":"lv2"},{"control":{"enabled":1,"fft":2,"input":1.0},"name":"elr","plugin":"http://lsp-plug.in/plugins/lv2/loud_comp_mono","type":"lv2"},{"control":{"al":1.0,"at":1.0,"cr":15.0,"kn":0.5,"rt":100.0,"sla":5.0},"name":"lim","plugin":"http://lsp-plug.in/plugins/lv2/compressor_stereo","type":"lv2"}],"outputs":["lim:out_l","lim:out_r"]},"media.name":"Speakers (DSP)","node.description":"Speakers (DSP)","playback.props":{"audio.channels":2,"audio.position":["FL","FR"],"node.dont-fallback":true,"node.name":"effect_output.n1x-speakers","node.passive":true,"target.object":"alsa_output.platform-mtk_sdw_mc.HiFi__Speaker__sink"}}
+[ 1684.263538] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'(null)' class:'(null)'
+[ 1684.263556] curiosity pipewire[11771]: pw.context: starting data loop data-loop.0
+[ 1684.263928] curiosity pipewire[11771]: spa.loop: 0xc41605d52a68 created queue 0xc41605d997b0 idx:0 0xefc9df90a020
+[ 1684.263954] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684263545272
+[ 1684.264207] curiosity pipewire[11771]: mod.rt: clamping requested priority 83 for thread 11774 between 1  and 20
+[ 1684.264237] curiosity pipewire[11771]: mod.rt: acquired realtime priority 20 for thread 11774 using RTKit
+[ 1684.264853] curiosity pipewire[11771]: spa.filter-graph: loading type:lv2 plugin:https://chadmed.au/bankstown label:(null)
+[ 1684.264875] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'(null)' class:'(null)'
+[ 1684.264888] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684264878901
+[ 1684.270678] curiosity pipewire[11771]: spa.filter-graph: successfully opened 'lv2':'https://chadmed.au/bankstown'
+[ 1684.271087] curiosity pipewire[11771]: spa.filter-graph: using port 0 ('in_l') as input 0
+[ 1684.271094] curiosity pipewire[11771]: spa.filter-graph: using port 1 ('in_r') as input 1
+[ 1684.271098] curiosity pipewire[11771]: spa.filter-graph: using port 2 ('out_l') as output 0
+[ 1684.271102] curiosity pipewire[11771]: spa.filter-graph: using port 3 ('out_r') as output 1
+[ 1684.271114] curiosity pipewire[11771]: spa.filter-graph: using port 4 ('bypass') as control 0 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.271119] curiosity pipewire[11771]: spa.filter-graph: using port 5 ('amt') as control 1 1.000000/0.000000/15.000000
+[ 1684.271124] curiosity pipewire[11771]: spa.filter-graph: using port 6 ('floor') as control 2 20.000000/10.000000/250.000000
+[ 1684.271129] curiosity pipewire[11771]: spa.filter-graph: using port 7 ('ceil') as control 3 200.000000/10.000000/250.000000
+[ 1684.271132] curiosity pipewire[11771]: spa.filter-graph: using port 8 ('final_hp') as control 4 200.000000/10.000000/250.000000
+[ 1684.271138] curiosity pipewire[11771]: spa.filter-graph: using port 9 ('sat_second') as control 5 1.000000/0.000000/15.000000
+[ 1684.271143] curiosity pipewire[11771]: spa.filter-graph: using port 10 ('sat_third') as control 6 1.000000/0.000000/15.000000
+[ 1684.271148] curiosity pipewire[11771]: spa.filter-graph: using port 11 ('blend') as control 7 0.500000/0.000000/1.000000
+[ 1684.271155] curiosity pipewire[11771]: spa.filter-graph: loaded n_input:2 n_output:2 n_control:8 n_notify:0
+[ 1684.271170] curiosity pipewire[11771]: spa.filter-graph: loading type:lv2 plugin:http://lsp-plug.in/plugins/lv2/loud_comp_mono label:(null)
+[ 1684.271176] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'(null)' class:'(null)'
+[ 1684.271182] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684271178066
+[ 1684.271191] curiosity pipewire[11771]: spa.filter-graph: successfully opened 'lv2':'http://lsp-plug.in/plugins/lv2/loud_comp_mono'
+[ 1684.272368] curiosity pipewire[11771]: spa.filter-graph: using port 0 ('in') as input 0
+[ 1684.272376] curiosity pipewire[11771]: spa.filter-graph: using port 1 ('out') as output 0
+[ 1684.272381] curiosity pipewire[11771]: spa.filter-graph: using port 2 ('enabled') as control 0 1.000000/0.000000/1.000000
+[ 1684.272389] curiosity pipewire[11771]: spa.filter-graph: using port 3 ('input') as control 1 1.000000/0.000000/3981.072998
+[ 1684.272396] curiosity pipewire[11771]: spa.filter-graph: using port 4 ('mode') as control 2 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.272401] curiosity pipewire[11771]: spa.filter-graph: using port 5 ('std') as control 3 4.000000/0.000000/4.000000
+[ 1684.272406] curiosity pipewire[11771]: spa.filter-graph: using port 6 ('fft') as control 4 4.000000/0.000000/6.000000
+[ 1684.272411] curiosity pipewire[11771]: spa.filter-graph: using port 7 ('approx') as control 5 2.000000/0.000000/4.000000
+[ 1684.272415] curiosity pipewire[11771]: spa.filter-graph: using port 8 ('volume') as control 6 0.000000/-83.000000/7.000000
+[ 1684.272421] curiosity pipewire[11771]: spa.filter-graph: using port 9 ('refer') as control 7 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.272427] curiosity pipewire[11771]: spa.filter-graph: using port 10 ('reftype') as control 8 2.000000/0.000000/6.000000
+[ 1684.272433] curiosity pipewire[11771]: spa.filter-graph: using port 11 ('hclip') as control 9 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.272438] curiosity pipewire[11771]: spa.filter-graph: using port 12 ('hcrange') as control 10 6.000000/0.000000/24.000000
+[ 1684.272445] curiosity pipewire[11771]: spa.filter-graph: using port 13 ('hcclean') as control 11 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.272451] curiosity pipewire[11771]: spa.filter-graph: using port 14 ('relspec') as control 12 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.272455] curiosity pipewire[11771]: spa.filter-graph: using port 15 ('lufs_il') as notify 0
+[ 1684.272460] curiosity pipewire[11771]: spa.filter-graph: using port 16 ('lufs_ol') as notify 1
+[ 1684.272466] curiosity pipewire[11771]: spa.filter-graph: using port 17 ('comp') as control 13 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.272470] curiosity pipewire[11771]: spa.filter-graph: using port 18 ('ilm') as notify 2
+[ 1684.272475] curiosity pipewire[11771]: spa.filter-graph: using port 19 ('olc') as notify 3
+[ 1684.272480] curiosity pipewire[11771]: spa.filter-graph: using port 20 ('olm') as notify 4
+[ 1684.272483] curiosity pipewire[11771]: spa.filter-graph: using port 21 ('gain') as notify 5
+[ 1684.272489] curiosity pipewire[11771]: spa.filter-graph: using port 24 ('out_latency') as notify 6
+[ 1684.272495] curiosity pipewire[11771]: spa.filter-graph: loaded n_input:1 n_output:1 n_control:14 n_notify:7
+[ 1684.272504] curiosity pipewire[11771]: spa.filter-graph: loading type:lv2 plugin:http://lsp-plug.in/plugins/lv2/loud_comp_mono label:(null)
+[ 1684.272513] curiosity pipewire[11771]: spa.filter-graph: loaded n_input:1 n_output:1 n_control:14 n_notify:7
+[ 1684.272520] curiosity pipewire[11771]: spa.filter-graph: loading type:lv2 plugin:http://lsp-plug.in/plugins/lv2/compressor_stereo label:(null)
+[ 1684.272528] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'(null)' class:'(null)'
+[ 1684.272534] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684272529498
+[ 1684.272543] curiosity pipewire[11771]: spa.filter-graph: successfully opened 'lv2':'http://lsp-plug.in/plugins/lv2/compressor_stereo'
+[ 1684.274885] curiosity pipewire[11771]: spa.filter-graph: using port 0 ('in_l') as input 0
+[ 1684.274889] curiosity pipewire[11771]: spa.filter-graph: using port 1 ('in_r') as input 1
+[ 1684.274894] curiosity pipewire[11771]: spa.filter-graph: using port 2 ('out_l') as output 0
+[ 1684.274897] curiosity pipewire[11771]: spa.filter-graph: using port 3 ('out_r') as output 1
+[ 1684.274902] curiosity pipewire[11771]: spa.filter-graph: using port 4 ('showpmx') as control 0 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.274908] curiosity pipewire[11771]: spa.filter-graph: using port 5 ('in2lk') as control 1 0.000000/-340282346638528859811704183484516925440.000000/10.000000
+[ 1684.274912] curiosity pipewire[11771]: spa.filter-graph: using port 6 ('lk2in') as control 2 0.000000/-340282346638528859811704183484516925440.000000/10.000000
+[ 1684.274917] curiosity pipewire[11771]: spa.filter-graph: using port 7 ('lk2sc') as control 3 0.000000/-340282346638528859811704183484516925440.000000/10.000000
+[ 1684.274922] curiosity pipewire[11771]: spa.filter-graph: using port 8 ('enabled') as control 4 1.000000/0.000000/1.000000
+[ 1684.274924] curiosity pipewire[11771]: spa.filter-graph: using port 9 ('g_in') as control 5 1.000000/0.000000/1000.000000
+[ 1684.274929] curiosity pipewire[11771]: spa.filter-graph: using port 10 ('g_out') as control 6 1.000000/0.000000/1000.000000
+[ 1684.274933] curiosity pipewire[11771]: spa.filter-graph: using port 11 ('showmx') as control 7 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.274936] curiosity pipewire[11771]: spa.filter-graph: using port 12 ('showsc') as control 8 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.274941] curiosity pipewire[11771]: spa.filter-graph: using port 13 ('pause') as control 9 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.274945] curiosity pipewire[11771]: spa.filter-graph: using port 14 ('clear') as control 10 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.274949] curiosity pipewire[11771]: spa.filter-graph: using port 15 ('ssplit') as control 11 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.274954] curiosity pipewire[11771]: spa.filter-graph: using port 16 ('sscs') as control 12 0.000000/-340282346638528859811704183484516925440.000000/5.000000
+[ 1684.274957] curiosity pipewire[11771]: spa.filter-graph: using port 17 ('sct') as control 13 0.000000/-340282346638528859811704183484516925440.000000/2.000000
+[ 1684.274961] curiosity pipewire[11771]: spa.filter-graph: using port 18 ('scm') as control 14 1.000000/0.000000/3.000000
+[ 1684.274965] curiosity pipewire[11771]: spa.filter-graph: using port 19 ('sla') as control 15 0.000000/-340282346638528859811704183484516925440.000000/20.000000
+[ 1684.274969] curiosity pipewire[11771]: spa.filter-graph: using port 20 ('scl') as control 16 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.274973] curiosity pipewire[11771]: spa.filter-graph: using port 21 ('scs') as control 17 0.000000/-340282346638528859811704183484516925440.000000/5.000000
+[ 1684.274976] curiosity pipewire[11771]: spa.filter-graph: using port 22 ('scr') as control 18 10.000000/0.000000/250.000000
+[ 1684.274979] curiosity pipewire[11771]: spa.filter-graph: using port 23 ('scp') as control 19 1.000000/0.000000/100.000000
+[ 1684.274984] curiosity pipewire[11771]: spa.filter-graph: using port 24 ('shpm') as control 20 0.000000/-340282346638528859811704183484516925440.000000/3.000000
+[ 1684.274990] curiosity pipewire[11771]: spa.filter-graph: using port 25 ('shpf') as control 21 10.000000/-340282346638528859811704183484516925440.000000/20000.000000
+[ 1684.274994] curiosity pipewire[11771]: spa.filter-graph: using port 26 ('slpm') as control 22 0.000000/-340282346638528859811704183484516925440.000000/3.000000
+[ 1684.274997] curiosity pipewire[11771]: spa.filter-graph: using port 27 ('slpf') as control 23 20000.000000/10.000000/20000.000000
+[ 1684.275017] curiosity pipewire[11771]: spa.filter-graph: using port 28 ('cm') as control 24 0.000000/-340282346638528859811704183484516925440.000000/2.000000
+[ 1684.275022] curiosity pipewire[11771]: spa.filter-graph: using port 29 ('al') as control 25 0.251190/0.001000/1.000000
+[ 1684.275026] curiosity pipewire[11771]: spa.filter-graph: using port 30 ('at') as control 26 20.000000/0.000000/2000.000000
+[ 1684.275030] curiosity pipewire[11771]: spa.filter-graph: using port 31 ('rrl') as control 27 0.000000/-340282346638528859811704183484516925440.000000/1.000000
+[ 1684.275033] curiosity pipewire[11771]: spa.filter-graph: using port 32 ('rt') as control 28 100.000000/0.000000/5000.000000
+[ 1684.275036] curiosity pipewire[11771]: spa.filter-graph: using port 33 ('hold') as control 29 0.000000/-340282346638528859811704183484516925440.000000/1000.000000
+[ 1684.275041] curiosity pipewire[11771]: spa.filter-graph: using port 34 ('cr') as control 30 4.000000/1.000000/100.000000
+[ 1684.275044] curiosity pipewire[11771]: spa.filter-graph: using port 35 ('kn') as control 31 0.501180/0.063100/1.000000
+[ 1684.275048] curiosity pipewire[11771]: spa.filter-graph: using port 36 ('bth') as control 32 0.000251/0.000001/0.001000
+[ 1684.275053] curiosity pipewire[11771]: spa.filter-graph: using port 37 ('bsa') as control 33 1.995260/0.000251/3981.072998
+[ 1684.275056] curiosity pipewire[11771]: spa.filter-graph: using port 38 ('mk') as control 34 1.000000/0.001000/1000.000000
+[ 1684.275060] curiosity pipewire[11771]: spa.filter-graph: using port 39 ('cdr') as control 35 0.000000/-340282346638528859811704183484516925440.000000/10.000000
+[ 1684.275064] curiosity pipewire[11771]: spa.filter-graph: using port 40 ('cwt') as control 36 1.000000/0.000000/10.000000
+[ 1684.275067] curiosity pipewire[11771]: spa.filter-graph: using port 41 ('cdw') as control 37 100.000000/0.000000/100.000000
+[ 1684.275069] curiosity pipewire[11771]: spa.filter-graph: using port 42 ('rl') as notify 0
+[ 1684.275074] curiosity pipewire[11771]: spa.filter-graph: using port 43 ('slv_l') as control 38 1.000000/0.000000/1.000000
+[ 1684.275077] curiosity pipewire[11771]: spa.filter-graph: using port 44 ('elv_l') as control 39 1.000000/0.000000/1.000000
+[ 1684.275080] curiosity pipewire[11771]: spa.filter-graph: using port 45 ('grv_l') as control 40 1.000000/0.000000/1.000000
+[ 1684.275083] curiosity pipewire[11771]: spa.filter-graph: using port 46 ('ilv_l') as control 41 1.000000/0.000000/1.000000
+[ 1684.275086] curiosity pipewire[11771]: spa.filter-graph: using port 47 ('olv_l') as control 42 1.000000/0.000000/1.000000
+[ 1684.275089] curiosity pipewire[11771]: spa.filter-graph: using port 48 ('slm_l') as notify 1
+[ 1684.275092] curiosity pipewire[11771]: spa.filter-graph: using port 49 ('clm_l') as notify 2
+[ 1684.275095] curiosity pipewire[11771]: spa.filter-graph: using port 50 ('elm_l') as notify 3
+[ 1684.275098] curiosity pipewire[11771]: spa.filter-graph: using port 51 ('rlm_l') as notify 4
+[ 1684.275100] curiosity pipewire[11771]: spa.filter-graph: using port 52 ('ilm_l') as notify 5
+[ 1684.275103] curiosity pipewire[11771]: spa.filter-graph: using port 53 ('olm_l') as notify 6
+[ 1684.275107] curiosity pipewire[11771]: spa.filter-graph: using port 54 ('slv_r') as control 43 1.000000/0.000000/1.000000
+[ 1684.275111] curiosity pipewire[11771]: spa.filter-graph: using port 55 ('elv_r') as control 44 1.000000/0.000000/1.000000
+[ 1684.275114] curiosity pipewire[11771]: spa.filter-graph: using port 56 ('grv_r') as control 45 1.000000/0.000000/1.000000
+[ 1684.275117] curiosity pipewire[11771]: spa.filter-graph: using port 57 ('ilv_r') as control 46 1.000000/0.000000/1.000000
+[ 1684.275121] curiosity pipewire[11771]: spa.filter-graph: using port 58 ('olv_r') as control 47 1.000000/0.000000/1.000000
+[ 1684.275124] curiosity pipewire[11771]: spa.filter-graph: using port 59 ('slm_r') as notify 7
+[ 1684.275126] curiosity pipewire[11771]: spa.filter-graph: using port 60 ('clm_r') as notify 8
+[ 1684.275129] curiosity pipewire[11771]: spa.filter-graph: using port 61 ('elm_r') as notify 9
+[ 1684.275131] curiosity pipewire[11771]: spa.filter-graph: using port 62 ('rlm_r') as notify 10
+[ 1684.275135] curiosity pipewire[11771]: spa.filter-graph: using port 63 ('ilm_r') as notify 11
+[ 1684.275138] curiosity pipewire[11771]: spa.filter-graph: using port 64 ('olm_r') as notify 12
+[ 1684.275141] curiosity pipewire[11771]: spa.filter-graph: using port 67 ('out_latency') as notify 13
+[ 1684.275147] curiosity pipewire[11771]: spa.filter-graph: loaded n_input:2 n_output:2 n_control:48 n_notify:14
+[ 1684.275155] curiosity pipewire[11771]: spa.filter-graph: linking bassex:out_l -> ell:in
+[ 1684.275158] curiosity pipewire[11771]: spa.filter-graph: linking bassex:out_r -> elr:in
+[ 1684.275162] curiosity pipewire[11771]: spa.filter-graph: linking ell:out -> lim:in_l
+[ 1684.275167] curiosity pipewire[11771]: spa.filter-graph: linking elr:out -> lim:in_r
+[ 1684.275172] curiosity pipewire[11771]: spa.filter-graph: volume 0: "ell:volume" min:-47.500000 max:0.000000 scale:cubic
+[ 1684.275176] curiosity pipewire[11771]: spa.filter-graph: volume 1: "elr:volume" min:-47.500000 max:0.000000 scale:cubic
+[ 1684.275183] curiosity pipewire[11771]: mod.filter-chain: n_inputs 0
+[ 1684.275187] curiosity pipewire[11771]: mod.filter-chain: n_outputs 0
+[ 1684.275190] curiosity pipewire[11771]: mod.filter-chain: n_default_inputs 2
+[ 1684.275192] curiosity pipewire[11771]: mod.filter-chain: n_default_outputs 2
+[ 1684.275194] curiosity pipewire[11771]: mod.filter-chain: latency 0.000000
+[ 1684.275221] curiosity pipewire[11771]: mod.protocol-native: connecting to 'pipewire-0' runtime_dir:/run/user/1000
+[ 1684.275319] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'(null)' class:'(null)'
+[ 1684.275325] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684275320629
+[ 1684.275328] curiosity pipewire[11771]: pw.context: release name:'data-loop.0' class:'data.rt' last_used:1684275320629
+[ 1684.275339] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'data-loop.0' class:'(null)'
+[ 1684.275343] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684275340130
+[ 1684.275565] curiosity pipewire[11771]: spa.audioadapter: 0xc41605ebe128: loaded converter audio.convert, hnd 0xc41605ebe8b0, convert 0xc41605ebe8c8
+[ 1684.275586] curiosity pipewire[11771]: spa.audioadapter: new EnumFormat from converter
+[ 1684.275610] curiosity pipewire[11771]: pw.stream: stream 0xc41605eae570: set output/input latency 0.000000-0.000000 0-0 0-0
+[ 1684.275624] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'data-loop.0' class:'(null)'
+[ 1684.275629] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684275625902
+[ 1684.275735] curiosity pipewire[11771]: pw.node: 0xc41605f07ad0: group '(null)'->'filter-chain-11771-8'
+[ 1684.275750] curiosity pipewire[11771]: pw.node: 0xc41605f07ad0: link group '(null)'->'filter-chain-11771-8'
+[ 1684.275754] curiosity pipewire[11771]: pw.node: 0xc41605f07ad0: sync group '(null)'->'group.sync.0'
+[ 1684.275773] curiosity pipewire[11771]: pw.node: (audio_effect.n1x-speakers-0) creating -> suspended
+[ 1684.275918] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'(null)' class:'(null)'
+[ 1684.275924] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684275919439
+[ 1684.275927] curiosity pipewire[11771]: pw.context: release name:'data-loop.0' class:'data.rt' last_used:1684275919439
+[ 1684.275931] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'data-loop.0' class:'(null)'
+[ 1684.275937] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684275933480
+[ 1684.275956] curiosity pipewire[11771]: spa.audioadapter: 0xc41605f0a7c8: loaded converter audio.convert, hnd 0xc41605f0ecd0, convert 0xc41605f0ece8
+[ 1684.275963] curiosity pipewire[11771]: spa.audioadapter: new EnumFormat from converter
+[ 1684.275969] curiosity pipewire[11771]: pw.stream: stream 0xc41605eafc70: set input/output latency 0.000000-0.000000 0-0 0-0
+[ 1684.276133] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: looking for name:'data-loop.0' class:'(null)'
+[ 1684.276138] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: using name:'data-loop.0' class:'data.rt' last_used:1684276135069
+[ 1684.276179] curiosity pipewire[11771]: pw.node: 0xc41605e9fb90: group '(null)'->'filter-chain-11771-8'
+[ 1684.276183] curiosity pipewire[11771]: pw.node: 0xc41605e9fb90: link group '(null)'->'filter-chain-11771-8'
+[ 1684.276188] curiosity pipewire[11771]: pw.node: 0xc41605e9fb90: sync group '(null)'->'group.sync.0'
+[ 1684.276199] curiosity pipewire[11771]: pw.node: (effect_output.n1x-speakers-0) creating -> suspended
+[ 1684.276238] curiosity pipewire[11771]: pw.conf: 0xc41605d4f810: loaded module libpipewire-module-filter-chain
+[ 1684.276244] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: parsed 5 context.modules items
+[ 1684.276248] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: parsed 0 context.objects items
+[ 1684.276251] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: parsed 0 context.exec items
+[ 1684.276257] curiosity pipewire[11771]: pw.metadata: 0xc41605db55e0: add id:0 key:log.level type: value:3
+[ 1684.276259] curiosity pipewire[11771]: pw.metadata: 0xc41605db55e0: add id:0 key:clock.rate type: value:48000
+[ 1684.276265] curiosity pipewire[11771]: pw.metadata: 0xc41605db55e0: add id:0 key:clock.allowed-rates type: value:[ 48000 ]
+[ 1684.276268] curiosity pipewire[11771]: pw.metadata: 0xc41605db55e0: add id:0 key:clock.quantum type: value:1024
+[ 1684.276271] curiosity pipewire[11771]: pw.metadata: 0xc41605db55e0: add id:0 key:clock.min-quantum type: value:32
+[ 1684.276275] curiosity pipewire[11771]: pw.metadata: 0xc41605db55e0: add id:0 key:clock.max-quantum type: value:2048
+[ 1684.276277] curiosity pipewire[11771]: pw.metadata: 0xc41605db55e0: add id:0 key:clock.force-quantum type: value:0
+[ 1684.276282] curiosity pipewire[11771]: pw.metadata: 0xc41605db55e0: add id:0 key:clock.force-rate type: value:0
+[ 1684.276287] curiosity pipewire[11771]: default: start main loop
+[ 1684.287229] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: busy:0 reason:node flags changed
+[ 1684.294800] curiosity rtkit-daemon[1954]: Successfully made thread 11774 of process 11771 owned by '1000' RT at priority 20.
+[ 1684.295398] curiosity pipewire[11771]: spa.filter-graph: control 6 0 ('volume') from 0.000000 to -28.498812
+[ 1684.295414] curiosity pipewire[11771]: spa.filter-graph: control 6 0 ('volume') from 0.000000 to -28.498812
+[ 1684.305322] curiosity pipewire[11771]: pw.context: 0xc41605d4f810: busy:0 reason:node flags changed
+[ 1684.308720] curiosity pipewire[11771]: pw.stream: stream 0xc41605eafc70: set input/output latency 1.000000-1.000000 0-0 0-0
+[ 1684.308765] curiosity pipewire[11771]: pw.stream: stream 0xc41605eae570: set output/input latency 0.000000-0.000000 0-0 0-0
+[ 1684.315284] curiosity wpa_supplicant[1818]: wlP6s6: WPA: Key negotiation completed with ec:fc:c6:5c:b5:a5 [PTK=CCMP GTK=CCMP]
+[ 1684.315311] curiosity wpa_supplicant[1818]: wlP6s6: CTRL-EVENT-CONNECTED - Connection to ec:fc:c6:5c:b5:a5 completed [id=0 id_str=]
+[ 1684.316156] curiosity systemd-networkd[1299]: wlP6s6: Gained carrier
+[ 1685.686248] curiosity tailscaled[1478]: magicsock: [0x1d8dbc1e1600] derp.Recv(derp-1): derp.Recv: read tcp4 10.254.139.84:55446->199.38.181.93:443: read: connection reset by peer
+[ 1685.696082] curiosity tailscaled[1478]: derphttp.Client.Recv: connecting to derp-1 (nyc)
+[ 1685.702864] curiosity tailscaled[1478]: magicsock: disco: node [bhRIS] d:6b68c92eeaf73541 now using 129.80.54.71:41641 mtu=1360 tx=3fb7ae1566be
+[ 1685.943819] curiosity tailscaled[1478]: magicsock: derp-1 connected; connGen=2
+[ 1686.221265] curiosity deskflow-core[3678]: [2026-12-26T23:35:33.100] INFO: server is dead
+[ 1686.223063] curiosity deskflow-core[3678]: [2026-12-26T23:35:33.101] WARNING: failed to connect to server: server is not responding
+[ 1686.231879] curiosity tailscaled[1478]: magicsock: [0x1d8dbc5ae000] derp.Recv(derp-8): derp.Recv: read tcp4 10.254.139.84:60550->176.58.88.183:443: read: connection reset by peer
+[ 1686.244754] curiosity tailscaled[1478]: derphttp.Client.Recv: connecting to derp-8 (lhr)
+[ 1686.255141] curiosity pw-cli[11828]: pw.context: version 1.6.12
+[ 1686.257054] curiosity pw-cli[11828]: pw.conf: 0xaf0629f5ed10: loaded config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' with 8 items
+[ 1686.257208] curiosity pw-cli[11828]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.properties'
+[ 1686.257232] curiosity pw-cli[11828]: pw.context: 0xaf0629f5d820: parsed 1 context.properties items
+[ 1686.257334] curiosity pw-cli[11828]: pw.context: created data loop 'data-loop.0'
+[ 1686.257353] curiosity pw-cli[11828]: pw.context: created 1 data-loops
+[ 1686.259168] curiosity pw-cli[11828]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.spa-libs'
+[ 1686.260744] curiosity pw-cli[11828]: pw.context: 0xaf0629f5d820: parsed 3 context.spa-libs items
+[ 1686.260754] curiosity pw-cli[11828]: pw.conf: handle config '/nix/store/36dz1rf7ys6nqzyqajmlfs36bx5257c3-pipewire-1.6.12/share/pipewire/client.conf' section 'context.modules'
+[ 1686.260772] curiosity pw-cli[11828]: pw.module: 0xaf0629f5d820: name:libpipewire-module-rt args:{
+                                                    #rt.prio      = 83
+                                                    #rt.time.soft = -1
+                                                    #rt.time.hard = -1
+                                                    #rlimits.enabled = true
+                                                    #rtportal.enabled = true
+                                                    #rtkit.enabled = true
+                                                    #uclamp.min = 0
+                                                    #uclamp.max = 1024
+                                                }
+[ 1686.260992] curiosity pw-cli[11828]: mod.rt: invalid nice level 20 (not between -20 and 19). nice level will not be adjusted
+[ 1686.261066] curiosity pw-cli[11828]: mod.rt: failed to set realtime policy: Operation not permitted
+[ 1686.261072] curiosity pw-cli[11828]: mod.rt: Clamp rtprio 83 to 0
+[ 1686.261079] curiosity pw-cli[11828]: mod.rt: Priority max (0) must be at least 11
+[ 1686.261085] curiosity pw-cli[11828]: mod.rt: can't set rt prio to 83 (try increasing rlimits)
+[ 1686.261731] curiosity pw-cli[11828]: spa.loop: 0xaf0629f95338 created queue 0xaf0629f95910 idx:0 0xfc5733065b20
+[ 1686.261743] curiosity pw-cli[11828]: pw.conf: 0xaf0629f5d820: loaded module libpipewire-module-rt
+[ 1686.261751] curiosity pw-cli[11828]: pw.module: 0xaf0629f5d820: name:libpipewire-module-protocol-native args:(null)
+[ 1686.262592] curiosity pw-cli[11828]: pw.conf: 0xaf0629f5d820: loaded module libpipewire-module-protocol-native
+[ 1686.262600] curiosity pw-cli[11828]: pw.module: 0xaf0629f5d820: name:libpipewire-module-client-node args:(null)
+[ 1686.262708] curiosity pw-cli[11828]: pw.conf: 0xaf0629f5d820: loaded module libpipewire-module-client-node
+[ 1686.262714] curiosity pw-cli[11828]: pw.module: 0xaf0629f5d820: name:libpipewire-module-client-device args:(null)
+[ 1686.262788] curiosity pw-cli[11828]: pw.conf: 0xaf0629f5d820: loaded module libpipewire-module-client-device
+[ 1686.262796] curiosity pw-cli[11828]: pw.module: 0xaf0629f5d820: name:libpipewire-module-adapter args:(null)
+[ 1686.262878] curiosity pw-cli[11828]: pw.conf: 0xaf0629f5d820: loaded module libpipewire-module-adapter
+[ 1686.262886] curiosity pw-cli[11828]: pw.module: 0xaf0629f5d820: name:libpipewire-module-metadata args:(null)
+[ 1686.262975] curiosity pw-cli[11828]: pw.conf: 0xaf0629f5d820: loaded module libpipewire-module-metadata
+[ 1686.262984] curiosity pw-cli[11828]: pw.module: 0xaf0629f5d820: name:libpipewire-module-session-manager args:(null)
+[ 1686.263123] curiosity pw-cli[11828]: pw.conf: 0xaf0629f5d820: loaded module libpipewire-module-session-manager
+[ 1686.263132] curiosity pw-cli[11828]: pw.context: 0xaf0629f5d820: parsed 7 context.modules items
+[ 1686.263138] curiosity pw-cli[11828]: pw.context: 0xaf0629f5d820: parsed 0 context.objects items
+[ 1686.263145] curiosity pw-cli[11828]: pw.context: 0xaf0629f5d820: parsed 0 context.exec items
+[ 1686.263157] curiosity pw-cli[11828]: pw.metadata: 0xaf0629f69610: add id:0 key:log.level type: value:0
+[ 1686.263166] curiosity pw-cli[11828]: pw.metadata: 0xaf0629f69610: add id:0 key:clock.rate type: value:48000
+[ 1686.263173] curiosity pw-cli[11828]: pw.metadata: 0xaf0629f69610: add id:0 key:clock.allowed-rates type: value:[ 48000 ]
+[ 1686.263179] curiosity pw-cli[11828]: pw.metadata: 0xaf0629f69610: add id:0 key:clock.quantum type: value:1024
+[ 1686.263187] curiosity pw-cli[11828]: pw.metadata: 0xaf0629f69610: add id:0 key:clock.min-quantum type: value:32
+[ 1686.263193] curiosity pw-cli[11828]: pw.metadata: 0xaf0629f69610: add id:0 key:clock.max-quantum type: value:2048
+[ 1686.263199] curiosity pw-cli[11828]: pw.metadata: 0xaf0629f69610: add id:0 key:clock.force-quantum type: value:0
+[ 1686.263205] curiosity pw-cli[11828]: pw.metadata: 0xaf0629f69610: add id:0 key:clock.force-rate type: value:0
+[ 1686.263214] curiosity pw-cli[11828]: pw.module: 0xaf0629f5d820: name:libpipewire-module-link-factory args:(null)
+[ 1686.263360] curiosity pw-cli[11828]: mod.protocol-native: connecting to 'pipewire-0' runtime_dir:/run/user/1000
+[ 1686.275461] curiosity tailscaled[1478]: magicsock: derp-8 connected; connGen=3
+[ 1686.277566] curiosity pw-cli[11828]: spa.loop: 0xaf0629f5ce08 created queue 0xaf0629fdabf0 idx:0 0xfc5733065b20
+[ 1686.281277] curiosity pw-cli[11828]: spa.loop: 0xaf0629f95338 destroyed queue 0xaf0629f95910 idx:0
+[ 1686.281860] curiosity pw-cli[11828]: spa.loop: 0xaf0629f5ce08 destroyed queue 0xaf0629fdabf0 idx:0
+[ 1686.397832] curiosity systemd[1]: Starting Network Manager Script Dispatcher Service...
+[ 1686.431221] curiosity systemd[1]: Started Network Manager Script Dispatcher Service.
+[ 1687.041830] curiosity tailscaled[1478]: Received error: PollNetMap: read tcp 10.254.139.84:37496->192.200.0.111:443: read: connection reset by peer
+[ 1687.043414] curiosity tailscaled[1478]: control: controlhttp: forcing port 443 dial due to recent noise dial
+[ 1687.281143] curiosity deskflow-core[3678]: [2026-12-26T23:35:34.160] INFO: connected to secure socket
+[ 1687.281143] curiosity deskflow-core[3678]: [2026-12-26T23:35:34.160] INFO: server tls certificate info: /CN=Deskflow
+[ 1687.306053] curiosity deskflow-core[3678]: [2026-12-26T23:35:34.185] INFO: local layouts: en
+[ 1687.325191] curiosity deskflow-core[3678]: [2026-12-26T23:35:34.204] INFO: remote layouts: en, hi, ja
+[ 1687.325191] curiosity deskflow-core[3678]: [2026-12-26T23:35:34.204] WARNING: server layouts missing on this computer: hi, ja
+[ 1687.484741] curiosity tailscaled[1478]: control: netmap: got new dial plan from control
+[ 1689.042868] curiosity tailscaled[1478]: magicsock: disco: node [cv41e] d:496aeaaf43dbe5fe now using 10.255.134.93:49832 mtu=1360 tx=01e9e84e6f06
+[ 1691.652285] curiosity tailscaled[1478]: monitor: time jump detected (slept 2m22s), probably wake from sleep
+[ 1691.652893] curiosity tailscaled[1478]: logtail: internet back up
+[ 1695.457500] curiosity bash[3202]: 2026-12-26T23:35:42.336801Z  WARN saarthi_node::link: hub link down error=code: 'Unknown error', message: "h2 protocol error: error reading a body from connection", source: hyper::Error(Body, Error { kind: Io(Custom { kind: BrokenPipe, error: "stream closed because of a broken pipe" }) }): error reading a body from connection: stream closed because of a broken pipe buffered=0
+[ 1696.467447] curiosity systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[ 1696.639738] curiosity bash[3202]: 2026-12-26T23:35:43.519048Z  INFO saarthi_node::link: registered with the hub node_id=ea0afded24ef4f0aadbf5323a4fe0320 resending=0
+[ 1701.069879] curiosity sudo[11849]:     root : TTY=pts/5 ; PWD=/home/ank/workspace/repos/leoank/anvesana/main ; USER=ank ; COMMAND=/nix/store/ywi10s7z3fa20vwhfcf0a5sp5z9a18vv-coreutils-9.12/bin/env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gdbus call --session --dest org.gnome.Mutter.DisplayConfig --object-path /org/gnome/Mutter/DisplayConfig --method org.freedesktop.DBus.Properties.Set org.gnome.Mutter.DisplayConfig PowerSaveMode '<int32 0>'
+[ 1701.083860] curiosity sudo[11849]: pam_unix(sudo:session): session opened for user ank(uid=1000) by ank(uid=0)
+[ 1701.117902] curiosity sudo[11849]: pam_unix(sudo:session): session closed for user ank

@@ -1,0 +1,49 @@
+{
+ "report_sha256": "eeff33bce24739c4923a8511e8654056f98a1cf2a3becd91fd7f32be6a896495",
+ "bios": "G2621NMS.111",
+ "os": "28000.3784",
+ "sleeps": [
+  {
+   "from": "2026-12-26T19:42:10Z",
+   "to": "2026-12-26T20:23:56Z",
+   "hours": 0.7,
+   "mwh": 263,
+   "w": 0.38,
+   "on_ac": false,
+   "hw_deepest_pct": 96.7,
+   "sw_deepest_pct": 98.0,
+   "exit": "Restricted Standby Battery Drain Budget Exceeded",
+   "vram_mb": [
+    "4082"
+   ],
+   "awake_longest_s": {
+    "PCI Express Root Port (\\_SB.PCI0.RP0)": 17.2,
+    "Lock Screen": 13.9,
+    "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) (\\_SB.PCIF.RP0.IGPU)": 10.5,
+    "PCI Express Root Port (\\_SB.PCIF.RP0)": 10.5,
+    "PCI Express Root Port (\\_SB.PCI6.RP0)": 7.4
+   }
+  },
+  {
+   "from": "2026-12-26T20:24:01Z",
+   "to": "2026-12-26T22:55:40Z",
+   "hours": 2.53,
+   "mwh": 728,
+   "w": 0.29,
+   "on_ac": false,
+   "hw_deepest_pct": 98.3,
+   "sw_deepest_pct": 99.5,
+   "exit": "Power Button",
+   "vram_mb": [
+    "4082"
+   ],
+   "awake_longest_s": {
+    "PDC Suspend/Resume and Network-Refresh Activator": 14.6,
+    "PCI Express Root Port (\\_SB.PCI0.RP0)": 14.0,
+    "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) (\\_SB.PCIF.RP0.IGPU)": 7.0,
+    "PCI Express Root Port (\\_SB.PCIF.RP0)": 7.0,
+    "Low Power Phase": 5.4
+   }
+  }
+ ]
+}
