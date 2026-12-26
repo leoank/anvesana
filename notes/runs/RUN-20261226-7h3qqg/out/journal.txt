@@ -1,0 +1,56 @@
+2026-12-26T07:19:03+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-26T07:19:04+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-26T14:24:48+00:00 curiosity kernel: PM: suspend exit
+--- the stopgap this boot
+2026-12-25T01:58:55+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-25T01:58:55+00:00 curiosity n1x-s2idle-no-system-state-start[1310]: system idle state disabled for suspend-to-idle
+2026-12-25T01:58:55+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-25T01:58:55+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-25T02:48:44+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-25T02:48:44+00:00 curiosity n1x-s2idle-no-system-state-start[13383]: system idle state disabled for suspend-to-idle
+2026-12-25T02:48:44+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-25T02:48:44+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-25T03:18:45+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-25T03:18:45+00:00 curiosity n1x-s2idle-no-system-state-start[28522]: system idle state disabled for suspend-to-idle
+2026-12-25T03:18:45+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-25T03:18:45+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-25T05:57:23+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-25T05:57:23+00:00 curiosity n1x-s2idle-no-system-state-start[100880]: system idle state disabled for suspend-to-idle
+2026-12-25T05:57:23+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-25T05:57:23+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-25T15:21:49+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-25T15:21:49+00:00 curiosity n1x-s2idle-no-system-state-start[167931]: system idle state disabled for suspend-to-idle
+2026-12-25T15:21:49+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-25T15:21:49+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-25T16:22:51+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-25T16:22:51+00:00 curiosity n1x-s2idle-no-system-state-start[178099]: system idle state disabled for suspend-to-idle
+2026-12-25T16:22:51+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-25T16:22:51+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-25T22:01:32+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-25T22:01:32+00:00 curiosity n1x-s2idle-no-system-state-start[245806]: system idle state disabled for suspend-to-idle
+2026-12-25T22:01:32+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-25T22:01:32+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-25T22:24:20+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-25T22:24:20+00:00 curiosity n1x-s2idle-no-system-state-start[255312]: system idle state disabled for suspend-to-idle
+2026-12-25T22:24:20+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-25T22:24:20+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-26T02:26:27+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-26T02:26:27+00:00 curiosity n1x-s2idle-no-system-state-start[297535]: system idle state disabled for suspend-to-idle
+2026-12-26T02:26:27+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-26T02:26:27+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-26T05:13:49+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-26T05:13:49+00:00 curiosity n1x-s2idle-no-system-state-start[316734]: system idle state disabled for suspend-to-idle
+2026-12-26T05:13:49+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-26T05:13:49+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-26T06:20:11+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-26T06:20:11+00:00 curiosity n1x-s2idle-no-system-state-start[360788]: system idle state disabled for suspend-to-idle
+2026-12-26T06:20:11+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-26T06:20:11+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-26T07:11:15+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-26T07:11:15+00:00 curiosity n1x-s2idle-no-system-state-start[376827]: system idle state disabled for suspend-to-idle
+2026-12-26T07:11:15+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-26T07:11:15+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.
+2026-12-26T07:19:03+00:00 curiosity systemd[1]: Starting Keep suspend-to-idle out of the N1X firmware's system idle state...
+2026-12-26T07:19:03+00:00 curiosity n1x-s2idle-no-system-state-start[378009]: system idle state disabled for suspend-to-idle
+2026-12-26T07:19:03+00:00 curiosity systemd[1]: n1x-s2idle-no-system-state.service: Deactivated successfully.
+2026-12-26T07:19:03+00:00 curiosity systemd[1]: Finished Keep suspend-to-idle out of the N1X firmware's system idle state.

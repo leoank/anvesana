@@ -4,8 +4,8 @@ type: experiment
 schema_version: 1
 title: Where does curiosity's power go in s2idle, and does the NVIDIA driver's S0ix mode cut it?
 project: PRJ-0001
-status: active            # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded            # planned | active | paused | concluded | abandoned
+outcome: positive             # null | positive | negative | inconclusive | infra
 influenced_by: []
 created: 2026-12-03
 author: agent:claude
@@ -14,7 +14,7 @@ materials: []
 tags: [suspend, power]
 review: pending
 asks: Where does curiosity's power go in s2idle, and does the NVIDIA driver's S0ix mode cut it?
-found: null
+found: 'The firmware''s system idle state costs about 9 W; with it kept out a night draws 5.75 W, against about 15.5 W. S0ix does not help'
 ---
 
 ## Question
@@ -125,4 +125,19 @@ Listed from each run's `asks:` and `found:` (ADR-0056); metric runs also land in
 results.tsv.
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+About 9 W of the 15 to 16 W went into the firmware's own deepest idle state, which only suspend enters.
+
+- H1 holds: s2idle drew 15.8 W, more than awake idle ([[RUN-20261203-qethzp]]; 7.2 W awake with the
+  screen off, [[RUN-20261203-s98261]]).
+- H2 fails: the driver's S0ix mode gave no drop, 18.7 W ([[RUN-20261203-r4y7tj]]).
+- The draw is not the drivers' or the LPS0 calls' ([[RUN-20261204-3fm6df]]) but the deep idle states'
+  ([[RUN-20261207-jbm6zx]]), and of those the system state's alone: 15.4 W with it, 6.6 W without
+  ([[RUN-20261207-mp9ez2]]).
+- With that state disabled at boot and at each resume (`n1x-s2idle-no-system-state`), a 7.1-hour
+  suspend drew 5.75 W ([[RUN-20261226-7h3qqg]]): 40 % of the battery, about 16 hours from full.
+
+For the project: keep the service. A night asleep is safe from a good charge; for longer, or in a bag,
+shut down. The criterion of 2 W is not met, and what draws the remaining 6 W is not named: it is
+about what the machine draws awake and idle with the screen off. Whether the firmware can do better
+is the phase's *Suspend 2*, Windows' own sleep report ([[PHS-20261222-ffbyee]]). The state should be
+tried again after a firmware update.

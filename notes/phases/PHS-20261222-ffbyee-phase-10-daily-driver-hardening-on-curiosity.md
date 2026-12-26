@@ -29,7 +29,8 @@ One item per piece of work, ticked when it lands; add items as the plan grows an
 done ones. The project page's *Progress* lists this phase on one line.
 - [x] Backups 1: encrypted, scheduled backups of what cannot be recreated, off the machine (none existed on 2026-12-22)
 - [x] Backups 2: a restore tested from another machine, and an alert when a backup is missed or fails (restore done on rogue, [[RUN-20261226-5fd24p]]; the stale-backup alert reached Ank by email on 2026-12-26, once the shared key had its name)
-- [ ] Suspend 1: one real overnight suspend on battery with the system state off, its drain read from the monitor's history; conclude [[EXP-20261203-qedsce]]
+- [x] Suspend 1: one real overnight suspend on battery with the system state off, its drain read from the monitor's history; conclude [[EXP-20261203-qedsce]] (5.75 W over 7.1 h, [[RUN-20261226-7h3qqg]])
+- [ ] Backups 3: the backup and its alert wait for the network after a wake (on 2026-12-26 both ran before it was up: one skipped, the other failed)
 - [ ] Suspend 2: Windows' `powercfg /sleepstudy` on this machine: does the firmware's deepest state save power there, and what keeps it out? Decides whether the last 6-7 W is Linux's to fix
 - [ ] Updates 1: a way to try a new kernel or NVIDIA driver on curiosity and get back (CI does not build this machine; comin deploys straight to it)
 - [ ] Updates 2: decide on driver 620 once its flip-timeout regression (open-gpu-kernel-modules #1361) is fixed; 615.78.08 until then

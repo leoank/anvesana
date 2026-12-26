@@ -1,0 +1,20 @@
+{
+ "sleeps": 1,
+ "hours": 7.1,
+ "watts": 5.75,
+ "full_battery_hours": 16.5,
+ "each": [
+  {
+   "from": "26 Dec 07:19",
+   "to": "26 Dec 14:24",
+   "hours": 7.1,
+   "wh": 40.8,
+   "watts": 5.75,
+   "pct": [
+    95,
+    55
+   ],
+   "charging": false
+  }
+ ]
+}
