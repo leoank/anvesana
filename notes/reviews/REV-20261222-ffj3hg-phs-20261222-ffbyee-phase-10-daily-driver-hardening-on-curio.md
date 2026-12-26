@@ -8,8 +8,8 @@ target:
   kind: phase               # branch | range | page | run | experiment | phase
   ref: PHS-20261222-ffbyee
 base: 43570e009eb72f7fe6311d4cbf11bbafc2843628
-head: a9d53845976a848363bfcb7a04d31b923206a232
-rounds: [43570e009eb72f7fe6311d4cbf11bbafc2843628, 433a267500df222a0d7e290eb99caa6d484ab90f, 66f75f3636ed72d41a3a60bd9c24c0067fe15ec4]
+head: 52d5167cbd3e41190e66c9926b38489f7789ac01
+rounds: [43570e009eb72f7fe6311d4cbf11bbafc2843628, 433a267500df222a0d7e290eb99caa6d484ab90f, 66f75f3636ed72d41a3a60bd9c24c0067fe15ec4, a9d53845976a848363bfcb7a04d31b923206a232]
 paths: []
 about: []             # the pages it is about: experiments, runs, a project
 status: open              # open | changes_requested | approved | merged | closed
@@ -18,5 +18,6 @@ author: agent:claude
 ---
 
 ## Summary
+Phase 10 makes curiosity dependable as a daily driver. So far: backups to teraraid, restored on curiosity and on rogue, with an email alert when they go stale; and suspend measured over a night. Look first at the two draft conclusions, EXP-20261222-fj9379 (backups) and EXP-20261203-qedsce (suspend: 5.75 W, positive although its 2 W criterion is not met). Checked: identical files after the restore on curiosity, 10,353 files verified on rogue, the alert received, 7.1 h asleep without a wake. Left: a wake with the backup's network fix deployed (rebelfleet PR 6), what draws the remaining 6 W, safe kernel and driver updates, disk security, and the login-screen crashes.
 
 ## Threads
