@@ -1,0 +1,4 @@
+{"profile": "balanced", "l1_aspm": "1", "policy": "default", "rand4k_qd1_ms": 0.508, "rand4k_qd8_iops": 20623, "read_4m_mb_s": 793}
+{"profile": "performance", "l1_aspm": "1", "policy": "default", "rand4k_qd1_ms": 0.068, "rand4k_qd8_iops": 62605, "read_4m_mb_s": 2279}
+{"profile": "balanced", "l1_aspm": "1", "policy": "default", "rand4k_qd1_ms": 0.567, "rand4k_qd8_iops": 19627, "read_4m_mb_s": 816}
+{"profile": "performance", "l1_aspm": "1", "policy": "default", "rand4k_qd1_ms": 0.067, "rand4k_qd8_iops": 57631, "read_4m_mb_s": 2301}
