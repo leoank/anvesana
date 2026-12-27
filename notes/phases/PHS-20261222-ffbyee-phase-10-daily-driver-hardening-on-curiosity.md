@@ -38,7 +38,7 @@ done ones. The project page's *Progress* lists this phase on one line.
 - [x] Security: confirm the TPM + PIN enrolment and an off-machine recovery key; decide on Secure Boot (off today). PIN confirmed on 2026-12-26; the recovery key was tested on 2026-12-27 and opens the disk. Secure Boot stays off (Ank, 2026-12-27): the PIN covers theft; what is accepted is tampering with the boot files by somebody alone with the laptop
 - [ ] Hardware check: camera, microphone, headphones, Fn + F8, tablet mode after a resume, HDMI (all detected, no recorded test; also closes phase 4's daily-driver item)
 - [x] The login screen's session: pipewire crashes at most boots, gnome-shell once (2026-12-21). Gone since the update of 2026-12-22: PipeWire 1.6.10 fixed its x11-bell module, which crashed when the login screen's X server went away; gnome-shell fell over after it
-- [ ] docs/n1x-linux.md brought up to date (still lists external displays and tablet mode as open)
+- [x] docs/n1x-linux.md brought up to date (2026-12-27)
 
 ## Notes
 Kept in their own phases: the cuBLASLt power budget and keyboard RGB

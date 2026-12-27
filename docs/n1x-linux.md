@@ -1,13 +1,14 @@
 # Linux on N1X: what it takes (bbaum-pc-7)
 
 MSI Prestige N16 Flip AI+, NVIDIA RTX Spark N1X (MediaTek MT8901 SoC + Blackwell GPU). Status as
-of 2026-11-11 on NixOS 26.05 (`nixosModules.n1x`, desktop parts in `nix/desktop-live.nix`).
+of 2026-12-27: NixOS 26.11 installed beside Windows since 2026-12-02 (`nixosModules.n1x` and
+`nixosModules.n1x-desktop`), kernel 7.0.14, NVIDIA 615.78.08, GNOME 51, BIOS G2621NMS.111.
 Details: [bring-up log](n1x-bringup-log.md), [project page](../notes/README.md) (Lessons, Open
 questions), experiments in `notes/experiments/`, daily logs in `notes/log/`, raw boot logs on the
 SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
 
 ## Boot and kernel
-- Kernel: NVIDIA's Ubuntu `linux-nvidia-7.0` 7.0.0-1022 with its config (`nix/kernel.nix`), plus
+- Kernel: NVIDIA's Ubuntu `linux-nvidia-7.0` 7.0.14-1022 with its config (`nix/kernel.nix`), plus
   patches 0001 (ACPI override in one EFI descriptor), 0002 (EINTs without a GPIO), 0003 (MSI EC
   FF-A service), 0004 (hid-sensor power-on sleep), 0005 (`__u128` for NixOS 26.11's headers).
 - The firmware hides SSPM (NVDA8400) and four other devices from `_OSI("Windows 2022")`; without
@@ -15,23 +16,34 @@ SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
   DSDT override (vendor tables, not in git; never through Ventoy). Same results either way
   ([[EXP-20261104-ssfy1p]]).
 - USB storage enumerates late (after power_wrap): mount data drives with `x-systemd.automount`.
-- GPU memory carve-out is firmware-fixed: 96 GB reserved leaves Linux 30 GB; 4 GB leaves 120 GiB
-  ([[EXP-20261104-ssfv1c]]).
+- GPU memory carve-out is firmware-fixed and set in Windows' NVIDIA app: 96 GB reserved leaves
+  Linux 30 GB, 64 GB leaves 61 GiB, 4 GB leaves 120 GiB ([[EXP-20261104-ssfv1c]]). Check it with
+  `free -g` after a BIOS or Windows driver update: some time in November it went from 4 to 64 GB,
+  and what changed it was not found.
+- Trying a kernel or driver: `sudo try-system <built system>` starts it for one boot. A system that
+  does not reach the login screen in two boots is left for the last one that did, and a new NVIDIA
+  driver waits for a reboot. This is curiosity's configuration in rebelfleet, not this module's
+  ([[EXP-20261226-hrrvc1]]).
+- Driver 620 waits for a fix of its flip timeouts (open-gpu-kernel-modules #1361).
 
 ## Working
 - GPU and display: nvidia open driver, nvidia-drm modeset, VA-API (nvidia-vaapi-driver). eDP OLED
   3840x2400 at 60/120 Hz with VRR; `n1x-display-power` picks 120 Hz on AC, 60 Hz on battery. Do
   not use `gdctl --persistent` (GNOME asks to keep the settings every time).
+- External monitor over USB-C (Dell U3421WE): works. The kernel calls the connector `Unknown-N` and
+  mutter `None-N`, so anything that looks for `DP-` names misses it. `n1x-mirror` mirrors the panel
+  in a window ([[EXP-20261203-hq07fn]]).
 - CPU: `cppc_cpufreq` in autonomous mode (`n1x-cppc-init`); tuned-ppd gives power-saver /
   balanced / performance through the energy-performance preference.
 - Suspend: s2idle, ~1 s user space + 2.2-3.1 s kernel per cycle (slowest: RT1320 amps 0.5 s each
   on resume, GPU 0.4 s, NVMe 0.3 s). logind `HoldoffTimeoutSec=5s`. Nothing slow in the
   pre-suspend path.
-- Suspend power: 6-7 W, about awake idle with the screen off. In s2idle the firmware's system
-  idle state (ACPI0010:65536, latency/residency 0xFFFFFFFF us) drew ~9 W more than it saved
+- Suspend power: 5.75 W over a 7-hour night, about 16 h from full ([[RUN-20261226-7h3qqg]]).
+  In s2idle the firmware's system idle state (ACPI0010:65536, latency/residency 0xFFFFFFFF us)
+  drew ~9 W more than it saved
   (15.4 W, 65 C); `n1x.s2idleSystemState = false` (the default) disables it through NVIDIA's
   genpd `state_disable`, at boot and before each sleep. Cost: the ACPI time-and-alarm timer no
-  longer wakes the machine. The remaining 6-7 W has no named cause ([[EXP-20261203-qedsce]]).
+  longer wakes the machine ([[EXP-20261203-qedsce]]). Windows does far better: see Open.
 - Keyboard light off in standby: the firmware's LPS0 `_DSM` calls (`n1x-lps0`, Linux makes them
   only on x86) reach MSI's EC over FF-A service 78b04d80, which NVIDIA's `nvidia_ffa_ec` does not
   list: patch 0003 + `nvidia_ffa_ec.oem_msi_ec=1`.
@@ -41,6 +53,12 @@ SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
 - Input: keyboard (Fn + F8 backlight via EC), touchpad, ELAN9024 touchscreen + pen (needs the
   libwacom entry `i2c|04f3|4516`). Pen pressure feel: `n1x-pen` (GNOME `pressure-range` /
   `pressure-curve`).
+- Tablet mode and auto-rotate: `n1x-tablet-mode` (`nixosModules.n1x-desktop`) makes
+  SW_TABLET_MODE from the hinge angle (on above 200 degrees, off below 160) and passes the lid
+  accelerometer to iio-sensor-proxy; with a libinput quirk tagging the I2C keyboard internal,
+  tablet mode turns keyboard and touchpad off and the screen rotates. The lid switch stays open
+  at 360 ([[RUN-20261117-t6mxjd]], [[RUN-20261118-020fpn]]). Runs as a service on the installed
+  system; after a suspend it is not tested.
 - Wi-Fi MT7925 (WPA2/WPA3, 802.1X), Bluetooth, cameras enumerate.
 - Sensor hub (accelerometer x2, gyro, ambient light, two custom/hinge sensors): see below.
 
@@ -71,19 +89,23 @@ SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
   2000e1.41 nothing.
 
 ## Open
-- Tablet mode and auto-rotate: `n1x-tablet-mode` (`nixosModules.n1x-desktop`) makes
-  SW_TABLET_MODE from the hinge angle (on above 200 degrees, off below 160) and passes the lid
-  accelerometer to iio-sensor-proxy; with a libinput quirk tagging the I2C keyboard internal,
-  tablet mode turns keyboard and touchpad off and the screen rotates. The lid switch stays open
-  at 360 ([[RUN-20261117-t6mxjd]], [[RUN-20261118-020fpn]]). Tried on the live system by hand;
-  not yet as the service of a rebuilt image, nor across suspend.
+- Suspend power: Windows sleeps at 0.29 W in the deepest hardware state ([[RUN-20261226-sma0sq]]);
+  Linux draws 15.3 W in the firmware's system state and 5.75 W with it kept out. The driver's S0ix
+  mode and the GPU's memory reservation are not the cause. Next: which devices Linux leaves powered
+  ([[EXP-20261226-sm9r30]]).
+- GNOME's own mirror mode, which needs scaling in nvidia-drm ([[EXP-20261203-hmds0e]], parked).
+- VP9 through nvidia-vaapi-driver decodes wrong on every inter frame; AV1 and H.264 are exact
+  ([[EXP-20261209-s25qna]]).
 - What custom sensor 2000e1.40's value 113 is.
 - Pen strokes skip and need force (likely libinput's tip threshold; `sudo n1x-pen record` to
   check).
 - `nvidia_drm vblank=1` stalls GNOME (kept as a boot entry to retest).
 - After resume mutter restores fixed 120 Hz; `n1x-display-power` switches again ~3 s later.
-- Not tested yet: external displays, camera capture, microphones.
+- Not tested yet: HDMI, camera capture, the microphones, the headphone jack, and tablet mode after a
+  suspend ([[EXP-20261226-taxbtq]]).
 
 ## Windows side (dual boot)
 - BitLocker is TPM+PIN: suspend it and keep the recovery key off the machine before changing
-  Secure Boot or boot order (ADR-0016). Restore the GPU reservation when done.
+  Secure Boot or boot order (ADR-0016).
+- NixOS' disk needs the TPM's PIN as well (PCR 7), with a passphrase and a recovery key as fallbacks.
+  Secure Boot is off and stays off; the PIN is what stops another system from opening the disk.
