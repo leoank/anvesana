@@ -4,10 +4,10 @@ type: experiment
 schema_version: 1
 title: Why does curiosity's deepest idle state draw 15 W in Linux when Windows sleeps in it at 0.3 W?
 asks: Why does curiosity's deepest idle state draw 15 W in Linux when Windows sleeps in it at 0.3 W?                # what it asks; with found:, its line in lists
-found: null               # what came of it, written when it is concluded
+found: "The SSD's PCIe link, which the firmware leaves without power states: with L1.2 allowed and the SSD shut down, 0.34 W over a night; EFI variables then cannot be written until a restart"   # what came of it, written when it is concluded
 project: PRJ-0001
-status: active           # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded           # planned | active | paused | concluded | abandoned
+outcome: positive             # null | positive | negative | inconclusive | infra
 influenced_by: [EXP-20261203-qedsce]
 created: 2026-12-26
 author: agent:claude
@@ -66,7 +66,14 @@ Revised after reading (2026-12-27). Step 3 is replaced by [[RUN-20261227-1afv9t]
   routers, which have no driver here.
 
 H4 holds in a short sleep: 0.43 W with the link's L1.2 allowed, 14.9 W without ([[RUN-20261227-1afv9t]],
-[[RUN-20261227-1rn4sh]]). Left: a night, then the fix in curiosity's configuration and a sleep by the lid.
+[[RUN-20261227-1rn4sh]]). And over a night:
+0.34 W for 7.2 h. The fix is now `nixosModules.n1x`'s default. A sleep by the lid on a system built
+from it (2026-12-27, 17:01 to 17:53) took the battery from 95 to 94 %, about 1 W at most, in one
+unbroken stay.
+
+It has a cost: after a stay in the deepest state the firmware refuses writes to EFI variables until a
+restart. Refused twice after the night, accepted after a restart, refused again after the lid sleep.
+After [[RUN-20261227-1afv9t]] (10 minutes at 15 W, then only 17 s with the link allowed) a write still worked.
 
 ## Success criteria
 A named cause, shown by a change that takes s2idle under 2 W, or by a test that rules out what is in
@@ -77,4 +84,13 @@ Listed from each run's `asks:` and `found:`; metric runs also land in
 results.tsv. Notes on the runs as a whole go here.
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+The SSD's PCIe link is the cause (H4). The firmware leaves its power states off, so with the drive
+asleep the link stays in plain L1 and takes the SoC out of its deepest state twice a second, at 15 W
+([[RUN-20261227-1afv9t]]). With L1.2 allowed on that link and the SSD shut down, the same state draws
+0.43 W over 9 minutes and 0.34 W over a 7.2-hour night, in one unbroken stay ([[RUN-20261227-1rn4sh]]);
+Windows draws 0.29 W ([[RUN-20261226-sma0sq]]). The 64 GB reservation is not the cause (H1 false,
+[[RUN-20261226-sma2zc]]); H2 and H3 were not tested on their own.
+
+For the project: the deepest state is now the default in `nixosModules.n1x`, and the old workaround
+(about 6 W) stays behind `n1x.s2idleSystemState = false`. The cost is that Linux cannot write EFI
+variables after such a sleep until a restart. Why the firmware does that is not known.
