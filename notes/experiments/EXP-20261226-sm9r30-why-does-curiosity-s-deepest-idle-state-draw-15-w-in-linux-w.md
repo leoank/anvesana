@@ -36,6 +36,10 @@ Known differences, none tested as the cause:
 - H2: a device Linux leaves powered (the GPU first) keeps the SoC's supplies up, and the state then
   costs more than it saves. If true, putting that device in its low-power state brings the draw down.
 - H3: the 0.51 s wakes are the cost. Against it: [[RUN-20261204-3fm6df]] put the energy in the state.
+- H4 (added 2026-12-27, from the reading below): the SSD's PCIe link holds the SoC up. The firmware
+  leaves every link power state off, so with the drive asleep its link stays in plain L1. If true,
+  s2idle with PCI-PM L1.2 allowed on that link, and the drive shut down, draws under 2 W and leaves the
+  system state a handful of times, not twice a second. If false, it stays near 15 W.
 
 ## Plan
 1. [[RUN-20261226-sma0sq]]: Windows' sleep report.
@@ -45,6 +49,24 @@ Known differences, none tested as the cause:
    kernel or driver that changes this path.
 
 H1 is false ([[RUN-20261226-sma2zc]], 15.3 W): the reservation makes no difference. Step 3 is next.
+
+Revised after reading (2026-12-27). Step 3 is replaced by [[RUN-20261227-1afv9t]], which answers H4:
+
+- The same laptop model with the same BIOS, on another kernel (omacom/omarchy issue 21590): 17.5 W and
+  about two wakes a second, 1.8 W with the SSD shut down for s2idle, 0.69 W over 9 h once MSI's EC
+  service was bound too, which our patch 0003 already does. Its kernel allows L1.2 on the SSD's link.
+- omarchy-pkgs pull 991, on an ASUS ProArt P14: with no link states the SoC's power manager was woken by
+  PCIe all through the sleep; with L1.2 allowed, 0.77 W over 7.3 h.
+- Here the SSD's link has every state off. The nvme driver shuts the drive down because of that
+  (`pcie_aspm_enabled()` is false; the journal of [[RUN-20261226-sma2zc]] has it starting afresh at
+  resume), so the quirk alone should change nothing, and L1.2 alone would keep the drive up. Both go in.
+- Not worth the update for this: NVIDIA's kernel 1028 against our 1022. By their sources, its sleep
+  changes since are about waking (lid, USB, EINT), the watchdog and CPU hotplug.
+- Left aside unless H4 fails: the "BestPerf" setting NVIDIA's driver writes at boot, and the USB4
+  routers, which have no driver here.
+
+H4 holds in a short sleep: 0.43 W with the link's L1.2 allowed, 14.9 W without ([[RUN-20261227-1afv9t]],
+[[RUN-20261227-1rn4sh]]). Left: a night, then the fix in curiosity's configuration and a sleep by the lid.
 
 ## Success criteria
 A named cause, shown by a change that takes s2idle under 2 W, or by a test that rules out what is in

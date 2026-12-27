@@ -9,10 +9,10 @@ session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-26T23:58+00:00
 active: 2026-12-27T00:37+00:00
-finished: null
+finished: 2026-12-27T00:39+00:00
 created_entities: [EXP-20261226-taxbtq, RUN-20261226-taxddh]
 edited_entities: [PHS-20261222-ffbyee]
-outcome: pending          # done | failed | aborted | pending
+outcome: done          # done | failed | aborted | pending
 created: 2026-12-26
 author: agent:claude
 ---

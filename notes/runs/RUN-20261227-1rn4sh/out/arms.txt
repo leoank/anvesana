@@ -1,0 +1,1 @@
+link 1 rc=0 suspend_success+=1 fail+=0 wakeup_irq=70

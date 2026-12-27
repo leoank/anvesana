@@ -1,0 +1,4 @@
+as-is: l1_aspm=0 l1_1_pcipm=0 l1_2_pcipm=0 
+as-is after: l1_aspm=0 l1_1_pcipm=0 l1_2_pcipm=0 
+link: l1_aspm=1 l1_1_pcipm=1 l1_2_pcipm=1 
+link after: l1_aspm=1 l1_1_pcipm=1 l1_2_pcipm=1 
