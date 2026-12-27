@@ -38,12 +38,16 @@ SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
 - Suspend: s2idle, ~1 s user space + 2.2-3.1 s kernel per cycle (slowest: RT1320 amps 0.5 s each
   on resume, GPU 0.4 s, NVMe 0.3 s). logind `HoldoffTimeoutSec=5s`. Nothing slow in the
   pre-suspend path.
-- Suspend power: 5.75 W over a 7-hour night, about 16 h from full ([[RUN-20261226-7h3qqg]]).
-  In s2idle the firmware's system idle state (ACPI0010:65536, latency/residency 0xFFFFFFFF us)
-  drew ~9 W more than it saved
-  (15.4 W, 65 C); `n1x.s2idleSystemState = false` (the default) disables it through NVIDIA's
-  genpd `state_disable`, at boot and before each sleep. Cost: the ACPI time-and-alarm timer no
-  longer wakes the machine ([[EXP-20261203-qedsce]]). Windows does far better: see Open.
+- Suspend power: 0.34 W over a night, about 12 days from full ([[RUN-20261227-1rn4sh]]); Windows 0.29 W. The
+  firmware leaves every PCIe link power state off, and a sleeping SSD's link then keeps the SoC
+  half awake: 15 W, out of its deepest state twice a second. `n1x-nvme-link` allows L1.2 on that
+  link, and `nvme.quirks` shuts the SSD down for the sleep, which the nvme driver stops doing by
+  itself once a link state is on. With another SSD, set `n1x.ssd`. `n1x.s2idleSystemState = false`
+  is the way back: about 6 W ([[EXP-20261226-sm9r30]], [[EXP-20261203-qedsce]]).
+- After a sleep in the deepest state the firmware refuses every write to an EFI variable until a
+  restart, with nothing in the kernel log: `bootctl set-oneshot` (so `try-system`), `systemctl reboot
+  --firmware-setup` and BIOS updates started from Linux need a restart first. Removing a variable
+  then fails with "Invalid argument", writing one with "Input/output error". The cause is not known.
 - Keyboard light off in standby: the firmware's LPS0 `_DSM` calls (`n1x-lps0`, Linux makes them
   only on x86) reach MSI's EC over FF-A service 78b04d80, which NVIDIA's `nvidia_ffa_ec` does not
   list: patch 0003 + `nvidia_ffa_ec.oem_msi_ec=1`.
@@ -89,10 +93,6 @@ SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
   2000e1.41 nothing.
 
 ## Open
-- Suspend power: Windows sleeps at 0.29 W in the deepest hardware state ([[RUN-20261226-sma0sq]]);
-  Linux draws 15.3 W in the firmware's system state and 5.75 W with it kept out. The driver's S0ix
-  mode and the GPU's memory reservation are not the cause. Next: which devices Linux leaves powered
-  ([[EXP-20261226-sm9r30]]).
 - GNOME's own mirror mode, which needs scaling in nvidia-drm ([[EXP-20261203-hmds0e]], parked).
 - VP9 through nvidia-vaapi-driver decodes wrong on every inter frame; AV1 and H.264 are exact
   ([[EXP-20261209-s25qna]]).

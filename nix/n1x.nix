@@ -183,17 +183,24 @@ in
     };
     s2idleSystemState = lib.mkOption {
       type = lib.types.bool;
-      # Off: in s2idle the firmware's system idle state (ACPI0010:65536, the one state of the
-      # top LPI container, latency and residency 0xFFFFFFFF us, so never chosen awake) draws
-      # ~9 W more than it saves: 15.4 W suspended with it, 6.6 W without, 65 C against 50 C
-      # (EXP-20261203-qedsce, RUN-20261207-mp9ez2).
-      default = false;
+      # The firmware leaves every PCIe link power state off. A sleeping SSD's link then keeps the
+      # SoC half awake, and the state (ACPI0010:65536) draws ~15 W; with L1.2 allowed on the link
+      # and the SSD shut down, 0.34 W over a night (EXP-20261226-sm9r30).
+      default = true;
       description = ''
-        Let suspend-to-idle enter the firmware's system idle state. False disables that state
-        through the `state_disable` debugfs file that NVIDIA's kernel gives each power domain,
-        at boot and before every sleep. The cost: the ACPI time-and-alarm device (rtc1) has
-        only ever woken the machine out of that state, so timed wakes stop working; the power
-        button, lid and keyboard still wake it.
+        Let suspend-to-idle enter the firmware's system idle state, with what it needs to save
+        power: n1x-nvme-link, and the SSD of `n1x.ssd` shut down for the sleep. False disables
+        that state instead, at boot and before every sleep, through the `state_disable` debugfs
+        file that NVIDIA's kernel gives each power domain: about 6 W, and timed wakes stop
+        working (EXP-20261203-qedsce).
+      '';
+    };
+    ssd = lib.mkOption {
+      type = lib.types.strMatching "[0-9a-f]{4}:[0-9a-f]{4}";
+      default = "144d:a80a";
+      description = ''
+        PCI vendor and device of the SSD, from `lspci -nn`. With another SSD fitted and this not
+        changed, it is not shut down for sleep, which then draws ~15 W.
       '';
     };
     alsaUcm2 = lib.mkOption {
@@ -220,8 +227,10 @@ in
     boot.extraModulePackages = [
       (config.boot.kernelPackages.callPackage ./spi-hid.nix { })
       (config.boot.kernelPackages.callPackage ./n1x-lps0.nix { })   # loaded only with n1x.lps0
+      (config.boot.kernelPackages.callPackage ./n1x-nvme-link.nix { })   # only with s2idleSystemState
     ];
-    boot.kernelModules = [ "spi-hid-acpi" ] ++ lib.optional cfg.lps0 "n1x-lps0";
+    boot.kernelModules = [ "spi-hid-acpi" ] ++ lib.optional cfg.lps0 "n1x-lps0"
+      ++ lib.optional cfg.s2idleSystemState "n1x-nvme-link";
     # The hub's accelerometers report only on a change of 0.02 g by default, so on a desk they can
     # stay silent past iio-sensor-proxy's 0.5 s wait for a first sample; it then falls back to raw
     # reads (GET_INPUT_REPORT), which this hub never answers. With hysteresis 0 they stream at the
@@ -232,7 +241,9 @@ in
     # Suspend: the firmware offers "deep" (PSCI system suspend) and Linux picks it by default, but
     # Windows on this machine only uses Modern Standby (s2idle-like), so deep is the untested path.
     # The first suspend on Linux, in deep, never resumed (2026-11-09).
-    boot.kernelParams = [ "mem_sleep_default=s2idle" ];
+    # With a link state on, the nvme driver leaves the SSD running in s2idle unless told otherwise.
+    boot.kernelParams = [ "mem_sleep_default=s2idle" ]
+      ++ lib.optional cfg.s2idleSystemState "nvme.quirks=${cfg.ssd}:simple_suspend";
 
     # ---------------------------------------------------------------- NVIDIA
     services.xserver.videoDrivers = [ "nvidia" ];   # selects hardware.nvidia; enables no X server by itself
