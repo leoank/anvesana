@@ -35,7 +35,7 @@ done ones. The project page's *Progress* lists this phase on one line.
 - [ ] Suspend 3: find what Linux does differently in the deepest state, where Windows draws 0.3 W and Linux 15 W ([[EXP-20261226-sm9r30]])
 - [x] Updates 1: a way to try a new kernel or NVIDIA driver on curiosity and get back (CI does not build this machine; comin deploys straight to it); works in virtual machines ([[RUN-20261226-hrrwzc]]), and a one-boot trial tried here ([[RUN-20261226-mnpkbb]], [[EXP-20261226-hrrvc1]])
 - [ ] Updates 2: decide on driver 620 once its flip-timeout regression (open-gpu-kernel-modules #1361) is fixed; 615.78.08 until then
-- [ ] Security: confirm the TPM + PIN enrolment and an off-machine recovery key; decide on Secure Boot (off today)
+- [x] Security: confirm the TPM + PIN enrolment and an off-machine recovery key; decide on Secure Boot (off today). PIN confirmed on 2026-12-26; the recovery key was tested on 2026-12-27 and opens the disk. Secure Boot stays off (Ank, 2026-12-27): the PIN covers theft; what is accepted is tampering with the boot files by somebody alone with the laptop
 - [ ] Hardware check: camera, microphone, headphones, Fn + F8, tablet mode after a resume, HDMI (all detected, no recorded test; also closes phase 4's daily-driver item)
 - [ ] The login screen's session: pipewire crashes at most boots, gnome-shell once (2026-12-21)
 - [ ] docs/n1x-linux.md brought up to date (still lists external displays and tablet mode as open)
