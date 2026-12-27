@@ -8,7 +8,7 @@ harness: claude-code
 session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-26T23:58+00:00
-active: 2026-12-27T00:34+00:00
+active: 2026-12-27T00:36+00:00
 finished: null
 created_entities: [EXP-20261226-taxbtq, RUN-20261226-taxddh]
 edited_entities: [PHS-20261222-ffbyee]
@@ -28,3 +28,9 @@ types the PIN at every boot. Ank's recovery key opens it (tested 2026-12-27).
 Secure Boot stays off: my advice, Ank's decision.
 
 Hardware: a guided check is written, not run ([[RUN-20261226-taxddh]]).
+
+Login screen: PipeWire 1.6.6 crashed in `module-x11-bell` as the greeter's X server closed (`coredumpctl
+info`); 1.6.10 fixed that function and curiosity has 1.6.12. The last crash is of 21 December, with none in
+the five boots after the update. Both gnome-shell crashes (4 and 21 December) came within a second of a
+PipeWire crash, in the camera monitor that reconnects to it; that code is the same in GNOME 51.1, so
+another PipeWire crash could bring it back.
