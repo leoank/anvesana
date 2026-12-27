@@ -69,7 +69,7 @@ H4 holds in a short sleep: 0.43 W with the link's L1.2 allowed, 14.9 W without (
 [[RUN-20261227-1rn4sh]]). And over a night:
 0.34 W for 7.2 h. The fix is now `nixosModules.n1x`'s default. A sleep by the lid on a system built
 from it (2026-12-27, 17:01 to 17:53) took the battery from 95 to 94 %, about 1 W at most, in one
-unbroken stay.
+unbroken stay. The deployed system did the same (19:49 to 20:40): 90 % before and after, 0.4 W at most.
 
 It has a cost: after a stay in the deepest state the firmware refuses writes to EFI variables until a
 restart. Refused twice after the night, accepted after a restart, refused again after the lid sleep.
