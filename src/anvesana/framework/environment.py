@@ -96,6 +96,12 @@ def _library_versions() -> dict:
 
 
 def _on_ac_power():
+    # On Linux psutil knows only adapters named AC*, then goes by the battery's status, and one held
+    # at its charge limit ("Not charging") reads as unplugged. Ask the adapters themselves.
+    mains = [t.parent for t in Path("/sys/class/power_supply").glob("*/type") if t.read_text().strip() == "Mains"]
+    if mains:
+        return any((m / "online").read_text().strip() == "1" for m in mains)
+
     import psutil
 
     try:
