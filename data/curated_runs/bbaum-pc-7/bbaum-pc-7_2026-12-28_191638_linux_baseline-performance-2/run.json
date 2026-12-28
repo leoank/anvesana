@@ -1,0 +1,1364 @@
+{
+  "schema_version": 1,
+  "run_id": "bbaum-pc-7_2026-12-28_191638_linux_baseline-performance-2",
+  "machine": {
+    "id": "bbaum-pc-7",
+    "description": "MSI laptop, NVIDIA RTX Spark N1X: 20-core ARM64 CPU, Blackwell GPU (sm_121, 48 SMs, 6,144 cores), 128 GB unified LPDDR5X with a configurable CPU/GPU split, NPU. Windows 11 on ARM now, moving to Linux.",
+    "hostname": "curiosity",
+    "profile": "machines/bbaum-pc-7.toml"
+  },
+  "started_at": "2026-12-28T19:16:38+00:00",
+  "finished_at": "2026-12-28T19:44:59+00:00",
+  "duration_s": 1701,
+  "status": "partial",
+  "settings": {
+    "tag": "baseline-performance-2",
+    "duration_s": 30,
+    "cooldown_s": 15,
+    "idle_s": 10,
+    "only": null,
+    "skip": null,
+    "benchmarks": [
+      {
+        "id": "cpu",
+        "module": "cpu",
+        "args": {},
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 119.2,
+        "metric_count": 5
+      },
+      {
+        "id": "gpu",
+        "module": "gpu",
+        "args": {},
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 81.9,
+        "metric_count": 9
+      },
+      {
+        "id": "tensor",
+        "module": "tensor",
+        "args": {},
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 105.7,
+        "metric_count": 36
+      },
+      {
+        "id": "cublaslt",
+        "module": "cublaslt",
+        "args": {},
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 175.4,
+        "metric_count": 24
+      },
+      {
+        "id": "tensorrt_rtx",
+        "module": "tensorrt",
+        "args": {
+          "backend": "rtx"
+        },
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 198.0,
+        "metric_count": 24
+      },
+      {
+        "id": "tensorrt",
+        "module": "tensorrt",
+        "args": {
+          "backend": "trt"
+        },
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 157.5,
+        "metric_count": 24
+      },
+      {
+        "id": "cutlass",
+        "module": "cutlass",
+        "args": {},
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 647.6,
+        "metric_count": 24
+      },
+      {
+        "id": "llm",
+        "module": "llm",
+        "args": {
+          "models": "gpt-oss-20b,gpt-oss-120b"
+        },
+        "version": 1,
+        "status": "failed",
+        "exit_code": 1,
+        "elapsed_s": 0.1,
+        "metric_count": 0
+      },
+      {
+        "id": "disk",
+        "module": "disk",
+        "args": {
+          "path": "/home/<user>/.cache/anvesana/disk-test/bench.tmp"
+        },
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 73.4,
+        "metric_count": 7
+      }
+    ],
+    "framework_version": "0.4.0",
+    "telemetry": "anvesana monitor (Rust)",
+    "git_commit": "ca7f29f03e3a2499818b7e38a41cb2f41accabe3",
+    "git_dirty": false,
+    "command": "anvesana run --machine bbaum-pc-7 --tag baseline-performance-2 --set disk.path=/home/<user>/.cache/anvesana/disk-test/bench.tmp"
+  },
+  "environment": {
+    "os": "linux",
+    "hostname": "curiosity",
+    "platform": "Linux-7.0.14-aarch64-with-glibc2.42",
+    "kernel": "7.0.14",
+    "machine": "aarch64",
+    "python": "3.12.15",
+    "cpu": "Prestige N16 Flip AI+ C1XMT",
+    "logical_cpus": 20,
+    "physical_cpus": 20,
+    "ram_gb": 128.9,
+    "bios": "Insyde G2621NMS.111 (11/06/2026)",
+    "system_product": "Micro-Star International Co., Ltd. Prestige N16 Flip AI+ C1XMT",
+    "power_profile": "governor=performance",
+    "on_ac_power": true,
+    "libraries": {
+      "cuda-bindings": "13.4.4",
+      "nvidia-cublas": "13.8.2.12",
+      "nvidia-cuda-nvrtc": "13.4.92",
+      "tensorrt-rtx": "1.7.1.116",
+      "tensorrt-cu13": "11.4.0.106",
+      "nvidia-cutlass": "4.2.0.0",
+      "nvidia-cuda-nvcc": "13.4.92",
+      "numpy": "2.5.4"
+    },
+    "gpu": {
+      "name": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+      "compute_capability": "12.1",
+      "sm_count": 48,
+      "total_mem_gb": 128.9,
+      "driver_version": 13040
+    },
+    "nvrtc": "13.4",
+    "nvidia_driver": "615.78.08",
+    "gpu_power_limit_w": null,
+    "gpu_max_sm_clock_mhz": 3003
+  },
+  "preflight": [],
+  "phases": [
+    {
+      "phase": "idle",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "phase": "cpu",
+      "start_s": 10.0,
+      "end_s": 129.17,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 129.17,
+      "end_s": 144.18
+    },
+    {
+      "phase": "gpu",
+      "start_s": 144.18,
+      "end_s": 226.11,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 226.11,
+      "end_s": 241.11
+    },
+    {
+      "phase": "tensor",
+      "start_s": 241.11,
+      "end_s": 346.77,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 346.77,
+      "end_s": 361.77
+    },
+    {
+      "phase": "cublaslt",
+      "start_s": 361.77,
+      "end_s": 537.13,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 537.13,
+      "end_s": 552.13
+    },
+    {
+      "phase": "tensorrt_rtx",
+      "start_s": 552.13,
+      "end_s": 750.13,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 750.13,
+      "end_s": 765.13
+    },
+    {
+      "phase": "tensorrt",
+      "start_s": 765.14,
+      "end_s": 922.63,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 922.63,
+      "end_s": 937.63
+    },
+    {
+      "phase": "cutlass",
+      "start_s": 937.63,
+      "end_s": 1585.23,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 1585.23,
+      "end_s": 1600.23
+    },
+    {
+      "phase": "llm",
+      "start_s": 1600.23,
+      "end_s": 1600.31,
+      "exit_code": 1
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 1600.31,
+      "end_s": 1615.31
+    },
+    {
+      "phase": "disk",
+      "start_s": 1615.31,
+      "end_s": 1688.75,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown_final",
+      "start_s": 1688.75,
+      "end_s": 1698.75
+    }
+  ],
+  "phase_telemetry": {
+    "_all": {
+      "samples": 1698,
+      "avg_gpu_power_w": 32.68,
+      "peak_gpu_power_w": 73.82,
+      "avg_gpu_sm_clock_mhz": 2300.31,
+      "avg_gpu_clock_mhz": 2300.31,
+      "peak_gpu_temp_c": 80.0,
+      "peak_soc_temp_c": 98.5,
+      "peak_thermal_c": 98.5,
+      "avg_cpu_util_pct": 10.11,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 10.54,
+      "gpu_energy_wh": 15.4131
+    },
+    "idle": {
+      "samples": 9,
+      "avg_gpu_power_w": 2.63,
+      "peak_gpu_power_w": 2.76,
+      "avg_gpu_sm_clock_mhz": 2340.0,
+      "avg_gpu_clock_mhz": 2340.0,
+      "peak_gpu_temp_c": 42.0,
+      "peak_soc_temp_c": 44.7,
+      "peak_thermal_c": 44.7,
+      "avg_cpu_util_pct": 0.33,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.66,
+      "gpu_energy_wh": 0.0058
+    },
+    "cpu": {
+      "samples": 120,
+      "avg_gpu_power_w": 4.04,
+      "peak_gpu_power_w": 4.81,
+      "avg_gpu_sm_clock_mhz": 2297.07,
+      "avg_gpu_clock_mhz": 2297.07,
+      "peak_gpu_temp_c": 62.0,
+      "peak_soc_temp_c": 98.5,
+      "peak_thermal_c": 98.5,
+      "avg_cpu_util_pct": 79.96,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 8.58,
+      "gpu_energy_wh": 0.1339
+    },
+    "cooldown": {
+      "samples": 120,
+      "avg_gpu_power_w": 5.67,
+      "peak_gpu_power_w": 63.03,
+      "avg_gpu_sm_clock_mhz": 2341.53,
+      "avg_gpu_clock_mhz": 2341.53,
+      "peak_gpu_temp_c": 76.0,
+      "peak_soc_temp_c": 82.7,
+      "peak_thermal_c": 82.7,
+      "avg_cpu_util_pct": 0.46,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.7,
+      "gpu_energy_wh": 0.1579
+    },
+    "gpu": {
+      "samples": 82,
+      "avg_gpu_power_w": 61.09,
+      "peak_gpu_power_w": 73.82,
+      "avg_gpu_sm_clock_mhz": 2528.13,
+      "avg_gpu_clock_mhz": 2528.13,
+      "peak_gpu_temp_c": 75.0,
+      "peak_soc_temp_c": 87.9,
+      "peak_thermal_c": 87.9,
+      "avg_cpu_util_pct": 5.35,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.95,
+      "gpu_energy_wh": 1.3805
+    },
+    "tensor": {
+      "samples": 105,
+      "avg_gpu_power_w": 60.62,
+      "peak_gpu_power_w": 71.51,
+      "avg_gpu_sm_clock_mhz": 2514.31,
+      "avg_gpu_clock_mhz": 2514.31,
+      "peak_gpu_temp_c": 77.0,
+      "peak_soc_temp_c": 88.7,
+      "peak_thermal_c": 88.7,
+      "avg_cpu_util_pct": 5.29,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.95,
+      "gpu_energy_wh": 1.7587
+    },
+    "cublaslt": {
+      "samples": 176,
+      "avg_gpu_power_w": 54.72,
+      "peak_gpu_power_w": 65.59,
+      "avg_gpu_sm_clock_mhz": 1953.69,
+      "avg_gpu_clock_mhz": 1953.69,
+      "peak_gpu_temp_c": 80.0,
+      "peak_soc_temp_c": 89.0,
+      "peak_thermal_c": 89.0,
+      "avg_cpu_util_pct": 5.29,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 7.29,
+      "gpu_energy_wh": 2.668
+    },
+    "tensorrt_rtx": {
+      "samples": 198,
+      "avg_gpu_power_w": 43.11,
+      "peak_gpu_power_w": 55.94,
+      "avg_gpu_sm_clock_mhz": 2336.94,
+      "avg_gpu_clock_mhz": 2336.94,
+      "peak_gpu_temp_c": 77.0,
+      "peak_soc_temp_c": 91.6,
+      "peak_thermal_c": 91.6,
+      "avg_cpu_util_pct": 5.53,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 7.06,
+      "gpu_energy_wh": 2.363
+    },
+    "tensorrt": {
+      "samples": 157,
+      "avg_gpu_power_w": 49.96,
+      "peak_gpu_power_w": 66.48,
+      "avg_gpu_sm_clock_mhz": 2079.6,
+      "avg_gpu_clock_mhz": 2079.6,
+      "peak_gpu_temp_c": 80.0,
+      "peak_soc_temp_c": 92.3,
+      "peak_thermal_c": 92.3,
+      "avg_cpu_util_pct": 5.57,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 10.54,
+      "gpu_energy_wh": 2.1698
+    },
+    "cutlass": {
+      "samples": 648,
+      "avg_gpu_power_w": 25.72,
+      "peak_gpu_power_w": 50.84,
+      "avg_gpu_sm_clock_mhz": 2360.52,
+      "avg_gpu_clock_mhz": 2360.52,
+      "peak_gpu_temp_c": 74.0,
+      "peak_soc_temp_c": 88.3,
+      "peak_thermal_c": 88.3,
+      "avg_cpu_util_pct": 5.38,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 7.41,
+      "gpu_energy_wh": 4.6253
+    },
+    "disk": {
+      "samples": 73,
+      "avg_gpu_power_w": 2.99,
+      "peak_gpu_power_w": 3.67,
+      "avg_gpu_sm_clock_mhz": 2340.25,
+      "avg_gpu_clock_mhz": 2340.25,
+      "peak_gpu_temp_c": 49.0,
+      "peak_soc_temp_c": 57.4,
+      "peak_thermal_c": 57.4,
+      "avg_cpu_util_pct": 1.73,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.69,
+      "gpu_energy_wh": 0.0597
+    },
+    "cooldown_final": {
+      "samples": 10,
+      "avg_gpu_power_w": 3.25,
+      "peak_gpu_power_w": 3.48,
+      "avg_gpu_sm_clock_mhz": 2340.6,
+      "avg_gpu_clock_mhz": 2340.6,
+      "peak_gpu_temp_c": 48.0,
+      "peak_soc_temp_c": 54.6,
+      "peak_thermal_c": 54.6,
+      "avg_cpu_util_pct": 1.0,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.59,
+      "gpu_energy_wh": 0.0081
+    }
+  },
+  "metrics": {
+    "cpu.math_mops": {
+      "value": 1744.1216298106667,
+      "unit": "MOps/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cpu.math_mops_1core": {
+      "value": 136.66746587778422,
+      "unit": "MOps/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cpu.fp64_gemm": {
+      "value": 412.802956819051,
+      "unit": "GFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cpu.mem_copy_bandwidth": {
+      "value": 156.70247567011083,
+      "unit": "GB/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cpu.mem_copy_bandwidth_1core": {
+      "value": 47.98226739501482,
+      "unit": "GB/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "gpu.mem_copy_bandwidth": {
+      "value": 251.48294468898624,
+      "unit": "GB/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "gpu.fp32_fma": {
+      "value": 29.581352660425967,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "gpu.fp32_fma.avg_power": {
+      "value": 69.56553398058253,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "gpu.fp32_fma.efficiency": {
+      "value": 0.4252300092842363,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "gpu.fp32_fma.avg_sm_clock": {
+      "value": 2514.686084142395,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "gpu.fp16_mma_legacy": {
+      "value": 123.24310253285417,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "gpu.fp16_mma_legacy.avg_power": {
+      "value": 55.71290476190476,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "gpu.fp16_mma_legacy.efficiency": {
+      "value": 2.2121105165768533,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "gpu.fp16_mma_legacy.avg_sm_clock": {
+      "value": 2535.0,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp16": {
+      "value": 125.80094309589597,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp16.avg_power": {
+      "value": 62.48438095238095,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensor.fp16.efficiency": {
+      "value": 2.0133182273465793,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp16.avg_sm_clock": {
+      "value": 2554.6666666666665,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp16_f16acc": {
+      "value": 125.89833605149396,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp16_f16acc.avg_power": {
+      "value": 50.43466666666667,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensor.fp16_f16acc.efficiency": {
+      "value": 2.4962658499080117,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp16_f16acc.avg_sm_clock": {
+      "value": 2561.0,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.bf16": {
+      "value": 125.88681288345535,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.bf16.avg_power": {
+      "value": 52.43561904761904,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensor.bf16.efficiency": {
+      "value": 2.4007881506868856,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.bf16.avg_sm_clock": {
+      "value": 2561.0,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp8": {
+      "value": 248.94861327123454,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp8.avg_power": {
+      "value": 67.92714285714285,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensor.fp8.efficiency": {
+      "value": 3.664935735554148,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp8.avg_sm_clock": {
+      "value": 2528.0,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.nvfp4": {
+      "value": 490.97255026468093,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.nvfp4.avg_power": {
+      "value": 64.22419047619047,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensor.nvfp4.efficiency": {
+      "value": 7.644667011360725,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.nvfp4.avg_sm_clock": {
+      "value": 2495.7809523809524,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.mxfp4": {
+      "value": 491.8057894308983,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.mxfp4.avg_power": {
+      "value": 63.331809523809525,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensor.mxfp4.efficiency": {
+      "value": 7.765541410055628,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.mxfp4.avg_sm_clock": {
+      "value": 2502.0,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp16_sparse": {
+      "value": 246.2449960277643,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp16_sparse.avg_power": {
+      "value": 63.22380952380952,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensor.fp16_sparse.efficiency": {
+      "value": 3.8948142777608274,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp16_sparse.avg_sm_clock": {
+      "value": 2502.0,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp8_sparse": {
+      "value": 488.11588783328637,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp8_sparse.avg_power": {
+      "value": 63.32657142857143,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensor.fp8_sparse.efficiency": {
+      "value": 7.707915916209862,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.fp8_sparse.avg_sm_clock": {
+      "value": 2482.0476190476193,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.nvfp4_sparse": {
+      "value": 963.3169415116871,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.nvfp4_sparse.avg_power": {
+      "value": 63.23761904761905,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensor.nvfp4_sparse.efficiency": {
+      "value": 15.233289235420017,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensor.nvfp4_sparse.avg_sm_clock": {
+      "value": 2454.0476190476193,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp32": {
+      "value": 13.672821044792029,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp32.avg_power": {
+      "value": 58.9270626349892,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.fp32.efficiency": {
+      "value": 0.23202957068274943,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp32.avg_sm_clock": {
+      "value": 2002.9913606911448,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.tf32": {
+      "value": 46.095234910105404,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.tf32.avg_power": {
+      "value": 54.20783870967742,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.tf32.efficiency": {
+      "value": 0.8503426074036832,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.tf32.avg_sm_clock": {
+      "value": 2005.848387096774,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp16": {
+      "value": 79.90348423405528,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp16.avg_power": {
+      "value": 53.20990783410138,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.fp16.efficiency": {
+      "value": 1.5016655259614342,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp16.avg_sm_clock": {
+      "value": 1870.921658986175,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.bf16": {
+      "value": 83.28283189243132,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.bf16.avg_power": {
+      "value": 54.120943396226416,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.bf16.efficiency": {
+      "value": 1.5388281627448168,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.bf16.avg_sm_clock": {
+      "value": 1874.2216981132076,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp8": {
+      "value": 162.40762740777961,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp8.avg_power": {
+      "value": 55.48888888888889,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.fp8.efficiency": {
+      "value": 2.9268495127553398,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp8.avg_sm_clock": {
+      "value": 1898.6143790849674,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.nvfp4": {
+      "value": 301.9181414586932,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.nvfp4.avg_power": {
+      "value": 51.72072580645161,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.nvfp4.efficiency": {
+      "value": 5.837469152860034,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.nvfp4.avg_sm_clock": {
+      "value": 1786.5483870967741,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16": {
+      "value": 32.80702682415535,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16.avg_power": {
+      "value": 43.68598503740649,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16.efficiency": {
+      "value": 0.7509737229471662,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16.avg_sm_clock": {
+      "value": 2413.4812967581047,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.bf16": {
+      "value": 31.66847730844288,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.bf16.avg_power": {
+      "value": 43.35256658595642,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.bf16.efficiency": {
+      "value": 0.7304867924175343,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.bf16.avg_sm_clock": {
+      "value": 2424.089588377724,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8": {
+      "value": 82.10446611562617,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8.avg_power": {
+      "value": 54.609607843137255,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8.efficiency": {
+      "value": 1.503480236508312,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8.avg_sm_clock": {
+      "value": 1925.6470588235295,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.nvfp4": {
+      "value": 32.32167620427294,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.nvfp4.avg_power": {
+      "value": 41.704336734693875,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.nvfp4.efficiency": {
+      "value": 0.775019547964289,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.nvfp4.avg_sm_clock": {
+      "value": 2389.9030612244896,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16_sparse": {
+      "value": 32.12083804852139,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16_sparse.avg_power": {
+      "value": 39.059090909090905,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16_sparse.efficiency": {
+      "value": 0.822365224098069,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16_sparse.avg_sm_clock": {
+      "value": 2415.7837837837837,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8_sparse": {
+      "value": 81.5029969764221,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8_sparse.avg_power": {
+      "value": 54.9021568627451,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8_sparse.efficiency": {
+      "value": 1.484513571664932,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8_sparse.avg_sm_clock": {
+      "value": 2029.921568627451,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp16": {
+      "value": 82.94034782656057,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp16.avg_power": {
+      "value": 59.24181395348837,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt.fp16.efficiency": {
+      "value": 1.400030523907966,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp16.avg_sm_clock": {
+      "value": 1924.832558139535,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.bf16": {
+      "value": 81.48840811160862,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.bf16.avg_power": {
+      "value": 49.4158064516129,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt.bf16.efficiency": {
+      "value": 1.6490352776373416,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.bf16.avg_sm_clock": {
+      "value": 1804.4976958525347,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp8": {
+      "value": 139.24557013162826,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp8.avg_power": {
+      "value": 55.96714285714285,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt.fp8.efficiency": {
+      "value": 2.487987826840743,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp8.avg_sm_clock": {
+      "value": 1832.8253968253969,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.nvfp4": {
+      "value": 68.41351696000035,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.nvfp4.avg_power": {
+      "value": 58.73421875,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt.nvfp4.efficiency": {
+      "value": 1.164798279708119,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.nvfp4.avg_sm_clock": {
+      "value": 2053.578125,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp16_sparse": {
+      "value": 89.11589091498462,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp16_sparse.avg_power": {
+      "value": 54.610048543689324,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt.fp16_sparse.efficiency": {
+      "value": 1.6318588481694867,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp16_sparse.avg_sm_clock": {
+      "value": 1979.3155339805826,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp8_sparse": {
+      "value": 189.82201569168075,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp8_sparse.avg_power": {
+      "value": 60.01111111111111,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt.fp8_sparse.efficiency": {
+      "value": 3.163114499583645,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt.fp8_sparse.avg_sm_clock": {
+      "value": 2083.5555555555557,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.nvfp4": {
+      "value": 106.824,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": "cutlass3x_sm120_bstensorop_gemm_ue4m3xe2m1_ue4m3xe2m1_f32_void_f32_256x128x128_1x1x1_0_tnt_align32_cooperative_o_vs16"
+    },
+    "cutlass.nvfp4.avg_power": {
+      "value": 24.59547876769359,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cutlass.nvfp4.efficiency": {
+      "value": 4.343237267668658,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.nvfp4.avg_sm_clock": {
+      "value": 2362.1548709408826,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.mxfp4": {
+      "value": 115.663,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": "cutlass3x_sm120_bstensorop_gemm_ue8m0xe2m1_ue8m0xe2m1_f32_void_f32_256x128x128_1x1x1_0_tnt_align32_cooperative_o_vs32"
+    },
+    "cutlass.mxfp4.avg_power": {
+      "value": 28.353652968036528,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cutlass.mxfp4.efficiency": {
+      "value": 4.079298005459421,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.mxfp4.avg_sm_clock": {
+      "value": 2368.503424657534,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.mxfp8": {
+      "value": 45.9949,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": "cutlass3x_sm120_bstensorop_gemm_ue8m0xe4m3_ue8m0xe4m3_f32_void_f32_128x128x128_1x1x1_0_tnt_align128_cooperative_q"
+    },
+    "cutlass.mxfp8.avg_power": {
+      "value": 22.231027397260274,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cutlass.mxfp8.efficiency": {
+      "value": 2.068950713706932,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.mxfp8.avg_sm_clock": {
+      "value": 2348.5359589041095,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.fp8_blockwise": {
+      "value": 49.8263,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": "cutlass3x_sm120_tensorop_gemm_1x128f32xe4m3_128x128f32xe4m3_f32_bf16_bf16_128x128x128_1x1x1_0_tnt_align128_cooperative_q"
+    },
+    "cutlass.fp8_blockwise.avg_power": {
+      "value": 23.867566489361703,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cutlass.fp8_blockwise.efficiency": {
+      "value": 2.0876154266589633,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.fp8_blockwise.avg_sm_clock": {
+      "value": 2350.5824468085107,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.fp4_sparse": {
+      "value": 92.814,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": "cutlass3x_sm120_sptensorop_spgemm_e2m1_e2m1_f32_void_e5m2_128x128x256_1x1x1_0_tnt_align256_q"
+    },
+    "cutlass.fp4_sparse.avg_power": {
+      "value": 35.506021505376346,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cutlass.fp4_sparse.efficiency": {
+      "value": 2.6140354808816313,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.fp4_sparse.avg_sm_clock": {
+      "value": 2396.1827956989246,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.fp8_sparse": {
+      "value": 60.728300000000004,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": "cutlass3x_sm120_sptensorop_spgemm_e4m3_e4m3_f32_void_e5m2_128x128x256_1x1x1_0_tnt_align256_q"
+    },
+    "cutlass.fp8_sparse.avg_power": {
+      "value": 23.839657894736842,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cutlass.fp8_sparse.efficiency": {
+      "value": 2.5473645749508504,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cutlass.fp8_sparse.avg_sm_clock": {
+      "value": 2351.392105263158,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "disk.seq_write": {
+      "value": 280.0101706366339,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "disk.seq_read": {
+      "value": 2135.580898755372,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "disk.rand4k_write_qd1": {
+      "value": 83.72271473463731,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "disk.rand4k_write_qd1_latency": {
+      "value": 11.944189855399964,
+      "unit": "ms",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "disk.rand4k_read_qd1": {
+      "value": 13361.37376172685,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "disk.rand4k_read_qd1_latency": {
+      "value": 0.07484260359997279,
+      "unit": "ms",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "disk.rand4k_read_qd8": {
+      "value": 58492.45468776474,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "note": ""
+    }
+  },
+  "failures": [
+    "llm"
+  ]
+}

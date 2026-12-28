@@ -1,0 +1,166 @@
+================================================================
+ Benchmark run bbaum-pc-7_2026-12-28_190509_linux_baseline-balanced
+ Machine : bbaum-pc-7 - MSI laptop, NVIDIA RTX Spark N1X: 20-core ARM64 CPU, Blackwell GPU (sm_121, 48 SMs, 6,144 cores), 128 GB unified LPDDR5X with a configurable CPU/GPU split, NPU. Windows 11 on ARM now, moving to Linux.
+ Store   : /home/<user>/anvesana-results/bbaum-pc-7/bbaum-pc-7_2026-12-28_190509_linux_baseline-balanced
+ Plan    : cpu, cublaslt, tensorrt_rtx, llm
+ Settings: 30s per sustained test, 15s cooldown
+================================================================
+ Telemetry: anvesana monitor (Rust)
+
+[idle] 10s baseline...
+
+[1/4] cpu
+================================================================
+ NVIDIA RTX Spark - CPU & Memory Benchmark
+ Workers: 20 | Duration: 30s per test
+================================================================
+
+[1/4] FP64 math recurrence, 20 processes (30s)...
+  -> Throughput                      :   1,737.16 MOps/s  (86.9 per core)
+
+[2/4] FP64 math recurrence, single core (10s)...
+  -> Single-core throughput          :     134.37 MOps/s
+
+[3/4] FP64 GEMM 4096^3 via numpy BLAS (30s)...
+  -> DGEMM                           :     408.84 GFLOPS
+
+[4/4] Memory streaming copy, 20 x 64 MiB buffers (30s)...
+  -> All-core copy bandwidth         :     156.57 GB/s
+  -> Single-core copy bandwidth      :      53.30 GB/s
+
+================ CPU & Memory Summary ==========================
+ cpu.math_mops                                    1,737.16 MOps/s
+ cpu.math_mops_1core                                134.37 MOps/s
+ cpu.fp64_gemm                                      408.84 GFLOPS
+ cpu.mem_copy_bandwidth                             156.57 GB/s
+ cpu.mem_copy_bandwidth_1core                        53.30 GB/s
+================================================================
+
+[2/4] cublaslt
+================================================================
+ cuBLASLt GEMM throughput
+ cuBLASLt 130802 | M=N=K=8192 | 10s per precision
+================================================================
+
+[1/6] fp32: autotuning...
+  -> fp32                            :      14.27 TFLOPS  [67.1 W avg, 2090 MHz SM, 75 C peak]
+
+[2/6] tf32: autotuning...
+  -> tf32                            :      46.19 TFLOPS  [60.8 W avg, 2067 MHz SM, 76 C peak]
+
+[3/6] fp16: autotuning...
+  -> fp16                            :      85.05 TFLOPS  [62.5 W avg, 2002 MHz SM, 77 C peak]
+
+[4/6] bf16: autotuning...
+  -> bf16                            :      84.57 TFLOPS  [62.4 W avg, 2018 MHz SM, 77 C peak]
+
+[5/6] fp8: autotuning...
+  -> fp8                             :     171.49 TFLOPS  [63.3 W avg, 1991 MHz SM, 78 C peak]
+
+[6/6] nvfp4: autotuning...
+  -> nvfp4                           :     321.77 TFLOPS  [61.0 W avg, 1949 MHz SM, 76 C peak]
+
+================ cuBLASLt Summary ==============================
+ cublaslt.fp32                                       14.27 TFLOPS
+ cublaslt.tf32                                       46.19 TFLOPS
+ cublaslt.fp16                                       85.05 TFLOPS
+ cublaslt.bf16                                       84.57 TFLOPS
+ cublaslt.fp8                                       171.49 TFLOPS
+ cublaslt.nvfp4                                     321.77 TFLOPS
+================================================================
+
+[3/4] tensorrt_rtx
+================================================================
+ tensorrt_rtx linear-layer throughput
+ tensorrt_rtx 1.7.1.116 | M=N=K=8192 | 10s per precision
+================================================================
+
+[1/6] fp16: building engine...
+     built in 0.4s
+  -> fp16                            :      31.80 TFLOPS  [42.7 W avg, 2420 MHz SM, 69 C peak]
+
+[2/6] bf16: building engine...
+     built in 1.5s
+  -> bf16                            :      32.78 TFLOPS  [44.3 W avg, 2426 MHz SM, 70 C peak]
+
+[3/6] fp8: building engine...
+     built in 1.5s
+  -> fp8                             :      81.94 TFLOPS  [63.6 W avg, 2097 MHz SM, 75 C peak]
+
+[4/6] nvfp4: building engine...
+     built in 2.5s
+  -> nvfp4                           :      32.40 TFLOPS  [40.6 W avg, 2396 MHz SM, 69 C peak]
+
+[5/6] fp16_sparse: building engine...
+     built in 1.2s
+  -> fp16_sparse                     :      33.26 TFLOPS  [40.3 W avg, 2423 MHz SM, 69 C peak]
+
+[6/6] fp8_sparse: building engine...
+     built in 1.5s
+  -> fp8_sparse                      :      87.00 TFLOPS  [63.1 W avg, 2126 MHz SM, 75 C peak]
+
+================ tensorrt_rtx Summary ==========================
+ tensorrt_rtx.fp16                                   31.80 TFLOPS
+ tensorrt_rtx.bf16                                   32.78 TFLOPS
+ tensorrt_rtx.fp8                                    81.94 TFLOPS
+ tensorrt_rtx.nvfp4                                  32.40 TFLOPS
+ tensorrt_rtx.fp16_sparse                            33.26 TFLOPS
+ tensorrt_rtx.fp8_sparse                             87.00 TFLOPS
+================================================================
+
+[4/4] llm
+================================================================
+ LLM inference - llama.cpp b12119
+ Models: gpt-oss-20b, gpt-oss-120b in /home/<user>/.cache/anvesana/models
+ pp512 / tg128, 5 reps, flash attention, mmap off
+================================================================
+
+gpt-oss-20b: prefill pp512 ...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/__main__.py", line 5, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/cli.py", line 167, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/cli.py", line 164, in <lambda>
+    p.set_defaults(func=lambda a, mod=mod: _run_single(mod, a))
+                                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/cli.py", line 177, in _run_single
+    metrics = mod.run(args)
+              ^^^^^^^^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/suite/llm.py", line 172, in run
+    row = _llama_bench(exe, path, args, n_prompt, n_gen)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/suite/llm.py", line 124, in _llama_bench
+    raise RuntimeError(f"llama-bench failed ({out.returncode}): {out.stderr.strip()[-2000:]}")
+RuntimeError: llama-bench failed (127): /home/<user>/.cache/anvesana/llama.cpp/b12119/llama-b12119/llama-bench: error while loading shared libraries: libssl.so.3: cannot open shared object file: No such file or directory
+  !! llm exited with 1
+
+[cooldown] 10s thermal descent...
+
+================================================================
+ Results
+================================================================
+ cpu.math_mops                                1,737.16 MOps/s
+ cpu.math_mops_1core                            134.37 MOps/s
+ cpu.fp64_gemm                                  408.84 GFLOPS
+ cpu.mem_copy_bandwidth                         156.57 GB/s
+ cpu.mem_copy_bandwidth_1core                    53.30 GB/s
+ cublaslt.fp32                                   14.27 TFLOPS
+ cublaslt.tf32                                   46.19 TFLOPS
+ cublaslt.fp16                                   85.05 TFLOPS
+ cublaslt.bf16                                   84.57 TFLOPS
+ cublaslt.fp8                                   171.49 TFLOPS
+ cublaslt.nvfp4                                 321.77 TFLOPS
+ tensorrt_rtx.fp16                               31.80 TFLOPS
+ tensorrt_rtx.bf16                               32.78 TFLOPS
+ tensorrt_rtx.fp8                                81.94 TFLOPS
+ tensorrt_rtx.nvfp4                              32.40 TFLOPS
+ tensorrt_rtx.fp16_sparse                        33.26 TFLOPS
+ tensorrt_rtx.fp8_sparse                         87.00 TFLOPS
+
+ Status: partial (failed: llm)
+ Saved : /home/<user>/anvesana-results/bbaum-pc-7/bbaum-pc-7_2026-12-28_190509_linux_baseline-balanced/run.json

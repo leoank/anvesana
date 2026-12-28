@@ -19,7 +19,7 @@ The same suite on Linux, including the Linux-only TensorRT and CUTLASS. Checked 
 ## Progress
 One item per piece of work, ticked when it lands; add items as the plan grows and keep the
 done ones. The project page's *Progress* lists this phase on one line.
-- [ ] Benchmarks on Linux, including TensorRT (full) and CUTLASS; Linux baseline (phase 5)
+- [x] Benchmarks on Linux, including TensorRT (full) and CUTLASS; Linux baseline (phase 5): promoted 2026-12-28 ([[EXP-20261227-m1fg0k]])
 - [x] First Linux suite run compared with the Windows baseline ([[EXP-20261118-ejmvrd]])
 - [x] Full TensorRT and CUTLASS running on NixOS ([[RUN-20261118-g2tm8p]])
 - [x] Why the CPU is slower on Linux: glibc sin/cos and OpenBLAS paced by the A725s ([[RUN-20261118-g2z7h4]])

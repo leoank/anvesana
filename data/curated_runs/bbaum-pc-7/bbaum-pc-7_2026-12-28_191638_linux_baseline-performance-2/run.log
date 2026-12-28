@@ -1,0 +1,391 @@
+================================================================
+ Benchmark run bbaum-pc-7_2026-12-28_191638_linux_baseline-performance-2
+ Machine : bbaum-pc-7 - MSI laptop, NVIDIA RTX Spark N1X: 20-core ARM64 CPU, Blackwell GPU (sm_121, 48 SMs, 6,144 cores), 128 GB unified LPDDR5X with a configurable CPU/GPU split, NPU. Windows 11 on ARM now, moving to Linux.
+ Store   : /home/<user>/anvesana-results/bbaum-pc-7/bbaum-pc-7_2026-12-28_191638_linux_baseline-performance-2
+ Plan    : cpu, gpu, tensor, cublaslt, tensorrt_rtx, tensorrt, cutlass, llm, disk
+ Settings: 30s per sustained test, 15s cooldown
+================================================================
+ Telemetry: anvesana monitor (Rust)
+
+[idle] 10s baseline...
+
+[1/9] cpu
+================================================================
+ NVIDIA RTX Spark - CPU & Memory Benchmark
+ Workers: 20 | Duration: 30s per test
+================================================================
+
+[1/4] FP64 math recurrence, 20 processes (30s)...
+  -> Throughput                      :   1,744.12 MOps/s  (87.2 per core)
+
+[2/4] FP64 math recurrence, single core (10s)...
+  -> Single-core throughput          :     136.67 MOps/s
+
+[3/4] FP64 GEMM 4096^3 via numpy BLAS (30s)...
+  -> DGEMM                           :     412.80 GFLOPS
+
+[4/4] Memory streaming copy, 20 x 64 MiB buffers (30s)...
+  -> All-core copy bandwidth         :     156.70 GB/s
+  -> Single-core copy bandwidth      :      47.98 GB/s
+
+================ CPU & Memory Summary ==========================
+ cpu.math_mops                                    1,744.12 MOps/s
+ cpu.math_mops_1core                                136.67 MOps/s
+ cpu.fp64_gemm                                      412.80 GFLOPS
+ cpu.mem_copy_bandwidth                             156.70 GB/s
+ cpu.mem_copy_bandwidth_1core                        47.98 GB/s
+================================================================
+
+[2/9] gpu
+================================================================
+ NVIDIA RTX Spark - Blackwell GPU Compute Benchmark
+ Target duration: 30s per compute test
+================================================================
+
+[Hardware Detection]
+  GPU Model           : NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)
+  Compute Capability  : 12.1
+  Streaming Multiprocs: 48 SMs (~6144 CUDA cores)
+  Max SM Clock        : 3003 MHz
+  Total Memory        : 128.90 GB (unified)
+
+[1/3] Unified memory bandwidth (cuMemcpyDtoD, 512 MiB x 40 passes)...
+  -> Device copy bandwidth           :     251.48 GB/s
+
+[2/3] FP32 CUDA-core FMA (30s)...
+  -> Sustained FP32                  :      29.58 TFLOPS  [69.6 W avg, 2515 MHz SM, 75 C peak]
+
+[3/3] Legacy FP16 mma.sync m16n8k16, dependent chain (30s)...
+  -> Sustained FP16 MMA              :     123.24 TFLOPS  [55.7 W avg, 2535 MHz SM, 73 C peak]
+
+================ GPU Benchmark Summary =========================
+ gpu.mem_copy_bandwidth                             251.48 GB/s
+ gpu.fp32_fma                                        29.58 TFLOPS
+ gpu.fp32_fma.avg_power                              69.57 W
+ gpu.fp32_fma.efficiency                              0.43 TFLOPS/W
+ gpu.fp32_fma.avg_sm_clock                        2,514.69 MHz
+ gpu.fp16_mma_legacy                                123.24 TFLOPS
+ gpu.fp16_mma_legacy.avg_power                       55.71 W
+ gpu.fp16_mma_legacy.efficiency                       2.21 TFLOPS/W
+ gpu.fp16_mma_legacy.avg_sm_clock                 2,535.00 MHz
+================================================================
+
+[3/9] tensor
+================================================================
+ Tensor-core peak throughput (mma.sync microbenchmark)
+ NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU) | sm_121a | 48 SMs | 10s per precision
+================================================================
+
+[1/9] fp16
+  -> fp16                            :     125.80 TFLOPS  [62.5 W avg, 2555 MHz SM, 69 C peak]
+
+[2/9] fp16_f16acc
+  -> fp16_f16acc                     :     125.90 TFLOPS  [50.4 W avg, 2561 MHz SM, 68 C peak]
+
+[3/9] bf16
+  -> bf16                            :     125.89 TFLOPS  [52.4 W avg, 2561 MHz SM, 70 C peak]
+
+[4/9] fp8
+  -> fp8                             :     248.95 TFLOPS  [67.9 W avg, 2528 MHz SM, 76 C peak]
+
+[5/9] nvfp4
+  -> nvfp4                           :     490.97 TFLOPS  [64.2 W avg, 2496 MHz SM, 77 C peak]
+
+[6/9] mxfp4
+  -> mxfp4                           :     491.81 TFLOPS  [63.3 W avg, 2502 MHz SM, 76 C peak]
+
+[7/9] fp16_sparse
+  -> fp16_sparse                     :     246.24 TFLOPS  [63.2 W avg, 2502 MHz SM, 76 C peak]
+
+[8/9] fp8_sparse
+  -> fp8_sparse                      :     488.12 TFLOPS  [63.3 W avg, 2482 MHz SM, 76 C peak]
+
+[9/9] nvfp4_sparse
+  -> nvfp4_sparse                    :     963.32 TFLOPS  [63.2 W avg, 2454 MHz SM, 76 C peak]
+
+Peak: 963.3 TFLOPS (nvfp4_sparse) = 0.963 PFLOPS
+
+================ Tensor Peak Summary ===========================
+ tensor.fp16                                        125.80 TFLOPS
+ tensor.fp16_f16acc                                 125.90 TFLOPS
+ tensor.bf16                                        125.89 TFLOPS
+ tensor.fp8                                         248.95 TFLOPS
+ tensor.nvfp4                                       490.97 TFLOPS
+ tensor.mxfp4                                       491.81 TFLOPS
+ tensor.fp16_sparse                                 246.24 TFLOPS
+ tensor.fp8_sparse                                  488.12 TFLOPS
+ tensor.nvfp4_sparse                                963.32 TFLOPS
+================================================================
+
+[4/9] cublaslt
+================================================================
+ cuBLASLt GEMM throughput
+ cuBLASLt 130802 | M=N=K=8192 | 10s per precision
+================================================================
+
+[1/6] fp32: autotuning...
+  -> fp32                            :      13.67 TFLOPS  [58.9 W avg, 2003 MHz SM, 74 C peak]
+
+[2/6] tf32: autotuning...
+  -> tf32                            :      46.10 TFLOPS  [54.2 W avg, 2006 MHz SM, 77 C peak]
+
+[3/6] fp16: autotuning...
+  -> fp16                            :      79.90 TFLOPS  [53.2 W avg, 1871 MHz SM, 77 C peak]
+
+[4/6] bf16: autotuning...
+  -> bf16                            :      83.28 TFLOPS  [54.1 W avg, 1874 MHz SM, 78 C peak]
+
+[5/6] fp8: autotuning...
+  -> fp8                             :     162.41 TFLOPS  [55.5 W avg, 1899 MHz SM, 80 C peak]
+
+[6/6] nvfp4: autotuning...
+  -> nvfp4                           :     301.92 TFLOPS  [51.7 W avg, 1787 MHz SM, 78 C peak]
+
+================ cuBLASLt Summary ==============================
+ cublaslt.fp32                                       13.67 TFLOPS
+ cublaslt.tf32                                       46.10 TFLOPS
+ cublaslt.fp16                                       79.90 TFLOPS
+ cublaslt.bf16                                       83.28 TFLOPS
+ cublaslt.fp8                                       162.41 TFLOPS
+ cublaslt.nvfp4                                     301.92 TFLOPS
+================================================================
+
+[5/9] tensorrt_rtx
+================================================================
+ tensorrt_rtx linear-layer throughput
+ tensorrt_rtx 1.7.1.116 | M=N=K=8192 | 10s per precision
+================================================================
+
+[1/6] fp16: building engine...
+     built in 0.4s
+  -> fp16                            :      32.81 TFLOPS  [43.7 W avg, 2413 MHz SM, 72 C peak]
+
+[2/6] bf16: building engine...
+     built in 0.4s
+  -> bf16                            :      31.67 TFLOPS  [43.4 W avg, 2424 MHz SM, 72 C peak]
+
+[3/6] fp8: building engine...
+     built in 0.4s
+  -> fp8                             :      82.10 TFLOPS  [54.6 W avg, 1926 MHz SM, 76 C peak]
+
+[4/6] nvfp4: building engine...
+     built in 0.7s
+  -> nvfp4                           :      32.32 TFLOPS  [41.7 W avg, 2390 MHz SM, 73 C peak]
+
+[5/6] fp16_sparse: building engine...
+     built in 0.4s
+  -> fp16_sparse                     :      32.12 TFLOPS  [39.1 W avg, 2416 MHz SM, 71 C peak]
+
+[6/6] fp8_sparse: building engine...
+     built in 0.4s
+  -> fp8_sparse                      :      81.50 TFLOPS  [54.9 W avg, 2030 MHz SM, 77 C peak]
+
+================ tensorrt_rtx Summary ==========================
+ tensorrt_rtx.fp16                                   32.81 TFLOPS
+ tensorrt_rtx.bf16                                   31.67 TFLOPS
+ tensorrt_rtx.fp8                                    82.10 TFLOPS
+ tensorrt_rtx.nvfp4                                  32.32 TFLOPS
+ tensorrt_rtx.fp16_sparse                            32.12 TFLOPS
+ tensorrt_rtx.fp8_sparse                             81.50 TFLOPS
+================================================================
+
+[6/9] tensorrt
+================================================================
+ tensorrt linear-layer throughput
+ tensorrt 11.4.0.106 | M=N=K=8192 | 10s per precision
+================================================================
+
+[1/6] fp16: building engine...
+     built in 8.7s
+  -> fp16                            :      82.94 TFLOPS  [59.2 W avg, 1925 MHz SM, 78 C peak]
+
+[2/6] bf16: building engine...
+     built in 7.7s
+  -> bf16                            :      81.49 TFLOPS  [49.4 W avg, 1804 MHz SM, 77 C peak]
+
+[3/6] fp8: building engine...
+     built in 3.9s
+  -> fp8                             :     139.25 TFLOPS  [56.0 W avg, 1833 MHz SM, 78 C peak]
+
+[4/6] nvfp4: building engine...
+     built in 8.6s
+  -> nvfp4                           :      68.41 TFLOPS  [58.7 W avg, 2054 MHz SM, 80 C peak]
+
+[5/6] fp16_sparse: building engine...
+     built in 9.1s
+  -> fp16_sparse                     :      89.12 TFLOPS  [54.6 W avg, 1979 MHz SM, 78 C peak]
+
+[6/6] fp8_sparse: building engine...
+     built in 4.6s
+  -> fp8_sparse                      :     189.82 TFLOPS  [60.0 W avg, 2084 MHz SM, 79 C peak]
+
+================ tensorrt Summary ==============================
+ tensorrt.fp16                                       82.94 TFLOPS
+ tensorrt.bf16                                       81.49 TFLOPS
+ tensorrt.fp8                                       139.25 TFLOPS
+ tensorrt.nvfp4                                      68.41 TFLOPS
+ tensorrt.fp16_sparse                                89.12 TFLOPS
+ tensorrt.fp8_sparse                                189.82 TFLOPS
+================================================================
+
+[7/9] cutlass
+================================================================
+ CUTLASS profiler GEMM throughput
+ CUTLASS 4.8.1 | M=N=K=8192
+================================================================
+
+[build] cutlass_profiler
+     /home/<user>/.cache/anvesana/cutlass/build-sm121a/tools/profiler/cutlass_profiler (sm_121a)
+
+[1/6] nvfp4: profiling every kernel in the family...
+  -> nvfp4                           :     106.82 TFLOPS  [24.6 W avg, 2362 MHz SM, 70 C peak]
+     best kernel: cutlass3x_sm120_bstensorop_gemm_ue4m3xe2m1_ue4m3xe2m1_f32_void_f32_256x128x128_1x1x1_0_tnt_align32_cooperative_o_vs16
+
+[2/6] mxfp4: profiling every kernel in the family...
+  -> mxfp4                           :     115.66 TFLOPS  [28.4 W avg, 2369 MHz SM, 74 C peak]
+     best kernel: cutlass3x_sm120_bstensorop_gemm_ue8m0xe2m1_ue8m0xe2m1_f32_void_f32_256x128x128_1x1x1_0_tnt_align32_cooperative_o_vs32
+
+[3/6] mxfp8: profiling every kernel in the family...
+  -> mxfp8                           :      45.99 TFLOPS  [22.2 W avg, 2349 MHz SM, 66 C peak]
+     best kernel: cutlass3x_sm120_bstensorop_gemm_ue8m0xe4m3_ue8m0xe4m3_f32_void_f32_128x128x128_1x1x1_0_tnt_align128_cooperative_q
+
+[4/6] fp8_blockwise: profiling every kernel in the family...
+  -> fp8_blockwise                   :      49.83 TFLOPS  [23.9 W avg, 2351 MHz SM, 65 C peak]
+     best kernel: cutlass3x_sm120_tensorop_gemm_1x128f32xe4m3_128x128f32xe4m3_f32_bf16_bf16_128x128x128_1x1x1_0_tnt_align128_cooperative_q
+
+[5/6] fp4_sparse: profiling every kernel in the family...
+  -> fp4_sparse                      :      92.81 TFLOPS  [35.5 W avg, 2396 MHz SM, 70 C peak]
+     best kernel: cutlass3x_sm120_sptensorop_spgemm_e2m1_e2m1_f32_void_e5m2_128x128x256_1x1x1_0_tnt_align256_q
+
+[6/6] fp8_sparse: profiling every kernel in the family...
+  -> fp8_sparse                      :      60.73 TFLOPS  [23.8 W avg, 2351 MHz SM, 65 C peak]
+     best kernel: cutlass3x_sm120_sptensorop_spgemm_e4m3_e4m3_f32_void_e5m2_128x128x256_1x1x1_0_tnt_align256_q
+
+================ CUTLASS Summary ===============================
+ cutlass.nvfp4                                      106.82 TFLOPS
+ cutlass.mxfp4                                      115.66 TFLOPS
+ cutlass.mxfp8                                       45.99 TFLOPS
+ cutlass.fp8_blockwise                               49.83 TFLOPS
+ cutlass.fp4_sparse                                  92.81 TFLOPS
+ cutlass.fp8_sparse                                  60.73 TFLOPS
+================================================================
+
+[8/9] llm
+================================================================
+ LLM inference - llama.cpp b12119
+ Models: gpt-oss-20b, gpt-oss-120b in /home/<user>/.cache/anvesana/models
+ pp512 / tg128, 5 reps, flash attention, mmap off
+================================================================
+
+gpt-oss-20b: prefill pp512 ...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/__main__.py", line 5, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/cli.py", line 167, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/cli.py", line 164, in <lambda>
+    p.set_defaults(func=lambda a, mod=mod: _run_single(mod, a))
+                                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/cli.py", line 177, in _run_single
+    metrics = mod.run(args)
+              ^^^^^^^^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/suite/llm.py", line 172, in run
+    row = _llama_bench(exe, path, args, n_prompt, n_gen)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/workspace/repos/leoank/anvesana/main/src/anvesana/suite/llm.py", line 124, in _llama_bench
+    raise RuntimeError(f"llama-bench failed ({out.returncode}): {out.stderr.strip()[-2000:]}")
+RuntimeError: llama-bench failed (127): /home/<user>/.cache/anvesana/llama.cpp/b12119/llama-b12119/llama-bench: error while loading shared libraries: libssl.so.3: cannot open shared object file: No such file or directory
+  !! llm exited with 1
+
+[9/9] disk
+================================================================
+ NVIDIA RTX Spark - NVMe Storage Benchmark
+ Target file: /home/<user>/.cache/anvesana/disk-test/bench.tmp
+ Caches bypassed (unbuffered / O_DIRECT)
+================================================================
+
+[1/5] Sequential write (2048 MB, 4 MiB blocks)...
+  -> Sequential write                :     280.01 MB/s
+
+[2/5] Sequential read (2048 MB, 4 MiB blocks)...
+  -> Sequential read                 :   2,135.58 MB/s
+
+[3/5] Random 4K write QD1 (5000 ops, write-through)...
+  -> Random 4K write                 :      83.72 IOPS  (latency 11.944 ms)
+
+[4/5] Random 4K read QD1 (5000 ops)...
+  -> Random 4K read                  :  13,361.37 IOPS  (latency 0.075 ms)
+
+[5/5] Random 4K read QD8 (5s)...
+  -> Random 4K read QD8              :  58,492.45 IOPS
+
+================ Disk Benchmark Summary ========================
+ disk.seq_write                                     280.01 MB/s
+ disk.seq_read                                    2,135.58 MB/s
+ disk.rand4k_write_qd1                               83.72 IOPS
+ disk.rand4k_write_qd1_latency                       11.94 ms
+ disk.rand4k_read_qd1                            13,361.37 IOPS
+ disk.rand4k_read_qd1_latency                         0.07 ms
+ disk.rand4k_read_qd8                            58,492.45 IOPS
+================================================================
+
+[cooldown] 10s thermal descent...
+
+================================================================
+ Results
+================================================================
+ cpu.math_mops                                1,744.12 MOps/s
+ cpu.math_mops_1core                            136.67 MOps/s
+ cpu.fp64_gemm                                  412.80 GFLOPS
+ cpu.mem_copy_bandwidth                         156.70 GB/s
+ cpu.mem_copy_bandwidth_1core                    47.98 GB/s
+ gpu.mem_copy_bandwidth                         251.48 GB/s
+ gpu.fp32_fma                                    29.58 TFLOPS
+ gpu.fp16_mma_legacy                            123.24 TFLOPS
+ tensor.fp16                                    125.80 TFLOPS  (101% of 125 advertised)
+ tensor.fp16_f16acc                             125.90 TFLOPS  (101% of 125 advertised)
+ tensor.bf16                                    125.89 TFLOPS  (101% of 125 advertised)
+ tensor.fp8                                     248.95 TFLOPS  (100% of 250 advertised)
+ tensor.nvfp4                                   490.97 TFLOPS  (98% of 500 advertised)
+ tensor.mxfp4                                   491.81 TFLOPS  (98% of 500 advertised)
+ tensor.fp16_sparse                             246.24 TFLOPS  (98% of 250 advertised)
+ tensor.fp8_sparse                              488.12 TFLOPS  (98% of 500 advertised)
+ tensor.nvfp4_sparse                            963.32 TFLOPS  (96% of 1000 advertised)
+ cublaslt.fp32                                   13.67 TFLOPS
+ cublaslt.tf32                                   46.10 TFLOPS
+ cublaslt.fp16                                   79.90 TFLOPS
+ cublaslt.bf16                                   83.28 TFLOPS
+ cublaslt.fp8                                   162.41 TFLOPS
+ cublaslt.nvfp4                                 301.92 TFLOPS
+ tensorrt_rtx.fp16                               32.81 TFLOPS
+ tensorrt_rtx.bf16                               31.67 TFLOPS
+ tensorrt_rtx.fp8                                82.10 TFLOPS
+ tensorrt_rtx.nvfp4                              32.32 TFLOPS
+ tensorrt_rtx.fp16_sparse                        32.12 TFLOPS
+ tensorrt_rtx.fp8_sparse                         81.50 TFLOPS
+ tensorrt.fp16                                   82.94 TFLOPS
+ tensorrt.bf16                                   81.49 TFLOPS
+ tensorrt.fp8                                   139.25 TFLOPS
+ tensorrt.nvfp4                                  68.41 TFLOPS
+ tensorrt.fp16_sparse                            89.12 TFLOPS
+ tensorrt.fp8_sparse                            189.82 TFLOPS
+ cutlass.nvfp4                                  106.82 TFLOPS
+ cutlass.mxfp4                                  115.66 TFLOPS
+ cutlass.mxfp8                                   45.99 TFLOPS
+ cutlass.fp8_blockwise                           49.83 TFLOPS
+ cutlass.fp4_sparse                              92.81 TFLOPS
+ cutlass.fp8_sparse                              60.73 TFLOPS
+ disk.seq_write                                 280.01 MB/s
+ disk.seq_read                                2,135.58 MB/s
+ disk.rand4k_write_qd1                           83.72 IOPS
+ disk.rand4k_write_qd1_latency                   11.94 ms
+ disk.rand4k_read_qd1                        13,361.37 IOPS
+ disk.rand4k_read_qd1_latency                     0.07 ms
+ disk.rand4k_read_qd8                        58,492.45 IOPS
+
+ Status: partial (failed: llm)
+ Saved : /home/<user>/anvesana-results/bbaum-pc-7/bbaum-pc-7_2026-12-28_191638_linux_baseline-performance-2/run.json

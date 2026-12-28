@@ -1,0 +1,65 @@
+================================================================
+ Benchmark run bbaum-pc-7_2026-12-28_204507_linux_baseline-performance-llm
+ Machine : bbaum-pc-7 - MSI laptop, NVIDIA RTX Spark N1X: 20-core ARM64 CPU, Blackwell GPU (sm_121, 48 SMs, 6,144 cores), 128 GB unified LPDDR5X with a configurable CPU/GPU split, NPU. Windows 11 on ARM now, moving to Linux.
+ Store   : /home/<user>/anvesana-results/bbaum-pc-7/bbaum-pc-7_2026-12-28_204507_linux_baseline-performance-llm
+ Plan    : llm
+ Settings: 30s per sustained test, 15s cooldown
+================================================================
+ Telemetry: anvesana monitor (Rust)
+
+[idle] 10s baseline...
+
+[1/1] llm
+================================================================
+ LLM inference - llama.cpp b12119
+ Models: gpt-oss-20b, gpt-oss-120b in /home/<user>/.cache/anvesana/models
+ pp512 / tg128, 5 reps, flash attention, mmap off
+================================================================
+
+gpt-oss-20b: prefill pp512 ...
+  -> gpt-oss-20b pp512               :   5,351.66 tok/s  +/- 102.52 [22.9 W avg, 2522 MHz SM, 51 C peak]
+
+gpt-oss-20b: decode tg128 ...
+  -> gpt-oss-20b tg128               :      92.25 tok/s  +/- 0.28 [50.9 W avg, 2536 MHz SM, 59 C peak]
+
+gpt-oss-120b: prefill pp512 ...
+  -> gpt-oss-120b pp512              :   2,115.09 tok/s  +/- 20.13 [50.0 W avg, 2472 MHz SM, 64 C peak]
+
+gpt-oss-120b: decode tg128 ...
+  -> gpt-oss-120b tg128              :      65.42 tok/s  +/- 0.32 [54.6 W avg, 2515 MHz SM, 68 C peak]
+
+================ LLM inference =================================
+ llm.gpt_oss_20b_pp512                            5,351.66 tok/s
+ llm.gpt_oss_20b_pp512.avg_power                     22.86 W
+ llm.gpt_oss_20b_pp512.efficiency                   234.11 tok/s/W
+ llm.gpt_oss_20b_pp512.avg_sm_clock               2,522.00 MHz
+ llm.gpt_oss_20b_pp512.throttle_reasons           1,024.00 NVML mask
+ llm.gpt_oss_20b_tg128                               92.25 tok/s
+ llm.gpt_oss_20b_tg128.avg_power                     50.90 W
+ llm.gpt_oss_20b_tg128.efficiency                     1.81 tok/s/W
+ llm.gpt_oss_20b_tg128.avg_sm_clock               2,536.24 MHz
+ llm.gpt_oss_20b_tg128.throttle_reasons           1,024.00 NVML mask
+ llm.gpt_oss_120b_pp512                           2,115.09 tok/s
+ llm.gpt_oss_120b_pp512.avg_power                    49.98 W
+ llm.gpt_oss_120b_pp512.efficiency                   42.31 tok/s/W
+ llm.gpt_oss_120b_pp512.avg_sm_clock              2,472.29 MHz
+ llm.gpt_oss_120b_pp512.throttle_reasons          1,024.00 NVML mask
+ llm.gpt_oss_120b_tg128                              65.42 tok/s
+ llm.gpt_oss_120b_tg128.avg_power                    54.58 W
+ llm.gpt_oss_120b_tg128.efficiency                    1.20 tok/s/W
+ llm.gpt_oss_120b_tg128.avg_sm_clock              2,515.15 MHz
+ llm.gpt_oss_120b_tg128.throttle_reasons          1,024.00 NVML mask
+================================================================
+
+[cooldown] 10s thermal descent...
+
+================================================================
+ Results
+================================================================
+ llm.gpt_oss_20b_pp512                        5,351.66 tok/s
+ llm.gpt_oss_20b_tg128                           92.25 tok/s
+ llm.gpt_oss_120b_pp512                       2,115.09 tok/s
+ llm.gpt_oss_120b_tg128                          65.42 tok/s
+
+ Status: complete
+ Saved : /home/<user>/anvesana-results/bbaum-pc-7/bbaum-pc-7_2026-12-28_204507_linux_baseline-performance-llm/run.json

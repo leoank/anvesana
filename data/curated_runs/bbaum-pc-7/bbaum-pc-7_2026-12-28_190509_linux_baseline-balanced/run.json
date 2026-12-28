@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "run_id": "bbaum-pc-7_2026-12-28_190509_linux_baseline-balanced",
+  "machine": {
+    "id": "bbaum-pc-7",
+    "description": "MSI laptop, NVIDIA RTX Spark N1X: 20-core ARM64 CPU, Blackwell GPU (sm_121, 48 SMs, 6,144 cores), 128 GB unified LPDDR5X with a configurable CPU/GPU split, NPU. Windows 11 on ARM now, moving to Linux.",
+    "hostname": "curiosity",
+    "profile": "machines/bbaum-pc-7.toml"
+  },
+  "started_at": "2026-12-28T19:05:09+00:00",
+  "finished_at": "2026-12-28T19:14:37+00:00",
+  "duration_s": 568,
+  "status": "partial",
+  "settings": {
+    "tag": "baseline-balanced",
+    "duration_s": 30,
+    "cooldown_s": 15,
+    "idle_s": 10,
+    "only": "cpu,cublaslt,tensorrt_rtx,llm",
+    "skip": null,
+    "benchmarks": [
+      {
+        "id": "cpu",
+        "module": "cpu",
+        "args": {},
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 119.2,
+        "metric_count": 5
+      },
+      {
+        "id": "cublaslt",
+        "module": "cublaslt",
+        "args": {},
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 175.5,
+        "metric_count": 24
+      },
+      {
+        "id": "tensorrt_rtx",
+        "module": "tensorrt",
+        "args": {
+          "backend": "rtx"
+        },
+        "version": 1,
+        "status": "ok",
+        "exit_code": 0,
+        "elapsed_s": 205.5,
+        "metric_count": 24
+      },
+      {
+        "id": "llm",
+        "module": "llm",
+        "args": {
+          "models": "gpt-oss-20b,gpt-oss-120b"
+        },
+        "version": 1,
+        "status": "failed",
+        "exit_code": 1,
+        "elapsed_s": 0.1,
+        "metric_count": 0
+      }
+    ],
+    "framework_version": "0.4.0",
+    "telemetry": "anvesana monitor (Rust)",
+    "git_commit": "ca7f29f03e3a2499818b7e38a41cb2f41accabe3",
+    "git_dirty": false,
+    "command": "anvesana run --machine bbaum-pc-7 --tag baseline-balanced --only cpu,cublaslt,tensorrt_rtx,llm"
+  },
+  "environment": {
+    "os": "linux",
+    "hostname": "curiosity",
+    "platform": "Linux-7.0.14-aarch64-with-glibc2.42",
+    "kernel": "7.0.14",
+    "machine": "aarch64",
+    "python": "3.12.15",
+    "cpu": "Prestige N16 Flip AI+ C1XMT",
+    "logical_cpus": 20,
+    "physical_cpus": 20,
+    "ram_gb": 128.9,
+    "bios": "Insyde G2621NMS.111 (11/06/2026)",
+    "system_product": "Micro-Star International Co., Ltd. Prestige N16 Flip AI+ C1XMT",
+    "power_profile": "governor=performance",
+    "on_ac_power": true,
+    "libraries": {
+      "cuda-bindings": "13.4.4",
+      "nvidia-cublas": "13.8.2.12",
+      "nvidia-cuda-nvrtc": "13.4.92",
+      "tensorrt-rtx": "1.7.1.116",
+      "tensorrt-cu13": "11.4.0.106",
+      "nvidia-cutlass": "4.2.0.0",
+      "nvidia-cuda-nvcc": "13.4.92",
+      "numpy": "2.5.4"
+    },
+    "gpu": {
+      "name": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+      "compute_capability": "12.1",
+      "sm_count": 48,
+      "total_mem_gb": 128.9,
+      "driver_version": 13040
+    },
+    "nvrtc": "13.4",
+    "nvidia_driver": "615.78.08",
+    "gpu_power_limit_w": null,
+    "gpu_max_sm_clock_mhz": 3003
+  },
+  "preflight": [],
+  "phases": [
+    {
+      "phase": "idle",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "phase": "cpu",
+      "start_s": 10.0,
+      "end_s": 129.18,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 129.18,
+      "end_s": 144.18
+    },
+    {
+      "phase": "cublaslt",
+      "start_s": 144.18,
+      "end_s": 319.66,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 319.66,
+      "end_s": 334.66
+    },
+    {
+      "phase": "tensorrt_rtx",
+      "start_s": 334.67,
+      "end_s": 540.12,
+      "exit_code": 0
+    },
+    {
+      "phase": "cooldown",
+      "start_s": 540.12,
+      "end_s": 555.12
+    },
+    {
+      "phase": "llm",
+      "start_s": 555.12,
+      "end_s": 555.21,
+      "exit_code": 1
+    },
+    {
+      "phase": "cooldown_final",
+      "start_s": 555.21,
+      "end_s": 565.21
+    }
+  ],
+  "phase_telemetry": {
+    "_all": {
+      "samples": 565,
+      "avg_gpu_power_w": 35.98,
+      "peak_gpu_power_w": 72.64,
+      "avg_gpu_sm_clock_mhz": 2241.75,
+      "avg_gpu_clock_mhz": 2241.75,
+      "peak_gpu_temp_c": 78.0,
+      "peak_soc_temp_c": 98.4,
+      "peak_thermal_c": 98.4,
+      "avg_cpu_util_pct": 21.43,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 8.59,
+      "gpu_energy_wh": 5.6461
+    },
+    "idle": {
+      "samples": 9,
+      "avg_gpu_power_w": 2.6,
+      "peak_gpu_power_w": 2.73,
+      "avg_gpu_sm_clock_mhz": 2340.0,
+      "avg_gpu_clock_mhz": 2340.0,
+      "peak_gpu_temp_c": 42.0,
+      "peak_soc_temp_c": 44.7,
+      "peak_thermal_c": 44.7,
+      "avg_cpu_util_pct": 0.53,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.65,
+      "gpu_energy_wh": 0.0057
+    },
+    "cpu": {
+      "samples": 120,
+      "avg_gpu_power_w": 3.9,
+      "peak_gpu_power_w": 4.75,
+      "avg_gpu_sm_clock_mhz": 2245.62,
+      "avg_gpu_clock_mhz": 2245.62,
+      "peak_gpu_temp_c": 61.0,
+      "peak_soc_temp_c": 98.4,
+      "peak_thermal_c": 98.4,
+      "avg_cpu_util_pct": 81.29,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 8.59,
+      "gpu_energy_wh": 0.1292
+    },
+    "cooldown": {
+      "samples": 44,
+      "avg_gpu_power_w": 4.42,
+      "peak_gpu_power_w": 22.92,
+      "avg_gpu_sm_clock_mhz": 2340.0,
+      "avg_gpu_clock_mhz": 2340.0,
+      "peak_gpu_temp_c": 66.0,
+      "peak_soc_temp_c": 74.3,
+      "peak_thermal_c": 74.3,
+      "avg_cpu_util_pct": 0.85,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.69,
+      "gpu_energy_wh": 0.048
+    },
+    "cublaslt": {
+      "samples": 175,
+      "avg_gpu_power_w": 61.58,
+      "peak_gpu_power_w": 72.64,
+      "avg_gpu_sm_clock_mhz": 2059.1,
+      "avg_gpu_clock_mhz": 2059.1,
+      "peak_gpu_temp_c": 78.0,
+      "peak_soc_temp_c": 86.8,
+      "peak_thermal_c": 86.8,
+      "avg_cpu_util_pct": 5.8,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 7.3,
+      "gpu_energy_wh": 2.9845
+    },
+    "tensorrt_rtx": {
+      "samples": 206,
+      "avg_gpu_power_w": 42.85,
+      "peak_gpu_power_w": 64.07,
+      "avg_gpu_sm_clock_mhz": 2364.13,
+      "avg_gpu_clock_mhz": 2364.13,
+      "peak_gpu_temp_c": 75.0,
+      "peak_soc_temp_c": 81.7,
+      "peak_thermal_c": 81.7,
+      "avg_cpu_util_pct": 6.27,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 7.18,
+      "gpu_energy_wh": 2.4447
+    },
+    "llm": {
+      "samples": 1,
+      "avg_gpu_power_w": 3.74,
+      "peak_gpu_power_w": 3.74,
+      "avg_gpu_sm_clock_mhz": 2340.0,
+      "avg_gpu_clock_mhz": 2340.0,
+      "peak_gpu_temp_c": 54.0,
+      "peak_soc_temp_c": 57.7,
+      "peak_thermal_c": 57.7,
+      "avg_cpu_util_pct": 0.6,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.65
+    },
+    "cooldown_final": {
+      "samples": 10,
+      "avg_gpu_power_w": 3.62,
+      "peak_gpu_power_w": 4.09,
+      "avg_gpu_sm_clock_mhz": 2340.0,
+      "avg_gpu_clock_mhz": 2340.0,
+      "peak_gpu_temp_c": 54.0,
+      "peak_soc_temp_c": 57.1,
+      "peak_thermal_c": 57.1,
+      "avg_cpu_util_pct": 0.76,
+      "avg_cpu_freq_mhz": 3406.0,
+      "peak_ram_used_gb": 5.65,
+      "gpu_energy_wh": 0.009
+    }
+  },
+  "metrics": {
+    "cpu.math_mops": {
+      "value": 1737.160425692358,
+      "unit": "MOps/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cpu.math_mops_1core": {
+      "value": 134.37241289773928,
+      "unit": "MOps/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cpu.fp64_gemm": {
+      "value": 408.8401816465491,
+      "unit": "GFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cpu.mem_copy_bandwidth": {
+      "value": 156.5666136191203,
+      "unit": "GB/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cpu.mem_copy_bandwidth_1core": {
+      "value": 53.30397922027897,
+      "unit": "GB/s",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp32": {
+      "value": 14.271105227069963,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp32.avg_power": {
+      "value": 67.07667410714285,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.fp32.efficiency": {
+      "value": 0.2127580923925127,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp32.avg_sm_clock": {
+      "value": 2090.020089285714,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.tf32": {
+      "value": 46.18871868400901,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.tf32.avg_power": {
+      "value": 60.84582524271845,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.tf32.efficiency": {
+      "value": 0.75911072780686,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.tf32.avg_sm_clock": {
+      "value": 2067.401294498382,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp16": {
+      "value": 85.04724674934283,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp16.avg_power": {
+      "value": 62.51205741626794,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.fp16.efficiency": {
+      "value": 1.3604934834093367,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp16.avg_sm_clock": {
+      "value": 2002.0,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.bf16": {
+      "value": 84.56769692223935,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.bf16.avg_power": {
+      "value": 62.444019138755976,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.bf16.efficiency": {
+      "value": 1.3542961854252633,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.bf16.avg_sm_clock": {
+      "value": 2017.842105263158,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp8": {
+      "value": 171.48605180584954,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp8.avg_power": {
+      "value": 63.25926174496644,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.fp8.efficiency": {
+      "value": 2.7108449747201604,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.fp8.avg_sm_clock": {
+      "value": 1990.7382550335572,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.nvfp4": {
+      "value": 321.7660363166293,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.nvfp4.avg_power": {
+      "value": 61.00892561983471,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "cublaslt.nvfp4.efficiency": {
+      "value": 5.274081342157244,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "cublaslt.nvfp4.avg_sm_clock": {
+      "value": 1948.685950413223,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16": {
+      "value": 31.79650727322609,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16.avg_power": {
+      "value": 42.71552311435523,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16.efficiency": {
+      "value": 0.7443782717608899,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16.avg_sm_clock": {
+      "value": 2420.391727493917,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.bf16": {
+      "value": 32.78042010393051,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.bf16.avg_power": {
+      "value": 44.29082089552239,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.bf16.efficiency": {
+      "value": 0.7401176912312427,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.bf16.avg_sm_clock": {
+      "value": 2426.313432835821,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8": {
+      "value": 81.94173018005235,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8.avg_power": {
+      "value": 63.61738562091503,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8.efficiency": {
+      "value": 1.2880398869002398,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8.avg_sm_clock": {
+      "value": 2097.3856209150326,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.nvfp4": {
+      "value": 32.39785917667797,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.nvfp4.avg_power": {
+      "value": 40.55510204081633,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.nvfp4.efficiency": {
+      "value": 0.7988602554635771,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.nvfp4.avg_sm_clock": {
+      "value": 2396.387755102041,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16_sparse": {
+      "value": 33.26466549987102,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16_sparse.avg_power": {
+      "value": 40.30777777777777,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16_sparse.efficiency": {
+      "value": 0.8252666689606065,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp16_sparse.avg_sm_clock": {
+      "value": 2423.2272727272725,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8_sparse": {
+      "value": 86.9967975321383,
+      "unit": "TFLOPS",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8_sparse.avg_power": {
+      "value": 63.051812080536905,
+      "unit": "W",
+      "higher_is_better": false,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8_sparse.efficiency": {
+      "value": 1.3797668086210775,
+      "unit": "TFLOPS/W",
+      "higher_is_better": true,
+      "note": ""
+    },
+    "tensorrt_rtx.fp8_sparse.avg_sm_clock": {
+      "value": 2126.2147651006712,
+      "unit": "MHz",
+      "higher_is_better": true,
+      "note": ""
+    }
+  },
+  "failures": [
+    "llm"
+  ]
+}

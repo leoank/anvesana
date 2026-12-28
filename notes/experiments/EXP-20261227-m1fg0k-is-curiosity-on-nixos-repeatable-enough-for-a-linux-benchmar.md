@@ -4,10 +4,10 @@ type: experiment
 schema_version: 1
 title: Is curiosity on NixOS repeatable enough for a Linux benchmark baseline, and where does it stand against Windows?
 asks: Is curiosity on NixOS repeatable enough for a Linux benchmark baseline, and where does it stand against Windows?                # what it asks; with found:, its line in lists
-found: null               # what came of it, written when it is concluded
+found: "Repeatable: three performance runs agree within every tolerance. GPU and tensor equal Windows, cuBLASLt 3-8 % lower, TensorRT for RTX 16-31 % higher"               # what came of it, written when it is concluded
 project: PRJ-0001
-status: planned           # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded           # planned | active | paused | concluded | abandoned
+outcome: positive             # null | positive | negative | inconclusive | infra
 influenced_by: [EXP-20261118-ejmvrd]
 created: 2026-12-27
 author: agent:claude
@@ -62,4 +62,22 @@ Listed from each run's `asks:` and `found:`; metric runs also land in
 results.tsv. Notes on the runs as a whole go here.
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+Draft by agent:claude, from [[RUN-20261227-m1fhdd]]. The installed curiosity is repeatable enough for a baseline.
+
+- **H1 holds.** No score fell outside its health tolerance between any two of the three performance runs. Tensor
+  and gpu scores agree within 1.1 %, cuBLASLt within 4 %. The least steady are CUTLASS NVFP4 (114.8, 106.8 and
+  104.1 TFLOPS, 9.3 % below the first against a tolerance of 10 %), full TensorRT (up to 8.1 %) and single 4K
+  reads (24.6 % in latency against 40 %): a small change in those says nothing.
+- **H2 holds.** GPU and tensor scores are within 2.1 % of November's.
+- **H3 holds only in direction.** Against Windows, cuBLASLt is 3-8 % lower (6-13 % predicted) and TensorRT for RTX
+  16-31 % higher (14-27 % predicted). On balanced cuBLASLt is 3-6 % above the first performance run (3-5 %).
+  GPU and tensor scores equal Windows within 1.4 %; the CPU's math is 4-10 % lower.
+- **H4 holds.** Single 4K reads are 6 % faster than on Windows, the other reads about half as fast, writes
+  284 MB/s in sequence and 85 a second at 4K. The causes of the slow writes were not separated here.
+- **LLM** (tok/s, pp512 / tg128): 20B 5,322 / 92.8, 120B 2,082 / 65.5, within 2.4 % of NixOS in November
+  (`2026-11-07_024217`). Windows with the same GPU reservation had 5,345 / 84.3 and 2,112 / 58.5, so decode is
+  10-12 % faster here. Balanced and performance differ by less than 3 %.
+
+One performance run lacks nothing: `bbaum-pc-7_2026-12-28_200902_linux_baseline-performance-3`, promoted to
+`baselines/bbaum-pc-7/linux.json` on 2026-12-28 at Ank's word. The success criteria asked for two complete runs; for LLM the second is the
+separate `performance-llm`, within 1.6 % of it.
