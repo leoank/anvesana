@@ -1,0 +1,128 @@
+[
+ {
+  "round": 0,
+  "file": "day-old",
+  "test": "4M x1",
+  "MB/s": 2178.187853,
+  "IOPS": 519.320453
+ },
+ {
+  "round": 0,
+  "file": "day-old",
+  "test": "1M x32",
+  "MB/s": 6304.715862,
+  "IOPS": 6012.645591
+ },
+ {
+  "round": 0,
+  "file": "day-old",
+  "test": "4K x1",
+  "MB/s": 12.009564,
+  "IOPS": 2932.022659
+ },
+ {
+  "round": 0,
+  "file": "fresh",
+  "test": "4M x1",
+  "MB/s": 2178.913674,
+  "IOPS": 519.493502
+ },
+ {
+  "round": 0,
+  "file": "fresh",
+  "test": "1M x32",
+  "MB/s": 6460.34478,
+  "IOPS": 6161.064892
+ },
+ {
+  "round": 0,
+  "file": "fresh",
+  "test": "4K x1",
+  "MB/s": 59.945458,
+  "IOPS": 14635.121626
+ },
+ {
+  "round": 1,
+  "file": "day-old",
+  "test": "4M x1",
+  "MB/s": 2018.185596,
+  "IOPS": 481.172942
+ },
+ {
+  "round": 1,
+  "file": "day-old",
+  "test": "1M x32",
+  "MB/s": 6461.335079,
+  "IOPS": 6162.009315
+ },
+ {
+  "round": 1,
+  "file": "day-old",
+  "test": "4K x1",
+  "MB/s": 18.382181,
+  "IOPS": 4487.837388
+ },
+ {
+  "round": 1,
+  "file": "fresh",
+  "test": "4M x1",
+  "MB/s": 2161.421814,
+  "IOPS": 515.323118
+ },
+ {
+  "round": 1,
+  "file": "fresh",
+  "test": "1M x32",
+  "MB/s": 6459.242113,
+  "IOPS": 6160.013307
+ },
+ {
+  "round": 1,
+  "file": "fresh",
+  "test": "4K x1",
+  "MB/s": 48.371289,
+  "IOPS": 11809.396868
+ },
+ {
+  "round": 2,
+  "file": "day-old",
+  "test": "4M x1",
+  "MB/s": 1995.823429,
+  "IOPS": 475.841386
+ },
+ {
+  "round": 2,
+  "file": "day-old",
+  "test": "1M x32",
+  "MB/s": 6445.689142,
+  "IOPS": 6147.088186
+ },
+ {
+  "round": 2,
+  "file": "day-old",
+  "test": "4K x1",
+  "MB/s": 20.732502,
+  "IOPS": 5061.646118
+ },
+ {
+  "round": 2,
+  "file": "fresh",
+  "test": "4M x1",
+  "MB/s": 2183.776532,
+  "IOPS": 520.652898
+ },
+ {
+  "round": 2,
+  "file": "fresh",
+  "test": "1M x32",
+  "MB/s": 6450.923298,
+  "IOPS": 6152.079867
+ },
+ {
+  "round": 2,
+  "file": "fresh",
+  "test": "4K x1",
+  "MB/s": 57.884491,
+  "IOPS": 14131.956015
+ }
+]

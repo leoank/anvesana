@@ -6,16 +6,27 @@
 set -euo pipefail
 fio=$1; here=$(cd "$(dirname "$0")" && pwd); out=$here/results.txt; tmp=/boot/fio.tmp
 [ "$(stat -f -c %a /boot)" -gt $(( 300 * 1024 * 1024 / $(stat -f -c %S /boot) )) ] || { echo "/boot has too little space" >&2; exit 1; }
-before=$(cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference)
-pref() { for f in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference; do echo "$1" > "$f"; done; }
-trap 'rm -f "$tmp"; pref "$before"; chown --reference="$here" "$out"' EXIT
-pref 0
+pp() { gdbus call --system --dest org.freedesktop.UPower.PowerProfiles \
+  --object-path /org/freedesktop/UPower/PowerProfiles --method "org.freedesktop.DBus.Properties.$1" \
+  org.freedesktop.UPower.PowerProfiles ActiveProfile "${@:2}"; }
+before=$(pp Get | grep -o "'[a-z-]*'" | tr -d "'")
+trap 'rm -f "$tmp"; pp Set "<\"$before\">" >/dev/null; [ ! -e "$out" ] || chown --reference="$here" "$out"; echo "power profile put back: $before"' EXIT
+raw=${RAW:-/dev/nvme0n1p7} crypt=${CRYPT:-/dev/mapper/cryptroot}
+
+# Trimmed blocks read back as zeros without touching the flash, far too fast: take 8 GiB that holds data.
+filled() { local i; for i in $(seq 0 31); do
+  [ "$(dd if="$raw" bs=4k skip=$(( ($1 * 1024 + i * 256) * 256 )) count=1 iflag=direct status=none | tr -d '\0' | wc -c)" -gt 0 ] || return 1
+done; }
+at=; for g in ${OFFSETS:-$(seq 10 10 400)}; do if filled "$g"; then at=$g; break; fi; done
+[ -n "$at" ] || { echo "no 8 GiB full of data found" >&2; exit 1; }
+pp Set "<'performance'>" >/dev/null; sleep 3
 t() { local l=$1; shift; printf '%-44s ' "$l"
   "$fio" --name=t --direct=1 --ioengine=libaio --group_reporting --time_based --runtime=4 --ramp_time=0.5 "$@" \
     | grep -E '^ +(read|write):' | sed 's/^ *//'; }
 {
-  for dev in /dev/mapper/cryptroot /dev/nvme0n1p7; do
-    r="--readonly --filename=$dev --offset=100g --size=8g"
+  echo "read at $at GiB"
+  for dev in "$crypt" "$raw"; do
+    r="--readonly --filename=$dev --offset=${at}g --size=8g"
     t "$dev read 4M x1"  $r --rw=read --bs=4m
     t "$dev read 1M x32" $r --rw=read --bs=1m --iodepth=32
     t "$dev read 4K x1"  $r --rw=randread --bs=4k

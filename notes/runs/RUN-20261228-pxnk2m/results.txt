@@ -1,0 +1,10 @@
+read at 10 GiB
+/dev/mapper/cryptroot read 4M x1             read: IOPS=524, BW=2096MiB/s (2198MB/s)(8388MiB/4001msec)
+/dev/mapper/cryptroot read 1M x32            read: IOPS=5327, BW=5327MiB/s (5586MB/s)(20.8GiB/4007msec)
+/dev/mapper/cryptroot read 4K x1             read: IOPS=5361, BW=20.9MiB/s (22.0MB/s)(83.8MiB/4001msec)
+/dev/nvme0n1p7 read 4M x1                    read: IOPS=838, BW=3353MiB/s (3516MB/s)(13.1GiB/4001msec)
+/dev/nvme0n1p7 read 1M x32                   read: IOPS=5327, BW=5327MiB/s (5586MB/s)(20.8GiB/4007msec)
+/dev/nvme0n1p7 read 4K x1                    read: IOPS=14.5k, BW=56.8MiB/s (59.5MB/s)(227MiB/4001msec)
+/boot write 4K x1, O_SYNC                    write: IOPS=867, BW=3468KiB/s (3551kB/s)(13.6MiB/4001msec); 0 zone resets
+/boot write 4K x1, no wait                   write: IOPS=65.8k, BW=257MiB/s (270MB/s)(1028MiB/4000msec); 0 zone resets
+/boot write 1M x32, no wait                  write: IOPS=4680, BW=4681MiB/s (4908MB/s)(18.3GiB/4007msec); 0 zone resets
