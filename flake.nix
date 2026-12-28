@@ -48,7 +48,7 @@
       pkgs = nixpkgs.legacyPackages.aarch64-linux;
       fhs = pkgs.buildFHSEnv {
         name = "anvesana-fhs";
-        targetPkgs = p: [ p.uv p.python312 p.gcc p.zlib p.stdenv.cc.cc.lib ];
+        targetPkgs = p: [ p.uv p.python312 p.gcc p.zlib p.stdenv.cc.cc.lib p.openssl ];  # openssl: llama-bench
         profile = ''
           export UV_PYTHON=${pkgs.python312}/bin/python3.12 UV_PYTHON_DOWNLOADS=never
           export LD_LIBRARY_PATH=/run/opengl-driver/lib
