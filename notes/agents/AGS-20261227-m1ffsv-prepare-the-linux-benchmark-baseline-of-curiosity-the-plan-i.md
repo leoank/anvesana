@@ -8,7 +8,7 @@ harness: claude-code
 session_id: 52c7d500-9084-4ea7-8194-408668ce534a
 host: curiosity
 started: 2026-12-27T18:14+00:00
-active: 2026-12-28T18:27+00:00
+active: 2026-12-28T20:06+00:00
 finished: null
 created_entities: [EXP-20261227-m1fg0k, RUN-20261227-m1fhdd, EXP-20261227-m3mc8h, RUN-20261227-m3mdym]
 edited_entities: []
