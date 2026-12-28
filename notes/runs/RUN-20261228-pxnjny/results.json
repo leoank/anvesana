@@ -1,0 +1,110 @@
+[
+ {
+  "test": "fill 4 GiB, 1M x32",
+  "MB/s": 4994.148018,
+  "IOPS": 4762.790698,
+  "ms": 6.571272422363
+ },
+ {
+  "test": "performance: read 4M x1 (disk test)",
+  "MB/s": 2221.870184,
+  "IOPS": 529.735132,
+  "ms": 1.6536883985850002
+ },
+ {
+  "test": "performance: read 1M x32",
+  "MB/s": 6492.481054,
+  "IOPS": 6191.712431,
+  "ms": 5.0710644922590005
+ },
+ {
+  "test": "performance: read 4K x1 (disk test)",
+  "MB/s": 47.927602,
+  "IOPS": 11701.074731,
+  "ms": 0.079784155203
+ },
+ {
+  "test": "balanced: read 4M x1 (disk test)",
+  "MB/s": 782.699247,
+  "IOPS": 186.610042,
+  "ms": 4.5893066318610005
+ },
+ {
+  "test": "balanced: read 1M x32",
+  "MB/s": 6438.597001,
+  "IOPS": 6140.324594,
+  "ms": 5.102128274357001
+ },
+ {
+  "test": "balanced: read 4K x1 (disk test)",
+  "MB/s": 7.045406,
+  "IOPS": 1720.069983,
+  "ms": 0.516369895815
+ },
+ {
+  "test": "read 1M x32, 4 jobs",
+  "MB/s": 6475.823876,
+  "IOPS": 6175.826909,
+  "ms": 20.534837962389
+ },
+ {
+  "test": "read 1M x32, ordinary directory (checksums)",
+  "MB/s": 6499.600299,
+  "IOPS": 6198.501873,
+  "ms": 5.064955368943
+ },
+ {
+  "test": "read 4K x32, 8 jobs",
+  "MB/s": 1551.062346,
+  "IOPS": 378677.330667,
+  "ms": 0.654463840568
+ },
+ {
+  "test": "write 4M x1, O_SYNC (disk test)",
+  "MB/s": 550.227286,
+  "IOPS": 131.184408,
+  "ms": 7.1711359847619995
+ },
+ {
+  "test": "write 4M x1, no wait",
+  "MB/s": 2275.889523,
+  "IOPS": 542.614346,
+  "ms": 1.46230194795
+ },
+ {
+  "test": "write 1M x32, no wait",
+  "MB/s": 5032.431896,
+  "IOPS": 4799.301048,
+  "ms": 6.576844253302999
+ },
+ {
+  "test": "write 1M x32, no wait, ordinary directory",
+  "MB/s": 524.943196,
+  "IOPS": 500.624844,
+  "ms": 61.32409987319
+ },
+ {
+  "test": "write 4K x1, O_SYNC (disk test)",
+  "MB/s": 0.68676,
+  "IOPS": 167.666167,
+  "ms": 5.884794450075
+ },
+ {
+  "test": "write 4K x1, O_DSYNC",
+  "MB/s": 0.838841,
+  "IOPS": 204.795205,
+  "ms": 4.789529756098
+ },
+ {
+  "test": "write 4K x1, no wait",
+  "MB/s": 50.403015,
+  "IOPS": 12305.423644,
+  "ms": 0.067751962627
+ },
+ {
+  "test": "write 4K x32, 8 jobs, no wait",
+  "MB/s": 1119.533748,
+  "IOPS": 273323.669083,
+  "ms": 0.908958624541
+ }
+]
