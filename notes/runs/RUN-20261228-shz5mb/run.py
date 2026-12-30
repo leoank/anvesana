@@ -5,11 +5,13 @@ a hang the last line of results.jsonl says which sleep it was and how it began.
 On curiosity, in the GNOME session, from the repo root, work saved, charger out, no external display:
   notes/runs/RUN-20261228-shz5mb/run.py lid      10 short sleeps: you close and open the lid; about 10 min
   notes/runs/RUN-20261228-shz5mb/run.py night    one sleep by the lid, for as long as you like (8 h or more)
+  notes/runs/RUN-20261228-shz5mb/run.py button   5 short sleeps: you press the power button while it wakes; about 5 min
   notes/runs/RUN-20261228-shz5mb/run.py timer    30 sleeps of 60 s, lid open, woken by a timer; about 45 min
 It asks for sudo itself. Ctrl+C stops it. Each kind writes results.jsonl in its own run's directory."""
 import json, os, pathlib, subprocess, sys, time
 
-KINDS = {"lid": ("RUN-20261228-shz5mb", 10), "night": ("RUN-20261228-shz5ww", 1), "timer": ("RUN-20261228-shz64x", 30)}
+KINDS = {"lid": ("RUN-20261228-shz5mb", 10), "night": ("RUN-20261228-shz5ww", 1), "timer": ("RUN-20261228-shz64x", 30),
+         "button": ("RUN-20261230-rfxfdx", 5)}
 SECS = 60       # asleep, in the timer kind
 GAP = 15        # awake between sleeps
 SYS = pathlib.Path("/sys")
@@ -83,6 +85,9 @@ try:
             subprocess.run(["systemctl", "suspend"], check=True)
         elif kind == "lid":
             print(f"{i}/{count}: close the lid, wait 20 s, open it. When the lock screen shows, unlock and look here.", flush=True)
+        elif kind == "button":
+            print(f"{i}/{count}: close the lid, wait 20 s, open it and press the power button at once, as when it hung. "
+                  "When the lock screen shows, unlock and look here.", flush=True)
         else:
             print("Close the lid now. Open it in the morning, then unlock and look here.", flush=True)
         while (b := state())["ok"] + b["fail"] == a["ok"] + a["fail"]:

@@ -61,6 +61,8 @@ On battery, as when it failed, each step written to disk before the next.
 1. [[RUN-20261228-shz5mb]]: 10 short sleeps by the lid, about 10 minutes.
 2. [[RUN-20261228-shz5ww]]: a night by the lid in the same boot, 8 h or more; repeated on other nights if it wakes.
 3. [[RUN-20261228-shz64x]]: 30 sleeps of 60 s woken by a timer, about 45 minutes.
+4. [[RUN-20261230-rfxfdx]], first now: 5 short sleeps by the lid, the power button pressed while it wakes, with GNOME's
+   action for the button set to "nothing". Answers H4.
 
 After a hang: wait 30 s with the lid open; press the power button briefly; if nothing, hold it until the laptop is off,
 wait 30 s, start. Then read the last line of `results.jsonl`, the journal of the new boot (the firmware's error record)
