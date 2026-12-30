@@ -413,6 +413,26 @@ in
         echo "system idle state disabled for suspend-to-idle"
       '';
     };
+    # What each sleep did, in the journal: journalctl -t n1x-sleep-log. Some sleeps still leave the
+    # system idle state twice a second at ~20 W, and nothing said so (2026-12-30, EXP-20261230-rfxeyn).
+    systemd.services.n1x-sleep-log = lib.mkIf cfg.s2idleSystemState {
+      description = "Record what each sleep did (n1x-sleep-log)";
+      wantedBy = [ "sleep.target" ];
+      before = [ "sleep.target" ];
+      unitConfig = {
+        ConditionPathExists = "/sys/kernel/debug/pm_genpd/ACPI0010:65536/idle_states";
+        StopWhenUnneeded = true;                 # stops, and so runs ExecStop, once awake again
+      };
+      path = [ config.systemd.package ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        SyslogIdentifier = "n1x-sleep-log";
+        TimeoutStartSec = 10;
+        ExecStart = "-${pkgs.python3}/bin/python3 ${./n1x-sleep-log.py} before";   # never holds up a sleep
+        ExecStop = "-${pkgs.python3}/bin/python3 ${./n1x-sleep-log.py} after";
+      };
+    };
     services.logind.settings.Login = {
       IdleAction = "ignore";
       HandleLidSwitch = "ignore";
