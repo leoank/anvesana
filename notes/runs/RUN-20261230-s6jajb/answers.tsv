@@ -1,0 +1,9 @@
+from	to	dark
+60.000+vrr bt2100	120.000+vrr bt2100	y
+120.000+vrr bt2100	60.000+vrr bt2100	y
+60.000+vrr bt2100	120.000 bt2100	y
+120.000 bt2100	120.000+vrr bt2100	n
+120.000+vrr bt2100	120.000 bt2100	n
+120.000 bt2100	60.000+vrr bt2100	y
+60.000+vrr bt2100	60.000+vrr default	y
+60.000+vrr default	60.000+vrr bt2100	y
