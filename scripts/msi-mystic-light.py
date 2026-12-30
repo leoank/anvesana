@@ -1,4 +1,4 @@
-"""Drive the MSI "Mystic Light" keyboard RGB controller (USB HID 1462:1609) on Windows.
+"""Drive the MSI "Mystic Light" keyboard RGB controller (USB HID 1462:1609) on Windows, or on Linux as root.
 
 Protocol decoded from MSI Center S's API_MysticLight.dll and verified on bbaum-pc-7; see
 docs/n1x-bringup-log.md. Every command is HID feature report 2 (64 bytes), then feature
@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import pathlib
 import struct
 import sys
 import time
@@ -45,9 +46,14 @@ class _IFACE(ctypes.Structure):
 
 class Controller:
     def __init__(self, verbose: bool = False):
-        if sys.platform != "win32":
-            raise SystemExit("Windows only; on Linux use hidraw (HIDIOCSFEATURE / HIDIOCGFEATURE) with the same bytes")
         self.verbose = verbose
+        if sys.platform == "linux":
+            nodes = [n for n in pathlib.Path("/sys/class/hidraw").glob("*")
+                     if ":00001462:00001609" in (n / "device/uevent").read_text()]
+            if not nodes:
+                raise SystemExit("MSI Mystic Light controller (1462:1609) not found")
+            self.file = open(f"/dev/{nodes[0].name}", "r+b", buffering=0)
+            return
         self.hid, self.k32 = ctypes.WinDLL("hid"), ctypes.WinDLL("kernel32", use_last_error=True)
         self.k32.CreateFileW.restype = ctypes.c_void_p
         self.k32.CreateFileW.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p,
@@ -89,6 +95,8 @@ class Controller:
         raise SystemExit("MSI Mystic Light controller (1462:1609) not found")
 
     def close(self):
+        if sys.platform == "linux":
+            return self.file.close()
         self.k32.CloseHandle(self.handle)
 
     def command(self, *payload: int) -> bytes:
@@ -96,7 +104,11 @@ class Controller:
             raise ValueError("refusing to send save-to-flash (02 a0)")
         out = (ctypes.c_ubyte * 64)(*payload)
         reply = (ctypes.c_ubyte * 64)(1)
-        if not self.hid.HidD_SetFeature(self.handle, out, 64) or not self.hid.HidD_GetFeature(self.handle, reply, 64):
+        if sys.platform == "linux":
+            import fcntl
+            fcntl.ioctl(self.file, 0xC0404806, out)    # HIDIOCSFEATURE(64)
+            fcntl.ioctl(self.file, 0xC0404807, reply)  # HIDIOCGFEATURE(64)
+        elif not self.hid.HidD_SetFeature(self.handle, out, 64) or not self.hid.HidD_GetFeature(self.handle, reply, 64):
             raise SystemExit(f"HID transfer failed (Windows error {ctypes.get_last_error()})")
         if self.verbose:
             print(f"  sent {bytes(out)[:16].hex(' ')} ...  reply {bytes(reply)[:16].hex(' ')} ...")
