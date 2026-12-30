@@ -1,0 +1,12 @@
+{"at": "2026-12-30 22:42:31", "kind": "button", "step": "start", "boot": "3420abfa-b04d-4a58-ab02-538d33131c6c", "count": 5, "slept": 35552.299583088, "deep": 25946, "ok": 3, "fail": 0, "mAh": 6411.0, "battery": 100}
+{"at": "2026-12-30 22:42:31", "kind": "button", "step": "before", "n": 1, "slept": 35552.29958296, "deep": 25946, "ok": 3, "fail": 0, "mAh": 6411.0, "battery": 100}
+{"at": "2026-12-30 22:43:06", "kind": "button", "step": "awake", "n": 1, "asleep_s": 21.8, "deep_entries": 1, "failed": 0, "used_mAh": 26.0, "battery": 100, "kernel_errors": []}
+{"at": "2026-12-30 22:43:07", "kind": "button", "step": "before", "n": 2, "slept": 35574.10315840001, "deep": 25947, "ok": 4, "fail": 0, "mAh": 6385.0, "battery": 100}
+{"at": "2026-12-30 22:44:00", "kind": "button", "step": "awake", "n": 2, "asleep_s": 32.8, "deep_entries": 1, "failed": 0, "used_mAh": 0.0, "battery": 100, "kernel_errors": ["spi_hid_acpi spi-MSFW1111:00: HID not ready"]}
+{"at": "2026-12-30 22:44:01", "kind": "button", "step": "before", "n": 3, "slept": 35606.8844796, "deep": 25948, "ok": 5, "fail": 0, "mAh": 6385.0, "battery": 100}
+{"at": "2026-12-30 22:44:41", "kind": "button", "step": "awake", "n": 3, "asleep_s": 23.2, "deep_entries": 1, "failed": 0, "used_mAh": 0.0, "battery": 100, "kernel_errors": []}
+{"at": "2026-12-30 22:44:42", "kind": "button", "step": "before", "n": 4, "slept": 35630.03884827201, "deep": 25949, "ok": 6, "fail": 0, "mAh": 6385.0, "battery": 100}
+{"at": "2026-12-30 22:45:17", "kind": "button", "step": "awake", "n": 4, "asleep_s": 20.1, "deep_entries": 1, "failed": 0, "used_mAh": 0.0, "battery": 100, "kernel_errors": ["mtk-soundwire NVDA9100:00: [0]control bus clash 0x80002400"]}
+{"at": "2026-12-30 22:45:18", "kind": "button", "step": "before", "n": 5, "slept": 35650.187977904, "deep": 25950, "ok": 7, "fail": 0, "mAh": 6385.0, "battery": 100}
+{"at": "2026-12-30 22:46:04", "kind": "button", "step": "awake", "n": 5, "asleep_s": 29.2, "deep_entries": 1, "failed": 0, "used_mAh": 0.0, "battery": 100, "kernel_errors": ["mtk-soundwire NVDA9100:00: [0]control bus clash 0x80000400"]}
+{"at": "2026-12-30 22:46:04", "kind": "button", "step": "end", "done": 5}
