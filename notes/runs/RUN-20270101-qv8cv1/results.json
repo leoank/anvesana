@@ -1,0 +1,30 @@
+[
+ {
+  "mouse": true,
+  "asleep_s": 74,
+  "entries": 141,
+  "per_s": 1.9054054054054055,
+  "w": 13.27
+ },
+ {
+  "mouse": false,
+  "asleep_s": 66,
+  "entries": 127,
+  "per_s": 1.9242424242424243,
+  "w": 13.16
+ },
+ {
+  "mouse": true,
+  "asleep_s": 148,
+  "entries": 289,
+  "per_s": 1.9527027027027026,
+  "w": 15.33
+ },
+ {
+  "mouse": false,
+  "asleep_s": 172,
+  "entries": 335,
+  "per_s": 1.947674418604651,
+  "w": 14.53
+ }
+]

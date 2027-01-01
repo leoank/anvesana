@@ -37,11 +37,23 @@ differs in a bad sleep?
   sleep without it was bad. If true, sleeps with it in enter the deepest state about twice a second and sleeps with
   it out once. The two good sleeps with it in began within 10 s of a wake, which this does not explain yet.
 
+  As put, H5 is false: plugged in is not enough ([[RUN-20270101-qgmcm3]]).
+- H6 (added 2027-01-01): what the receiver is for. In the four bad sleeps the lid was closed on a desktop in use; in the
+  two good ones with the receiver in the machine had woken by itself after an hour or more, so the mouse was idle, as it was
+  in the test. If true, moving the mouse up to the sleep makes it bad and switching it off makes it good. Against it: the
+  bad sleeps stayed bad for hours, so the state would have to be fixed as the sleep begins.
+
+  [[RUN-20270101-qv8cv1]]: the mouse in use makes it bad, but switching it off 30 s before does not make it good. So
+  (H7) the receiver stays in another state once its mouse has been used, until it is plugged in again or the machine
+  wakes with the mouse idle. If true, unplugging it logically before each sleep makes them all good.
+
 ## Plan
 1. n1x-sleep-log (`nix/n1x-sleep-log.py`, a service in `nixosModules.n1x`): before and after every sleep, the entries into
    the deepest state, the battery, the PCI and USB devices' states and the interrupts.
 2. [[RUN-20261230-rfxfst]]: use the laptop as usual until a bad sleep, then compare it with the good ones.
 3. [[RUN-20270101-qgmcm3]]: four short sleeps, the receiver out, in, out, in. Answers H5.
+4. [[RUN-20270101-qv8cv1]]: four short sleeps with the receiver in, the mouse in use, off, in use, off. Answers H6.
+5. [[RUN-20270101-r5krya]]: six short sleeps, the mouse used before each, with two ways around it. Answers H7.
 
 ## Success criteria
 A difference that every bad sleep has and no good one does, then a change that removes it.

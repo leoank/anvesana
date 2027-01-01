@@ -1,0 +1,30 @@
+[
+ {
+  "receiver": false,
+  "asleep_s": 79,
+  "entries": 1,
+  "per_s": 0.012658227848101266,
+  "w": 0.7
+ },
+ {
+  "receiver": true,
+  "asleep_s": 50,
+  "entries": 1,
+  "per_s": 0.02,
+  "w": 1.09
+ },
+ {
+  "receiver": false,
+  "asleep_s": 96,
+  "entries": 1,
+  "per_s": 0.010416666666666666,
+  "w": 1.13
+ },
+ {
+  "receiver": true,
+  "asleep_s": 63,
+  "entries": 1,
+  "per_s": 0.015873015873015872,
+  "w": 1.74
+ }
+]

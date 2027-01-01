@@ -62,6 +62,12 @@ of 2026-12-26 18:46 also has no end in the journal, but that was the forced powe
   pressed then and nothing happened, which does not say whether it was hung already. So the setting is not enough, or not the cause. The receiver of [[EXP-20261230-rfxeyn]] was out for the first two
   and in for the third.
 
+  The lengths, raised by Ank on 2027-01-01: the three that hung were opened after about 11, 12 and 9.5 h; every sleep up to
+  7.4 h woke, among them four of 4 h and more. That fits H2, length. Linux asks the firmware for one state and sees one
+  entry, so it cannot say whether the firmware goes deeper by itself later on; the battery used in the hung sleeps (about
+  0.3 to 0.5 W) shows no second, lower level. When in the sleep it hangs is not known.
+  A way to test it and to get round it: wake by the timer for some seconds every few hours through a night.
+
 ## Plan
 On battery, as when it failed, each step written to disk before the next.
 1. [[RUN-20261228-shz5mb]]: 10 short sleeps by the lid, about 10 minutes.
