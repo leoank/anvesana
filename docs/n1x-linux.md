@@ -100,7 +100,7 @@ SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
 - Pen strokes skip and need force (likely libinput's tip threshold; `sudo n1x-pen record` to
   check).
 - `nvidia_drm vblank=1` stalls GNOME (kept as a boot entry to retest).
-- After resume mutter restores fixed 120 Hz; `n1x-display-power` switches again ~3 s later.
+- After resume mutter used to restore fixed 120 Hz and `n1x-display-power` switched again; `/etc/xdg/monitors.xml` now stores the battery's mode (60 Hz VRR, HDR), so only AC still switches.
 - Not tested yet: HDMI, camera capture, the microphones, the headphone jack, and tablet mode after a
   suspend ([[EXP-20261226-taxbtq]]).
 

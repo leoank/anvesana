@@ -156,6 +156,38 @@ in
       RestartSec = 10;
     };
   };
+  # The mode mutter starts the panel in, where the user's own monitors.xml has none for the panel alone:
+  # the battery's, so that n1x-display-power has nothing to change at the login screen, after the login
+  # and on a wake. Each change between 60 and 120 Hz, or of HDR, darkens the panel for a moment; on AC
+  # one is left. 60 Hz saves 1.6 W on battery (2026-12-30, EXP-20261230-s6j9t6).
+  environment.etc."xdg/monitors.xml".text = ''
+    <monitors version="2">
+      <configuration>
+        <layoutmode>logical</layoutmode>
+        <logicalmonitor>
+          <x>0</x>
+          <y>0</y>
+          <scale>2</scale>
+          <primary>yes</primary>
+          <monitor>
+            <monitorspec>
+              <connector>eDP-1</connector>
+              <vendor>SDC</vendor>
+              <product>ATNA60HC04-0 </product>
+              <serial>0x00000000</serial>
+            </monitorspec>
+            <mode>
+              <width>3840</width>
+              <height>2400</height>
+              <rate>60.000</rate>
+              <ratemode>variable</ratemode>
+            </mode>
+            ${lib.optionalString config.n1x.hdr "<colormode>bt2100</colormode>"}
+          </monitor>
+        </logicalmonitor>
+      </configuration>
+    </monitors>
+  '';
   systemd.user.services.n1x-display-power = {
     description = "Refresh rate by power source (120 Hz AC, 60 Hz battery, VRR when offered)";
     wantedBy = [ "graphical-session.target" ];
