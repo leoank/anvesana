@@ -44,8 +44,10 @@ directories is read too, before the user's.
 2. [[RUN-20261230-s8jkg9]], added after that: what 60 Hz saves on battery, which was never measured. If it is under
    0.3 W (about 3 % of an idle desktop's 9 W), 120 Hz stays on battery too and no change of rate is left anywhere; else
    the stored mode is 60 Hz, and a wake or login on the charger, and the charger itself, still darken it once.
-3. The stored mode in Ank's `monitors.xml`, kept aside first: log out and in, then a sleep by the lid. Answers H2.
-4. The same as `/etc/xdg/monitors.xml` from `nixosModules.n1x-desktop`, and a restart. Answers H3.
+   It is 1.56 W, so 60 Hz stays and is the mode to store.
+3. [[RUN-20261230-shvs3m]]: the stored mode in Ank's `monitors.xml`, kept aside first: log out and in, then a sleep by the lid. Answers H2.
+   H2 holds.
+4. [[RUN-20270101-q2v0xv]]: the same as `/etc/xdg/monitors.xml` from `nixosModules.n1x-desktop`, and a restart. Answers H3.
 
 ## Success criteria
 No dark moment after the picture first comes on: at the login screen, after the login and on a wake, on battery at least.

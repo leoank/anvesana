@@ -10,7 +10,7 @@ host: curiosity
 started: 2026-12-30T22:56+00:00
 active: 2026-12-30T23:13+00:00
 finished: null
-created_entities: [EXP-20261230-s6j9t6, RUN-20261230-s6jajb, RUN-20261230-s8jkg9]
+created_entities: [EXP-20261230-s6j9t6, RUN-20261230-s6jajb, RUN-20261230-s8jkg9, RUN-20261230-shvs3m, RUN-20270101-q2v0xv]
 edited_entities: [PHS-20261222-ffbyee]
 outcome: pending          # done | failed | aborted | pending
 created: 2026-12-30
@@ -24,3 +24,6 @@ Ank: start the experiment on the screen going dark on wakes and at login ([[PHS-
 ## What happened
 
 Read how mutter picks a mode and wrote the first run, for Ank to watch. Mutter accepts all its modes; no switch was made.
+
+The answers reversed my prediction, and 60 Hz proved worth 1.6 W, so it is the mode stored. On Ank's go-ahead I added it to
+`~/.config/monitors.xml`, the old file kept beside it.
