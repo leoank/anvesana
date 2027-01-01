@@ -33,10 +33,15 @@ differs in a bad sleep?
 - H3: something else interrupts it (USB, Bluetooth, the embedded controller). If true, the PCI states are the same and one
   interrupt's count grows with the entries.
 
+- H5 (added 2027-01-01, from [[RUN-20261230-rfxfst]]): the Logitech receiver. All four bad sleeps had it plugged in and no
+  sleep without it was bad. If true, sleeps with it in enter the deepest state about twice a second and sleeps with
+  it out once. The two good sleeps with it in began within 10 s of a wake, which this does not explain yet.
+
 ## Plan
 1. n1x-sleep-log (`nix/n1x-sleep-log.py`, a service in `nixosModules.n1x`): before and after every sleep, the entries into
    the deepest state, the battery, the PCI and USB devices' states and the interrupts.
 2. [[RUN-20261230-rfxfst]]: use the laptop as usual until a bad sleep, then compare it with the good ones.
+3. [[RUN-20270101-qgmcm3]]: four short sleeps, the receiver out, in, out, in. Answers H5.
 
 ## Success criteria
 A difference that every bad sleep has and no good one does, then a change that removes it.

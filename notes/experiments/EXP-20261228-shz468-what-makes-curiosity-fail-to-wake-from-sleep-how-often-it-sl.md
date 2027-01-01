@@ -56,6 +56,12 @@ of 2026-12-26 18:46 also has no end in the journal, but that was the forced powe
   wakes every time once GNOME's action is "nothing", with the same presses; if it still hangs, the press does its
   harm below GNOME. The journal of a failed wake cannot show the press.
 
+  2027-01-01: a third failed wake, the sleep of 2026-12-31 09:16, with the action already "nothing" for a day. It began
+  10 s after the machine had woken itself at 9 % of battery, and never ended; the next start, 18:49, had the same firmware
+  error record (BERT, same bytes) and dead GPU as after the first. Ank thinks the button was
+  pressed then and nothing happened, which does not say whether it was hung already. So the setting is not enough, or not the cause. The receiver of [[EXP-20261230-rfxeyn]] was out for the first two
+  and in for the third.
+
 ## Plan
 On battery, as when it failed, each step written to disk before the next.
 1. [[RUN-20261228-shz5mb]]: 10 short sleeps by the lid, about 10 minutes.

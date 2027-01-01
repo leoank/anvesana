@@ -1,0 +1,57 @@
+2026-12-30T07:50:34+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-30T11:30:38+00:00 curiosity kernel: PM: suspend exit
+2026-12-30T11:30:47+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-30T17:31:21+00:00 curiosity kernel: PM: suspend exit
+2026-12-30T22:42:37+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-30T22:43:01+00:00 curiosity kernel: PM: suspend exit
+2026-12-30T22:43:20+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-30T22:43:55+00:00 curiosity kernel: PM: suspend exit
+2026-12-30T22:44:11+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-30T22:44:36+00:00 curiosity kernel: PM: suspend exit
+2026-12-30T22:44:50+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-30T22:45:12+00:00 curiosity kernel: PM: suspend exit
+2026-12-30T22:45:28+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-30T22:45:59+00:00 curiosity kernel: PM: suspend exit
+2026-12-30T23:54:13+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-30T23:54:33+00:00 curiosity kernel: PM: suspend exit
+2026-12-31T00:16:37+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-31T00:23:07+00:00 curiosity kernel: PM: suspend exit
+2026-12-31T00:48:18+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-31T01:27:09+00:00 curiosity kernel: PM: suspend exit
+2026-12-31T02:16:59+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-31T06:16:17+00:00 curiosity kernel: PM: suspend exit
+2026-12-31T08:09:05+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2026-12-31T09:16:27+00:00 curiosity kernel: PM: suspend exit
+2026-12-31T09:16:37+00:00 curiosity kernel: PM: suspend entry (s2idle)
+-- Boot b8fbf752b18b4e3d852736727fdbe4cf --
+2026-12-31T18:49:52+00:00 curiosity kernel: pci 0007:01:00.0: ASPM: Link Capabilities L0s treated as unsupported to avoid device defect
+2026-12-31T18:49:52+00:00 curiosity kernel: PM: genpd: Disabling unused power domains
+-- Boot 696d685afc4c490db9b9d5d8d3690ed7 --
+2026-12-31T18:58:33+00:00 curiosity kernel: pci 0007:01:00.0: ASPM: Link Capabilities L0s treated as unsupported to avoid device defect
+2026-12-31T18:58:33+00:00 curiosity kernel: PM: genpd: Disabling unused power domains
+2027-01-01T12:22:30+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2027-01-01T13:28:01+00:00 curiosity kernel: PM: suspend exit
+2027-01-01T13:28:07+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2027-01-01T20:50:39+00:00 curiosity kernel: PM: suspend exit
+2027-01-01T21:15:03+00:00 curiosity kernel: PM: suspend entry (s2idle)
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: suspend of devices complete after 377.892 msecs
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: start suspend of devices complete after 379.540 msecs
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: late suspend of devices complete after 88.406 msecs
+2027-01-01T21:22:19+00:00 curiosity kernel: mt7925e 0006:01:00.0: PCI PM: Suspend power state: D3hot
+2027-01-01T21:22:19+00:00 curiosity kernel: nvidia 000f:01:00.0: PCI PM: Suspend power state: D3hot
+2027-01-01T21:22:19+00:00 curiosity kernel: pcieport 000c:00:00.0: PCI PM: Suspend power state: D3cold
+2027-01-01T21:22:19+00:00 curiosity kernel: pcieport 000b:00:00.0: PCI PM: Suspend power state: D3cold
+2027-01-01T21:22:19+00:00 curiosity kernel: pcieport 0006:00:00.0: PCI PM: Suspend power state: D3cold
+2027-01-01T21:22:19+00:00 curiosity kernel: rtsx_pci 0007:01:00.0: PCI PM: Suspend power state: D3hot
+2027-01-01T21:22:19+00:00 curiosity kernel: pcieport 000f:00:00.0: PCI PM: Suspend power state: D3cold
+2027-01-01T21:22:19+00:00 curiosity kernel: nvme 0000:01:00.0: PCI PM: Suspend power state: D3hot
+2027-01-01T21:22:19+00:00 curiosity kernel: pcieport 0007:00:00.0: PCI PM: Suspend power state: D3cold
+2027-01-01T21:22:19+00:00 curiosity kernel: pcieport 0000:00:00.0: PCI PM: Suspend power state: D3hot
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: noirq suspend of devices complete after 33.117 msecs
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: suspend-to-idle
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: Triggering wakeup from IRQ 70
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: resume from suspend-to-idle
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: noirq resume of devices complete after 171.724 msecs
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: early resume of devices complete after 2.699 msecs
+2027-01-01T21:22:19+00:00 curiosity kernel: PM: resume of devices complete after 390.070 msecs
+2027-01-01T21:22:20+00:00 curiosity kernel: PM: suspend exit
