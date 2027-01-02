@@ -47,6 +47,9 @@ differs in a bad sleep?
   (H7) the receiver stays in another state once its mouse has been used, until it is plugged in again or the machine
   wakes with the mouse idle. If true, unplugging it logically before each sleep makes them all good.
 
+  [[RUN-20270101-r5krya]]: it does, and so does only taking away the receiver's right to wake the laptop
+  (`power/wakeup`). The latter is now a udev rule in `nixosModules.n1x`; left: a long sleep with it deployed.
+
 ## Plan
 1. n1x-sleep-log (`nix/n1x-sleep-log.py`, a service in `nixosModules.n1x`): before and after every sleep, the entries into
    the deepest state, the battery, the PCI and USB devices' states and the interrupts.
