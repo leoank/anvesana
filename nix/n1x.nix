@@ -237,6 +237,10 @@ in
     # set interval; the hub accepts it while the sensor is off (2026-11-13, AGS-20261112-szs9zf).
     services.udev.extraRules = ''
       ACTION=="add", SUBSYSTEM=="iio", DEVPATH=="*/spi-MSFW1111:00/*", ATTR{name}=="accel_3d", ATTR{in_accel_hysteresis}="0"
+      # The Logitech Bolt receiver may not wake the laptop: allowed to, and once its mouse has been used, it
+      # takes the chip out of its deepest state twice a second in every sleep, 13-20 W (RUN-20270101-r5krya).
+      # "bind" comes after usbhid has switched waking on; "add" and "change" are for one already plugged in.
+      ACTION=="add|bind|change", SUBSYSTEM=="hid", KERNEL=="0003:046D:C548.*", RUN+="${pkgs.bash}/bin/sh -c 'echo disabled > /sys%p/../../power/wakeup'"
     '';
     # Suspend: the firmware offers "deep" (PSCI system suspend) and Linux picks it by default, but
     # Windows on this machine only uses Modern Standby (s2idle-like), so deep is the untested path.

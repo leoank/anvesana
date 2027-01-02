@@ -44,6 +44,11 @@ SPARKDATA drive under `bootlogs/bbaum-pc-7/`.
   link, and `nvme.quirks` shuts the SSD down for the sleep, which the nvme driver stops doing by
   itself once a link state is on. With another SSD, set `n1x.ssd`. `n1x.s2idleSystemState = false`
   is the way back: about 6 W ([[EXP-20261226-sm9r30]], [[EXP-20261203-qedsce]]).
+- A USB receiver can spoil the sleep too: a Logitech Bolt receiver (046d:c548) that may wake the
+  laptop, once its mouse has been used, brings back the two exits a second (13-20 W). A udev rule in
+  `nixosModules.n1x` takes that right away, so its mouse and keyboard no longer wake the laptop
+  ([[RUN-20270101-r5krya]]). Other receivers are not tested; `journalctl -t n1x-sleep-log` says
+  `BAD SLEEP` after such a sleep.
 - After a sleep in the deepest state the firmware refuses every write to an EFI variable until a
   restart, with nothing in the kernel log: `bootctl set-oneshot` (so `try-system`), `systemctl reboot
   --firmware-setup` and BIOS updates started from Linux need a restart first. Removing a variable
