@@ -4,10 +4,10 @@ type: experiment
 schema_version: 1
 title: Which mode does GNOME start curiosity's panel in, and can it be 60 or 120 Hz with variable refresh from the start?
 asks: Which mode does GNOME start curiosity's panel in, and can it be 60 or 120 Hz with variable refresh from the start?                # what it asks; with found:, its line in lists
-found: null               # what came of it, written when it is concluded
+found: "in 120 Hz, fixed; with 60 Hz, variable refresh and HDR stored for the panel alone it starts, logs in and wakes in that mode"               # what came of it, written when it is concluded
 project: PRJ-0001
-status: active           # planned | active | paused | concluded | abandoned
-outcome: null             # null | positive | negative | inconclusive | infra
+status: concluded           # planned | active | paused | concluded | abandoned
+outcome: positive             # null | positive | negative | inconclusive | infra
 review: pending
 influenced_by: []
 created: 2026-12-30
@@ -57,4 +57,15 @@ Listed from each run's `asks:` and `found:`; metric runs also land in
 results.tsv. Notes on the runs as a whole go here.
 
 ## Conclusion
-Written when status becomes `concluded`; an agent's draft waits for a human to approve it.
+Draft, for Ank to approve.
+
+With nothing stored for the panel alone GNOME starts it at 120 Hz fixed, and n1x-display-power changed that a second or two
+later. It is going between 60 and 120 Hz, or switching HDR, that darkens the panel; variable refresh on or off does not
+([[RUN-20261230-s6jajb]], H1 false). 60 Hz saves 1.56 W on battery ([[RUN-20261230-s8jkg9]]), so that is the mode to store.
+
+Stored in Ank's own `monitors.xml`, GNOME logged in and woke in it and Ank saw no dark moment ([[RUN-20261230-shvs3m]], H2).
+Stored in `/etc/xdg/monitors.xml`, from `nixosModules.n1x-desktop` and live on curiosity, the login screen starts in it too
+([[RUN-20270101-q2v0xv]], H3, from the journal only).
+
+Left as it is: on the charger the screen still goes dark once at each of those moments, and when the charger goes in or
+out, because the rate goes to 120 Hz.

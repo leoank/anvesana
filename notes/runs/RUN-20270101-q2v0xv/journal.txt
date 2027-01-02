@@ -1,0 +1,2 @@
+2027-01-02T00:42:27+00:00 curiosity systemd[1864]: Started Refresh rate by power source (120 Hz AC, 60 Hz battery, VRR when offered).
+2027-01-02T00:42:45+00:00 curiosity systemd[2642]: Started Refresh rate by power source (120 Hz AC, 60 Hz battery, VRR when offered).

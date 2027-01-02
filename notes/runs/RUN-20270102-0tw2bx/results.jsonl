@@ -1,0 +1,4 @@
+{"at": "2027-01-02 01:14:11", "kind": "try", "step": "start", "every_s": 60, "battery": 88, "boot": "4b16420e-fa64-4f23-b265-17906831341f"}
+{"at": "2027-01-02 01:14:11", "kind": "try", "step": "alarm set", "n": 1}
+{"at": "2027-01-02 01:23:21", "kind": "try", "step": "awake", "n": 1, "asleep_s": 542, "battery": 88}
+{"at": "2027-01-02 01:23:23", "kind": "try", "step": "end", "sleeps": 1, "asleep_s": 542}
