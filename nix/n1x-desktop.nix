@@ -196,6 +196,24 @@ in
     path = [ pkgs.mutter pkgs.glib pkgs.coreutils pkgs.gnugrep pkgs.gawk ];
     serviceConfig = { ExecStart = displayPower; Restart = "on-failure"; RestartSec = 10; };
   };
+  # Keyboard light: 5 % of white on battery, full white on AC. Full white draws 5.4 W, more than half of
+  # what the rest of the idle laptop does; 5 % draws 0.1 W and is enough to type by (2027-01-01,
+  # RUN-20270101-q2tnzf). Fn+F8 still switches it. Set again on a change of power source, when the
+  # controller appears on USB, and after a sleep; nothing is written to its flash (ADR-0009).
+  systemd.services.n1x-keyboard-light = {
+    description = "Keyboard light by power source (5 % on battery, full white on AC)";
+    wantedBy = [ "multi-user.target" "suspend.target" ];
+    after = [ "suspend.target" ];
+    unitConfig.StartLimitIntervalSec = 0;
+    serviceConfig.Type = "oneshot";
+    script = ''
+      # The controller does not answer at some boots and appears after the first sleep: not a failure.
+      grep -qs 00001462:00001609 /sys/class/hidraw/*/device/uevent || { echo "no controller on USB"; exit 0; }
+      rgb=0d0d0d
+      [ "$(cat /sys/class/power_supply/PSR0/online)" = 0 ] || rgb=ffffff
+      ${pkgs.python3}/bin/python3 ${../scripts/msi-mystic-light.py} steady $rgb
+    '';
+  };
   # The pen's pressure feel saved with `n1x-pen save` (on SPARKDATA, since a live image forgets
   # dconf), applied at login and to a stylus GNOME first sees later on.
   systemd.user.services.n1x-pen = {
@@ -222,6 +240,8 @@ in
   };
   services.udev.extraRules = ''
     SUBSYSTEM=="iio", DEVPATH=="*/spi-MSFW1111:00/*", ATTR{name}=="accel_3d", ENV{IIO_SENSOR_PROXY_TYPE}=""
+    ACTION=="change", SUBSYSTEM=="power_supply", KERNEL=="PSR0", RUN+="${config.systemd.package}/bin/systemctl --no-block start n1x-keyboard-light.service"
+    ACTION=="add", SUBSYSTEM=="hidraw", KERNELS=="0003:1462:1609.*", RUN+="${config.systemd.package}/bin/systemctl --no-block start n1x-keyboard-light.service"
   '';
   # libinput disables only internal keyboards in tablet mode (and on lid close), and counts a
   # keyboard as internal only by quirk; its own quirks cover PS/2 keyboards, not this I2C HID
